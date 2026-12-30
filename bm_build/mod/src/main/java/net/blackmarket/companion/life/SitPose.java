@@ -601,11 +601,9 @@ public final class SitPose {
 	/** Softens the lap skirt rotation so lifted feet (shoe/sock removal) and ankle-crossing don't yank or twist the skirt halves apart. */
 	private static Quaternionf lapFrom(Quaternionf leg, float fold, boolean shoePose) {
 		if (fold < 0.25f) return new Quaternionf(leg);
-		org.joml.Vector3f eul = leg.getEulerAnglesYXZ(new org.joml.Vector3f());
-		float yaw = eul.y * 0.75f;                                   // track leg angle closely so lifted feet never clip through lap skirt halves
-		float pitch = shoePose ? Math.max(-118 * D, Math.min(-64 * D, eul.x)) : eul.x;
-		float roll = eul.z * 0.75f;
-		return new Quaternionf().rotationYXZ(yaw, pitch, roll);
+		// (5.8, the owner: "still some oddness with Ava's sitting": it was taken apart into turns about each axis, and with a leg straight out in front there's no telling two of those apart: a half of the skirt went off at a tilt of its own, and the leg came out of the top.
+		//  It goes with the leg, whichever way that is; only with a foot drawn up, or held (a shoe going on), does it stay a bit nearer to flat)
+		return shoePose ? new Quaternionf().rotateX(-90 * D).slerp(leg, 0.7f) : new Quaternionf(leg);
 	}
 	public static Pose read(String name, String key, float el, float clock, Rig own) {
 		Pose p = body(name, key, el, clock, own);

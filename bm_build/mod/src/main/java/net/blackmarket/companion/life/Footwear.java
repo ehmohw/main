@@ -802,10 +802,20 @@ public final class Footwear {
 		for (Rooms.Live l : Rooms.LIVE.values()) {
 			if (l.r.owner.equals(who) && l.r.key.equals(key) && l.r.dim.equals(dim) && l.scan != null && l.scan.cells.contains(pos)) return l;
 		}
+		// (5.8, the owner: "I'd let all followers kick off shoes/socks if they recognize they're in a room. Unless it's a follower they're not comfortable with...")
+		for (Rooms.Live l : Rooms.LIVE.values()) if (l.r.owner.equals(who) && l.r.dim.equals(dim) && l.scan != null && l.scan.cells.contains(pos) && comfy(who, key, l.r.key)) return l;
 		return null;
 	}
+	/** at ease in this one's room: they get on, and it isn't one of the wicked ones' (nor, for a wicked one, anybody's but another's) */
+	private static boolean comfy(String who, String key, String host) {
+		if (Temper.EVIL.contains(key) != Temper.EVIL.contains(host)) return false;
+		try { return Ties.strain(java.util.UUID.fromString(who), key, host) > -15; } catch (IllegalArgumentException e) { return true; }
+	}
 	private static int ownRoomChoice(TamableAnimal f, String who, String key) {
-		return OWN_ROOM_PICK.computeIfAbsent(f.getUUID(), u -> Rooms.rnd(3));
+		Integer had = OWN_ROOM_PICK.get(f.getUUID()); if (had != null) return had;
+		Rooms.Live l = f.level() instanceof ServerLevel lv ? ownRoom(lv, f, who, key) : null; boolean guest = l != null && !l.r.key.equals(key);      // (its slippers are in its own room; and some would sooner keep their socks on, in somebody else's)
+		int n = key.equals("allie") ? Rooms.rnd(10) < 8 ? 0 : 1 : guest ? Rooms.rnd(10) < (key.equals("celi") ? 2 : key.equals("emma") ? 4 : 6) ? 0 : 1 : Rooms.rnd(3);
+		OWN_ROOM_PICK.put(f.getUUID(), n); return n;
 	}
 	static void leg(Display.ItemDisplay d, String who, String key, int foot) { leg(d, who, key, foot, null); }
 	static void leg(Display.ItemDisplay d, String who, String key, int foot, TamableAnimal f) {

@@ -157,7 +157,7 @@ final class Town {
 	}
 	/** (5.4) somebody with an oven, who'd like to; and it asks those who're any good at it first */
 	private static boolean bake(ServerLevel lv, List<Rooms.Live> home, boolean asked) {
-		List<Rooms.Live> l = new ArrayList<>(home); l.removeIf(x -> !idle(x) || RoomLife.petLike(x.r.key) || stove(lv, x) == null || !asked && !Baking.BAKERS.contains(x.r.key) && !Life.chance(0.2)); if (l.isEmpty()) return false;
+		List<Rooms.Live> l = new ArrayList<>(home); l.removeIf(x -> !idle(x) || RoomLife.petLike(x.r.key) || stove(lv, x) == null || Baking.counter(lv, x) == null || !asked && !Baking.BAKERS.contains(x.r.key) && !Life.chance(0.2)); if (l.isEmpty()) return false;
 		Rooms.Live x = l.stream().filter(q -> Baking.BAKERS.contains(q.r.key)).findFirst().orElse(l.get(0)); var was = first; first = o -> Baking.BAKERS.contains(o.r.key) ? 30 : 0; try { return gather(lv, x, "bake", 3); } finally { first = was; }
 	}
 	private static boolean cook(ServerLevel lv, Rooms.Live l) {

@@ -152,6 +152,7 @@ item('pwheel', TOTEM, 'Partner\u00a0Wheel', PURPLE,         # (a no-break space:
 HOLD['pwheel'] = 'bm:p179/w/wuse'
 WMENU = 3350                      # (its block: 3350-3449 - a partner's call/send home 3360+i, take out 3390+i)
 WMENU3 = 3700                     # (2.94: 3700-3819 - the second bank, partners 31 on)
+WMENU4 = 100900                   # (5.8: 100900-100989 - the third bank, partners 71 on)
 WMENU2 = 3450                     # (2.88: and 3450-3479 - a partner's Menu button 3450+i; 3420/3421 are the Skiff Escort's)
 
 KEEP = 3351                       # (2.94q: the "Keep up" switch, in the wheel's block)
@@ -414,10 +415,11 @@ def generate(G):
            'playsound minecraft:item.book.page_turn player @s ~ ~ ~ 0.8 1.4']
     fn('p179/w/open', op)
     # (2.94: past thirty partners, a second bank - call 3700+, take out 3740+, menu 3780+)
-    c_call = lambda i: WMENU + 10 + i if i < 30 else WMENU3 + i - 30
-    c_out = lambda i: WMENU + 40 + i if i < 30 else WMENU3 + 40 + i - 30
-    c_menu = lambda i: WMENU2 + i if i < 30 else WMENU3 + 80 + i - 30
-    assert len(PW) <= 70, f'{len(PW)} partners: the second bank is full'
+    # (5.8: past seventy, a third, above everything the mod's own pages use: call 100900+, take out 100930+, menu 100960+)
+    c_call = lambda i: WMENU + 10 + i if i < 30 else WMENU3 + i - 30 if i < 70 else WMENU4 + i - 70
+    c_out = lambda i: WMENU + 40 + i if i < 30 else WMENU3 + 40 + i - 30 if i < 70 else WMENU4 + 30 + i - 70
+    c_menu = lambda i: WMENU2 + i if i < 30 else WMENU3 + 80 + i - 30 if i < 70 else WMENU4 + 60 + i - 70
+    assert len(PW) <= 90, f'{len(PW)} partners: the third bank stops at 90 (the Gem of Chaos)'
     fn('p179/w/reopen', ['execute as @a[tag=bm.pwreo] at @s run function bm:p179/w/reopen_me'])
     fn('p179/w/reopen_me', ['tag @s remove bm.pwreo', f'execute if score @s bm.menu matches {WMENU} run function bm:p179/w/open'])
     act = [f'execute unless score @s bm.menu matches {WMENU} run return run function bm:p28/stale',
@@ -582,6 +584,7 @@ def generate(G):
     G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {WMENU2}..{WMENU2 + 29} run return run function bm:p179/w/act')
     if len(PW) > 30:
         G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {WMENU3}..{WMENU3 + 119} run return run function bm:p179/w/act')
+    if len(PW) > 70: G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {WMENU4}..{WMENU4 + 89} run return run function bm:p179/w/act')
     G.FUNCS['admin/help'] += [tellraw('@s', [T('/function bm:admin/alien_gear', 'yellow'), T('  every Xenoplate and Warplate piece, the alien blades, the pick', 'gray')])]
     fn('admin/alien_gear', [give(f'{s}_{p}') for s in ('xenoplate', 'warplate') for p in PIECES] + [give(k) for k in WEAPONS] + [give('graviton_pick')])
 
