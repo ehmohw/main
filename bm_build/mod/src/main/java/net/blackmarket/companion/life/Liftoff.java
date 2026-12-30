@@ -22,6 +22,7 @@ public final class Liftoff {
 			Transformation t = DisplayAccess.bm$transformation(d.getEntityData()); if (t.scale().x() < .05f) continue; Display.ItemDisplay q = Shadows.show(lv, d.position(), "qx_body", 1, d.getYRot()); q.setItemStack(i.getItemStack().copy()); q.setItemTransform(i.getItemTransform()); DisplayAccess a = (DisplayAccess) q; a.bm$setTransformation(t); a.bm$setGlide(2); a.bm$setView(6); l.add(q); at.add(d.position());
 		}
 		if (l.size() < 4) { l.forEach(Entity::discard); return false; }
+		for (Display d : b.parts) { d.addTag("bm.xjfade"); d.stopRiding(); d.discard(); }          // (all of him at once: a head left behind for a moment is a follower that's fainted)
 		Shadows.run(lv, c, "playsound minecraft:block.beacon.power_select neutral @a[distance=..40] ~ ~ ~ 1 0.5"); Shadows.run(lv, c, "playsound minecraft:block.piston.contract neutral @a[distance=..32] ~ ~ ~ 1 0.5");
 		for (int i = 1; i <= 56; i++) {
 			int k = i; Duo.later(i, () -> {

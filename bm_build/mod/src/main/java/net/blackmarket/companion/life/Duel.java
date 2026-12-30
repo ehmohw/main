@@ -164,6 +164,11 @@ final class Duel {
 	static void music(ServerLevel lv, Vec3 at, ServerPlayer p, String which) {
 		CompoundTag t = new CompoundTag(); t.putString("screen", "battle"); t.putBoolean("on", !which.isEmpty()); t.putString("k", which); for (ServerPlayer q : lv.players()) if ((q == p || q.position().distanceTo(at) < 44) && ServerPlayNetworking.canSend(q, BmPayload.ToClient.TYPE)) ServerPlayNetworking.send(q, new BmPayload.ToClient(t));
 	}
+	/** 7.0, the owner: "need a victory tune for if u defeat one.. And a negative music tune if u flee after starting a battle, indicating there's no spawn cooldown": once, to whoever was in it; the victory one waits until what plays as it falls has nearly gone */
+	static void jingle(ServerPlayer p, String which) {
+		boolean ran = which.endsWith(".fled"); Duo.later(ran ? 26 : 120, () -> { if (p.isRemoved()) return; for (ServerPlayer q : p.level().players()) if (q == p || !ran && q.distanceTo(p) < 48) { CompoundTag t = new CompoundTag(); t.putString("screen", "battle"); t.putBoolean("on", true); t.putString("k", which); if (ServerPlayNetworking.canSend(q, BmPayload.ToClient.TYPE)) ServerPlayNetworking.send(q, new BmPayload.ToClient(t)); }
+			if (ran) p.sendSystemMessage(Component.literal("You ran. It hasn't gone far: it can come back at any time.").withColor(0xB0687A).withStyle(z -> z.withItalic(true))); });
+	}
 	static void title(ServerLevel lv, Vec3 at, String big, String small, int col) { for (ServerPlayer q : lv.players()) if (q.position().distanceTo(at) < 44) { q.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(6, 44, 16)); q.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(big).withColor(col))); q.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal(small).withColor(0xD8C8D0))); } }
 
 	// ---------------- things that burn, and things that ooze

@@ -305,5 +305,37 @@
 				"stream": true
 			}
 		]
+	},
+	"shadow.victory": {
+		"sounds": [
+			{
+				"name": "bmcompanion:shadow/won_music",
+				"stream": true
+			}
+		]
+	},
+	"vorn.victory": {
+		"sounds": [
+			{
+				"name": "bmcompanion:vorn/won_music",
+				"stream": true
+			}
+		]
+	},
+	"shadow.fled": {
+		"sounds": [
+			{
+				"name": "bmcompanion:shadow/fled_music",
+				"stream": true
+			}
+		]
+	},
+	"vorn.fled": {
+		"sounds": [
+			{
+				"name": "bmcompanion:vorn/fled_music",
+				"stream": true
+			}
+		]
 	}
 }

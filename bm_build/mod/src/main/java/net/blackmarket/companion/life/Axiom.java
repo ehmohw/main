@@ -140,6 +140,15 @@ public final class Axiom {
 		if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) { p.sendOverlayMessage(Component.literal(shield ? "Ride Axiom to raise the forcefield." : "Ride Axiom to use the Dread Spin.").withColor(0x8AD4F8)); return; }
 		if (!knows(p, shield ? "vorn" : "dread")) { p.sendOverlayMessage(Component.literal(shield ? "Give Axiom Vorn DNA to teach him the forcefield." : "Give Axiom Shadow Essence to teach him the Dread Spin.").withColor(0x8AD4F8)); return; } if (shield) AxiomPlus.shield(p, f, true); else AxiomPlus.spin(p, f, true);
 	}
+	/** 7.0, the owner: "Pls add Axiom's dread and vorn skins to his wardrobe. I have no way to switch to those after unlocking them, and the new attacks shouldn't be contingent on him wearing those skins" (they aren't: what he's learned, he knows, whatever he's painted) */
+	static boolean more;
+	static void wardrobe(ServerPlayer p) {
+		Kept k = of(p); String now = paint(k); var g = new net.blackmarket.companion.ui.Page("Axiom's Wardrobe", 0x4A92E0).text("Both of his forms wear the same skin. His abilities work in all of them.");
+		String[][] all = { { "", "Rusted Autumn", "Orange and brown, as the Autumn Kingdom left him.", "" }, { "blue", "Kingdom Blue", "Blue steel, as he was made.", "Bring Axiom to the Underwater Kingdom to unlock this." }, { "dread", "Dread", "Black and red, with the dark in its seams.", "Give Axiom a Shadow Essence to unlock this and the Dread Spin." }, { "vorn", "Vorn", "Violet, black and green.", "Give Axiom Vorn DNA to unlock this and the Vorn Forcefield." } }; int[] col = { 0xD2702A, 0x4A92E0, 0xD01838, 0x5CFF70 }; List<String> can = paints(k);
+		for (int i = 0; i < all.length; i++) { String[] a = all[i]; boolean ok = can.contains(a[0]); g.button((a[0].equals(now) ? "\u2714 " : "") + a[1] + (ok ? "" : " (locked)"), ok ? col[i] : 0x808080, ok ? a[2] : a[3], q -> { Kept o = of(q); if (!paints(o).contains(a[0])) { q.sendOverlayMessage(Component.literal(a[3]).withColor(0xE8D8B0)); } else { o.paint = a[0].isEmpty() ? null : a[0]; dirty = true; save(); for (Life.S st : Life.crew(q)) if (st.r.key.equals("axiom")) { Life.particles(st.f, "minecraft:electric_spark", 24); Life.at(st.f, "playsound minecraft:item.dye.use neutral @a[distance=..20] ~ ~ ~ 1 0.8"); } } wardrobe(q); }); }
+		g.button("Plating, aura & accessories", 0xE8C8F0, "Plating colors (they show on Rusted Autumn), particles, accessories and more.", q -> { more = true; try { if (!Dresser.instead(q, "axiom")) q.level().getServer().getCommands().performPrefixedCommand(q.level().getServer().createCommandSourceStack().withSuppressedOutput(), "execute as " + q.getStringUUID() + " at @s run function bm:p119/plain/axiom"); } finally { more = false; } });
+		g.show(p, 2);
+	}
 	private static List<String> paints(Kept k) { List<String> l = new ArrayList<>(List.of("")); if (k.kingdom) l.add("blue"); if (k.coats != null) l.addAll(k.coats); return l; }
 	private static String paint(Kept k) { return k.paint == null ? "" : k.paint; }
 	private static boolean mine(TamableAnimal f) { return Crewed.key(f).equals("axiom"); }

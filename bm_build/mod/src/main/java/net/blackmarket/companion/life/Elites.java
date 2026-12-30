@@ -190,7 +190,7 @@ public final class Elites {
 		Mob h = x.host; if (!(h.level() instanceof ServerLevel lv)) { end(x, false); return; } if (!h.isRemoved() && !h.isAlive() && !h.entityTags().contains("bm.zqkill")) spared(x); if (h.isRemoved() || !h.isAlive()) { if (x.rig == null) end(x, false); else spoils(lv, x); return; }
 		if (Duel.rushed(lv, x.clock)) { x.born++; x.busy++; x.rest++; x.lunge++; x.orbit++; x.toy++; x.jam++; if (x.rageAt > 0) x.rageAt++; if (x.dying > 0) x.dying++; h.getNavigation().stop(); h.setDeltaMovement(0, h.getDeltaMovement().y, 0); return; } x.clock = System.nanoTime();
 		if (x.wait) { if (Life.now % 20 == 0) h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); lurk(lv, x); return; }
-		if (x.p.isRemoved()) { ServerPlayer q = Life.server.getPlayerList().getPlayer(x.p.getUUID()); if (q != null) x.p = q; } boolean me = !x.p.isRemoved() && x.p.level() == lv && x.p.distanceTo(h) < 64; x.lost = me ? 0 : x.lost + 1; if (x.lost > 160 || Life.now - x.born > 9600) { if (x.lost > 160 && x.dying == 0 && !x.p.isCreative()) Duel.fled(x.p); leaves(lv, x); return; }
+		if (x.p.isRemoved()) { ServerPlayer q = Life.server.getPlayerList().getPlayer(x.p.getUUID()); if (q != null) x.p = q; } boolean me = !x.p.isRemoved() && x.p.level() == lv && x.p.distanceTo(h) < 64; x.lost = me ? 0 : x.lost + 1; if (x.lost > 160 || Life.now - x.born > 9600) { if (x.lost > 160 && x.dying == 0 && !x.p.isCreative()) { Duel.fled(x.p); Duel.jingle(x.p, "vorn.fled"); } leaves(lv, x); return; }
 		if (Life.now % 20 == 0) { h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setRemainingFireTicks(0); x.eager = bait(x.p); for (Mob m : x.crew) { m.setNoActionTime(0); if (kin(m.getTarget())) m.setTarget(x.p); } }
 		int age = Life.now - x.born; if (age > COMES && x.dying == 0 && (x.rageAt == 0 || x.raging)) x.hide.each(h, Life.now < x.rest && x.verse.isEmpty() || x.snare != null && x.snare.busy()); x.bar.setProgress(age < COMES ? Math.clamp((age - 46) / 50f, 0, 1) : Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 56) x.bar.addPlayer(q); else x.bar.removePlayer(q);
 		if (x.dying > 0) { goes(lv, x, Life.now - x.dying); return; } if (age <= COMES) { comes(lv, x, age); return; }
@@ -307,7 +307,7 @@ public final class Elites {
 		if (k >= 122) { h.setPermanentlyInvulnerable(false); spoils(lv, x); }
 	}
 	private static void spoils(ServerLevel lv, El x) {
-		if (!x.p.isRemoved()) Duel.won(x.p);
+		if (!x.p.isRemoved()) Duel.won(x.p); Duel.jingle(x.p, "vorn.victory");
 		Vec3 at = x.host.position(); Shadows.run(lv, at, "summon minecraft:experience_orb ~ ~0.6 ~ {Value:420s}"); Shadows.run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:p32/warlord"); for (int i = 0; i < 3; i++) Shadows.run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:items/xenite_" + (x.k.equals("fl") ? "green" : x.k.equals("vo") ? "violet" : "cyan")); if (Life.chance(.4)) Shadows.run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:gv/skiff_part");
 		if (x.dying > 0 && !x.p.isRemoved() && x.p.level() == lv) { x.p.sendSystemMessage(Component.literal(NAME.get(x.k) + "'s suit is scrap, and so is whoever was in it. Nobody up there comes down to look.").withColor(x.col).withStyle(z -> z.withItalic(true))); for (Life.S st : Life.crew(x.p)) if (st.f.isAlive() && st.f.distanceTo(x.p) < 40) Memory.gain(st, 5); Shadows.relief(x.p, null, "ev.slain", 40); } end(x, false);
 	}

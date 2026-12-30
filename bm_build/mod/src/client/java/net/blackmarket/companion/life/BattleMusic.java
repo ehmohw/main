@@ -10,17 +10,18 @@ import net.minecraft.sounds.SoundSource;
 /** 6.5b, 6.7: a Dread Shadow's battle music, and an Elite Vorn's (shadow_music.py, rage_music.py), on the Music slider: which one's told by name (assets/bmcompanion/sounds.json). All at once as it sees you, round and round; the next one over the top of it when the fight turns; and gone in a second and a half when it's over (or when the server's stopped saying so) */
 public final class BattleMusic extends AbstractTickableSoundInstance {
 	private static BattleMusic now; private long told = System.currentTimeMillis(); private boolean out; private float fade = .03f; private final String which; private final boolean once; private static String lastOnce = ""; private static long lastAt;
-	private BattleMusic(String w) { super(SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("bmcompanion", w)), SoundSource.MUSIC, SoundInstance.createUnseededRandom()); which = w; once = w.endsWith(".turning") || w.endsWith(".ending"); looping = !once; delay = 0; relative = true; attenuation = SoundInstance.Attenuation.NONE; volume = .85f; }
+	private BattleMusic(String w) { super(SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("bmcompanion", w)), SoundSource.MUSIC, SoundInstance.createUnseededRandom()); which = w; once = single(w); looping = !once; delay = 0; relative = true; attenuation = SoundInstance.Attenuation.NONE; volume = .85f; }
 	/**
 	 * 6.9, the owner: "The music plays INCREDIBLY fast as opposed to the tracks you sent here", "The music continue playing even after I had fled". Whether one's playing was asked of the game, and where the game said no (it was still loading, or something else that's to do with sound was in the way) another was started, a second later, and another:
 	 * all at once, a second apart; and only the last was ever told to stop. So it's kept here which there are. There's one; anything else is stopped, and by the game itself, whatever it's doing.
 	 */
 	private static final java.util.List<BattleMusic> EVERY = new java.util.ArrayList<>(); private final long made = System.currentTimeMillis(); private long outAt;
 	private void leave(float f) { if (!out) outAt = System.currentTimeMillis(); out = true; fade = f; }
+	private static boolean single(String w) { return w.endsWith(".turning") || w.endsWith(".ending") || w.endsWith(".victory") || w.endsWith(".fled"); }
 	static void told(String w) {
 		Minecraft mc = Minecraft.getInstance(); long t = System.currentTimeMillis(); boolean live = on(); if (w.isEmpty()) { if (live && !now.once) now.leave(.011f); return; }
 		// (6.9, the owner: "smooth end transitions and also smooth transitions between phases": outro_music.py. A bridge, or an ending, is played the once, over the loop as that goes; and it's let ring out under whatever's next)
-		boolean single = w.endsWith(".turning") || w.endsWith(".ending"); if (single) { if (lastOnce.equals(w) && t - lastAt < 25000) { if (now != null) now.told = t; return; } lastOnce = w; lastAt = t; }
+		boolean single = single(w); if (single) { if (lastOnce.equals(w) && t - lastAt < 25000) { if (now != null) now.told = t; return; } lastOnce = w; lastAt = t; }
 		if (live && now.which.equals(w)) { now.told = t; if (now.once || mc.getSoundManager().isActive(now) || t - now.made < 6000) return; mc.getSoundManager().stop(now); EVERY.remove(now); }
 		else if (now != null && !now.once && now.which.equals(w) && now.out && t - now.outAt < 4000) { now.out = false; now.told = t; return; }
 		if (live && !now.which.equals(w) && !now.once) now.leave(w.endsWith(".ending") ? .02f : .035f);

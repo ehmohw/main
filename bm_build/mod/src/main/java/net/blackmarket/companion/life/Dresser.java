@@ -37,6 +37,7 @@ public final class Dresser {
 
 	/** (CallFunctionMixin) the pack's wardrobe, opened from anywhere: this one, if that follower has a room. True: it's seen to */
 	public static boolean instead(ServerPlayer p, String key) {
+		if (key.equals("axiom") && !Axiom.more) { Axiom.wardrobe(p); return true; }                    // (7.0: his skins first, and the rest of it behind a button)
 		if (looks) return false;
 		String me = p.getUUID().toString(); Rooms.Room best = null;
 		for (Rooms.Room r : Rooms.rooms()) if (r.owner.equals(me) && r.key.equals(key) && (best == null || Rooms.idOf(r) instanceof String i && Rooms.LIVE.containsKey(i))) best = r;
