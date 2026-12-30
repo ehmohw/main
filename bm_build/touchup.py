@@ -6,13 +6,13 @@ def _box(a, b, t, dx=0):
     x, y, z = (round(q - p, 3) for p, q in zip(a, b)); f = lambda u, v: {'uv': [dx, 0, round(min(16, dx + u), 3), round(min(16, v), 3)], 'texture': t}
     return {'from': list(a), 'to': list(b), 'faces': {'north': f(x, y), 'south': f(x, y), 'east': f(z, y), 'west': f(z, y), 'up': f(x, z), 'down': f(x, z)}, 'credit': 'hairline'}
 # the brow: a fringe under the band, and up the sides to where the rest of it starts
-HAIR = [((3.72, 14.7, 4.08), (12.28, 16.0, 4.6), 0), ((3.72, 14.0, 4.1), (4.9, 14.8, 4.5), 2), ((11.1, 14.0, 4.1), (12.28, 14.8, 4.5), 5), ((3.7, 14.4, 4.4), (4.08, 16.02, 9.4), 3), ((11.92, 14.4, 4.4), (12.3, 16.02, 9.4), 6)]
+HAIR = [((3.72, 15.3, 4.08), (12.28, 16.02, 4.6), 0), ((3.7, 14.9, 4.4), (4.08, 16.04, 9.4), 3), ((11.92, 14.9, 4.4), (12.3, 16.04, 9.4), 6)]      # (the owner: "Raise Chef's hairline a bit pls? Bit too low now")
 def apply(rp):
     M = f'{rp}/assets/bm/models/item/'; n = [0, 0]
     for f in glob.glob(M + '*cf_head*.json'):
         j = json.load(open(f)); t = [k for k in j.get('textures', {}) if k.startswith('cf_hair')]
-        if not t or any(e.get('credit') == 'hairline' for e in j.get('elements', [])) or not any('toque' in k or 'pleat' in k for k in j['textures']): continue
-        j['elements'] += [_box(a, b, '#' + t[0], d) for a, b, d in HAIR]; json.dump(j, open(f, 'w'), separators=(',', ':')); n[0] += 1
+        if not t or not any('toque' in k or 'pleat' in k for k in j['textures']): continue
+        j['elements'] = [e for e in j['elements'] if e.get('credit') != 'hairline'] + [_box(a, b, '#' + t[0], d) for a, b, d in HAIR]; json.dump(j, open(f, 'w'), separators=(',', ':')); n[0] += 1
     for f in glob.glob(M + '*hk_hollow_*.json') + glob.glob(M + '*doll_knight*.json') + glob.glob(M + '*hk_*_c[0-9].json') + glob.glob(M + 'hk_*.json'):
         j = json.load(open(f)); k = {q for q in j.get('textures', {}) if 'sglim' in q or q.endswith('_score') and q.startswith('hk_')}
         bad = lambda e: any(x['texture'][1:] in k or 'sglim' in x['texture'] for x in e['faces'].values())
