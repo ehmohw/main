@@ -8,7 +8,7 @@ from PIL import Image, ImageFilter
 import render as R
 
 RP = 'out_p2/BlackMarket_RP'
-MODEL = {'emma': 'em_head'}          # (6.4b, the owner: "Emma's UI portrait doesn't match her face much anymore": it was a doll from years ago. Her own head, as she wears it)
+MODEL = {'emma': 'em_head', 'vivi': 'vv_head'}          # (6.4b, the owner: "Emma's UI portrait doesn't match her face much anymore": it was a doll from years ago. Her own head, as she wears it)
 VIEW = {'pxemma': 'back', 'pxcecil': 'back', 'pxleo': 'back', 'rex': (90, 10)}            # (their faces are on the other side)
 # who: (top, bottom, middle across) - shares of the whole doll's height and width
 CROP = {
@@ -22,7 +22,7 @@ CROP = {
     'omega': (0, .6, .5), 'pearl': (0, .52, .5), 'pearlq': (0, .55, .48), 'pistachio': (0, .6, .5), 'pxcecil': (.08, .6, .5), 'pxemma': (0, .45, .5),
     'pxleo': (0, .4, .5), 'ratking': (0, .5, .5), 'rex': (0, .6, .22), 'rufus': (0, .55, .5), 'sapling': (.08, .68, .5), 'sky': (0, .62, .3),
     'sovereign': (0, .55, .5), 'spawner': (0, 1, .5), 'speech': (0, .85, .5), 'stalker': (0, .4, .5), 'talus': (0, .55, .5), 'trivyrn': (0, .6, .5),
-    'emerson': (0, .52, .5), 'axel': (0, .52, .5), 'gameboy': (0, .8, .5), 'aristo': (0, .5, .5), 'axiom': (0, .9, .5), 'patch': (0, .6, .5), 'allie': (0, .52, .5), 'vivi': (0, .55, .5), 'steve': (0, .5, .5),
+    'emerson': (0, .52, .5), 'axel': (0, .52, .5), 'gameboy': (0, .8, .5), 'aristo': (0, .5, .5), 'axiom': (0, .9, .5), 'patch': (0, .6, .5), 'allie': (0, .52, .5), 'vivi': (.06, .84, .5), 'steve': (0, .5, .5),
     'tul': (0, .52, .5), 'vexis': (0, .5, .5), 'wil': (0, .45, .5), 'zib': (0, .55, .5),
 }
 BG = np.array([0.78, 0.86, 0.95]) * 255

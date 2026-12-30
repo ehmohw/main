@@ -2,6 +2,7 @@
 the umbrellas and the lantern, Tullius and Pearlman out of their coats, everybody's portraits, the men's shoes and socks, Emma's arm with no axe in it, a polish for each toe. vendor/gemini43.zip:
   new/   what nothing here makes: put in where there's no file of that name (a generator that learns to make one wins)
   over/  what's made here but was improved there (the nails, toe by toe): put in over it"""
+from PIL import Image
 import glob, json, os, re, shutil, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +21,17 @@ def clean(rel, b):
     return json.dumps(walk(json.loads(b)), separators=(',', ':')).encode()
 
 
+def portraits(root):
+    """(6.5) whoever's come since has a portrait as well (Hearts' gift at bond 18): their head off the menus (mod/design/heads) in the same frame; and Emma's is as she looks now"""
+    A = root + '/assets/bm/'; frame = json.load(open(A + 'models/item/portrait_celi.json')); n = 0; os.makedirs(A + 'textures/block/portrait', exist_ok=True)
+    for f in sorted(glob.glob(HERE + '/mod/design/heads/*.png')):
+        k = os.path.basename(f)[:-4]
+        if os.path.exists(A + f'models/item/portrait_{k}.json') and k not in ('emma', 'vivi'): continue
+        bg = Image.new('RGBA', (32, 32), (86, 74, 104, 255)); im = Image.open(f).convert('RGBA').resize((32, 32), 0); bg.alpha_composite(im); bg.save(A + f'textures/block/portrait/{k}.png'); m = json.loads(json.dumps(frame)); m['textures'].update(face=f'bm:block/portrait/{k}', particle=f'bm:block/portrait/{k}')
+        json.dump(m, open(A + f'models/item/portrait_{k}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/portrait_{k}'}}, open(A + f'items/portrait_{k}.json', 'w'), separators=(',', ':')); n += 1
+    print('portraits:', n)
+
+
 def apply(root):
     n = o = 0
     with zipfile.ZipFile(HERE + '/vendor/gemini43.zip') as z:
@@ -32,6 +44,7 @@ def apply(root):
     for f in glob.glob(A + 'models/item/portrait_*.json'):
         t = open(f).read(); k = re.search(r'bm:item/portrait/(\w+)', t)
         if k: shutil.copy(A + f'textures/item/portrait/{k.group(1)}.png', A + f'textures/block/portrait/{k.group(1)}.png'); open(f, 'w').write(t.replace('bm:item/portrait/', 'bm:block/portrait/'))
+    portraits(root)
     # (4.4, the owner: "Emma ... with the ethereal outfit override, she still leans the axe with the wraithfire skin on the wall": the axe by itself, in each of her looks)
     axe = open(A + 'models/item/suit_emma_axe.json').read()
     for look in ('ee', 'ew', 'ew1', 'ew2', 'ew3'):
