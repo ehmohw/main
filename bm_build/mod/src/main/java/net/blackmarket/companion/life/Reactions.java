@@ -710,6 +710,13 @@ Hearts.remember(p, "close"); for (Life.S c : crew) Hearts.feel(c, -20);
 		Memory.gain(saver, 3);
 	}
 
+	/** (6.9: when it's safe, and not before: half a minute, and the moment's gone) */
+	private static final java.util.Map<java.util.UUID, Integer> PARTY = new java.util.HashMap<>();
+	private static void party(ServerPlayer p, int till) { boolean on = PARTY.containsKey(p.getUUID()); PARTY.put(p.getUUID(), till); if (!on) Duo.later(16, () -> wait(p)); }
+	private static void wait(ServerPlayer p) {
+		int till = PARTY.getOrDefault(p.getUUID(), 0); if (p.isRemoved() || Life.now > till) { PARTY.remove(p.getUUID()); return; } if (!Duel.safe(p)) { Duo.later(16, () -> wait(p)); return; } PARTY.remove(p.getUUID());
+		for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 32 && st.f.getTarget() == null) { Life.gesture(st.f, "cheer", 30, p.getId()); Life.face(st.f, st.r, "happy", 60); }
+	}
 	/** a big kill (by you or one of them): a cheer, a point */
 	static void death(LivingEntity dead, net.minecraft.world.damagesource.DamageSource src) {
 		if (!Roster.ready() || dead instanceof Player || dead.level().isClientSide()) return;
@@ -720,11 +727,7 @@ Hearts.remember(p, "close"); for (Life.S c : crew) Hearts.feel(c, -20);
 		List<Life.S> crew = Life.crew(p);
 		crew.removeIf(st -> st.f.distanceTo(p) > 32);
 		if (crew.isEmpty()) return;
-		for (Life.S st : crew) {
-			Life.gesture(st.f, "cheer", 30, p.getId());
-			Life.face(st.f, st.r, "happy", 60);
-			// Combat bond XP for regular & tough mobs is awarded centrally in Temper.slain() (prevents double-counting + enforces anti-grinder caps)
-		}
+		party(p, Life.now + 600);                                                        // (Combat bond XP is awarded centrally in Temper.slain)
 		Life.S t = k instanceof TamableAnimal ta ? Life.STATES.get(ta) : null;
 		if (t == null || !crew.contains(t)) t = Life.pick(crew);
 		Life.say(t, "kill", null, true);

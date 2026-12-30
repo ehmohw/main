@@ -262,7 +262,7 @@ public final class GemSongs {
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> {
 			if (!net.blackmarket.companion.gear.Kit.hostile2(e) || !(src.getEntity() instanceof net.minecraft.world.entity.LivingEntity k) || !(e.level() instanceof ServerLevel lv)) return; ServerPlayer p = k instanceof ServerPlayer q ? q : k instanceof TamableAnimal t && t.getOwner() instanceof ServerPlayer q ? q : null; if (p == null) return;
 			int[] w = WON.computeIfAbsent(p.getUUID(), u -> new int[3]); if (Life.now - w[0] > 500) w[1] = 0; w[0] = Life.now; if (++w[1] < 3 || Life.now < w[2]) return; int at = Life.now;
-			Duo.later(50, () -> { if (w[0] != at || Life.now < w[2] || p.isRemoved()) return; for (Life.S st : Life.crew(p)) if (st.f.getTarget() != null) return; if (Rooms.rnd(7) != 0) { w[1] = 0; return; } for (Life.S st : Life.crew(p)) if (st.r.key.equals("gem") && st.f.distanceTo(p) < 20 && !Life.isSinging(st.f)) { w[1] = 0; w[2] = Life.now + 9000; play(p, st.f, false, "victory", false); Life.particles(st.f, "minecraft:firework", 12); return; } });
+			Duo.later(50, () -> { if (w[0] != at || Life.now < w[2] || p.isRemoved()) return; if (!Duel.safe(p)) return; for (Life.S st : Life.crew(p)) if (st.f.getTarget() != null) return; if (Rooms.rnd(7) != 0) { w[1] = 0; return; } for (Life.S st : Life.crew(p)) if (st.r.key.equals("gem") && st.f.distanceTo(p) < 20 && !Life.isSinging(st.f)) { w[1] = 0; w[2] = Life.now + 9000; play(p, st.f, false, "victory", false); Life.particles(st.f, "minecraft:firework", 12); return; } });
 		});
 	}
 	private static final Map<UUID, int[]> WON = new HashMap<>(); private static final Map<UUID, List<TamableAnimal>> LAST = new HashMap<>(); private static int plays;

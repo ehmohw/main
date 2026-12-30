@@ -37,6 +37,7 @@ final class Duel {
 	}
 	static void init() {
 		Present.watch("bm.salboss");
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> { if (!e.entityTags().contains(IDLE)) return true; if (src.getEntity() instanceof ServerPlayer) { Shadows.poke(e); Elites.poke(e); } return src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL); });
 		// (the owner: "Life-leeching weapons and passives won't work on Elite Vorn or Dread Shadows": whatever a blow at one of them gives you back, you haven't got it. However it's given: an enchantment, the pack's own, a set)
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, base, took, blocked) -> { if ((e.entityTags().contains(Shadows.HOST) || e.entityTags().contains(Elites.HOST)) && src.getEntity() instanceof ServerPlayer p && DRY != null) DRY.computeIfAbsent(p.getUUID(), k -> new float[] { 0, p.getHealth(), p.getAbsorptionAmount() })[0] = Life.now + 3; if (src.getEntity() instanceof ServerPlayer p) Snare.felt(e, p); });
 	}
@@ -64,8 +65,36 @@ final class Duel {
 	private static boolean boss(ServerLevel lv, ServerPlayer p) { return !lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(96), m -> m.isAlive() && (m.entityTags().contains("bm.boss") || m.entityTags().contains("bm.vboss") || m.entityTags().contains("bm.salboss") || m instanceof net.minecraft.world.entity.boss.wither.WitherBoss || m instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon || m instanceof net.minecraft.world.entity.monster.warden.Warden || m instanceof net.minecraft.world.entity.monster.ElderGuardian) && !(m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame())).isEmpty(); }
 	/** one's come */
 	static void came(ServerPlayer p) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), night = now / 24000L; h.did.put("duel.next", now + 6000 + Rooms.rnd(6000)); h.did.put("duel.count", h.did.getOrDefault("duel.night", -1L) == night ? h.did.getOrDefault("duel.count", 0L) + 1 : 1L); h.did.put("duel.night", night); Town.touch(); }
+	/** the owner: "Fleeing from a dread shadow/elite vorn fight you chose to start should not activate the 5-10 minute cooldown. It only activates if you receive the warning and choose not to engage": you went to it, and you got away: that one doesn't count, for the wait or for the night */
+	static void fled(ServerPlayer p) { if (p.isRemoved()) return; Town.House h = Town.of(p.getUUID()); h.did.put("duel.next", 0L); h.did.put("duel.count", Math.max(0L, h.did.getOrDefault("duel.count", 0L) - 1)); Town.touch(); }
 	/** and been beaten: that's the last, till it's dark again tomorrow. (And five to ten minutes from now, whatever sort of night it is) */
 	static void won(ServerPlayer p) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), t = now % 24000L, dusk = now - t + 13000 + (t >= 13000 ? 24000 : 0); h.did.put("duel.won", dusk); h.did.put("duel.next", Math.max(h.did.getOrDefault("duel.next", 0L), now + 6000 + Rooms.rnd(6000))); Town.touch(); }
+
+	/**
+	 * 6.9, the owner: "Don't let followers play victory celebration animations when tons of enemies are still nearby. They constantly celebrate when im surrounded lol. only when its safe do they play that animation". Anything that's after you or yours within two dozen blocks, or anything that would be, within a dozen, that you can see. (Looked at twice a second)
+	 */
+	private static final Map<UUID, int[]> SAFE = new HashMap<>();
+	static boolean safe(ServerPlayer p) {
+		int[] a = SAFE.get(p.getUUID()); if (a != null && Life.now >= a[0] && Life.now - a[0] < 10) return a[1] == 1; boolean ok = true;
+		if (p.level() instanceof ServerLevel lv) for (net.minecraft.world.entity.Mob m : lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(24, 12, 24), m -> m.isAlive() && net.blackmarket.companion.gear.Kit.hostile(m) && !Foes.spared(m, p))) { LivingEntity t = m.getTarget(); if (t == p || t != null && net.blackmarket.companion.Followers.isPackFollower(t) || m.distanceTo(p) < 12 && m.hasLineOfSight(p)) { ok = false; break; } }
+		if (Shadows.at((ServerLevel) p.level(), p.blockPosition(), 32) || Elites.at((ServerLevel) p.level(), p.blockPosition(), 32)) ok = false; SAFE.put(p.getUUID(), new int[] { Life.now, ok ? 1 : 0 }); return ok;
+	}
+	/** what's kept till then */
+	private static final java.util.Set<String> JOY = java.util.Set.of("cheer", "jacks", "star", "tumble", "hop", "laugh", "wave", "hug", "wag", "playbow");
+	static boolean joy(String g) { return JOY.contains(g) || g.startsWith("dance"); }
+	/** stood where it is, and nothing's to be done to it: its host's tag, while it waits */
+	static final String IDLE = "bm.idlefoe";
+	static ServerPlayer nearest(ServerLevel lv, LivingEntity h, double r) { ServerPlayer b = null; for (ServerPlayer q : lv.players()) if (!q.isSpectator() && !q.isCreative() && q.isAlive() && q.distanceTo(h) < r && (b == null || q.distanceTo(h) < b.distanceTo(h))) b = q; return b; }
+	/**
+	 * 6.9, the owner: "Add a bit of guard so the player doesn't accidentally stumble into a fight and then get punished... (the shadow is taking form...) giving them about 10 seconds to flee before the spawn animation plays... And firing at them from a distance will immediately activate them."
+	 * @return 0: nobody's near. Over: so many ticks of somebody being too near. Under: it's time
+	 */
+	static int stir(ServerLevel lv, LivingEntity h, boolean poked, int was, int k, String says, int col) {
+		if (poked) return -1; if (k < 20) return 0; ServerPlayer q = nearest(lv, h, was > 0 ? 24 : 15); if (q == null) { if (was > 0) for (ServerPlayer o : lv.players()) if (o.distanceTo(h) < 44) o.sendOverlayMessage(Component.literal("It settles again.").withColor(0xB8B0C8)); return 0; }
+		int n = was + 1; if (n >= 200) return -1; if (n % 10 == 1) for (ServerPlayer o : lv.players()) if (o.distanceTo(h) < 26) o.sendOverlayMessage(Component.literal(says + " " + (int) Math.ceil((200 - n) / 20.0) + "s").withColor(col).append(Component.literal("  Back away to leave it be.").withColor(0xC8C8C8))); return n;
+	}
+	/** the server's behind, and is running its ticks one on top of another (never when it's been told to go faster) */
+	static boolean rushed(ServerLevel lv, long last) { return last != 0 && lv.tickRateManager().tickrate() <= 20.5f && System.nanoTime() - last < 28_000_000L; }
 
 	// ================================================================ how hard
 	/** the owner: "should pose a challenge even for a decked out player with three active, tier 3 followers": everybody who's with you counts, by how far they've been honored */
@@ -102,7 +131,7 @@ final class Duel {
 	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); }
 	/** (Life, every tick, before the fights) */
 	static void tick(MinecraftServer s) {
-		Nulls.tick(s);
+		Nulls.tick(s); Riders.tick();
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) { float[] a = ARM.computeIfAbsent(p.getUUID(), k -> new float[] { 0, -1000, 0 }); float w = p.isSwinging() ? p.getSwingAnimation(1f) : 0; boolean sw = p.isSwinging(), bl = p.isBlocking(); if (sw && (a[0] <= 0 || w < a[0] - .01f) || bl && a[2] == 0) a[1] = Life.now; a[0] = sw ? Math.max(.001f, w) : 0; a[2] = bl ? 1 : 0; dry(p); }
 		NUL.entrySet().removeIf(e -> Life.now - e.getValue().at > 30);
 	}

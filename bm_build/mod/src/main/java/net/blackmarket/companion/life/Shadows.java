@@ -56,6 +56,7 @@ public final class Shadows {
 	public static final String HOST = "bm.zqhost", PART = "bm.zq_p";
 	private static final class Beat { final Map<Integer, Object[]> at = new HashMap<>(); }
 	private static final class Sh {
+		boolean wait, poked, idled; int stir; long clock; Life.S first; int tier; Display.ItemDisplay rift;
 		Mob host; TamableAnimal of; ServerPlayer p; final Map<Integer, Display.ItemDisplay> parts = new HashMap<>(); final Deque<Beat> film = new ArrayDeque<>(); ServerBossEvent bar; int born = Life.now, blow = Life.now + 40, lunge = Life.now + 120, n, lost; String name = ""; double tall = 1.8; boolean going, eager, crossed, kept, seen; int seq, busy, last = -1, second, maw = Life.now + 300; Display.ItemDisplay eyes; int head = -1; String eye = ""; LivingEntity prey; final List<Mob> crew = new ArrayList<>(); final List<Display> held = new ArrayList<>(); int stun; final OwnShadow.Drips drip = new OwnShadow.Drips(); final OwnShadow.Belly belly = new OwnShadow.Belly(); OwnShadow.Puppet pup; Display.ItemDisplay trunk; String trunkOf = ""; Vec3 stood = Vec3.ZERO; String as = ""; final Duel.Hide hide = new Duel.Hide(); float sink; int rageAt, dying, swing = -100, rest, gone; boolean raging; final Deque<Integer> verse = new ArrayDeque<>(); int way = 1, gone0; Limbs limbs; Snare snare; int hold = Life.now + 460; Duel.Volley ball; Display.ItemDisplay beam, halo, cross; OwnShadow.Belly belly() { return pup != null ? pup.belly : belly; }
 	}
 	private static final List<Sh> ALL = new ArrayList<>();
@@ -101,7 +102,7 @@ public final class Shadows {
 		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + 5000 + Rooms.rnd(7000)); if (Life.now < at) return;
 		if (!dark(lv, p.blockPosition()) || !Duel.may(p) || Chatter.hushed(p) || p.isPassenger()) { NEXT.put(p.getUUID(), Life.now + 200); return; }
 		Life.S st = best(p); if (st == null) { NEXT.put(p.getUUID(), Life.now + 1200); return; }
-		boolean up = rise(p, st); if (up) Duel.came(p);
+		boolean up = rise(p, st, true); if (up) Duel.came(p);
 		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
 	}
 	/** a bit of floor, out of the light, some way off */
@@ -119,19 +120,38 @@ public final class Shadows {
 	/** and who isn't frightened of it (the owner: "Lightbringer is one of the few followers not afraid.") */
 	static final java.util.Set<String> BRAVE = java.util.Set.of("lightbringer", "axiom", "omega", "sovereign", "leo");
 	/** up out of the ground */
-	static boolean rise(ServerPlayer p, Life.S st) {
-		if (!(p.level() instanceof ServerLevel lv) || !(Bodies.of(st.f) instanceof Bodies.Body body)) return false; Vec3 at = spot(lv, p, 7, 14, true); if (at == null) at = spot(lv, p, 6, 14, false); if (at == null) return false;
+	/** far: 6.9, the owner: "They should never spawn on top of the player. They should spawn at a distance where they can't lock on to the player, with a warning appearing to the player so they can choose to engage or flee" */
+	static boolean rise(ServerPlayer p, Life.S st, boolean far) {
+		if (!(p.level() instanceof ServerLevel lv) || !(Bodies.of(st.f) instanceof Bodies.Body body)) return false; Vec3 at = far ? spot(lv, p, 28, 40, true) : spot(lv, p, 9, 14, true); if (at == null) at = far ? spot(lv, p, 24, 42, false) : spot(lv, p, 8, 14, false); if (at == null || at.distanceTo(p.position()) < (far ? 22 : 7)) return false;
 		Mob h = EntityTypes.HUSK.create(lv, EntitySpawnReason.EVENT); if (h == null) return false; int tier = Math.max(1, tier(p, st.r.key)); Sh x = new Sh(); x.host = h; x.of = st.f; x.p = p; x.name = st.r.name;
 		h.setPos(at.x, at.y, at.z); h.setYRot((float) Math.toDegrees(Math.atan2(-(p.getX() - at.x), p.getZ() - at.z))); h.addTag(HOST); h.addTag("bm.seen"); h.addTag("bm.elite"); h.setPersistenceRequired(); h.setSilent(true); h.setCanPickUpLoot(false); h.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0);
 		h.setCustomName(Component.literal("Dread Shadow of " + (x.name.startsWith("The ") ? "the " + x.name.substring(4) : x.name)).withColor(0xB01838)); h.setCustomNameVisible(false);
-		double hp = Duel.health(p, 700 + st.f.getMaxHealth() * .8, 230); set(h, Attributes.MAX_HEALTH, hp); h.setHealth((float) hp); set(h, Attributes.ATTACK_DAMAGE, 6 + 3 * tier); set(h, Attributes.MOVEMENT_SPEED, .3); set(h, Attributes.FOLLOW_RANGE, 48); set(h, Attributes.KNOCKBACK_RESISTANCE, .6); set(h, Attributes.ARMOR, 4 + 3 * tier); set(h, Attributes.STEP_HEIGHT, 1.2); set(h, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
+		double hp = Duel.health(p, 700 + st.f.getMaxHealth() * .8, 230); set(h, Attributes.MAX_HEALTH, hp); h.setHealth((float) hp); set(h, Attributes.ATTACK_DAMAGE, 6 + 3 * tier); set(h, Attributes.MOVEMENT_SPEED, .23); set(h, Attributes.FOLLOW_RANGE, 48); set(h, Attributes.KNOCKBACK_RESISTANCE, .6); set(h, Attributes.ARMOR, 4 + 3 * tier); set(h, Attributes.STEP_HEIGHT, 1.2); set(h, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
 		var sc = h.getAttribute(Attributes.SCALE); if (sc != null) sc.setBaseValue(Math.clamp(st.f.getBbHeight() / 1.95 * (Grip.mega(st.f) ? 1.6 : 1), .5, 2.6)); h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setInvisible(true);
 		var u = body.bounds(); x.tall = Math.clamp(u.maxY - st.f.getY(), .8, 6); lv.addFreshEntity(h); h.setTarget(st.f); String as = as(p, st); if (as.isEmpty()) { film(x); dress(lv, x); } else { x.as = as; x.pup = new OwnShadow.Puppet(lv, p, as, at); x.name = OwnShadow.label(as); h.setCustomName(Component.literal("Dread Shadow of " + (x.name.startsWith("The ") ? "the " + x.name.substring(4) : x.name)).withColor(0xB01838)); }
 		x.bar = new ServerBossEvent(UUID.randomUUID(), h.getCustomName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6); ALL.add(x);
+		x.first = st; x.tier = tier; x.eager = bait(p); x.sink = (float) x.tall + .4f; h.setPermanentlyInvulnerable(true); h.addTag("bm.dread");
+		if (!far) return begin(lv, x);
+		x.wait = x.idled = true; x.sink = 0; h.setPermanentlyInvulnerable(false); h.addTag(Duel.IDLE); h.addTag("bm.named"); h.setTarget(null); x.rift = show(lv, at.add(0, .06, 0), "dsh_rift", 2.1f, 0); int d = (int) at.distanceTo(p.position()); snd(lv, p.position(), "whisper", 1.6, .8); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 70, 20)); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("It's waiting. Go to it to fight, or walk away").withColor(0xC8B0B8))); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("Dread Shadow").withColor(0xD01838)));
+		p.sendSystemMessage(Component.literal("A Dread Shadow is waiting, " + d + " blocks to the " + wind(p, at) + ". It has " + x.name + "'s shape. ").withColor(0xB01838).append(Component.literal("It won't move till you do. Come close and you've ten seconds to back away; shoot it, and you've none. Keep away, and in a minute it'll be gone.").withColor(0xC8C8C8)));
+		return true;
+	}
+	static String wind(ServerPlayer p, Vec3 at) { double a = Math.toDegrees(Math.atan2(at.x - p.getX(), -(at.z - p.getZ()))); return new String[] { "north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest" }[Math.floorMod((int) Math.round(a / 45), 8)]; }
+	/** it's stood where it is, and so are you: a red smoke you can see from there, and a heart going. Near enough (fifteen blocks), and up it comes; a minute, or a long way off, and it's gone, and nobody's the worse for it */
+	private static void lurk(ServerLevel lv, Sh x) {
+		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setTarget(null); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); int k = Life.now - x.born; if (x.p.isAlive()) face(h, x.p.position()); ServerPlayer near = null;
+		if (k % 3 == 0) for (ServerPlayer q : lv.players()) if (q.distanceTo(h) < 90) { double y = (k * .11) % 9; lv.sendParticles(q, new DustParticleOptions(0xB01020, 3f), true, true, c.x, c.y + y, c.z, 3, .25, .3, .25, 0); lv.sendParticles(q, ParticleTypes.LARGE_SMOKE, true, true, c.x, c.y + .3, c.z, 2, .5, .1, .5, .02); }
+		if (k % 36 == 0) snd(lv, c, "heart", 2.4, .7); if (k % 200 == 90) snd(lv, c, "whisper", 1.6, .8); int go = Duel.stir(lv, h, x.poked, x.stir, k, "The shadow is taking form...", 0xE04060); x.stir = Math.max(0, go);
+		if (go > 0 && go % 20 == 1) snd(lv, c, "heart", 2.4, .8 + go * .003); if (go < 0) { near = Duel.nearest(lv, h, 200); if (near != null && near != x.p && !on(near)) x.p = near; begin(lv, x); return; }
+		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 80) { if (!x.p.isRemoved()) x.p.sendOverlayMessage(Component.literal("The Dread Shadow sinks back into the dark.").withColor(0xB01838)); end(x, true); }
+	}
+	/** and now it's a fight: the whole of its entrance, every time */
+	private static boolean begin(ServerLevel lv, Sh x) {
+		Vec3 at = x.host.position(); Mob h = x.host; ServerPlayer p = x.p; Life.S st = x.first; int tier = x.tier; h.removeTag(Duel.IDLE); h.removeTag("bm.named"); h.setPermanentlyInvulnerable(true); x.born = Life.now; x.blow = Life.now + 40; x.lunge = Life.now + 120; x.maw = Life.now + 300; x.hold = Math.max(x.hold, Life.now + 300); x.busy = Life.now + COMES; if (x.rift != null) { x.rift.discard(); x.rift = null; } dim(lv, at);
 		// its champions: a skeleton and a zombie; and a third by the third honor
 		String[] who = { "zombie", "skeleton", "spider" }; for (int i = 0; i < (tier >= 3 ? 3 : 2); i++) { int q = i; Vec3 c = at; Duo.later(COMES + 6 + i * 12, () -> { if (x.host.isAlive()) crew(lv, x, who[q], c.add(Math.cos(q * 2.1) * 2.4, 0, Math.sin(q * 2.1) * 2.4)); }); }
-		x.eager = bait(p); x.busy = Life.now + COMES; x.sink = (float) x.tall + .4f; h.setPermanentlyInvulnerable(true); h.addTag("bm.dread"); Vec3 at0 = at; Display.ItemDisplay rift = show(lv, at.add(0, .06, 0), "dsh_rift", .2f, 0); for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i, () -> size(rift, .2f + q * .16f)); } for (int i = 0; i < 12; i++) { int q = i; Duo.later(50 + i, () -> size(rift, 2.1f - q * .17f)); } Duo.later(64, rift::discard);
-		Duo.later(COMES + 30, () -> mire(lv, x));
+		Vec3 at0 = at; Display.ItemDisplay rift = show(lv, at.add(0, .06, 0), "dsh_rift", .2f, 0); for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i, () -> size(rift, .2f + q * .16f)); } for (int i = 0; i < 12; i++) { int q = i; Duo.later(50 + i, () -> size(rift, 2.1f - q * .17f)); } Duo.later(64, rift::discard);
+		Duo.later(COMES + 30, () -> mire(lv, x)); for (int w : new int[] { 70, 130 }) Duo.later(COMES + w, () -> { if (!x.host.isAlive() || x.dying > 0 || Life.now - x.born > 400) return; int n = 0; for (Mob m : x.crew) if (m.isAlive() && !m.entityTags().contains("bm.mire")) n++; for (; n < 2; n++) crew(lv, x, who[n], floor(lv, x.host.position().add(2.4 - n * 4.8, 0, 1.5))); });           // (the owner: "They had no followers": it's looked at twice)
 		for (int i = 0; i < 24; i++) { int q = i; Vec3 c = at; Duo.later(i, () -> { for (int j = 0; j < 6; j++) { double a = q * .5 + j * Math.PI / 3, r = 1.9 - q * .06; lv.sendParticles(ParticleTypes.LARGE_SMOKE, c.x + Math.cos(a) * r, c.y + q * .05, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); lv.sendParticles(new DustParticleOptions(0x2A0410, 2.2f), c.x + Math.cos(a) * r, c.y + .1 + q * .07, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); } }); }
 		snd(lv, at, "wake", 2.4, 1); Duo.later(50, () -> snd(lv, at0, "whisper", 1.6, 1));
 		p.sendSystemMessage(Component.literal("Something gets up out of the dark. It has " + x.name + "'s shape.").withColor(0xB01838).withStyle(z -> z.withItalic(true)));
@@ -155,7 +175,7 @@ public final class Shadows {
 	private static void mire(ServerLevel lv, Sh x) { if (!x.host.isAlive() || x.dying > 0) return; Vec3 m = spot(lv, x.p, 7, 13, false); if (m == null || !Present0(lv, m)) return; run(lv, m, "function bm:p246/spawn"); for (Mob q : lv.getEntitiesOfClass(Mob.class, new AABB(m, m).inflate(3), e -> e.entityTags().contains("bm.mire"))) x.crew.add(q); }
 	private static void crew(ServerLevel lv, Sh x, String kind, Vec3 at) {
 		Vec3 c = at; if (!lv.getBlockState(BlockPos.containing(c)).getCollisionShape(lv, BlockPos.containing(c)).isEmpty()) c = x.host.position(); String t = "bm.zqnew";
-		run(lv, c, "summon minecraft:" + kind + " ~ ~ ~ {Tags:[\"" + t + "\",\"bm.seen\"],PersistenceRequired:1b}"); for (Mob m : lv.getEntitiesOfClass(Mob.class, new AABB(c, c).inflate(3), e -> e.entityTags().contains(t))) { m.removeTag(t); m.addTag("bm.zqcrew"); x.crew.add(m); runAs(m, "function bm:mobs/champion/" + kind); m.setTarget(Rooms.rnd(2) == 0 ? x.of : x.p); }
+Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" -> EntityTypes.SPIDER; default -> EntityTypes.ZOMBIE; }).create(lv, EntitySpawnReason.EVENT); if (m == null) return; m.setPos(c.x, c.y, c.z); m.addTag("bm.seen"); m.addTag("bm.zqcrew"); m.setPersistenceRequired(); lv.addFreshEntity(m); x.crew.add(m); runAs(m, "function bm:mobs/champion/" + kind); set(m, Attributes.MAX_HEALTH, m.getAttributeBaseValue(Attributes.MAX_HEALTH) * 1.7); m.setHealth(m.getMaxHealth()); m.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 3, false, false)); m.setTarget(Rooms.rnd(2) == 0 ? x.of : x.p);
 		run(lv, c, "particle minecraft:sculk_soul ~ ~0.6 ~ 0.4 0.5 0.4 0.03 16"); run(lv, c, "playsound minecraft:entity.zombie_villager.converted hostile @a[distance=..24] ~ ~ ~ 0.4 0.6");
 	}
 	static void set(LivingEntity e, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a, double v) { var i = e.getAttribute(a); if (i != null) i.setBaseValue(v); }
@@ -218,9 +238,12 @@ public final class Shadows {
 		// (some of what's done to it doesn't ask first: a follower's extra blow takes the health straight off. It still has its second half, and its end)
 		if (!h.isRemoved() && !h.isAlive() && !h.entityTags().contains("bm.zqkill")) { h.deathTime = 0; if (x.dying > 0) h.setHealth(1); else if (!x.raging) { h.setHealth(h.getMaxHealth() * .5f); if (x.rageAt == 0) worse(x); } else { h.setHealth(1); x.dying = Life.now; h.setPermanentlyInvulnerable(true); } }
 		if (h.isRemoved() || !h.isAlive()) { fell(lv, x); return; }
+		// (the owner: "there seemed to be no spawn animation that gave me time to prep", "They move way too fast and don't seem choreographed": a server that's fallen behind runs its ticks all in a heap to catch up, and a whole entrance could go by in one breath. It doesn't hurry for that)
+		if (Duel.rushed(lv, x.clock)) { x.born++; x.blow++; x.lunge++; x.busy++; x.rest++; x.stun++; x.maw++; x.hold++; x.gone0++; if (x.rageAt > 0) x.rageAt++; if (x.dying > 0) x.dying++; h.getNavigation().stop(); h.setDeltaMovement(0, h.getDeltaMovement().y, 0); return; } x.clock = System.nanoTime();
+		if (x.wait) { lurk(lv, x); return; }
 		boolean with = x.of.isAlive() && !x.of.isRemoved() && x.of.level() == lv && x.of.distanceTo(h) < 56, me = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 56, there = !x.p.isRemoved() && x.p.level() == lv && (with || me || x.dying > 0);      // (6.7: whoever it copied has fainted, or gone home: then it's you)
 		 x.lost = there ? 0 : x.lost + 1;
-		if (x.lost > 100 || Life.now - x.born > 7200 || lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && lv.getBrightness(LightLayer.SKY, h.blockPosition()) > 9 && !lv.isDarkOutside()) { end(x, true); return; }
+		if (x.lost > 100 || Life.now - x.born > 7200 || lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && lv.getBrightness(LightLayer.SKY, h.blockPosition()) > 9 && !lv.isDarkOutside()) { if (x.lost > 100 && x.dying == 0 && !x.p.isCreative()) { Duel.fled(x.p); NEXT.put(x.p.getUUID(), Life.now + 1200); } end(x, true); return; }
 		if (Life.now % 20 == 0) { h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setRemainingFireTicks(0); for (Mob m : x.crew) m.setNoActionTime(0); }                       // (the owner: "Ensure their own followers do not get despawned")
 		int age = Life.now - x.born; if (age > COMES && x.dying == 0 && (x.rageAt == 0 || x.raging)) x.hide.each(h, Life.now < x.rest && x.verse.isEmpty() || Life.now < x.stun || x.snare != null && x.snare.busy()); x.bar.setProgress(age < COMES ? Math.clamp((age - 20) / (float) (COMES - 26), 0, 1) : Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) { for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 48) x.bar.addPlayer(q); else x.bar.removePlayer(q); } /* (6.6: it's there from when it's seen you, as the music is) */
 		if (x.dying > 0) { goes(lv, x, Life.now - x.dying); return; }
@@ -254,7 +277,7 @@ public final class Shadows {
 		double d = h.distanceTo(prey), reach = 1.9 + (h.getBbWidth() + prey.getBbWidth()) * .5, hp = h.getHealth() / h.getMaxHealth();
 		// ---- 6.7, the owner: "Make these enemies fight very choreographed": it walks round you, a little way off; it does a whole phrase, one move into the next; and it stops for breath, and that's yours
 		if (x.raging && x.limbs != null && Life.now >= x.gone0 && d < 9 + x.tall) { x.gone0 = Life.now + 44 + Rooms.rnd(26); Vec3 g = floor(lv, prey.position()); stab(lv, x, g, 18, 9); }
-		if (!x.verse.isEmpty()) { int k = x.verse.poll(); x.last = k; x.seq++; h.getNavigation().stop(); face(h, prey.position()); play(lv, x, prey, k); x.busy += x.raging ? 3 : 7; if (x.verse.isEmpty()) { x.rest = x.busy + (x.raging ? 16 : 30); x.lunge = x.rest + (x.raging ? 12 + Rooms.rnd(16) : 34 + Rooms.rnd(34)); } return; }
+		if (!x.verse.isEmpty()) { int k = x.verse.poll(); x.last = k; x.seq++; h.getNavigation().stop(); face(h, prey.position()); play(lv, x, prey, k); x.busy += x.raging ? 8 : 13; if (x.verse.isEmpty()) { x.rest = x.busy + (x.raging ? 34 : 48); x.lunge = x.rest + (x.raging ? 26 + Rooms.rnd(20) : 46 + Rooms.rnd(36)); } return; }
 		if (Life.now < x.rest) { h.getNavigation().stop(); if (Life.now % 5 == 0) lv.sendParticles(ParticleTypes.LARGE_SMOKE, h.getX(), h.getY() + x.tall * .8, h.getZ(), 2, .12, .08, .12, .01); return; }
 		if (Life.now >= x.lunge && d < 22 && h.hasLineOfSight(prey)) {
 			if (d < 6 && Life.now > x.maw && Life.chance(.18) && (x.pup != null ? x.pup.toothy() : x.trunk != null)) { x.maw = Life.now + 900; x.last = -1; h.getNavigation().stop(); x.belly().open(lv, h.position()); x.busy = Life.now + OwnShadow.Belly.LONG; x.lunge = x.busy + 50; ring(lv, h.position(), 6, 0x8A1024, 1.4f); return; }                    // (rare: its belly)
@@ -262,7 +285,7 @@ public final class Shadows {
 			for (int k : v) x.verse.add(k); return;
 		}
 		if (d < 9 && h.onGround() && prey.isAlive()) {                                                 // (round, and round, and its eyes don't leave you)
-			if (Rooms.rnd(90) == 0) x.way = -x.way; h.getNavigation().stop(); Vec3 v = prey.position().subtract(h.position()).multiply(1, 0, 1); double n = Math.max(.1, v.length()); v = v.scale(1 / n); double go = x.raging ? .19 : .13; Vec3 m = new Vec3(-v.z * x.way * go + v.x * (n - 4.6) * .07, -.08, v.x * x.way * go + v.z * (n - 4.6) * .07); double was = h.position().distanceToSqr(prey.position()); h.move(net.minecraft.world.entity.MoverType.SELF, m); if (h.horizontalCollision) x.way = -x.way; h.needsSync = true; face(h, prey.position());
+			if (Rooms.rnd(90) == 0) x.way = -x.way; h.getNavigation().stop(); Vec3 v = prey.position().subtract(h.position()).multiply(1, 0, 1); double n = Math.max(.1, v.length()); v = v.scale(1 / n); double go = x.raging ? .13 : .09; Vec3 m = new Vec3(-v.z * x.way * go + v.x * (n - 4.6) * .07, -.08, v.x * x.way * go + v.z * (n - 4.6) * .07); double was = h.position().distanceToSqr(prey.position()); h.move(net.minecraft.world.entity.MoverType.SELF, m); if (h.horizontalCollision) x.way = -x.way; h.needsSync = true; face(h, prey.position());
 		}
 		if (Life.now >= x.blow && d < reach && h.hasLineOfSight(prey)) { x.blow = Life.now + (lit ? 36 : x.raging ? 20 : 26); x.swing = Life.now; x.n++; blow(lv, x, prey, .8); }
 	}
@@ -274,13 +297,15 @@ public final class Shadows {
 	}
 
 	// ================================================================ how it comes (the owner: "really cool battle start animations and battle death animations. With black/red fire, goopy sludge, and spooky ambience")
+	/** (Duel) somebody's shot at it, where it stood */
+	static void poke(LivingEntity e) { for (Sh x : ALL) if (x.host == e && x.wait) x.poked = true; }
 	private static final int COMES = 82;
 	private static void comes(ServerLevel lv, Sh x, int k) {
 		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); if (x.p.isAlive()) face(h, x.p.position()); double full = x.tall + .4;
 		if (k >= 6 && k < 38 && (k - 6) % 4 == 0) { int i = (k - 6) / 4; double a = i * Math.PI / 4 + Math.toRadians(h.yBodyRot); Vec3 g = floor(lv, c.add(Math.cos(a) * 5, 0, Math.sin(a) * 5)); Duel.rise(lv, g, "dsh_blaze", 1.7f, COMES + 10 - k); snd(lv, g, "blaze", 1.1, .7 + i * .05); snd(lv, c, "hit", .5, .5); }      // (eight fires, one after another, all the way round)
 		if (k == 26 || k == 38 || k == 50) { snd(lv, c, "ooze", 1.8, .7 + k * .004); for (int i = 0; i < 4; i++) { double a = i * 1.571 + k; Duel.rise(lv, floor(lv, c.add(Math.cos(a) * (1.2 + k * .02), 0, Math.sin(a) * (1.2 + k * .02))), "dsh_ooze", .7f + k * .008f, 14); } }
 		if (k > 22 && k % 2 == 0) lv.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y + .1, c.z, 6, .5, .05, .5, .04); if (k > 24 && k % 12 == 0) snd(lv, c, "heart", 1.6, .8 + k * .005);
-		x.sink = k < 22 ? (float) full : (float) (full * Math.pow(1 - Math.min(1, (k - 22) / 40.0), 1.5));                    // (and up it comes, not quickly)
+		x.sink = x.idled && k < 14 ? (float) (full * Math.pow(k / 14.0, 1.6)) : k < 22 ? (float) full : (float) (full * Math.pow(1 - Math.min(1, (k - 22) / 40.0), 1.5));                    // (and up it comes, not quickly)
 		if (k == 66) {
 			x.sink = 0; x.swing = Life.now; snd(lv, c, "rage", 2.2, 1.15); Shadows.run(lv, c, "playsound minecraft:entity.generic.explode hostile @a[distance=..40] ~ ~ ~ 0.5 0.6"); for (int i = 1; i <= 9; i++) { int q = i; Duo.later(i, () -> { ring(lv, c, q * .9, 0xFF1028, 1.8f); ring(lv, c, q * .9 - .4, 0x12040A, 2.4f); }); }
 			for (LivingEntity e : near(lv, c, 5)) { Vec3 v = e.position().subtract(c).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * .9, .35, v.z * .9); e.syncVelocity = true; } if (x.p.isAlive() && h.distanceTo(x.p) < 32) { x.seen = true; x.bar.addPlayer(x.p); music(lv, x, true); Duel.title(lv, c, "Dread Shadow", "It has " + x.name + "'s shape", 0xD01838); }
@@ -306,7 +331,7 @@ public final class Shadows {
 			if (x.seen) music(lv, x, true); x.sink = 0; x.gone0 = Life.now + 60; snd(lv, c, "rage", 3, .9); snd(lv, c, "lash", 2, .7); lv.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + x.tall * .6, c.z, 3, .6, .5, .6, 0); lv.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y + x.tall * .7, c.z, 60, .3, .3, .3, .35);
 			for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i, () -> { ring(lv, c, q, 0xFF1028, 2f); ring(lv, c, q - .5, 0x12040A, 2.6f); }); } for (int i = 0; i < 6; i++) { double a = i * Math.PI / 3; Duel.rise(lv, floor(lv, c.add(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4)), "dsh_blaze", 2.2f, 26); }
 			for (LivingEntity e : near(lv, c, 7)) { Vec3 v = e.position().subtract(c).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * 1.3, .45, v.z * 1.3); e.syncVelocity = true; }
-			Duel.title(lv, c, "Enraged", "Your blessings can't reach you", 0xFF2038); x.bar.setName(Component.literal(h.getCustomName().getString() + ", Enraged").withColor(0xFF2038)); x.bar.setCreateWorldFog(true); set(h, Attributes.MOVEMENT_SPEED, .37);
+			Duel.title(lv, c, "Enraged", "Your blessings can't reach you", 0xFF2038); x.bar.setName(Component.literal(h.getCustomName().getString() + ", Enraged").withColor(0xFF2038)); x.bar.setCreateWorldFog(true); set(h, Attributes.MOVEMENT_SPEED, .28); dim(lv, c);
 			// (the owner: "allow them to spawn a few more followers (and a new mire only if the first was killed)")
 			String[] who = { "skeleton", "zombie", "spider" }; int left = 0; for (Mob m : x.crew) if (m.isAlive() && !m.entityTags().contains("bm.mire")) left++; for (int i = 0; i < Math.min(3, 4 - left); i++) { int q = i; Duo.later(8 + i * 9, () -> { if (x.host.isAlive() && x.dying == 0) crew(lv, x, who[q], c.add(Math.cos(q * 2.1 + 1) * 3, 0, Math.sin(q * 2.1 + 1) * 3)); }); } Duo.later(40, () -> mire(lv, x));
 		}
@@ -331,7 +356,7 @@ public final class Shadows {
 		if (k > 60 && k < 98) { x.sink = (float) (x.tall * .28 * Math.max(-.6, 1 - (k - 60) / 12.0)); if (k < 70) size(x.cross, (k - 60) * .25f); lv.sendParticles(ParticleTypes.END_ROD, c.x, c.y + .4, c.z, 7, .45, .3, .45, .02); for (int i = 0; i < 5; i++) { double a = k * .4 + i * 1.257, r = 1.5; lv.sendParticles(new DustParticleOptions(0xFFE8A0, 1.4f), c.x + Math.cos(a) * r, c.y + (k * .13 + i * .7) % 4.5, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); } if (k % 6 == 0) column(x.beam, 2.3f + (k % 12 == 0 ? .25f : 0), 3.4f, 5); }
 		if (k == 84) { x.gone = 1; lv.sendParticles(ParticleTypes.END_ROD, c.x, c.y + x.tall * .5, c.z, 220, .25, x.tall * .3, .25, .16); lv.sendParticles(ParticleTypes.WHITE_ASH, c.x, c.y + 1, c.z, 60, .5, 1, .5, .02); body(x, false); run(lv, c, "playsound minecraft:block.amethyst_block.resonate master @a[distance=..40] ~ ~ ~ 2 1.2"); }                                   // (there's nothing left of it to come back)
 		if (k == 100) { column(x.beam, .04f, 3.4f, 12); size(x.halo, .3f); } if (k > 100 && k < 112) size(x.cross, Math.max(.01f, 2.4f * (1 - (k - 100) / 12f)));
-		if (k >= 114) { for (Display d : new Display[] { x.beam, x.halo, x.cross }) if (d != null) d.discard(); x.host.setPermanentlyInvulnerable(false); fell(lv, x); }
+		if (k >= 114) { for (Display d : new Display[] { x.beam, x.halo, x.cross, x.rift }) if (d != null) d.discard(); x.host.setPermanentlyInvulnerable(false); fell(lv, x); }
 	}
 	private static void bright(Display d) { ((DisplayAccess) d).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); }
 	private static void column(Display d, float wide, float high, int ticks) { if (d == null || d.isRemoved()) return; DisplayAccess a = (DisplayAccess) d; a.bm$setTransformation(new Transformation(new org.joml.Vector3f(0, high * 8, 0), NO, new org.joml.Vector3f(wide, high * 16, wide), NO)); a.bm$setInterpolation(ticks); a.bm$setInterpolationDelay(0); }
@@ -529,6 +554,8 @@ public final class Shadows {
 	}
 	/** (client BattleMusic) it plays while it's told to, once a second, and fades when it isn't; and the second half has its own (rage_music.py) */
 	private static void music(ServerLevel lv, Sh x, boolean on) { Duel.music(lv, x.host.position(), x.p, x.dying > 0 ? "shadow.ending" : x.rageAt > 0 && Life.now - x.rageAt < 100 ? "shadow.turning" : !on ? "" : x.raging || x.rageAt > 0 ? "shadow.rage" : "shadow.battle"); }
+	/** the light goes, for as long as a breath: as it comes, and as it gets worse, and never else (Nulls.dark) */
+	private static void dim(ServerLevel lv, Vec3 at) { for (ServerPlayer q : lv.players()) if (!q.isCreative() && !q.isSpectator() && q.position().distanceTo(at) < 32) Nulls.dim(q, 70); }
 	private static void end(Sh x, boolean seen) {
 		ALL.remove(x); if (x.snare != null) x.snare.let(false); if (x.limbs != null) x.limbs.gone(); for (Display d : new Display[] { x.beam, x.halo, x.cross }) if (d != null) d.discard(); if (x.seen && x.host.level() instanceof ServerLevel ml && ALL.stream().noneMatch(o -> o.seen && o.p == x.p)) music(ml, x, false); stop(x); x.drip.gone(); x.belly.gone(); if (x.pup != null) x.pup.gone(); if (x.eyes != null) x.eyes.discard(); if (x.bar != null) x.bar.removeAllPlayers(); if (seen && x.host.level() instanceof ServerLevel lv && !x.host.isRemoved()) { Vec3 at = x.host.position(); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + x.tall * .5, at.z, 50, .4, x.tall * .3, .4, .02); run(lv, at, "playsound minecraft:entity.phantom.death hostile @a[distance=..24] ~ ~ ~ 0.8 0.5"); }
 		for (Display d : x.parts.values()) d.discard(); x.parts.clear(); if (!x.host.isRemoved() && x.host.isAlive()) x.host.discard();
@@ -539,5 +566,6 @@ public final class Shadows {
 	static boolean turn(ServerPlayer p) { for (Sh x : ALL) if (x.p == p && Life.now - x.born > COMES && x.dying == 0 && x.rageAt == 0) { x.host.setHealth(x.host.getMaxHealth() * .5f); x.hide.skip(x.host); worse(x); return true; } return false; }
 	static boolean force(ServerPlayer p, int k) { for (Sh x : ALL) if (x.p == p && Life.now - x.born > COMES && x.dying == 0) { x.verse.clear(); x.verse.add(k); x.second = 2; x.rest = 0; return true; } return false; }
 	/** (/bmcompanion town shadow) */
-	static boolean now(ServerPlayer p) { Life.S b = best(p); if (b == null) for (Life.S st : Life.crew(p)) if (st.f.isAlive() && Bodies.of(st.f) instanceof Bodies.Body) b = st; return b != null && rise(p, b); }
+	static boolean now(ServerPlayer p) { return now(p, false); }
+	static boolean now(ServerPlayer p, boolean far) { Life.S b = best(p); if (b == null) for (Life.S st : Life.crew(p)) if (st.f.isAlive() && Bodies.of(st.f) instanceof Bodies.Body) b = st; return b != null && rise(p, b, far); }
 }

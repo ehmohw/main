@@ -30,3 +30,4 @@
 - music (6.9): "give all the new music tracks smooth end transitions and also smooth transitions between phases"
 - "Pls ensure the follower 'pokedex' is added to the follower checklist. Wait until you've added the other 2 followers (Fractured Light and Galax-Wee (baby galaxy)) to update it with all the new followers." (the baby galaxy's NAME IS GALAX-WEE)
 - "dread shadows and elite vorn should scare off or insta-faint any follower that isn't tier 3" (done in 6.9: Duel.cow)
+- Emma's "Frik you!" bubble does not sit over her head when she flies in Wraithfire/Ethereal; Champion mobs on mounts slightly faster than a sprinting player

@@ -330,7 +330,7 @@ public final class FollowerAI {
 	}
 
 	/** a foe it may go for: alive, not its owner, not one of the pack's own followers, not an invisible host or a framed figure */
-	static boolean ok(TamableAnimal f, ServerPlayer p, LivingEntity e) {
+	static boolean ok(TamableAnimal f, ServerPlayer p, LivingEntity e) { if (e != null && e.entityTags().contains("bm.idlefoe")) return false;             // (6.9, the owner: "Aggressive followers will not attempt to attack them in their idle state")
 		if (e == null || !e.isAlive() || e == p || e == f || e.isInvulnerable()) return false;
 		if (e instanceof Player q && (q.isCreative() || q.isSpectator() || Truce.with(q))) return false;
 		if (Followers.isPackFollower(e)) return false;

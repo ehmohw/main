@@ -76,12 +76,17 @@ public final class ClientBodies {
 		var cd = ((net.blackmarket.companion.mixin.ItemDisplayAccess) d).bm$item().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
 		if (cd == null) return bone;
 		CompoundTag t = cd.copyTag();
-		if (!t.getBooleanOr("bmwear", false)) return bone;
+		if (!t.getBooleanOr("bmwear", false)) {
+			// (6.9, the owner: "Mega Axiom is still eating his regalia": his medal's made for the smaller one's chest, and that's the inside of the great one's mouth: so it hangs on his chin, out in front of it)
+			if (t.getStringOr("a", "").equals("bm.xjp_body") && boneOf(piece) instanceof Display.ItemDisplay q && ((net.blackmarket.companion.mixin.ItemDisplayAccess) q).bm$item().get(net.minecraft.core.component.DataComponents.ITEM_MODEL) instanceof net.minecraft.resources.Identifier m && m.getPath().startsWith("qx_")) { var out = new com.mojang.math.Transformation(new org.joml.Vector3f(0, CHIN_Y / 16, CHIN_Z / 16), null, null, null); return pt -> bone.get(pt).compose(out); }
+			return bone;
+		}
 		float s = t.getFloatOr("s", 1);
 		var fit = new com.mojang.math.Transformation(new org.joml.Vector3f(t.getFloatOr("x", 0), t.getFloatOr("y", 0), t.getFloatOr("z", 0)), new org.joml.Quaternionf().rotateX((float) Math.toRadians(t.getFloatOr("rx", 0))).rotateZ((float) Math.toRadians(t.getFloatOr("r", 0))), new org.joml.Vector3f(s, s, s), null);
 		return pt -> bone.get(pt).compose(fit);
 	}
 
+	private static final float CHIN_Y = -2.2f, CHIN_Z = 3f;
 	static void wear(ClientLevel level) {
 		double lag = 0;
 		for (Map.Entry<Integer, Integer> e : WEAR.entrySet()) {

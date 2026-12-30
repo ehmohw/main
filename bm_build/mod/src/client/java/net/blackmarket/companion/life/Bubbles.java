@@ -113,7 +113,7 @@ public final class Bubbles {
 	}
 
 	/** (FrameMixin) each frame, with or without a HUD (F1): whatever's being played, note by note */
-	public static void frame() { var mc = Minecraft.getInstance(); Stage.play(mc); NightMusic.run(mc); if (mc.level == null || mc.player == null) return; Hums.play(mc); Chiptune.play(mc); }
+	public static void frame() { var mc = Minecraft.getInstance(); Stage.play(mc); NightMusic.run(mc); BattleMusic.run(mc); if (mc.level == null || mc.player == null) return; Hums.play(mc); Chiptune.play(mc); }
 	/** the HUD layer: each bubble at its follower's head */
 	public static void draw(GuiGraphicsExtractor g) {
 		var mc = Minecraft.getInstance();

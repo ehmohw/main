@@ -24,7 +24,7 @@ final class Foes {
 	private static final Set<String> FRIENDS = Set.of("bm.npc", "bm.named", "bm.ally", "bm.ffpet", "bm.stalker");
 
 	/** never harmed by a player's or a follower's extra blow, even one aimed at it */
-	static boolean spared(LivingEntity e, ServerPlayer p) {
+	static boolean spared(LivingEntity e, ServerPlayer p) { if (e != null && e.entityTags().contains(Duel.IDLE)) return true;
 		if (e == null || !e.isAlive() || e == p || e.isInvulnerable()) return true;
 		if (e instanceof Player || e instanceof ArmorStand || Followers.isPackFollower(e)) return true;
 		if (e instanceof TamableAnimal t && (t.isTame() || t.getOwner() != null)) return true;

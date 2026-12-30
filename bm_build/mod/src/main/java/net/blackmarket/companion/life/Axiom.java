@@ -89,7 +89,7 @@ public final class Axiom {
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	static final class At { int still, jam; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
+	static final class At { int still, jam; int markAt = -1, rest; double walked; float spun, face = Float.NaN; Vec3 mark, last; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
 	// ================================================================ kept
@@ -178,10 +178,26 @@ public final class Axiom {
 				p.sendSystemMessage(Component.literal("The people of the Underwater Kingdom gave Axiom a fresh coat of blue! ").withColor(0x4A92E0).append(Component.literal("Change his paint under Axiom's works.").withColor(0xC8C8C8)));
 				Life.sayText(st, "I HAVE BEEN PAINTED. IT IS BLUE. NOBODY HAS EVER PAINTED ME BEFORE.", Chatter.Kind.ANSWER);
 			}
+			if (!up && !jets) steady(st.f, p, a); else { a.markAt = -1; a.face = Float.NaN; }
 			grow(p, st, lv, a, up); AxiomFight.run(p, st, lv, a);
 			if (Life.now % 4 == 0) take(p, st.f, lv, a);
 			if (Life.now >= a.over && !a.ore.isEmpty()) { eyes(st.f, ""); a.ore = ""; } else if (!a.ore.isEmpty()) eyes(st.f, a.ore);
 		}
+	}
+	/**
+	 * 6.9, the owner: "Mega Axiom's pathfinding can go wonky when he's by a 1-block incline, causing him to spin like crazy or constantly move around": there's nowhere on a slope that he fits, so he went to one side of it, and the other, and back. Something his size turns slowly;
+	 * and if he's been two seconds at it and got nowhere, he stands where he is (his legs reach: client Stomp), till you're well off, or there's something to hit.
+	 */
+	private static void steady(TamableAnimal f, ServerPlayer p, At a) {
+		if (a.mind.busy() || f.getTarget() != null && f.getTarget().isAlive() || f.isOrderedToSit()) { a.markAt = -1; a.face = Float.NaN; return; }
+		boolean mega = Grip.mega(f); float yaw = f.getYRot(); if (!Float.isNaN(a.face)) { float d = net.minecraft.util.Mth.wrapDegrees(yaw - a.face), most = mega ? 6 : 11; if (Math.abs(d) > most) { yaw = a.face + Math.signum(d) * most; f.setYRot(yaw); f.yBodyRot = yaw; f.setYHeadRot(yaw); } a.spun += Math.abs(net.minecraft.util.Mth.wrapDegrees(yaw - a.face)); } a.face = yaw;
+		// (brought along when you're taken somewhere, he's set down next to you, and he's too big for that: off, and about six blocks of it)
+		if (mega && Life.now % 10 == 0 && f.position().subtract(p.position()).horizontalDistance() < 3.6 && Math.abs(f.getY() - p.getY()) < 7 && f.level() instanceof ServerLevel lv) {
+			Vec3 v = f.position().subtract(p.position()).multiply(1, 0, 1); double a0 = v.length() < .3 ? Math.toRadians(p.getYRot() + 180) : Math.atan2(v.z, v.x); for (int i = 0; i < 9; i++) { double q = a0 + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * .7; Vec3 to = net.blackmarket.companion.body.FollowerAI.stand(lv, f, p.getX() + Math.cos(q) * 6.6, f.getY(), p.getZ() + Math.sin(q) * 6.6); if (to != null && f.getNavigation().moveTo(to.x, to.y, to.z, 1.1)) { a.rest = 0; a.markAt = -1; break; } }
+		}
+		Vec3 at = f.position(); if (a.last != null) a.walked += at.subtract(a.last).horizontalDistance(); a.last = at; if (a.markAt < 0 || a.mark == null) { a.markAt = Life.now; a.mark = at; a.walked = 0; a.spun = 0; return; }
+		double off = f.distanceTo(p); if (Life.now < a.rest) { if (off > 16 || off < 5.4) { a.rest = 0; a.markAt = -1; return; } f.getNavigation().stop(); Vec3 v = f.getDeltaMovement(); if (f.onGround()) f.setDeltaMovement(0, v.y, 0); return; }
+		if (Life.now - a.markAt < 40) return; double got = at.subtract(a.mark).horizontalDistance(); if (got < 1.4 && (a.walked > got + 1.2 || a.spun > 150) && off < 16 && off > 5.4) { a.rest = Life.now + 100; f.getNavigation().stop(); } a.markAt = -1;
 	}
 	/** 6.3, the owner: "Emma and Axel got stuck on Axiom after he landed after I logged off midair and rejoined": whoever's on him is on his list, whoever put them there */
 	private static void adopt(ServerPlayer p, TamableAnimal f, At a) { for (Entity e : f.getPassengers()) if (e instanceof TamableAnimal q && !a.riders.contains(q)) a.riders.add(q); }
@@ -316,7 +332,8 @@ public final class Axiom {
 			if (a.dive) {
 				double g = -1; for (double q = 0; q < 14; q += 0.25) if (solid(lv, f.getX(), f.getY() - q - 0.05, f.getZ())) { g = f.getY() - q; break; } boolean foe = AxiomFight.under(p, f, lv, g < 0 ? f.getY() - 14 : g), low = g >= 0 && f.getY() - g < 6;
 				if (f.onGround() || f.isInWater()) { a.dive = false; boolean hit = AxiomFight.bomb(p, f, lv, a.top - f.getY(), a.chain); if (hit) { a.chain++; a.bounce = Life.now; a.way = new Vec3(0, 1.35 + 0.15 * tier, 0); f.setDeltaMovement(a.way); f.syncVelocity = true; Life.gesture(f, "ax_launch", 18, -1); boom(f); p.sendOverlayMessage(Component.literal("x" + a.chain + "  Jump to dive again!").withColor(0xFFD75A)); } else { a.chain = 0; Life.gesture(f, "ax_land", 14, -1); down(f, a); } return; }
-				if (low && !foe) { a.dive = false; a.chain = 0; a.way = new Vec3(0, -0.12, 0); f.setDeltaMovement(a.way); f.syncVelocity = true; a.flew = Life.now; Life.gesture(f, "ax_brake", 18, -1); Life.at(f, "playsound minecraft:entity.firework_rocket.launch neutral @a[distance=..32] ~ ~ ~ 1.2 0.5"); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, f.getX(), g + 0.2, f.getZ(), 50, 1.6, 0.1, 1.6, 0.15); return; }
+				if (low && !foe && in.jump()) {           // (6.9, the owner: "allow Axiom/Mega Axiom to slam into the ground by default if double-space freefall is activated. Holding space after the double-tap will let the boosters fire before hitting the ground")
+					 a.dive = false; a.chain = 0; a.way = new Vec3(0, -0.12, 0); f.setDeltaMovement(a.way); f.syncVelocity = true; a.flew = Life.now; Life.gesture(f, "ax_brake", 18, -1); Life.at(f, "playsound minecraft:entity.firework_rocket.launch neutral @a[distance=..32] ~ ~ ~ 1.2 0.5"); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, f.getX(), g + 0.2, f.getZ(), 50, 1.6, 0.1, 1.6, 0.15); return; }
 				Vec3 lean = Mounts.push(p, 0.25); a.way = new Vec3(lean.x, Math.max(-2.6, Math.min(-0.8, a.way.y) - 0.22), lean.z); f.setDeltaMovement(a.way); f.syncVelocity = true; f.needsSync = true; return;
 			}
 			boolean again = press && Life.now - a.bounce < 45 && Life.now - a.bounce > 6; if (Life.now - a.bounce > 60 && a.chain > 0) a.chain = 0;
@@ -579,7 +596,7 @@ public final class Axiom {
 	private static TamableAnimal out(ServerPlayer p) { for (Life.S s : Life.crew(p)) if (s.r.key.equals("axiom")) return s.f; return null; }
 	static void page(ServerPlayer p) {
 		Kept k = of(p); TamableAnimal f = out(p); List<ActionButton> a = new ArrayList<>(); int in = 0; for (int i = 0; i < 54; i++) if (!bin(p).getItem(i).isEmpty()) in++;
-		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Or sneak + left-click it. Hold jump and let go to leap where you look. Jump in the air to fly. Double-tap: jump to dive (or grab a wall or ceiling), left or right to roll, back to loop. Left-click attacks. Swap hands (F) is the Skyfire. Get off in the air and it hovers.", 1));
+		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Or sneak + left-click it. Hold jump and let go to leap where you look. Jump in the air to fly. Double-tap: jump to slam down (keep holding jump to brake and land softly; or grab a wall or ceiling), left or right to roll, back to loop. Left-click attacks. Swap hands (F) is the Skyfire. Get off in the air and it hovers.", 1));
 		a.add(b("Storage bin: " + in + "/54", 0xFFE08A, "Open Axiom's storage. It keeps this even while it's away.", 2));
 		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look straight down and he digs down by himself. B goes through his tools as you ride: the drill, and with all three of Ava's honors a leveler (a flat road through anything) and a pump (hold right-click: water and lava). It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
 		a.add(b("Paint: " + switch (paint(k)) { case "blue" -> "Kingdom Blue"; case "dread" -> "Dread"; case "vorn" -> "Vorn"; default -> "Rusted Autumn"; }, switch (paint(k)) { case "blue" -> 0x4A92E0; case "dread" -> 0xD01838; case "vorn" -> 0x5CFF70; default -> 0xD2702A; }, "Click to change." + (k.kingdom ? "" : " Kingdom Blue: bring Axiom to the Underwater Kingdom.") + (knows(p, "dread") ? "" : " Dread: give him Shadow Essence.") + (knows(p, "vorn") ? "" : " Vorn: give him Vorn DNA."), 5));

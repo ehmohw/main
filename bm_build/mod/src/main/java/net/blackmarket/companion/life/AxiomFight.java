@@ -158,8 +158,10 @@ final class AxiomFight {
 	}
 	private static final java.util.Map<TamableAnimal, LivingEntity> ON = new java.util.WeakHashMap<>();
 	/** (Axiom.autoKey) by themselves, at whatever's up there and means it: a shot every fifth of a second, each turret in turn, and the great one a rocket now and then. Less than when you hold them down yourself, and they never get hot */
+	/** 6.9, the owner: "Axiom's auto fire should prioritize air targets but also hit ground targets": with nothing up there, whoever's nearest on the ground that he can see */
+	private static LivingEntity below(ServerPlayer p, TamableAnimal f, ServerLevel lv, double r) { return near(p, lv, f.position(), r).stream().filter(e -> e.isAlive() && f.hasLineOfSight(e)).min(java.util.Comparator.comparingDouble(f::distanceToSqr)).orElse(null); }
 	static void auto(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a) { if (Life.now < Axiom.at(f).jam) return;
-		if (Life.now % 4 != 0) return; if (Life.now % 12 == 0 || !(ON.get(f) instanceof LivingEntity o) || !o.isAlive()) ON.put(f, above(p, f, lv, 44)); LivingEntity e = ON.get(f); if (e == null || !e.isAlive() || e.level() != lv || !f.hasLineOfSight(e)) return; if (Life.now % 36 == 0) Life.gesture(f, "ax_fire", 40, e.getId());
+		if (Life.now % 4 != 0) return; if (Life.now % 12 == 0 || !(ON.get(f) instanceof LivingEntity o) || !o.isAlive()) { LivingEntity x = above(p, f, lv, 44); ON.put(f, x != null ? x : below(p, f, lv, 28)); } LivingEntity e = ON.get(f); if (e == null || !e.isAlive() || e.level() != lv || !f.hasLineOfSight(e)) return; if (Life.now % 36 == 0) Life.gesture(f, "ax_fire", 40, e.getId());
 		int side = Life.now % 8 == 0 ? 1 : -1; boolean mega = Grip.mega(f); Vec3 g = gun(f, side); if (mega) { Vec3 w = fw(f); g = f.position().add(w.scale(1.4)).add(-w.z * side * 1.05, 3.9, w.x * side * 1.05); } beam(lv, g, mid(e), side > 0 ? 0x73D9FF : 0xFFDC73); hit(p, f, lv, e, 2.2 * (mega ? 1.3 : 1), e.position().subtract(f.position()), .1, .02); sound(f, "entity.firework_rocket.blast", .4, 1.8);
 		if (mega && Life.now % 80 == 0) for (int i = 0; i < 2; i++) { Vec3 w = fw(f), h = f.position().add(-w.z * (i * 2 - 1) * 1.05, 4.1, w.x * (i * 2 - 1) * 1.05); shell(p, f, lv, h, mid(e), e, true); sound(f, "entity.firework_rocket.launch", .9, .7); }
 	}

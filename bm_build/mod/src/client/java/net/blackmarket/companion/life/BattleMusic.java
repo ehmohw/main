@@ -11,13 +11,27 @@ import net.minecraft.sounds.SoundSource;
 public final class BattleMusic extends AbstractTickableSoundInstance {
 	private static BattleMusic now; private long told = System.currentTimeMillis(); private boolean out; private float fade = .03f; private final String which; private final boolean once; private static String lastOnce = ""; private static long lastAt;
 	private BattleMusic(String w) { super(SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath("bmcompanion", w)), SoundSource.MUSIC, SoundInstance.createUnseededRandom()); which = w; once = w.endsWith(".turning") || w.endsWith(".ending"); looping = !once; delay = 0; relative = true; attenuation = SoundInstance.Attenuation.NONE; volume = .85f; }
+	/**
+	 * 6.9, the owner: "The music plays INCREDIBLY fast as opposed to the tracks you sent here", "The music continue playing even after I had fled". Whether one's playing was asked of the game, and where the game said no (it was still loading, or something else that's to do with sound was in the way) another was started, a second later, and another:
+	 * all at once, a second apart; and only the last was ever told to stop. So it's kept here which there are. There's one; anything else is stopped, and by the game itself, whatever it's doing.
+	 */
+	private static final java.util.List<BattleMusic> EVERY = new java.util.ArrayList<>(); private final long made = System.currentTimeMillis(); private long outAt;
+	private void leave(float f) { if (!out) outAt = System.currentTimeMillis(); out = true; fade = f; }
 	static void told(String w) {
-		Minecraft mc = Minecraft.getInstance(); boolean live = on(); if (w.isEmpty()) { if (live && !now.once) { now.out = true; now.fade = .011f; } return; }
+		Minecraft mc = Minecraft.getInstance(); long t = System.currentTimeMillis(); boolean live = on(); if (w.isEmpty()) { if (live && !now.once) now.leave(.011f); return; }
 		// (6.9, the owner: "smooth end transitions and also smooth transitions between phases": outro_music.py. A bridge, or an ending, is played the once, over the loop as that goes; and it's let ring out under whatever's next)
-		if (w.endsWith(".turning") || w.endsWith(".ending")) { long t = System.currentTimeMillis(); if (lastOnce.equals(w) && t - lastAt < 25000) return; lastOnce = w; lastAt = t; }
-		if (live && now.which.equals(w)) { now.out = false; now.told = System.currentTimeMillis(); return; } if (live) { if (!now.once) { now.out = true; now.fade = w.endsWith(".ending") ? .02f : .035f; } } else if (now != null && now.which.equals(w) && System.currentTimeMillis() - now.told < 900) return;
-		mc.getMusicManager().stopPlaying(); now = new BattleMusic(w); mc.getSoundManager().play(now); if (Boolean.getBoolean("bmcompanion.debug")) System.out.println("BATTLE MUSIC " + w);
+		boolean single = w.endsWith(".turning") || w.endsWith(".ending"); if (single) { if (lastOnce.equals(w) && t - lastAt < 25000) { if (now != null) now.told = t; return; } lastOnce = w; lastAt = t; }
+		if (live && now.which.equals(w)) { now.told = t; if (now.once || mc.getSoundManager().isActive(now) || t - now.made < 6000) return; mc.getSoundManager().stop(now); EVERY.remove(now); }
+		else if (now != null && !now.once && now.which.equals(w) && now.out && t - now.outAt < 4000) { now.out = false; now.told = t; return; }
+		if (live && !now.which.equals(w) && !now.once) now.leave(w.endsWith(".ending") ? .02f : .035f);
+		mc.getMusicManager().stopPlaying(); now = new BattleMusic(w); EVERY.add(now); mc.getSoundManager().play(now); if (Boolean.getBoolean("bmcompanion.debug")) System.out.println("BATTLE MUSIC " + w);
 	}
-	static boolean on() { return now != null && !now.isStopped() && Minecraft.getInstance().getSoundManager().isActive(now); }
-	@Override public void tick() { if (Minecraft.getInstance().level == null) { stop(); return; } if (!once && System.currentTimeMillis() - told > 3500 && !out) { out = true; fade = .011f; } volume = out ? volume - fade : Math.min(.85f, volume + .05f); if (volume <= 0) { volume = 0; stop(); } }
+	/** (Bubbles.frame) */
+	static void run(Minecraft mc) {
+		if (EVERY.isEmpty()) return; long t = System.currentTimeMillis(); if (mc.isPaused()) { for (BattleMusic b : EVERY) { b.told = t; if (b.out) b.outAt = Math.max(b.outAt, t - 1000); } return; }
+		EVERY.removeIf(b -> { if (!b.once && !b.out && t - b.told > 3500) b.leave(.011f); boolean over = mc.level == null || b.out && t - b.outAt > 5200 || b.once && t - b.made > 13000 || b != now && !b.once && t - b.made > 1000 && !b.out; if (over) { b.gone = true; mc.getSoundManager().stop(b); } return over; });
+	}
+	private boolean gone;
+	static boolean on() { return now != null && !now.gone && !now.out && (!now.once || System.currentTimeMillis() - now.made < 9000); }
+	@Override public void tick() { if (Minecraft.getInstance().level == null) { stop(); return; } volume = out ? volume - fade : Math.min(.85f, volume + .05f); if (volume <= 0) { volume = 0; gone = true; stop(); } }
 }

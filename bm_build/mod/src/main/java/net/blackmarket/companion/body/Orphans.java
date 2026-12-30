@@ -105,7 +105,7 @@ public final class Orphans {
 				catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: an orphan check failed ({})", h.k, ex); }
 			}
 		}
-		if (s.getTickCount() % 40 == 0) sweepLimbs(s);
+		if (s.getTickCount() % 10 == 0) sweepLimbs(s);                       // (6.9, the owner, of a torso of Leo's stood in a field: "WHAT HAPPENED TO LEO": a part that's been left behind was there for six seconds. A second and a half, now)
 	}
 
 	private static final java.util.Map<java.util.UUID, Integer> LIMB_MISS = new java.util.HashMap<>();
@@ -128,8 +128,9 @@ public final class Orphans {
 		for (ServerLevel lv : s.getAllLevels()) {
 			for (var p : lv.players()) {
 				for (var d : lv.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class, p.getBoundingBox().inflate(48))) {
-					if (d.isRemoved() || d.tickCount < 60 || !seen.add(d.getUUID())) continue;
+					if (d.isRemoved() || d.tickCount < 40 || !seen.add(d.getUUID())) continue;
 					if (d.entityTags().contains("bm.lifeprop") || d.entityTags().contains("bm.npc") || d.entityTags().contains("bm.hput")) continue;
+					if (liveParts.contains(d.getUUID())) { LIMB_MISS.remove(d.getUUID()); continue; }
 					if (Bodies.skipPart(d)) continue;
 					// Check if this display carries a roster follower body-part prefix (e.g. bm.ch_armr, bm.ep_body)
 					boolean isFollowerPart = false;

@@ -19,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class NullifiedMixin {
 	@Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true)
 	private void bmcompanion$null(MobEffectInstance e, CallbackInfoReturnable<Boolean> cir) {
+		if ((Object) this instanceof ServerPlayer q && e.is(MobEffects.DARKNESS) && !Nulls.dark(q, e.getDuration())) { cir.setReturnValue(false); return; }
 		if ((Object) this instanceof ServerPlayer p && Nulls.on(p) && e.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL && !e.is(MobEffects.SPEED) && !(e.is(MobEffects.RESISTANCE) && e.getAmplifier() >= 4)) cir.setReturnValue(false);
 	}
 }

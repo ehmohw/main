@@ -31,8 +31,8 @@ final class NightMusic extends AbstractTickableSoundInstance {
 		if (mc.level == null) { OTHERS.clear(); want = ""; return; } long t = System.currentTimeMillis(); if (t - told > 7000) want = "";
 		boolean live = now != null && !now.isStopped() && mc.getSoundManager().isActive(now); if (want.isEmpty() && !live) return;
 		if (others(mc) || BattleMusic.on() || Stage.on()) quietTill = t + 9000;
-		if (want.isEmpty() || t < quietTill || live || mc.isPaused() || now != null && t - now.made < 2000) return;
-		mc.getMusicManager().stopPlaying(); now = new NightMusic(want); mc.getSoundManager().play(now); if (DEBUG) System.out.println("NIGHT MUSIC " + want);
+		if (want.isEmpty() || t < quietTill || live || mc.isPaused() || now != null && t - now.made < (now.which.equals(want) ? 20000 : 2000)) return;
+		if (now != null) mc.getSoundManager().stop(now); mc.getMusicManager().stopPlaying(); now = new NightMusic(want); mc.getSoundManager().play(now); if (DEBUG) System.out.println("NIGHT MUSIC " + want);
 	}
 	private boolean bid;
 	private final long made = System.currentTimeMillis(); private int k;
