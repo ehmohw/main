@@ -85,7 +85,8 @@ public final class Rooms {
 	// ------------------------------------------------------------------------------------------------ what's kept with the world
 	static final class Room { String dim, owner, ownerName, key; int x, y, z, no; transient int outSince, backSince; }
 	static final class Home { long placed = Long.MIN_VALUE; float placedYaw; long broomPos = Long.MIN_VALUE; float broomYaw; String awayGiftFrom = ""; long awayGiftPos = Long.MIN_VALUE; final Set<String> down = new HashSet<>(); final Map<String, String> spots = new HashMap<>(); boolean starred; String theme = "", noTree = "", noLights = "", decked = "", lately = ""; long warmDay = -1, hourDay = -1, setDay = -1, metDay = -1; boolean missed; final Set<String> warmBy = new HashSet<>(); final int[] hours = new int[8]; final long[] hourLast = { -1, -1, -1, -1, -1, -1, -1, -1 }; Size.Was size; String quiet = ""; long quietTill, quietDay = -1; boolean quietYou, handsOff, shutIn, inside; long wetDay = -1; List<Diary.Page> book = new ArrayList<>(); long giftBox; int giftSlot = -1; String giftId = ""; int hobbyDays, hobbyStage; long hobbyReal = -1, wallDay = -1, overDay = -10; long sickDay = -1, nextSick = -1, stayDay = -1, doorDay = -10; final Map<String, String> pets = new LinkedHashMap<>(); boolean caged; long askDay = -10; long box, callDay = -1; int calls; String seenId; int best; long visitDay = -1; boolean moved; Map<String, Long> taken = new HashMap<>(); Set<String> put = new HashSet<>(), shown = new HashSet<>(), kinds = new HashSet<>(), feared = new HashSet<>(), noted = new HashSet<>(), talked = new HashSet<>(); List<String> news = new ArrayList<>(), wants = new ArrayList<>(); long noteDay = -1, treatDay = -1; String treat, seen; }
-	static final class Data { Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); Map<String, Set<String>> keeps = new HashMap<>(); Map<String, String> outfit = new HashMap<>(); Set<String> found = new HashSet<>(), autoOff = new HashSet<>(); Map<String, Boolean> autoAll = new HashMap<>(); }
+	static final class Data { Set<String> noBroom;       // (6.2: whoever wants no brooms stood about)
+		Map<String, Room> rooms = new HashMap<>(); Map<String, Home> homes = new HashMap<>(); Map<String, Integer> main = new HashMap<>(), fieldMode = new HashMap<>(); Map<String, String> at = new HashMap<>(), wear = new HashMap<>(); Set<String> wearIn = new HashSet<>(), fieldInstant = new HashSet<>(); Map<String, Set<String>> keeps = new HashMap<>(); Map<String, String> outfit = new HashMap<>(); Set<String> found = new HashSet<>(), autoOff = new HashSet<>(); Map<String, Boolean> autoAll = new HashMap<>(); }
 	private static Data data = new Data();
 	private static Path file;
 	static boolean dirty;
@@ -259,6 +260,8 @@ public final class Rooms {
 		if (on) k.add(what); else k.remove(what);
 		dirty = true;
 	}
+	static boolean noBroom(String owner) { return data.noBroom != null && data.noBroom.contains(owner); }
+	static void noBroom(String owner, boolean off) { if (data.noBroom == null) data.noBroom = new HashSet<>(); if (off) data.noBroom.add(owner); else data.noBroom.remove(owner); dirty = true; Tidy.brooms(owner, off); }
 	static boolean fieldImmersive(String owner, String key) { return owner == null || !data.fieldInstant.contains(owner + "|" + key); }
 	static void fieldImmersive(String owner, String key, boolean on) {
 		if (owner == null) return;
@@ -565,9 +568,11 @@ public final class Rooms {
 		var sb = s.getScoreboard();
 		for (var e : List.copyOf(sb.listPlayerScores(ScoreHolder.forNameOnly(l.r.ownerName)).object2IntEntrySet())) {
 			String o = e.getKey().getName();
-			if (e.getIntValue() == 0 || !o.startsWith("bm.") || o.startsWith("bm.ff") || e.getKey().getCriteria().isReadOnly() || Set.of("bm.pid", "bm.act", "bm.menu", "bm.orph").contains(o)) continue;
+			if (e.getIntValue() == 0 && !o.equals("bm.lhform") || !o.startsWith("bm.") || o.startsWith("bm.ff") || e.getKey().getCriteria().isReadOnly() || Set.of("bm.pid", "bm.act", "bm.menu", "bm.orph").contains(o)) continue;
 			sb.getOrCreatePlayerScore(a, e.getKey()).set(e.getIntValue());
 		}
+		// (6.2, the owner: "Lightbringer switches to the male form at home, even if the female form is active in the field": she is 0, and a 0 was left out: with none, the pack tossed a coin)
+		if (l.r.key.equals("lightbringer") && sb.getObjective("bm.lhform") instanceof net.minecraft.world.scores.Objective lh) { var i = sb.getPlayerScoreInfo(ScoreHolder.forNameOnly(l.r.ownerName), lh); sb.getOrCreatePlayerScore(a, lh).set(i == null ? 0 : i.value()); }
 		hushUntil = Life.now + 5;
 		Handover.hushFor(4);
 		Life.at(a, "function bm:p21/pid");
@@ -2222,7 +2227,8 @@ public final class Rooms {
 			Set<String> yours = looksOf(l); if (yours.contains("bm.emkw_o") != its.contains("bm.emkw_o") || yours.contains("bm.cgplain") != l.anchor.entityTags().contains("bm.cgplain") || yours.contains("bm.pxo_" + l.r.key) != its.contains("bm.pxo_" + l.r.key)) { Handover.again(l); return; }
 		}
 		var sb = s.getScoreboard();
-		for (String o : Wardrobe.scores(l.r.key)) {
+		List<String> of = new ArrayList<>(Wardrobe.scores(l.r.key)); if (l.r.key.equals("lightbringer") && !of.contains("bm.lhform")) of.add("bm.lhform");
+		for (String o : of) {
 			var ob = sb.getObjective(o);
 			if (ob == null) continue;
 			var his = sb.getPlayerScoreInfo(ScoreHolder.forNameOnly(l.r.ownerName), ob); var its = sb.getPlayerScoreInfo(l.anchor, ob);

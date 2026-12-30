@@ -134,6 +134,7 @@ public final class RoomManager {
 				CODE + 1 + i, 200));
 		}
 		a.add(Hearts.btn(Component.literal("Town venues").withColor(0xFFE08A), "Cafés, shops, stages and the rest that you've set up.", net.blackmarket.venues.VenueMenu.CODE, 200));
+		boolean nb = Rooms.noBroom(p.getStringUUID()); a.add(Hearts.btn(Component.literal("Brooms in rooms: " + (nb ? "Off" : "On")).withColor(nb ? 0xB0B0B0 : 0x7AFF7A), "The broom that stands in each room. Off: none of your rooms has one. Followers still sweep. Click to turn it " + (nb ? "on." : "off."), CODE + 49, 200));
 		String msg = keys.isEmpty()
 			? "You don't have any follower rooms yet. Rename an item \"Emma's Room\" (or any follower's name) and put it in an item frame."
 			: "Pick a follower to manage their rooms from here.";
@@ -175,6 +176,7 @@ public final class RoomManager {
 		if (c < CODE || c > LAST) return false;
 		int n = c - CODE;
 		if (n == 0) { openFollowers(p); return true; }
+		if (n == 49) { Rooms.noBroom(p.getStringUUID(), !Rooms.noBroom(p.getStringUUID())); openFollowers(p); return true; }
 		if (n >= 1 && n < 50) {
 			List<String> keys = FOLLOWER_LIST.get(p.getUUID());
 			int idx = n - 1;

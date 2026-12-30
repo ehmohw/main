@@ -134,7 +134,7 @@ def merge_words(vs):
 
 
 # (a main-menu button that's a setting - it goes to the Settings page; everything else stays where it was)
-SETTING = re.compile(r'(Companion size|Full size|^Gifts\b|Ophanim|^Form\b|Form: on|form: on|Element:|^Give back|^Take back|Living / ghostly|Casual / regal|'
+SETTING = re.compile(r'(^Appearance: |Companion size|Full size|^Gifts\b|Ophanim|^Form\b|Form: on|form: on|Element:|^Give back|^Take back|Living / ghostly|Casual / regal|'
                      r'Gentry / chibi|Unbound / Bound|Grown / Little|^Art skin)', re.I)     # (3.2g: the Gem's art skin)     # (3.1j: any case; Full size and Gifts too)
 SHORT = {'Take back the Ethereal Gem / Wraithfire Heart': 'Take back the gem / heart', 'Ethereal / Wraithfire Form: on / off': 'Ethereal / Wraithfire form'}
 # (3.0p) followers met outside the roster (phase125.WHO) - their bm:met/ key: (name, colour, the Handbook's hint)
@@ -392,6 +392,7 @@ def generate(G):
         sw_state = []                                          # (3.1o) (slot, score) - a switch whose score is known shows its state
         for c, mm, b, s in prox:
             R = router(c, mm)
+            b = b.replace('text:"Appearance: Female"', 'text:"Appearance: $(r_lhf)"')          # (6.2, the owner: "would be more helpful is Lightbringer's menu said Appearance: Male or Appearance: Female")
             obj = switch_obj(R, c)
             b2 = re.sub(r'label:\{text:"([^"]*?)on / off"([^{}]*)\}', lambda m_: 'label:[{text:"%s"%s},"@@RAW:r_s%d@@"]' % (m_.group(1), m_.group(2), s), b, count=1) if obj else b
             if b2 != b:
@@ -408,6 +409,7 @@ def generate(G):
         # the page: the wardrobe's own state (its labels read it), then ours
         st = lambda key, comp: f'data modify storage bm:ui wd.{key} set value {snbt(comp)}'
         opn = [f'function bm:p99/wdst/{w}'] if w in P99.BASE else ['data remove storage bm:ui wd']
+        if w == 'lightbringer': opn += ['data modify storage bm:ui wd.r_lhf set value "Female"', 'execute if score @s bm.lhform matches 1 run data modify storage bm:ui wd.r_lhf set value "Male"']
         report['switches showing their state'] = report.get('switches showing their state', 0) + len(sw_state)
         for s_n, obj in sw_state:
             on_if = f'unless entity @s[tag={obj[1]}]' if isinstance(obj, tuple) else f'if score @s {obj} matches 1..'

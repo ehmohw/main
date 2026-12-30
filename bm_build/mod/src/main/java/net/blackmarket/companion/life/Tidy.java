@@ -64,6 +64,10 @@ final class Tidy {
 		for (BlockPos c : a.scan.cells) if (b.scan.cells.contains(c)) return true;
 		return false;
 	}
+	/** 6.2, the owner: "Gimmie an option to disable brooms in rooms ... From the room directory. For all rooms. Disabling the broom doesn't mean followers wont sweep": out of every one of that player's rooms, or back in them */
+	static void brooms(String owner, boolean off) {
+		if (off) for (var it = ROOM_BROOM.entrySet().iterator(); it.hasNext(); ) { var e = it.next(); if (!e.getKey().startsWith(owner + "|")) continue; if (e.getValue() != null) e.getValue().discard(); ROOM_BROOM_POS.remove(e.getKey()); it.remove(); }
+	}
 	static boolean hasBroom(BlockPos b) { return ROOM_BROOM_POS.values().stream().anyMatch(p -> p.equals(b)); }
 	/** as many as there can ever be, in all the rooms there are; and how long any of them can lie there, whoever's looking (the owner: "ensure they eventually get cleared even without cleaning, to avoid lag") */
 	private static final int MOST = 40, LONGEST = 12000;
@@ -186,7 +190,7 @@ final class Tidy {
 		}
 		MODE.put(l, ch.mode);
 		if (ch.aim != null) AIM.put(l, ch.aim); else AIM.remove(l);
-		boolean grabBroom = ch.mode.equals("sweep") && ch.broomSpot != null && l.scan.cells.contains(ch.broomSpot);
+		boolean grabBroom = !Rooms.noBroom(l.r.owner) && ch.mode.equals("sweep") && ch.broomSpot != null && l.scan.cells.contains(ch.broomSpot);
 		ch.phase = grabBroom ? 0 : 1;
 		CHORES.put(l, ch);
 		Vec3 firstDest = grabBroom ? RoomLife.beside(l, ch.broomSpot) : ch.cleanStand;
@@ -221,6 +225,7 @@ final class Tidy {
 	}
 	private static void parkBroom(ServerLevel lv, Rooms.Live l, BlockPos spot) {
 		if (spot == null) return;
+		if (Rooms.noBroom(l.r.owner)) { Props.Prop had = ROOM_BROOM.remove(roomKey(l)); if (had != null) had.discard(); ROOM_BROOM_POS.remove(roomKey(l)); return; }          // (6.2)
 		double fl = Holidays.floor(lv, spot);
 		if (Double.isNaN(fl)) return;
 		String rk = roomKey(l);

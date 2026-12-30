@@ -96,7 +96,7 @@ class Lightbringer(RP.Cfg):
                (11, 'Companion size: on / off', 'The Ophanim at companion size - a small wheel of light hovering where the herald walks (its powers unchanged).', 'p236l/ophf/size'))
     # (3.0: the owner - "a toggleable male variant", the first form met chosen at random: HE - lightbringer_art's '_m' twins of
     #  every part; bm.lhform 1 on the owner. The button's words follow the form shown: "Form: Herald (she)" / "(he)" - gender_split)
-    FORM = ('bm.lhform', LA.MALE, 'Form: Herald (she)', None, '"As you would see me, so I am. The light wears many faces."',
+    FORM = ('bm.lhform', LA.MALE, 'Appearance: Female', None, '"As you would see me, so I am. The light wears many faces."',
             '"As I was, then. It is the same light."', 'How the herald appears to you - a woman or a man: the same light either way. (Kept for you.)')
     FORM_FX = ['particle minecraft:end_rod ~ ~1 ~ 0.4 0.8 0.4 0.05 24', 'particle minecraft:flash{color:[1.0,0.92,0.6,1.0]} ~ ~1 ~ 0 0 0 0 1',
                'playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..16] ~ ~ ~ 1 1.4']

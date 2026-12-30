@@ -82,7 +82,8 @@
 		"Bond100CraftMixin",
 		"Bond100AnvilMixin",
 		"Bond100ItemEntityMixin",
-		"SeatMixin"
+		"SeatMixin",
+		"DryHostMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

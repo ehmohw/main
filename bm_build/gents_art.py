@@ -99,10 +99,9 @@ def face(kind, c):
                 if e > 15.5 - max(0, y - 29) * 1.2 or y >= 28 and e < 15.5 and not (28 <= y <= 29 and e < 3.5) or y == 27 and 2.5 < e < 7.5 or y == 26 and 3.5 < e < 6 or y >= 25 and e > 14 or y >= 27 and e > 11:
                     put(im, x, y, (d, m, m, l, m)[(x * 2 + y) % 5])
         RF._mouth(im, kind, 15, 28, ink='#6a2a22')
-    elif c.get('agape') and kind is None:                                # (6.2, the owner: "change Axel's default face to one with a mouth agape haha. he's gonna catch a leaf in that mouth")
-        ink, red, tongue, tooth = '#6a2a1a', '#8a2a2a', '#e8788a', '#fffaf0'
-        for y, a, b in ((25, 14, 23), (26, 13, 24), (27, 12, 25), (28, 12, 25), (29, 13, 24), (30, 14, 23), (31, 15, 22)): [put(im, x, y, ink if x in (a, b - 1) or y in (25, 31) else tooth if y == 26 else tongue if y >= 29 else red) for x in range(a, b)]
-        put(im, 11, 25, ink); put(im, 25, 25, ink)
+    elif c.get('shut') and kind is None:                                 # (6.2, the owner: "I wanted to change his face to without his mouth agape": an easy smile, shut, up a little at one side)
+        for x, y in ((12, 27), (13, 28), (14, 29), (15, 29), (16, 29), (17, 29), (18, 29), (19, 29), (20, 29), (21, 28), (22, 28), (23, 27), (24, 26)): put(im, x, y, '#6a2a1a')
+        [put(im, x, 31, sk) for x in range(16, 20)]
     elif c.get('smile') == 'grin' and kind in (None, 'happy'):                            # (a big one, up at one side, and all his teeth)
         for x in range(11, 25): put(im, x, 27 - (x > 22), '#6a2a1a')
         for x in range(12, 24): put(im, x, 28, '#fffaf0')
@@ -358,7 +357,7 @@ def _ax_stance(P, limb, T, math):
          'happy': P(lift=1.0, _face='happy', armr=limb(1, 150, 22), forer=limb(1, 10), weapon=T(160), arml=limb(-1, 150, 30), forel=limb(-1, 10), legr=limb(1, 24, 6), legl=limb(-1, -14, 6), head=T(-10), cape=T(-8))}
     for i in range(4): a = math.sin(math.pi * i / 2 + math.pi / 4) * 1.35; d[f'walk_{i}'] = P(lift=.4 * (i % 2), body=T(1, a * 4, 0), head=T(-2, -a * 3, 0), legr=limb(1, 30 * a), legl=limb(-1, -30 * a), armr=limb(1, 34 - 16 * a, 16), forer=limb(1, 36), weapon=T(70 - 16 * a), arml=limb(-1, 26 * a, 10), forel=limb(-1, 20), cape=T(14 + 6 * (i % 2)))
     return d
-AX = dict(pivots={'train': (0, 13.1, 3.4)}, parents={'train': 'cape'}, shape=dict(sw=4.2, sd=2.3, ww=3.4, aw=2.7, lw=2.8, lx=1.8), stance=_ax_stance, legs=True, cuffy=16.0, seed=2, staff=True, skin='#e0a878', skin_dk='#c08050', iris=('#7a3406', '#d07a12', '#ffc850', '#3a1604'), brow='#7a3414', hair=('#6a2a10', '#a5481c', '#dc7a38'), blush='#cc7a50', freck='#c8703c', eyes=dict(tall=8, w=12, iw=6), ey=14, brows=3, by=9, nose='snub', smile='grin', agape=True, chin=False, marks=((4, 23), (7, 24), (10, 23), (13, 21), (22, 21), (25, 23), (28, 24), (31, 23), (17, 20), (19, 21)), mark='#b8703e',
+AX = dict(pivots={'train': (0, 13.1, 3.4)}, parents={'train': 'cape'}, shape=dict(sw=4.2, sd=2.3, ww=3.4, aw=2.7, lw=2.8, lx=1.8), stance=_ax_stance, legs=True, cuffy=16.0, seed=2, staff=True, skin='#e0a878', skin_dk='#c08050', iris=('#7a3406', '#d07a12', '#ffc850', '#3a1604'), brow='#7a3414', hair=('#6a2a10', '#a5481c', '#dc7a38'), blush='#cc7a50', freck='#c8703c', eyes=dict(tall=8, w=12, iw=6), ey=14, brows=3, by=9, nose='snub', smile='grin', shut=True, chin=False, marks=((4, 23), (7, 24), (10, 23), (13, 21), (22, 21), (25, 23), (28, 24), (31, 23), (17, 20), (19, 21)), mark='#b8703e',
           fringe=lambda x: 4.5 - 2.2 * math.sin(math.pi * x / 36) + (3.4 if x > 29 or x < 3 else 0), shirt='#f4e4c0', coat='#d8641e', coat2='#a62c1c', trim='#f0b83a', pants='#7a3a1e', boot='#4a2c1a', belt='#5a3018', cape='#8e1c16', cape2='#d8641e', glove='#8a5228', gem='#ffb83a', gem2='#fff4c0', fx='#f09028', fx2='#ffe890', cuff='coat2',
           leaf=('#c8301e', '#ec7a1e', '#f4c438'), pump='#f0801e', scarf='#c03420', more=_ax_more)
 AXEL = build('au_', 0.98, AX, _axel, {
