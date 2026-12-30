@@ -581,6 +581,7 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   `bk`, the Black Market outfit (unlocked by the pack's tag `bm.mkin`). One outfit's art on its own: `fits2_art.apply(R, ('bk',))`, `open_art.apply(R, ('bk',))`, `minecrafty.outfits(R, '_bk')`, in that order; run whole, `open_art` undoes what's been put on Emma's grid.
   Shoes out of doors: **clothes first, then shoes** (`Outfits.pending`), and nothing breaks into a shoe change (`Life.gesture`) but a fight or being left behind. Then each foot stays as it is (`FieldSwap.foot`, `mixed`): it fights with one shoe on, and finishes after. What's set down is the model that was on the foot (`comingOff`).
   **Never ask `isVehicle()` whether a follower's carrying somebody: the box you click on rides it. `Life.carrying`.** (Ava and the rest with a box had never changed clothes or shoes out of doors.)
+  `Laundry.away` (7.4b): dirty socks at home get clean where nobody sees it, cauldron or no; with a cauldron and you about, they're washed where you can watch.
   In a check: `p???/home` first, or a follower saved in the dev world makes two of them and every reading's mixed.
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.

@@ -33,7 +33,7 @@ public final class Laundry {
 
 	/** (kept with the world: RoomShoes.data) */
 	static final class Load { String model, name, key, owner; int a, b, grime; long at; Footwear.Sock sock() { return new Footwear.Sock(model, a, b, name); } }
-	private static final int MOST = 14;
+	private static final int MOST = 14; private static int looked = 0;
 	private static final class Heap { List<Props.Prop> all = new ArrayList<>(); int count = -1; ServerLevel lv; BlockPos at; }
 	private static final Map<String, Heap> HEAPS = new HashMap<>();
 	private static final Map<Rooms.Live, Integer> NEXT = new WeakHashMap<>();
@@ -82,7 +82,27 @@ public final class Laundry {
 
 	// ---------------------------------------------------------------- the heap
 	/** (Footwear.racks, every other second) as much of a heap as there are pairs in it; and none where there's no basket any more */
+	/** 7.4b, the owner: "Allow followers to clean grimy socks off screen even without a cauldron at home". Every twenty seconds: whatever's dirty, at home, where nobody can see it, gets washed somehow; on its feet, on the floor or in the basket. With a cauldron in the room and you about, it's still done where you can watch */
+	private static void away() {
+		boolean ch = false; Map<String, Rooms.Live> home = new HashMap<>(); for (Rooms.Live l : Rooms.LIVE.values()) if (l.host != null && !l.host.isRemoved()) home.put(l.r.owner + "|" + l.r.key, l);
+		java.util.Set<String> out = new java.util.HashSet<>(); for (Life.S st : Life.STATES.values()) if (!st.f.isRemoved() && !st.f.entityTags().contains(Rooms.PET) && st.f.getOwner() != null) out.add(st.f.getOwner().getStringUUID() + "|" + st.r.key);
+		for (var e : RoomShoes.data.socks.entrySet()) {
+			String id = e.getKey(); int u = id.indexOf('|'); if (u < 0 || out.contains(id)) continue; Rooms.Live l = home.get(id);
+			if (l != null && (!(l.host.level() instanceof ServerLevel lv) || l.scan == null || Town.sink(lv, l) != null || !Trips.unseen(lv, l.host.position()))) continue;
+			if (l != null && Barefoot.dropped(l.host) instanceof Vec3 at && Trips.unseen((ServerLevel) l.host.level(), at)) Barefoot.stow(l.host);
+			if (Footwear.grime(id.substring(0, u), id.substring(u + 1)) < 2 || Rooms.rnd(3) != 0) continue;
+			e.getValue().since = RoomShoes.time(); ch = true; if (l != null) Barefoot.redress(l.host);
+		}
+		for (var e : RoomShoes.data.basket.entrySet()) {
+			String[] w = e.getKey().split(" "); BlockPos b = new BlockPos(Integer.parseInt(w[1]), Integer.parseInt(w[2]), Integer.parseInt(w[3])); boolean busy = false;
+			for (ServerLevel lv : Life.server.getAllLevels()) if (lv.dimension().identifier().toString().equals(w[0]) && !Trips.unseen(lv, Vec3.atCenterOf(b))) busy = true;
+			for (Rooms.Live l : home.values()) if (l.scan != null && l.host.level() instanceof ServerLevel lv && lv.dimension().identifier().toString().equals(w[0]) && b.equals(basket(lv, l)) && Town.sink(lv, l) != null) busy = true;
+			if (!busy) ch |= e.getValue().removeIf(x -> RoomShoes.time() - x.at > 6000 && !out.contains(x.owner + "|" + x.key));          // (washed, and back in the drawer)
+		}
+		if (ch) RoomShoes.dirty = true;
+	}
 	static void tick() {
+		if (!RoomShoes.disabled() && Life.now - looked >= 400) { looked = Life.now; away(); }
 		if (RoomShoes.data.basket.isEmpty()) return;
 		java.util.Set<String> near = new java.util.HashSet<>();
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host != null && l.host.level() instanceof ServerLevel lv && basket(lv, l) instanceof BlockPos b) {
