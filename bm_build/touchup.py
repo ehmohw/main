@@ -21,7 +21,7 @@ def apply(rp):
         j['elements'] = [e for e in j['elements'] if not bad(e)]; [j['textures'].pop(q) for q in k if q != 'particle']; json.dump(j, open(f, 'w'), separators=(',', ':')); n[1] += 1
     p = 0
     for f in glob.glob(M + 'portrait_*.json'):                    # (7.3, the owner: "Portrait hotbar icons look dark?": they were lit from the side, as a block is. A picture's lit from in front)
-        j = json.load(open(f)); j['gui_light'] = 'front'
+        j = json.load(open(f)); j['gui_light'] = 'front'; j['display']['fixed'] = {'rotation': [0, 180, 0], 'translation': [0, 0, -1.2], 'scale': [1.62, 1.62, 1.62]}       # (the owner: "Shouldn't the frame fill in the item frame completey?")
         for e in j['elements']:
             if any(x['texture'] == '#face' for x in e['faces'].values()): e['shade'] = False
         json.dump(j, open(f, 'w'), separators=(',', ':')); p += 1

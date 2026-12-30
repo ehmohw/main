@@ -387,7 +387,7 @@ public final class Rooms {
 	}
 
 	private static String named(String t) {
-		t = t.replaceAll("^(the|mr\\.?) ", "");
+		t = t.replaceAll("^(the|mr\\.?|your|my) ", "");
 		if (t.isEmpty()) return null;
 		for (Crew.Info i : Crew.everyone()) if (i.key().equals(t) || i.name().toLowerCase(Locale.ROOT).replaceAll("^(the|mr\\.?) ", "").equals(t)) return i.key();
 		for (Crew.Info i : Crew.everyone()) for (String w : i.name().toLowerCase(Locale.ROOT).split("[ ,.]+")) if (w.length() > 2 && w.equals(t) && !Set.of("the", "king", "queen", "dread").contains(w)) return i.key();
@@ -434,7 +434,7 @@ public final class Rooms {
 			for (ServerPlayer q : lv.players()) if (!q.isSpectator() && q.distanceToSqr(f) < near.distanceToSqr(f)) near = q;
 			if (near.distanceTo(f) > 8) continue;
 			String no = null, name = info(key).name();
-			if (!key.equals("chaos") && s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
+			if (!key.equals("chaos") && !key.equals("shadow") && s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
 			else if (!Dex.met(near, key)) no = "You haven't met " + name + " yet.";
 			else for (var e : data.rooms.entrySet()) if (!e.getKey().equals(id) && e.getValue().key.equals(key) && no(e.getValue()) == no1 && e.getValue().owner.equals(near.getUUID().toString()))
 				no = (no1 == 1 ? name + " has a room already" : name + " has a Room " + no1 + " already") + ", at " + e.getValue().x + " " + e.getValue().y + " " + e.getValue().z + ". Another one's \"" + name + "'s Room " + (no(all(near.getUUID() + "|" + key).getLast().getValue()) + 1) + "\".";
@@ -587,7 +587,9 @@ public final class Rooms {
 		for (String t : looksOf(l)) a.addTag(t);                                                   // (and the looks that are a tag on you, not a score: Emma's KillerWatt look, the 8-bit outfits)
 		a.addTag("bm.nogift_kb"); a.addTag("bm.nogift_rk");                                       // (their little gifts are for a pocket, and a stand has none: it was handed them, whatever you'd said. At home it's the chest)
 		a.addTag("bm.ffa");
-		if (l.r.key.equals("chaos")) {
+		if (l.r.key.equals("shadow")) {
+			try { l.host = OwnShadow.roomHost(lv, l.r.owner, v, f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f); } finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
+		} else if (l.r.key.equals("chaos")) {
 			try {
 				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
 				l.host = ChaosGem.spawnRoomHost(lv, l.r.owner, l.r.ownerName, v, fyaw, UUID.fromString(l.id));

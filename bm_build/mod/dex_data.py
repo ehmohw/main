@@ -25,6 +25,8 @@ def main():
     for c in crew:
         k, parts = c['key'], []
         if k == 'chaos': parts = [dict(m='bm:cx_figurine', t=[0, 0.7, 0], l=[0, 0, 0, 1], s=[1, 1, 1], r=[0, 0, 0, 1], d='fixed')]
+        elif k == 'shadow':                              # (7.4: somebody, melted: Emma, to begin with. shadow_art's twins)
+            I = 'out_p2/BlackMarket_RP/assets/bm/items/'; base = next(x for x in out if x['k'] == 'emma')['p']; parts = [dict(x, m='bm:dsk_' + x['m'][3:]) for x in base if os.path.exists(I + 'dsk_' + x['m'][3:] + '.json')]
         else:
             for l in open(f'{FN}{k}_m.mcfunction'):
                 if not l.startswith('summon minecraft:item_display') or 'transformation:' not in l: continue
@@ -36,7 +38,7 @@ def main():
             for x in parts:
                 assert os.path.exists(f"out_p2/BlackMarket_RP/assets/bm/items/{x['m'][3:]}_a.json"), x['m']; x['m'] += '_a'
         assert parts, k
-        out.append(dict(k=k, n=c['name'], c=c['color'], kind=words[k][0], e=words[k][1], h=phase220.HINT.get(k, HINT_CHAOS), p=parts))
+        out.append(dict(k=k, n=c['name'], c=c['color'], kind=words[k][0], e=words[k][1], h='Nine Shadow Essence, used in the dark. (Hard mode)' if k == 'shadow' else phase220.HINT.get(k, HINT_CHAOS), p=parts))
     outfits()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)

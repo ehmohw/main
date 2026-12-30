@@ -357,6 +357,11 @@ public final class Footwear {
 		if (fs != null && "flip".equals(fs.shown) && "flip".equals(sk)) return "flip";
 		return sk;
 	}
+	/** what's coming off: the very one that's on that foot, if it's a shoe */
+	private static ItemStack comingOff(TamableAnimal f, int n, String state, String who, String key, String leg) {
+		if (state != null && state.startsWith("__")) return droppedItem(state, who, key, leg);
+		String m = took(Seat.part(f, n == 0 ? "legr" : "legl"), false); return m.isEmpty() ? droppedItem(state, who, key, leg) : Props.stack("bm:" + m);
+	}
 	private static ItemStack droppedItem(String state, String who, String key, String leg) {
 		if (state == null || state.equals("__bare")) return ItemStack.EMPTY;
 		if (state.equals("__socks")) {
@@ -364,6 +369,8 @@ public final class Footwear {
 			if (s == null) s = PLAIN.get(Math.floorMod(key.hashCode() + (int) Ties.today(), PLAIN.size()));
 			return item(s, grime(who, key));
 		}
+		// (7.3b, the owner: "Spawned shoe models (that appear next to a follower in the field) often dont match what followers actually end up putting on": it was the plain one of its sort, whatever they'd got on. The outfit's own, first)
+		String fit = Outfits.worn(who, key), g = leg; if (fit != null && !fit.isEmpty()) for (int i = 0; i < 4; i++) { for (String k : state.isEmpty() ? new String[] { "shoe_", "shoeonly_" } : new String[] { state + "off_" }) if (Seat.has("fit_" + fit + "_" + k + g)) return Props.stack("bm:fit_" + fit + "_" + k + g); int u = g.lastIndexOf('_'); if (u < 3) break; g = g.substring(0, u); }
 		String model = state.isEmpty() ? (Seat.has("shoeonly_" + leg) ? "shoeonly_" + leg : Seat.has("shoe_" + leg) ? "shoe_" + leg : "")
 			: Seat.has(state + "off_" + leg) ? state + "off_" + leg
 			: Seat.has("shoeonly_" + leg) ? "shoeonly_" + leg : Seat.has("shoe_" + leg) ? "shoe_" + leg : "";
@@ -548,6 +555,10 @@ public final class Footwear {
 		if (f.entityTags().contains(Rooms.PET) || who == null || who.isEmpty()) return;
 		FieldSwap fs = FIELD_SWAPS.computeIfAbsent(f.getUUID(), u -> new FieldSwap());
 		if ((fs.dropped[0] != null || fs.dropped[1] != null || fs.droppedSocks[0] != null || fs.droppedSocks[1] != null) && Life.now >= fs.dropPuffAt) puffProp(lv, fs);
+		// (a pair that's set down beside it is the pair that it goes home in: nothing else is picked while they're off, nor for ten minutes after)
+		if (fs.shown != null && !fs.swapping && Barefoot.pair(f) instanceof Barefoot.Pair off && !off.never && !off.indoors) {
+			if (Life.now % 20 == 0) { Settled t = new Settled(); t.on = fs.shown; t.dim = lv.dimension().identifier().toString(); t.since = Life.now; t.where = where(lv, f, who, key, t); SETTLED.put(f, t); } return;
+		}
 		String want = wantField(lv, f, who, key);
 		if (fs.shown == null) { fs.shown = want; fs.foot[0] = fs.foot[1] = want; return; }
 		boolean imm = Rooms.fieldImmersive(who, key);
@@ -598,7 +609,7 @@ public final class Footwear {
 								ph.did[n] = true;
 								String old = fs.foot[n] != null ? fs.foot[n] : fs.shown;
 								fs.foot[n] = ph.to;
-								fs.hand[n] = spawnShoeAt(lv, f, rig, old, who, key, n, ShoePose.shoe(rig, false, n, t), yaw);
+								ItemStack was = comingOff(f, n, old, who, key, n == 0 ? legR : legR.replace("_legr", "_legl")); fs.hand[n] = spawnShoeAt(lv, f, rig, old, who, key, n, ShoePose.shoe(rig, false, n, t), yaw); if (fs.hand[n] != null && fs.hand[n].e != null && !was.isEmpty()) fs.hand[n].e.getSlot(0).set(was);
 								Life.at(f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..12] ~ ~ ~ 0.65 " + (n == 0 ? "1.2" : "1.4"));
 							}
 							if (t >= tm.pop[n] && t <= tm.set[n] && fs.hand[n] != null) moveShoe(fs.hand[n], f, rig, ShoePose.shoe(rig, false, n, t), yaw);
@@ -629,7 +640,7 @@ public final class Footwear {
 								ph.flyAt[n] = t;
 								ph.flyYaw[n] = yaw + (isKick ? (n == 0 ? 18f : -14f) : (n == 0 ? 10f : -12f));
 								String leg = n == 0 ? legR : legR.replace("_legr", "_legl");
-								ItemStack it = droppedItem(old, who, key, leg);
+								ItemStack it = comingOff(f, n, old, who, key, leg);
 								if (!it.isEmpty()) {
 									Props.Prop pr = Seat.prop(lv, startPos, yaw, it);
 									if (pr != null) { pr.landed = true; Seat.turn(pr.e, new org.joml.Quaternionf(), rig.k() * 16f, 0); }

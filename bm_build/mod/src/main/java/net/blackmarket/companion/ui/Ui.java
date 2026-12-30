@@ -86,7 +86,7 @@ public final class Ui {
 				if (code == 8543) {
 					net.blackmarket.companion.life.ChaosGem.dismissAllFor(p);
 				} else if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) {
-					if (code == net.blackmarket.companion.life.ChaosGem.CODE_TOGGLE || code == net.blackmarket.companion.life.ChaosGem.CODE_TAKEBACK) {
+					if (code == net.blackmarket.companion.life.OwnShadow.TOGGLE || code == net.blackmarket.companion.life.OwnShadow.BACKT || code == net.blackmarket.companion.life.ChaosGem.CODE_TOGGLE || code == net.blackmarket.companion.life.ChaosGem.CODE_TAKEBACK) {
 						if (p.entityTags().contains("bm.pwc")) partners(s, p);
 					}
 					return;

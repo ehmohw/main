@@ -83,7 +83,7 @@ public final class OwnShadow {
 		h.tall = top + .35f; h.real = true; return h;
 	}
 	/** who it could be: anybody you've ever had with you ("They can choose from any follower you've recruited"), and any form it's seen */
-	static List<String> could(ServerPlayer p) { if (shape("emma") == null) return List.of(); var l = new java.util.LinkedHashSet<String>(); for (var i : net.blackmarket.companion.body.Crew.everyone()) if (SHAPES.containsKey(i.key()) && (of(p).shapes.contains(i.key()) || Bonds.peek(p.getUUID(), i.key()) instanceof Bonds.Memo m && (m.pts > 0 || m.met >= 0))) l.add(i.key()); l.addAll(of(p).shapes); l.addAll(of(p).forms.keySet()); return List.copyOf(l); }
+	static List<String> could(ServerPlayer p) { if (shape("emma") == null) return List.of(); var l = new java.util.LinkedHashSet<String>(); for (var i : net.blackmarket.companion.body.Crew.everyone()) if (!i.key().equals(KEY) && SHAPES.containsKey(i.key()) && (of(p).shapes.contains(i.key()) || Bonds.peek(p.getUUID(), i.key()) instanceof Bonds.Memo m && (m.pts > 0 || m.met >= 0))) l.add(i.key()); l.addAll(of(p).shapes); l.addAll(of(p).forms.keySet()); return List.copyOf(l); }
 	private static Vector3f v3(com.google.gson.JsonArray a) { return new Vector3f(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()); }
 	private static Quaternionf q4(com.google.gson.JsonArray a) { return new Quaternionf(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat(), a.get(3).getAsFloat()); }
 
@@ -153,9 +153,9 @@ public final class OwnShadow {
 		/** in they go: drawn to it, and bitten twice ("a charged, devastating attack": a second and more of warning first). Get away from it in time and it's got nothing (it reaches six blocks) */
 		void pull(LivingEntity host, LivingEntity prey, java.util.function.DoubleConsumer hurt, double dmg) { int t = t(); if (!on() || prey == null || !prey.isAlive() || prey.level() != host.level() || prey.distanceTo(host) > 6 + host.getBbWidth()) return; Vec3 v = host.position().subtract(prey.position()).multiply(1, 0, 1); if (t > CHARGE && t < 45 && v.length() > 1.1) { v = v.normalize().scale(.15); prey.setDeltaMovement(prey.getDeltaMovement().add(v.x, 0, v.z)); prey.syncVelocity = true; } if (bite(t) && prey.distanceTo(host) < 2.2 + (host.getBbWidth() + prey.getBbWidth()) * .6) hurt.accept(dmg); }
 	}
-	private static final class Own { ServerPlayer p; Wolf w; Puppet u; int lance = Life.now + 100, maw = Life.now + 300; String form = ""; int power() { return form.isEmpty() ? 0 : form.equals("mega") ? 8 : 5; } }
+	private static final class Own { ServerPlayer p; Wolf w; Puppet u; int lance = Life.now + 100, maw = Life.now + 300; String form = ""; int mode = 1, bond; LivingEntity prey; int power() { return (form.isEmpty() ? 0 : form.equals("mega") ? 8 : 5) + bond; } }
 	private static final Map<UUID, Own> ALL = new HashMap<>(); private static final Map<UUID, Integer> BACK = new HashMap<>();
-	static void stopping() { from = null; for (Own o : List.copyOf(ALL.values())) gone(o, false); ALL.clear(); BACK.clear(); }
+	static void stopping() { from = null; for (Own o : List.copyOf(ALL.values())) gone(o, false); ALL.clear(); BACK.clear(); for (var e : HOMES.entrySet()) { e.getValue().gone(); e.getKey().discard(); } HOMES.clear(); }
 
 	private static ItemStack thing(String id, String name, int col, int n, String... lore) {
 		ItemStack it = new ItemStack(Items.PAPER, n); it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", id)); it.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(s -> s.withColor(col).withItalic(false))); it.set(DataComponents.LORE, new ItemLore(java.util.Arrays.stream(lore).map(l -> (Component) Component.literal(l).withStyle(s -> s.withColor(0xA8A0B0).withItalic(false))).toList()));
@@ -194,7 +194,7 @@ public final class OwnShadow {
 	}
 	private static void switchOn(ServerPlayer p, net.blackmarket.companion.ui.Page g) { boolean out = ALL.containsKey(p.getUUID()); g.button(out ? "Send away" : "Call", out ? 0xB0B0B0 : 0x8AE08A, out ? "Click to let it go." : "Click to call it to you.", q -> { toggle(q); page(q); }); }
 	private static void page(ServerPlayer p) {
-		Known k = of(p); var g = new net.blackmarket.companion.ui.Page("Your Shadow", 0xE04060).text("It takes the shape of anybody you've had with you, and of any form it's seen them in.", 0xC8B0B8); switchOn(p, g); g.button("It: " + (k.calm ? "only walks with you" : "fights"), k.calm ? 0xB0B0B0 : 0xFF7A8A, "Click to change it.", q -> { k.calm = !k.calm; save(); page(q); });
+		Known k = of(p); var g = new net.blackmarket.companion.ui.Page("Your Shadow's Shapes", 0xE04060).text("It takes the shape of anybody you've had with you, and of any form it's seen them in.", 0xC8B0B8); switchOn(p, g); g.button("It: " + (k.calm ? "only walks with you" : "fights"), k.calm ? 0xB0B0B0 : 0xFF7A8A, "Click to change it.", q -> { k.calm = !k.calm; save(); page(q); });
 		for (String w : could(p)) { String n = label(w); g.button((w.equals(k.now) ? "✔ " : "") + n, w.equals(k.now) ? 0xFFD0D8 : net.blackmarket.companion.body.Crew.named(w.replaceFirst(":.*", "")) instanceof net.blackmarket.companion.body.Crew.Info i ? i.color() : 0xA08A92, "Click to give it this shape.", q -> { k.now = w; save(); if (ALL.get(q.getUUID()) instanceof Own o) { gone(o, true); call(q); } page(q); }); } g.show(p, 2);
 	}
 	private static void rite(ServerPlayer p, ItemStack it) {
@@ -205,23 +205,59 @@ public final class OwnShadow {
 	}
 	private static void call(ServerPlayer p) {
 		ServerLevel lv = p.level(); if (ALL.containsKey(p.getUUID()) || shape("emma") == null) return; Wolf w = EntityTypes.WOLF.create(lv, EntitySpawnReason.EVENT); if (w == null) return; double r = Math.toRadians(p.getYRot()); Vec3 at = p.position().add(Math.sin(r) * 1.4, 0, -Math.cos(r) * 1.4); if (!lv.noCollision(w, w.getDimensions(w.getPose()).makeBoundingBox(at))) at = p.position(); w.setPos(at.x, at.y, at.z); w.setYRot(p.getYRot());
-		w.addTag(HOST); w.addTag("bm.ally"); w.addTag("bm.named"); w.tame(p); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal(p.getGameProfile().name() + "'s Shadow").withColor(0xE04060)); Shadows.set(w, Attributes.MAX_HEALTH, 160); w.setHealth(160); Shadows.set(w, Attributes.ATTACK_DAMAGE, 14); Shadows.set(w, Attributes.MOVEMENT_SPEED, .36); Shadows.set(w, Attributes.ARMOR, 10); Shadows.set(w, Attributes.FOLLOW_RANGE, 32); Shadows.set(w, Attributes.STEP_HEIGHT, 1.1); lv.addFreshEntity(w);
-		Own o = new Own(); o.p = p; o.w = w; String k = of(p).now; if (!could(p).contains(k)) k = "emma"; int c = k.indexOf(':'); o.form = c < 0 ? "" : k.substring(c + 1); o.u = new Puppet(lv, p, k, at); ALL.put(p.getUUID(), o); double hp = 160 + (o.u.loom > 1.2f ? 60 : 0) + o.power() * 15; Shadows.set(w, Attributes.MAX_HEALTH, hp); w.setHealth((float) hp);
+		w.addTag(HOST); w.addTag(PET); w.addTag("bm.seen"); w.addTag("bm.ally"); w.addTag("bm.named"); w.tame(p); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal("Your Shadow").withColor(0xE04060)); Shadows.set(w, Attributes.MAX_HEALTH, 160); w.setHealth(160); Shadows.set(w, Attributes.ATTACK_DAMAGE, 14); Shadows.set(w, Attributes.MOVEMENT_SPEED, .36); Shadows.set(w, Attributes.ARMOR, 10); Shadows.set(w, Attributes.FOLLOW_RANGE, 32); Shadows.set(w, Attributes.STEP_HEIGHT, 1.1); lv.addFreshEntity(w);
+		Own o = new Own(); o.p = p; o.w = w; o.bond = level(p) / 10; String k = of(p).now; if (!could(p).contains(k)) k = "emma"; int c = k.indexOf(':'); o.form = c < 0 ? "" : k.substring(c + 1); o.u = new Puppet(lv, p, k, at); ALL.put(p.getUUID(), o); Duo.later(24, () -> { if (ALL.containsValue(o)) whisper(o, "sh.call"); }); double hp = 160 + (o.u.loom > 1.2f ? 60 : 0) + o.power() * 15; Shadows.set(w, Attributes.MAX_HEALTH, hp); w.setHealth((float) hp);
 		Shadows.snd(lv, at, "rise", 1, 1.4); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + .6, at.z, 26, .3, .6, .3, .02);
 	}
 	private static void gone(Own o, boolean seen) { ALL.remove(o.p.getUUID()); if (seen && o.w.level() instanceof ServerLevel lv) { lv.sendParticles(ParticleTypes.LARGE_SMOKE, o.w.getX(), o.w.getY() + .9, o.w.getZ(), 30, .25, .6, .25, .02); Shadows.snd(lv, o.w.position(), "whisper", 1, .9); } o.u.gone(); if (!o.w.isRemoved()) o.w.discard(); }
+	// ================================================================ 7.4: a follower like any other
+	/** the owner: "The shadow tether is meant to be a fully-fledged follower". Its host carries a follower's tag and it's in crew.json (mod/menu_data.py), so the HUD, the battle modes, orders, sitting and the pick key are what everybody's are; it's on the Partner Wheel with its Tether on the Rat Pack (row, action: beside the Gem of Chaos's);
+	 *  a front page (Front), a bond (it's kept as theirs are, and each ten levels of it hits a point harder), a room of its own (Rooms, Lodgers), words of a sort (lodgers.txt), and a page in the Dex. It still takes nobody's place */
+	public static final String KEY = "shadow", PET = "bm.zqpet"; public static final int TOGGLE = 100782, MENU = 100783, BACKT = 100784, SHAPE = 100785;
+	public static boolean owns(ServerPlayer p) { return has(p) || !of(p).shapes.isEmpty(); }
+	public static boolean out(ServerPlayer p) { return ALL.containsKey(p.getUUID()); }
+	public static void dismiss(ServerPlayer p) { if (ALL.get(p.getUUID()) instanceof Own o) { whisper(o, "sh.home"); gone(o, true); } }
+	public static boolean action(ServerPlayer p, int c) {
+		if (c < TOGGLE || c > SHAPE) return false; if (!has(p)) { p.sendOverlayMessage(Component.literal("You need the Shadow Tether.").withColor(0xE04060)); return true; }
+		switch (c) { case TOGGLE -> { if (out(p)) dismiss(p); else toggle(p); } case MENU -> Front.shadow(p); case BACKT -> { if (packed(p)) { pack(p, false); Life.give(p, tether()); } } default -> page(p); } return true;
+	}
+	private static CompoundTag button(String t, String col, String tip, int code) { CompoundTag b = new CompoundTag(), l = new CompoundTag(), a = new CompoundTag(), q = new CompoundTag(); l.putString("text", t); l.putString("color", col); l.putBoolean("italic", false); a.putString("command", "/trigger bm.act set " + code); q.putString("text", tip); b.put("label", l); b.put("action", a); b.put("tooltip", q); return b; }
+	/** (ChaosGem.appendPartnerRow) its row on the wheel and the Partners page */
+	public static void row(ServerPlayer p, net.minecraft.nbt.ListTag acts) {
+		if (!has(p)) return; boolean o = out(p); acts.add(button(o ? "Send Your Shadow home" : "Call Your Shadow", o ? "#c8c8c8" : "#e04060", o ? "It lies down again" : "Call it to you", TOGGLE)); acts.add(button("\u2699 Menu", "white", "Your shadow's own menu", MENU)); if (packed(p)) acts.add(button("Take the item back", "gray", "Takes the Shadow Tether off the wheel", BACKT));
+	}
+	private static int level(ServerPlayer p) { return Roster.bondLevel(Bonds.of(p.getUUID(), KEY).pts); }
+	public static String bond(ServerPlayer p) { return "Bond " + level(p) + " of 100. Every 10 levels, it hits harder. It takes the shape of anybody you've had with you."; }
+	private static void closer(Own o, int n) { ServerPlayer p = o.p; int a = level(p); Bonds.gain(p.getUUID(), KEY, n); Bonds.touch(); int b = level(p); if (b > a) { p.sendSystemMessage(Component.literal("Your bond with your shadow is now level " + b + ".").withColor(0xE04060)); whisper(o, "sh.bond"); } }
+	private static final Map<UUID, Integer> SAID = new HashMap<>();
+	private static boolean whisper(Own o, String key) { boolean s = Words.say(o.p, o.w, Dangers.word(KEY, key), key.equals("sh.idle") ? Chatter.Kind.IDLE : Chatter.Kind.REACT, "", ""); if (s) SAID.put(o.p.getUUID(), Life.now); return s; }
+	/** (once a second) */
+	private static void follower(Own o, boolean lit) {
+		ServerPlayer p = o.p; int m = Math.clamp(ChaosGem.score(p.level().getServer(), p, "bm.fmode"), 0, 2); ChaosGem.setScore(p.level().getServer(), o.w, "bm.fmode", m); o.mode = m; if (Life.now % 1200 < 20) closer(o, 6);
+		LivingEntity t = o.w.getTarget(); if (o.prey != null && !o.prey.isAlive()) { closer(o, 4); if (Rooms.rnd(4) == 0) whisper(o, "sh.kill"); } o.prey = t; if (Life.now - SAID.getOrDefault(p.getUUID(), -9999) < 1200 || Chatter.hushed(p)) return;
+		if (p.getHealth() < p.getMaxHealth() * .3f) whisper(o, "sh.low"); else if (t == null && Rooms.rnd(60) == 0) whisper(o, lit && Rooms.rnd(2) == 0 ? "sh.lit" : "sh.idle");
+	}
+	private static final Map<Wolf, Puppet> HOMES = new HashMap<>();
+	/** (Rooms.in) at home: a body that's nobody's, wearing the shape you last had it in */
+	static Wolf roomHost(ServerLevel lv, String owner, Vec3 at, float yaw) {
+		ServerPlayer p = null; for (ServerPlayer q : lv.getServer().getPlayerList().getPlayers()) if (q.getStringUUID().equals(owner)) p = q; if (p == null || shape("emma") == null) return null; Wolf w = EntityTypes.WOLF.create(lv, EntitySpawnReason.EVENT); if (w == null) return null; w.setPos(at.x, at.y, at.z); w.setYRot(yaw);
+		for (String t : new String[] { PET, "bm.ffpet", "bm.rmpet", "bm.named", "bm.seen" }) w.addTag(t); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.setTame(true, false); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal("Your Shadow").withColor(0xE04060)); if (!lv.addFreshEntity(w)) return null;
+		String k = of(p).now; if (!could(p).contains(k)) k = "emma"; HOMES.put(w, new Puppet(lv, p, k, at)); return w;
+	}
+
 	/** whose click it is: nobody's. (A tamed wolf sits when it's clicked) */
 	static boolean mine(Entity e) { return e != null && e.entityTags().contains(HOST); }
 
 	/** (Life, every tick) */
 	static void tick(MinecraftServer s) {
 		if (Life.now % 100 == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) try { study(p); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: what your shadow saw", e); }
+		for (var e : List.copyOf(HOMES.entrySet())) { Wolf w = e.getKey(); if (w.isRemoved() || !w.isAlive()) { e.getValue().gone(); HOMES.remove(w); } else if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); }
 		for (Own o : List.copyOf(ALL.values())) {
 			if (o.p.isRemoved() || o.p.hasDisconnected()) { gone(o, false); continue; } if (!o.w.isAlive() || o.w.isRemoved()) { BACK.put(o.p.getUUID(), Life.now + 3600); if (o.w.level() instanceof ServerLevel lv) Shadows.snd(lv, o.w.position(), "die", 1.2, 1.3); o.p.sendOverlayMessage(Component.literal("Your shadow's put out. Three minutes.").withColor(0xE04060)); gone(o, false); continue; }
 			if (o.w.level() != o.p.level() || o.w.distanceTo(o.p) > 40) { ServerPlayer p = o.p; gone(o, false); if (p.isAlive() && !p.isSpectator()) call(p); continue; }
-			ServerLevel lv = (ServerLevel) o.w.level(); Wolf w = o.w; if (w.isOrderedToSit()) { w.setOrderedToSit(false); w.setInSittingPose(false); } if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); boolean lit = lv.getMaxLocalRawBrightness(w.blockPosition()) > 11; if (Life.now % 20 == 0) { double hard = 14 + o.power() + (o.u.loom > 1.2f ? 2 : 0); Shadows.set(w, Attributes.ATTACK_DAMAGE, lit ? hard * .5 : hard); Shadows.set(w, Attributes.MOVEMENT_SPEED, lit ? .31 : .36); if (!lit && w.getHealth() < w.getMaxHealth()) w.heal(2); }
-			boolean calm = of(o.p).calm; LivingEntity t = w.getTarget(); if (calm && t != null) { w.setTarget(null); t = null; } if (t != null && Foes.spared(t, o.p)) { w.setTarget(null); t = null; }
-			if (!calm && t == null && Life.now % 10 == 0) { LivingEntity a = o.p.getLastHurtMob() != null && Life.now % 200 < 160 ? o.p.getLastHurtMob() : null; if (a == null) for (net.minecraft.world.entity.Mob m : lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, o.p.getBoundingBox().inflate(14), m -> m.isAlive() && m.getTarget() == o.p && !Foes.spared(m, o.p))) { a = m; break; } if (a != null && a.isAlive() && a.distanceTo(w) < 20 && !Foes.spared(a, o.p)) w.setTarget(a); }
+			ServerLevel lv = (ServerLevel) o.w.level(); Wolf w = o.w; if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); boolean lit = lv.getMaxLocalRawBrightness(w.blockPosition()) > 11; if (Life.now % 20 == 0) { double hard = 14 + o.power() + (o.u.loom > 1.2f ? 2 : 0); Shadows.set(w, Attributes.ATTACK_DAMAGE, lit ? hard * .5 : hard); Shadows.set(w, Attributes.MOVEMENT_SPEED, lit ? .31 : .36); if (!lit && w.getHealth() < w.getMaxHealth()) w.heal(2); }
+			if (Life.now % 20 == 0) follower(o, lit); boolean calm = of(o.p).calm || o.mode == 2 || w.isOrderedToSit(); LivingEntity t = w.getTarget(); if (calm && t != null) { w.setTarget(null); t = null; } if (t != null && Foes.spared(t, o.p)) { w.setTarget(null); t = null; }
+			if (!calm && t == null && Life.now % 10 == 0) { LivingEntity a = o.p.getLastHurtMob() != null && Life.now % 200 < 160 ? o.p.getLastHurtMob() : null; if (a == null) for (net.minecraft.world.entity.Mob m : lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, o.p.getBoundingBox().inflate(14), m -> m.isAlive() && (m.getTarget() == o.p || o.mode == 0 && net.blackmarket.companion.gear.Kit.hostile(m) || m.getTarget() instanceof net.minecraft.world.entity.TamableAnimal ally && ally.getOwner() == o.p) && !Foes.spared(m, o.p))) { a = m; break; } if (a != null && a.isAlive() && a.distanceTo(w) < 20 && !Foes.spared(a, o.p)) w.setTarget(a); }
 			if (t != null && Life.now >= o.maw && t.distanceTo(w) < 4.5 && o.u.toothy() && !lit) { o.maw = Life.now + 600 + Rooms.rnd(500); o.u.belly.open(lv, w.position()); } if (o.u.belly.on()) { LivingEntity prey = t; w.getNavigation().stop(); o.u.belly.pull(w, prey, n -> { prey.setInvulnerableTime(0); prey.hurtServer(lv, lv.damageSources().mobAttack(w), (float) n); w.heal((float) n * .3f); }, 32 + o.power() * 2); }
 			if (t != null && !o.u.belly.on() && Life.now >= o.lance && t.distanceTo(w) < 18 && w.hasLineOfSight(t)) { lance(lv, o, t, lit); if (o.power() > 0 && !lit) { LivingEntity q = t; Duo.later(6, () -> { if (q.isAlive() && ALL.containsValue(o)) lance(lv, o, q, false); }); } }
 			if (Life.now % 3 == 0) { lv.sendParticles(ParticleTypes.SMOKE, w.getX(), w.getY() + .05, w.getZ(), 1, .2, .02, .2, .005); }
@@ -234,6 +270,7 @@ public final class OwnShadow {
 
 	/** (body/Glue.beforeSend) you, a third of a second ago */
 	public static void each(ServerLevel lv) {
+		for (var e : HOMES.entrySet()) { Wolf w = e.getKey(); if (w.level() == lv && !w.isRemoved()) e.getValue().each(lv, w.position(), w.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(w.getYHeadRot() - w.yBodyRot), -60, 60) * (float) Math.PI / 180, false); }
 		for (Own o : ALL.values()) { if (o.w.level() != lv) continue; LivingEntity t = o.w.getTarget(); boolean still = t == null && o.w.getDeltaMovement().horizontalDistanceSqr() < .001; float look = Math.clamp(net.minecraft.util.Mth.wrapDegrees((still ? o.p.getYHeadRot() : o.w.getYHeadRot()) - o.w.yBodyRot), -60, 60) * (float) Math.PI / 180; o.u.each(lv, o.w.position(), o.w.yBodyRot, look, t != null && o.w.distanceTo(t) < 2.8 && Life.now % 4 == 0 && !o.u.belly.on()); }
 	}
 	private static final java.util.Set<String> HELD = java.util.Set.of("weapon", "trident", "scythe", "mace", "spear", "harpoon", "wrench", "gun", "axe", "staff", "sword");

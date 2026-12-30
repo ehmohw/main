@@ -35,7 +35,7 @@ public final class Dex {
 			Bonds.Memo m = Bonds.peek(p.getUUID(), k);
 			c.putString("k", k);
 			var a = s.getAdvancements().get(Identifier.fromNamespaceAndPath("bm", "met/" + MET.getOrDefault(k, k)));
-			boolean met = out.contains(k) || (k.equals("chaos") ? ChaosGem.owns(p) : a != null && p.getAdvancements().getOrStartProgress(a).isDone());
+			boolean met = out.contains(k) || (k.equals("chaos") ? ChaosGem.owns(p) : k.equals("shadow") ? net.blackmarket.companion.life.OwnShadow.owns(p) : a != null && p.getAdvancements().getOrStartProgress(a).isDone());
 			c.putBoolean("met", met);
 			if (met) {
 				int pts = m == null ? 0 : m.pts, hn = Math.max(0, Pack.score(s, p, "bm.hn_" + k)) % 1000, lo = Math.min(hn / 100, Math.min(hn / 10 % 10, hn % 10));
@@ -65,7 +65,7 @@ public final class Dex {
 		if (a != null && p.getAdvancements().getOrStartProgress(a).isDone()) return true;
 		for (var f : Crew.mine(p, 64)) if (Crew.info(f) != null && Crew.info(f).key().equals(k)) return true;
 		// (5.8, the owner: "Mod keeps telling me I haven't met the Gem of Chaos yet and I can't set his room... But he's on my wheel": yours by any other sign of it is met, and it's written down)
-		boolean mine = k.equals("chaos") ? net.blackmarket.companion.life.ChaosGem.owns(p) : Crew.everyone().stream().anyMatch(i -> i.key().equals(k) && net.blackmarket.companion.body.Keep.on(p, i.tag()));
+		boolean mine = k.equals("chaos") ? net.blackmarket.companion.life.ChaosGem.owns(p) : k.equals("shadow") ? net.blackmarket.companion.life.OwnShadow.owns(p) : Crew.everyone().stream().anyMatch(i -> i.key().equals(k) && net.blackmarket.companion.body.Keep.on(p, i.tag()));
 		if (mine && a != null) for (String c : p.getAdvancements().getOrStartProgress(a).getRemainingCriteria()) p.getAdvancements().award(a, c);
 		if (mine) return true;
 		return false;

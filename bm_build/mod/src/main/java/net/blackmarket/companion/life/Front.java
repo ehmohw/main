@@ -41,7 +41,15 @@ public final class Front {
 	public static boolean zib(ServerPlayer p) { if (direct) return false; for (TamableAnimal f : Crew.mine(p, 64)) if (Crew.info(f) instanceof Crew.Info i && i.key().equals("zib")) { page(p, i); return true; } return false; }
 	/** (CallFunctionMixin: what's in its own item's menu) true: it's out, and this is its page */
 	public static boolean instead(ServerPlayer p, String key) { for (Life.S s : Life.crew(p)) if (s.r.key.equals(key) && Crew.info(s.f) instanceof Crew.Info i) { page(p, i); return true; } return false; }
+	/** (OwnShadow) */
+	static void shadow(ServerPlayer p) { if (Crew.named("shadow") instanceof Crew.Info i) page(p, i); }
 	static void page(ServerPlayer p, Crew.Info i) {
+		if (i.key().equals("shadow")) {
+			WHO.put(p.getUUID(), i.key()); var g = new net.blackmarket.companion.ui.Page("Your Shadow", i.color()).text(OwnShadow.bond(p)); boolean out = OwnShadow.out(p);
+			g.button(out ? "Send home" : "Call", out ? 0xD0A8A8 : 0x8AE08A, out ? "Your shadow lies down again." : "Call your shadow to you.", q -> { OwnShadow.action(q, OwnShadow.TOGGLE); if (OwnShadow.out(q)) shadow(q); });
+			g.button("Shapes", 0xE04060, "Whose shape it takes, and whether it fights.", q -> OwnShadow.open(q)); if (room(p, "shadow") != null) g.button("Room", 0xB8E0A0, "Open your shadow's room menu.", q -> { if (room(q, "shadow") instanceof Rooms.Room r && Rooms.idOf(r) instanceof String id) Rooms.page(q, id, r); });
+			g.show(p, 2); return;
+		}
 		WHO.put(p.getUUID(), i.key()); List<ActionButton> a = new ArrayList<>(); String name = i.key().equals("steve") ? Steve.known(p.getStringUUID()) : i.name();
 		if (Hearts.has(i.key())) a.add(b("Talk", 0xFF9AC8, "See how " + name + " feels, your bond, and what " + name + " would like to do.", 1));
 		a.add(b("Wardrobe", 0xFFE08A, "Outfits, colors, shoes, accessories and pajamas.", 2));
