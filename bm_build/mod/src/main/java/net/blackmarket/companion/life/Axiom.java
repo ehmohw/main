@@ -89,7 +89,7 @@ public final class Axiom {
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	static final class At { int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
+	static final class At { final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
 	// ================================================================ kept
@@ -203,7 +203,7 @@ public final class Axiom {
 		f.setOrderedToSit(false); f.setInSittingPose(false); if (Life.STATES.get(f) instanceof Life.S st) { st.moveTo = null; if (st.lying != 0) return; }
 		Mounts.mark(f, Mounts.ROOF, true); if (!p.startRiding(f, true, true)) return;
 		Life.at(f, "playsound minecraft:block.iron_door.open neutral @a[distance=..16] ~ ~ ~ 0.7 0.7");
-		p.sendOverlayMessage(Component.literal("Riding Axiom. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire. Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
+		p.sendOverlayMessage(Component.literal("Riding Axiom. B: drill. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire. Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
 	}
 	private static void steer(ServerPlayer p, TamableAnimal f, ServerLevel lv, At a) {
 		var in = p.getLastClientInput(); a.land = false; a.hover = null; undeck(a); boolean press = in.jump() && !a.held, twice = press && Life.now - a.tap < 9; if (press) a.tap = twice ? -100 : Life.now; a.held = in.jump(); a.air = f.onGround() ? 0 : a.air + 1; int tier = tier(p);
@@ -242,6 +242,7 @@ public final class Axiom {
 			f.setNoGravity(true); float yaw = p.getYRot(); turnTo(f, yaw, 24);
 			double sp = in.sprint() ? tier >= 3 ? 2.7 : 1.6 : tier >= 3 ? 1.35 : 0.85; Vec3 v = Mounts.push(p, sp); float pitch = p.getXRot(); double y = 0;          // (the owner: "Tier 3 also increases his flight speed (only when a player mounts him) significantly")
 			if (in.forward() && Math.abs(pitch) > 10) { double q = Math.toRadians(pitch); y = -Math.sin(q) * sp; v = v.scale(Math.cos(q)); }                         // (where you look, up and down too)
+			if (of(p).dig && pitch > 62 && !in.jump()) { y = -0.42; v = v.scale(0.2); }                                       // (looking straight down's enough)
 			if (in.jump()) y = Math.max(y, 0.5);
 			boolean drilling = !a.drill.isEmpty(); if (drilling && !a.drill.equals("side")) { v = v.scale(0.12).add((Math.floor(f.getX()) + 0.5 - f.getX()) * 0.2, 0, (Math.floor(f.getZ()) + 0.5 - f.getZ()) * 0.2); y = Math.clamp(y, -0.42, 0.42); } else if (drilling) v = v.scale(0.4);
 			a.way = a.way.lerp(new Vec3(v.x, y, v.z), v.lengthSqr() + y * y < 0.01 ? 0.22 : 0.16); f.setDeltaMovement(a.way); f.syncVelocity = true; f.needsSync = true;
@@ -262,15 +263,22 @@ public final class Axiom {
 			if (again && !f.onGround()) { a.dive = true; a.top = f.getY(); a.bounce = -1000; a.way = new Vec3(0, -0.8, 0); Life.gesture(f, "ax_dive", 200, -1); Life.at(f, "playsound minecraft:item.trident.riptide_1 neutral @a[distance=..32] ~ ~ ~ 1 0.6"); return; }
 			if (b2) stunt(p, f, a, "ax_loop");
 			if (l2) stunt(p, f, a, "ax_rolll"); else if (r2) stunt(p, f, a, "ax_rollr");
-			if (f.onGround() && Life.now - a.flew > 14 && !in.jump() && !(of(p).dig && pitch > 50 && in.forward())) down(f, a);
+			if (f.onGround() && Life.now - a.flew > 14 && !in.jump() && !(of(p).dig && pitch > 50)) down(f, a);
 		}
-		if (in.forward() && of(p).dig && Life.now >= a.dug) dig(p, f, lv, a);
+		if ((in.forward() || p.getXRot() > 62) && of(p).dig && Life.now >= a.dug) dig(p, f, lv, a);
+	}
+	/** 6.4, the owner: "I need a keybind for the drill system. I don't like turning it on thru a menu" */
+	public static void drillKey(ServerPlayer p) {
+		if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f)) { p.sendOverlayMessage(Component.literal("Ride Axiom to use his drill.").withColor(0x8AD4F8)); return; }
+		Kept k = of(p); k.dig = !k.dig; dirty = true; p.sendOverlayMessage(Component.literal(k.dig ? "Drill: On. Look down to dig straight down." : "Drill: Off").withColor(k.dig ? 0xFFD75A : 0xB0B0B0)); Life.at(f, "playsound minecraft:block.grindstone.use neutral @a[distance=..16] ~ ~ ~ 0.6 " + (k.dig ? "1.4" : "0.7"));
 	}
 	static void turnTo(TamableAnimal f, float yaw, float most) { float n = net.minecraft.util.Mth.approachDegrees(f.getYRot(), yaw, most); f.setYRot(n); f.yBodyRot = n; f.setYHeadRot(n); }
 	/** (the owner: "Pls stop him from walking when I'm mounted on him") he stands where he is till you push, whichever way you look */
 	private static void walk(ServerPlayer p, TamableAnimal f, net.minecraft.world.entity.player.Input in, At a) {
 		boolean push = in.forward() || in.backward() || in.left() || in.right(); if (push) turnTo(f, p.getYRot(), 16); Vec3 v = push ? Mounts.push(p, in.sprint() ? 0.42 : 0.27) : Vec3.ZERO; double y = f.getDeltaMovement().y; if (f.isInWater()) y = in.jump() ? 0.2 : -0.08;
-		f.setDeltaMovement(v.x, y, v.z); f.syncVelocity = true; f.needsSync = true;
+		boolean fast = in.sprint() && in.forward() && f.onGround() && !f.isInWater() && Life.now > a.drillTill && Life.now > a.mind.until;
+		if (!fast) { if (a.run > 14) Life.gesture(f, "stop", 0, -1); a.run = 0; } else { double up = Math.min(1, ++a.run / 30.0); v = v.scale(1 + 0.45 * up); if (a.run == 14) { Life.gesture(f, "ax_ram", 4000, -1); Life.at(f, "playsound minecraft:entity.ravager.roar neutral @a[distance=..24] ~ ~ ~ 0.5 1.5"); } }
+		f.setDeltaMovement(v.x, y, v.z); f.syncVelocity = true; f.needsSync = true; if (a.run > 12 && f.level() instanceof ServerLevel lv) AxiomFight.ram(p, f, lv, a, a.run);
 	}
 
 	// ================================================================ on a wall, under a ceiling
@@ -465,7 +473,7 @@ public final class Axiom {
 		Kept k = of(p); TamableAnimal f = out(p); List<ActionButton> a = new ArrayList<>(); int in = 0; for (int i = 0; i < 54; i++) if (!bin(p).getItem(i).isEmpty()) in++;
 		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Or sneak + left-click it. Hold jump and let go to leap where you look. Jump in the air to fly. Double-tap: jump to dive (or grab a wall or ceiling), left or right to roll, back to loop. Left-click attacks. Swap hands (F) is the Skyfire. Get off in the air and it hovers.", 1));
 		a.add(b("Storage bin: " + in + "/54", 0xFFE08A, "Open Axiom's storage. It keeps this even while it's away.", 2));
-		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look down to go down, up to go up. It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
+		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look straight down and he digs down by himself. There's a key for it too (B). It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
 		a.add(b("Paint: " + ("blue".equals(k.paint) ? "Kingdom Blue" : "Rusted Autumn"), "blue".equals(k.paint) ? 0x4A92E0 : 0xD2702A, k.kingdom ? "Click to change. Your chosen plating color goes over either one." : "Kingdom Blue: bring Axiom to the Underwater Kingdom.", 5));
 		if (tier(p) < 3) a.add(b("Mega Axiom: Locked", 0x808080, "Raise Axiom to Queen Ava's third honor, then give him an Ethereal Gem.", 6));
 		else if (k.gem == null) a.add(b("Mega Axiom: Needs a gem", 0xE8B0FF, "Right-click Axiom with an Ethereal Gem to power his Mega form.", 6));

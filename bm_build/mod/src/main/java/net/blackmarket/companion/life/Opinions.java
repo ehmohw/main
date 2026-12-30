@@ -70,8 +70,8 @@ final class Opinions {
 		List<Life.S> can = new ArrayList<>();
 		for (Life.S st : Life.crew(p)) if (st.lying == 0 && st.scene == null && st.f.distanceTo(p) < 20 && Dangers.has(st.r.key, k)) can.add(st);
 		Life.S st = Life.pick(can);
-		String face = switch (k) { case "f.warden" -> "panic"; case "f.prime" -> "happy"; case "f.lucky" -> "surprised"; case "f.creaking" -> "worried"; default -> "angry"; };
-		String move = switch (k) { case "f.warden" -> "flinch"; case "f.creaking", "f.alien" -> "point"; case "f.lucky" -> "hop"; case "f.prime" -> "tilt"; default -> "block"; };
+		String face = switch (k) { case "f.warden" -> st.r.key.equals("axiom") ? "angry" : "panic"; case "f.prime" -> "happy"; case "f.lucky" -> "surprised"; case "f.creaking" -> "worried"; default -> "angry"; };
+		String move = switch (k) { case "f.warden" -> st.r.key.equals("axiom") ? "block" : "flinch"; case "f.creaking", "f.alien" -> "point"; case "f.lucky" -> "hop"; case "f.prime" -> "tilt"; default -> "block"; };
 		if (st == null || !Words.say(p, st.f, Dangers.word(st.r.key, k), kind, face, move)) return;
 		a.any = Life.now; a.last.put(k, Life.now);
 		st.lookId = k.equals("f.warden") ? p.getId() : e.getId(); st.lookUntil = Life.now + 60;

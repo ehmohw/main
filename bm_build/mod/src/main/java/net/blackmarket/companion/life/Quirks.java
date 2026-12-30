@@ -51,12 +51,12 @@ final class Quirks {
 	static void tick(ServerPlayer p, List<Life.S> crew, boolean fight) {
 		if (fight || Chatter.hushed(p)) return; boolean still = Life.now - Life.player(p).idleSince > 60;
 		for (Life.S st : crew) {
-			var all = ALL.get(st.r.key); if (all == null || !Life.free(st) || st.moveTo != null || !st.f.onGround() || Life.now < st.quirk || st.f.distanceTo(p) > 14 || !(st.f.level() instanceof ServerLevel lv) || Life.now < st.gestureEnds) continue; if (!still && st.f.getDeltaMovement().horizontalDistance() > .03) continue;
+			var all = ALL.get(st.r.key); if (all == null || !Life.free(st) || st.moveTo != null || !st.f.onGround() || st.f.isVehicle() || Life.now < st.quirk || st.f.distanceTo(p) > 14 || !(st.f.level() instanceof ServerLevel lv) || Life.now < st.gestureEnds) continue; if (!still && st.f.getDeltaMovement().horizontalDistance() > .03) continue;
 			if (st.quirk == 0) { st.quirk = Life.now + 200 + Rooms.rnd(300); continue; } if (Rooms.rnd(4) != 0) continue;
 			play(st, all.get(Rooms.rnd(all.size()))); return;
 		}
 	}
-	static boolean show(Life.S st) { var all = ALL.get(st.r.key); if (all == null || !Life.free(st)) return false; st.quirk = Math.max(1, st.quirk); play(st, all.get((int) (st.quirks++ % all.size()))); return true; }
+	static boolean show(Life.S st) { var all = ALL.get(st.r.key); if (all == null || !Life.free(st) || st.f.isVehicle()) return false; st.quirk = Math.max(1, st.quirk); play(st, all.get((int) (st.quirks++ % all.size()))); return true; }
 	private static void play(Life.S st, List<Beat> l) {
 		Beat z = l.getLast(); int n = z.at + Math.max(10, z.n); st.quirk = Life.now + n + 500 + Rooms.rnd(700); Life.begin(st, "quirk", n + 4); st.f.getNavigation().stop(); int began = st.begun; Props.Prop[] held = { null };
 		for (Beat b : l) Duo.later(Math.max(1, b.at), () -> {

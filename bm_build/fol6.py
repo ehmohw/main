@@ -10,7 +10,7 @@ GOLD, DIA, NETH = ('#3a2806', '#c8962a', '#ffe08a'), ('#06323a', '#1a9aa0', '#a8
 dust = lambda r, g, b, s=1.0: f'minecraft:dust{{color:[{r},{g},{b}],scale:{s}}}'
 P8 = '@a[distance=..8,gamemode=!spectator]'
 _P = lambda p, n=24, s=0.4, h=0.7, v=0.03: f'{p} ~ ~1 ~ {s} {h} {s} {v} {n}'
-ORDER6 = ('emerson', 'axel', 'gameboy', 'aristo', 'axiom', 'patch', 'allie', 'steve')       # (5.7: Allie Avenger, who comes to look after your first open-air venue; Steve, for whoever asks where he is)
+ORDER6 = ('emerson', 'axel', 'gameboy', 'aristo', 'axiom', 'patch', 'allie', 'steve', 'vivi')       # (5.7: Allie Avenger, who comes to look after your first open-air venue; Steve, for whoever asks where he is)
 PHASE6 = {w: f'phase{304 + i}' for i, w in enumerate(ORDER6)}
 
 
@@ -78,6 +78,13 @@ SPEC6 = {
                  'Ask for him, out loud: "Where\'s Steve?"', '"new skin"',
                  ('Jump Crit', 'jumps, and comes down on it exactly right', 'above', [_P('minecraft:cloud', 12)], ['minecraft:crit ^ ^1 ^-1 0.3 0.3 0.3 0 3'], [_P('minecraft:crit', 60), _P('minecraft:enchanted_hit', 30)], 'minecraft:entity.player.attack.sweep', 'minecraft:entity.player.attack.crit'),
                  ('Tamed It', (('speed', 0), ('strength', 0)), '"i gave him a fish"', '(Henry sits on his chest, so that it won\'t open)'), ('No Creepers', (('regeneration', 0), ('resistance', 0)), '"cat means no creepers"', '(Nia follows him from block to block)')),
+    'vivi': row('Shiny Rose Gold', 'Vivienne Vault', 'her', '#e0a040', '#fff0d4', 'vv', 'vz', 312, 'worn_penny', 'vv_', 'Gown', ('Solid Brass', ('#3a2814', '#c08a3a', '#ffe08a')), ('Emerald Trust', ('#0c2620', '#2a8a6a', '#f0c84a')), ('Hostile Black', ('#121016', '#3a3444', '#c82a3a')), ('yellow', 'green', 'black'),
+                 'her gown', 'Plum and brass', 7350, ('Money in the Air', '#ffc84a', 1.1, 0.7, dust(1.0, 0.78, 0.29, 0.9), ['particle minecraft:wax_on ~ ~1.2 ~ 0.5 0.4 0.5 0 1', f'particle {dust(0.85, 0.19, 0.48, 0.8)} ~ ~1 ~ 0.5 0.5 0.5 0 2']), ('head', 'vv_head', 'body', 'vv_body'),
+                 [dust(1.0, 0.78, 0.29, 0.9) + ' ~ ~1.2 ~ 0.4 0.5 0.4 0 2', 'minecraft:wax_on ~ ~1 ~ 0.4 0.4 0.4 0 1'], ('Haste and Luck', ('haste', 'luck')), [('gold_ingot', 64), ('copper_ingot', 32), ('redstone', 32), ('diamond', 4), ('heartstone', 4)],
+                 ('Hostile Takeover', 'she snaps her fingers, and everything here belongs to her: 16 to monsters round her, slowed and weakened; you, Haste II and Luck', (16, 6), 0, 'weakness 6 1', ['haste 10 1', 'luck 30 0'], 'minecraft:wax_on', 'minecraft:block.vault.open_shutter'),
+                 'Get rich. She can smell sixty-four gold ingots from a long way off.', '"Rose gold, darling. I had to buy the mine. ...And the other mine, so that nobody else had one."',
+                 ('Collections', 'curtsies, and the parasol goes straight through what the monster owes her', 'behind', [_P('minecraft:wax_on', 16), _P(dust(1.0, 0.78, 0.29, 1.2), 24)], [dust(0.85, 0.19, 0.48, 1.0) + ' ^ ^1 ^-1 0.3 0.3 0.3 0 3'], [_P('minecraft:crit', 40), _P(dust(1.0, 0.89, 0.5, 1.3), 30)], 'minecraft:item.trident.throw', 'minecraft:entity.player.attack.crit'),
+                 ('The Board of One', (('luck', 0), ('haste', 0)), '"He voted against me. He was ASLEEP. ...I respect it."', '(Henry sits on the contract, and will not be moved)'), ('Priceless', (('regeneration', 1),), '"I offered her a hundred for the bow. She sneezed on it. ...Two hundred."', '(Nia is asleep in the top hat)')),
 }
 
 # ------------------------------------------------------------------------------------------------ the art: the drawn looks (1, 2, and Axiom's 3), the faces for each mood
@@ -102,6 +109,10 @@ def art(w):
         import allie_art as LA
         wear = [t for t in ('coat', 'coat2', 'cape', 'cape2', 'shorts', 'band', 'boot', 'boot2') if t in base(LA.ALLIE)]
         A = Art(w, LA.ALLIE, KING, wear, drop=('_sh', '_night', '_leaf'), drawn={1: '_night', 2: '_leaf'}, gild=wear, shiny=('_sh', '#ffd23c', 'yellow'), doll_groups={p: g for p, g in GENT_G.items() if p in LA.ALLIE.PARTS})
+    elif w == 'vivi':                                                # (6.5)
+        import vivi_art as VA
+        wear = [t for t in ('coat', 'coat2', 'damask', 'under', 'para', 'pod', 'hat', 'band', 'pants', 'boot') if t in base(VA.VIVI)]
+        A = Art(w, VA.VIVI, KING, wear, drop=('_sh', '_brass', '_emerald', '_noir'), drawn={1: '_brass', 2: '_emerald', 3: '_noir'}, gild=wear, shiny=('_sh', '#ffc8b0', 'pink'), doll_groups={**{p: g for p, g in GENT_G.items() if p in VA.VIVI.PARTS}, 'fxk': GENT_G['body']})
     elif w == 'steve':
         import steve_art as SA
         A = Art(w, SA.R, {'happy': 'happy', 'surprised': 'hurt', 'hurt': 'hurt', 'sleepy': 'blink', 'blink': 'blink', 'squint': 'happy', 'serious': 'blink'}, ('top',), drop=tuple(SA.R._skins), drawn={1: '_red', 2: '_grn', 3: '_blk'}, gild=('top',), shiny=('_sh', '#ffd23c', 'yellow'), doll_groups={p: g for p, g in GENT_G.items() if p in SA.R.PARTS})
@@ -223,6 +234,19 @@ ME = {
         frame=[snd('block.grass.place', .8, 1), px('minecraft:happy_villager', .2, .2, .1, 0, 5)], framesay='"nice frame"',
         bender=('A Wolf', 'he has a bone. He always has a bone', [('speed', 0), ('strength', 0)], '(sits. Stands. Sits. Stands)', '"good dog"', '(he gives him a bone)', '(there are hearts)'),
         capshun=('Sixty-Four Pixels', 'it doesn\'t take him very long', [('haste', 0), ('luck', 0)], '[Mr. Capshun narrates: "He drew a square. He was finished."]', '"looks like me"', '(he hangs it on a cobblestone wall)', '[Mr. Capshun narrates: "It was, he felt, his most accurate work."]')),
+    'vivi': dict(menu=7375, hp=52, attrs=dict(armor=9, attack_damage=7, movement_speed=.35, follow_range=32, step_height=1.1), scale=.9, title='A Worn Penny',
+        lore=['A copper coin, rubbed quite smooth.', 'It\'s the first one that she ever had. She won\'t spend it.'], last='"Careful with that, darling. It\'s the only thing I own that isn\'t for sale."', ways='A parasol with blades in it, a purse that throws back, and a safe.',
+        quips=['"Everything has a price, darling. I\'ve just been to look at yours."', '"I had one shoe, once. ONE. I own a shoe factory now. I had it knocked down."', '(she winds the key in her own back, without looking)', '"Emma gets it all for NOTHING, and she gives it AWAY. It makes my gears itch."', '"Smile! It\'s free. ...For now."'],
+        hello=('(Vivienne strolls back over, as though it were her idea)', '(a tick, a tick, a CLUNK; and a vault door opens where there wasn\'t one) "You may stop looking for me. I\'ve arrived."', '"I\'ve a meeting. It\'s with my money."'), sit=('"Fine. I was only sitting to make the chair worth more."', '(she sits as if somebody\'s painting her)'), faint='"My spring... somebody... has a coin...?"', no='"I\'m under contract, darling. Do try to outbid them."',
+        powers=[('The Sharp End', 'a foe within 3: the parasol, shut - 7'), ('Loose Change', 'two foes within 3, every 9 s: down it comes, and up come the coins - 6 to all, and thrown'), ('Blade Parasol', 'a foe 3-10 off, every 7 s: it opens, and it spins - 8, and slowed'), ('Winding Up', 'you hurt, every 25 s: a coin in the slot - Regeneration II and Absorption'), ('Hostile Takeover', 'charged, every 30 s: everybody within 6 is let go - 11, and slowed')],
+        intro=' - she heard that you\'d come into money. She\'s very happy for you. ', introline='"Sixty-four gold ingots, and you keep them in your POCKET? Oh, darling. You need me."', burst=['particle minecraft:wax_on ~ ~1.2 ~ 0.6 0.6 0.6 0 24', px(dust(1.0, 0.78, 0.29, 1.2), 1, .6, .9, 0, 30)], fade=snd('block.vault.close_shutter', .8, 1.2), extra=[snd('block.vault.open_shutter', .9, 1.2), snd('block.note_block.bell', .7, 1.8)],
+        adv=('New Money', 'Be worth Vivienne\'s while'), doll='A doll of Vivienne Vault - a tiny hat, a tiny parasol, and she\'d like it known that the blades work.', dollfx=('minecraft:wax_on', 'minecraft:block.note_block.bell', 'minecraft:poof'),
+        k=dict(melee=dict(st=7, x=12, at=5, cd=30, reach=3, go=[snd('entity.player.attack.sweep', .7, 1.5)]), crowd=dict(st=11, x=18, at=7, cd=180, r=3, n=2, go=[snd('item.armor.equip_chain', 1, 1.5)]), ranged=dict(st=8, x=20, at=8, cd=140, near=3, far=10, go=[snd('item.elytra.flying', .3, 2), snd('block.grindstone.use', .6, 1.8)]), charged=dict(st=12, x=26, at=9, cd=600, r=6, go=[snd('block.vault.activate', 1, .8)]), support=dict(st=13, x=20, at=10, cd=500, go=[snd('block.note_block.bell', .7, 1.8)])),
+        b=dict(melee=(7, 3.4, [], [px('minecraft:crit', 1.1, .3, .2, 0, 10)], ('minecraft:crit', 'entity.player.attack.strong')), crowd=(6, 3.4, ['data modify entity @s Motion[1] set value 0.4d'], [px(dust(1.0, 0.78, 0.29, 1.3), .8, 1.7, .6, 0, 40), 'particle minecraft:wax_on ~ ~1 ~ 1.4 0.5 1.4 0 14'], ('minecraft:crit', 'entity.experience_orb.pickup')), ranged=(8, 10.5, ['effect give @s minecraft:slowness 4 1'], ['LINE minecraft:crit'], ('minecraft:crit', 'entity.player.attack.sweep')), charged=(11, 6.2, ['effect give @s minecraft:slowness 5 3'], [px(dust(1.0, 0.78, 0.29, 1.4), .6, 3, .5, 0, 90), 'particle minecraft:wax_on ~ ~1 ~ 2.6 0.8 2.6 0 40'], ('minecraft:crit', 'item.mace.smash_ground'))),
+        support=(['regeneration 6 1', 'absorption 10 0'], ['particle minecraft:wax_on ~ ~1.3 ~ 0.4 0.3 0.4 0 10'], '"One coin. You owe me one coin. ...Two."'), poses=dict(melee=('swing_up', 'swing'), crowd=('slam_up', 'slam'), ranged=('cast_up', 'cast'), charged=('great_up', 'great'), support=('cast_up', 'happy')),
+        frame=[snd('block.note_block.bell', .7, 1.8), 'particle minecraft:wax_on ~ ~ ~ 0.2 0.2 0.2 0 6'], framesay='"A portrait! At LAST. ...It\'s a little small."',
+        bender=('Unbribable', 'she\'s tried everything', [('luck', 0), ('speed', 0)], '(he\'s given the diamond back. He\'d like the stick)', '"He turned down a DIAMOND. I\'ve never been so afraid of anybody in my life."', '(she holds out her hand. There\'s nothing in it. He puts his chin in it)', '(she stays like that for some time)'),
+        capshun=('Portrait of a Lady', 'she\'s paying by the inch', [('haste', 0), ('luck', 0)], '[Mr. Capshun narrates: "She\'d asked for it to be flattering. He\'d asked for it to be true."]', '"Is that how my face goes when I\'m counting? ...I look HAPPY."', '(she tries to pay him. He draws her putting the money away)', '[Mr. Capshun narrates: "It was the only one that she never had valued."]')),
 }
 ICON = {     # (12 x 12, ten colors at most: the pack's icons are drawn a dot at a time)
     'emerson': (['....aaaa....', '...abbbba...', '...abcbba...', '..dabbbbad..', '.ddeaaaaedd.', '.de......ed.', '.de......ed.', '.de......ed.', '.dee....eed.', '..deeeeeed..', '...dddddd...'], {'a': '#1a5a6a', 'b': '#3ad0c8', 'c': '#e0fffa', 'd': '#8a94a8', 'e': '#e4eaf4'}),
@@ -233,6 +257,7 @@ ICON = {     # (12 x 12, ten colors at most: the pack's icons are drawn a dot at
     'patch': (['........bb..', '.......bcb..', '......bcb...', '....bbcb....', '...bccb.....', '....bcb.....', '.....bccb...', '....bbcb....', '...bcb......', '..bcb.......', '..bb........'], {'b': '#c8861a', 'c': '#ffe88a'}),
     'allie': (['............', '.pp...pp....', 'phhp.phhpg..', 'phwhphhhpgg.', 'phhhhhhhpgg.', '.phhhhhpdg..', '..phhhpdgg..', '...phpdgg...', '....pdgg....', '.....gg.....'], {'p': '#a8205a', 'h': '#ff6ab0', 'w': '#ffffff', 'd': '#8a6a1a', 'g': '#f0c040'}),
     'steve': (['....aabb....', '..aabbbbaa..', '.abbabbbbab.', 'gaabbbbabagd', 'eggaabbaggfd', 'eeegaaggfffd', 'exeegggffxfd', 'eeexegfxfffd', '.eeeegfffff.', '...eegfff...', '.....gf.....'], {'a': '#3f8a34', 'b': '#7ad05a', 'g': '#5a3a22', 'e': '#8a5c3a', 'f': '#6a4428', 'd': '#4a2e1a', 'x': '#a87a50'}),
+    'vivi': (['....aaaa....', '..aabbbbaa..', '.abbccccbba.', '.abccbbbdba.', 'abccbeebbdba', 'abcbeccebdba', 'abcbeeeebdba', '.abcbeebddba', '.abbdbbddba.', '..aabbbbaa..', '....aaaa....'], {'a': '#5a2a14', 'b': '#a8562a', 'c': '#e8a878', 'd': '#7a3a1c', 'e': '#c87a48'}),
 }
 
 

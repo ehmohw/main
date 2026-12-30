@@ -290,7 +290,7 @@ f.alien: Trespassers! Without so much as a card! | One queen, one thought, and a
 f.lucky: It glitters. I want whatever it's having. | That one's got deep pockets. I can always tell.
 f.prime: THAT is a roast. | Medium rare. After you.
 @axiom
-f.warden: DO NOT ENGAGE. I DO NOT SAY THAT OFTEN. DO NOT ENGAGE. | IF YOU MUST, I WILL BE BETWEEN YOU.
+f.warden: ALL OTHERS HAVE ADVISED RETREAT. I ADVISE: LEFT LEG. | IT IS LARGE. I AM ALSO LARGE. PROCEEDING.
 f.creaking: STOP STRIKING THE BODY. FIND THE HEART. IT GLOWS. IN THE TREE. | WE HOLD IT WITH OUR EYES. I HAVE SPARES.
 f.enderman: TALL UNIT. IT WAS CARRYING DIRT. IT HAD A PLAN. | LOWER YOUR EYES. I CANNOT LOWER MINE. WISH ME LUCK.
 f.creeper: EXPLOSIVE. REMAIN BEHIND THE LARGE METAL FRIEND. | ALLOW IT TO TRY ME.

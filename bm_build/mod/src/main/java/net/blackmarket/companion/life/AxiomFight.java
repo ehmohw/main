@@ -39,7 +39,7 @@ import java.util.function.IntFunction;
  */
 final class AxiomFight {
 	private AxiomFight() {}
-	static final class Mind { int since = -1000, until, next = 60, oreNext = 100, skyNext = 200, clickNext, gunsNext, seq, combo; boolean sky, rode; String move = ""; LivingEntity at, prey; Vec3 dash; int eatNext, bigNext; boolean busy() { return Life.now < until || sky; } }
+	static final class Mind { int hot; int since = -1000, until, next = 60, oreNext = 100, skyNext = 200, clickNext, gunsNext, seq, combo; boolean sky, rode; String move = ""; LivingEntity at, prey; Vec3 dash; int eatNext, bigNext; boolean busy() { return Life.now < until || sky; } }
 
 	// ================================================================ pieces
 	private static final class Piece { Display.ItemDisplay d; ServerLevel lv; int t, life; IntFunction<Vec3> at; IntFunction<Float> size; Vec3 spin; Runnable end; int trail = -1; }
@@ -67,9 +67,21 @@ final class AxiomFight {
 	private static List<LivingEntity> near(ServerPlayer p, ServerLevel lv, Vec3 c, double r) { return lv.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r), e -> Kit.hostile(e) && e.position().add(0, e.getBbHeight() * .5, 0).distanceTo(c) <= r + e.getBbWidth() * .5 && !Foes.spared(e, p)); }
 	private static boolean big(LivingEntity e) { return e.entityTags().contains("bm.boss") || e.getMaxHealth() > 160; }
 	private static void hit(ServerPlayer p, TamableAnimal f, ServerLevel lv, LivingEntity e, double n, Vec3 way, double out, double up) {
-		if (e == null || !e.isAlive() || Foes.spared(e, p)) return; int tier = Axiom.tier(p); e.setInvulnerableTime(0); e.hurtServer(lv, f.damageSources().mobAttack(f), (float) (n * (1 + .18 * tier)));
+		if (e == null || !e.isAlive() || Foes.spared(e, p)) return; int tier = Axiom.tier(p); e.setInvulnerableTime(0); e.hurtServer(lv, f.damageSources().mobAttack(f), (float) (n * (1 + .18 * tier) * (e instanceof net.minecraft.world.entity.monster.warden.Warden ? 1.35 : 1)));
 		double k = (1 + .25 * tier) * (big(e) ? .25 : 1) * (1 - Math.min(1, e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) * .7); Vec3 d = way.multiply(1, 0, 1); d = d.lengthSqr() < 1e-4 ? new Vec3(0, 0, 0) : d.normalize();
 		e.setDeltaMovement(d.x * out * k, up * Math.sqrt(k), d.z * out * k); e.syncVelocity = true; e.needsSync = true;
+	}
+	private static int mode(ServerPlayer p) { var b = p.level().getScoreboard(); var o = b.getObjective("bm.fmode"); var i = o == null ? null : b.getPlayerScoreInfo(p, o); return i == null ? 0 : i.value(); }
+	/** 6.4, the owner: "Can Axiom run into and ram enemies? It'd be sick if he could!": at a sprint, head down, whatever's in the way of him isn't (Axiom.walk) */
+	static void ram(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, int run) {
+		double z = k(f); Vec3 w = fw(f); boolean mega = Grip.mega(f), any = false; if (run % 4 == 0) { dust(lv, f.position(), .9 * z, 8); sound(f, "entity.iron_golem.step", .8, .55); }
+		a.rammed.values().removeIf(t -> t < Life.now);
+		for (LivingEntity x : near(p, lv, f.position().add(w.scale(1.5 * z)).add(0, 1, 0), 1.7 * z)) {
+			if (a.rammed.containsKey(x.getUUID()) || x.position().subtract(f.position()).multiply(1, 0, 1).normalize().dot(w) < .1) continue; a.rammed.put(x.getUUID(), Life.now + 16); any = true; Vec3 side = x.position().subtract(f.position()).multiply(1, 0, 1).normalize();
+			hit(p, f, lv, x, (mega ? 7 : 4.5) + Math.min(2.5, run / 24.0), w.scale(.8).add(side.scale(.5)), 1.5, .55); Vec3 at = mid(x); lv.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 14, .3, .4, .3, .5); lv.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0, 0, 0, 0);
+			if (big(x)) { a.run = 0; Life.gesture(f, "stop", 0, -1); sound(f, "block.anvil.land", .9, .6); f.setDeltaMovement(w.scale(-.5).add(0, .25, 0)); f.syncVelocity = true; }                       // (that one doesn't move: he does)
+		}
+		if (any) { sound(f, "item.mace.smash_ground", .8, 1.1); sound(f, "entity.player.attack.knockback", 1, .7); }
 	}
 	private static Vec3 mid(LivingEntity e) { return e.position().add(0, e.getBbHeight() * .5, 0); }
 	private static Vec3 fw(TamableAnimal f) { return Vec3.directionFromRotation(0, f.getYRot()); }
@@ -108,7 +120,7 @@ final class AxiomFight {
 			case "spin" -> { begin(f, m, mv, 24, e); for (int i = 6; i <= 18; i += 6) then(m, i, () -> { for (LivingEntity x : near(p, lv, f.position().add(0, .8, 0), 3.6 * z + .4)) hit(p, f, lv, x, 6, x.position().subtract(f.position()), .85, .4); for (int j = 0; j < 14; j++) lv.sendParticles(ParticleTypes.SWEEP_ATTACK, f.getX() + Math.cos(j * .45) * 3 * z, f.getY() + .9, f.getZ() + Math.sin(j * .45) * 3 * z, j % 3 == 0 ? 1 : 0, 0, 0, 0, 0); dust(lv, f.position(), 2.8 * z, 22); sound(f, "entity.player.attack.sweep", 1, .5); }); return 24; }
 			case "slam" -> { begin(f, m, mv, 30, e); sound(f, "block.piston.contract", .9, .5); then(m, 6, () -> sound(f, "entity.breeze.jump", 1, .6)); then(m, 19, () -> crash(p, f, lv, 10, 5.5)); return 30; }
 			case "rush" -> { begin(f, m, mv, 20, e); sound(f, "entity.ravager.roar", .5, 1.5); Vec3 d = e == null ? fw(f) : e.position().subtract(f.position()).multiply(1, 0, 1).normalize(); then(m, 5, () -> m.dash = d.scale(.95)); for (int i = 6; i <= 15; i += 3) then(m, i, () -> { for (LivingEntity x : near(p, lv, f.position().add(d.scale(1.6 * z)).add(0, 1, 0), 2.2)) hit(p, f, lv, x, 5, d, 1.25, .4); dust(lv, f.position(), 1.3, 12); sound(f, "entity.iron_golem.step", 1, .5); }); then(m, 16, () -> m.dash = null); return 20; }
-			case "guns" -> { begin(f, m, mv, 40, e); sound(f, "block.iron_door.open", .8, 1.4); for (int i = 9; i < 36; i += 3) { int side = i % 6 == 0 ? 1 : -1; then(m, i, () -> { LivingEntity x = m.at != null && m.at.isAlive() ? m.at : above(p, f, lv, 36); if (x == null) return; m.at = x; Vec3 g = gun(f, side); beam(lv, g, mid(x), side > 0 ? 0x73D9FF : 0xFFDC73); hit(p, f, lv, x, 4, x.position().subtract(f.position()), .25, .05); sound(f, "entity.firework_rocket.blast", .7, 1.7); sound(f, "entity.blaze.shoot", .3, 1.9); }); } return 40; }
+			case "guns" -> { begin(f, m, mv, 40, e); sound(f, "block.iron_door.open", .8, 1.4); for (int i = 9; i < 36; i += 3) { int side = i % 6 == 0 ? 1 : -1; then(m, i, () -> { LivingEntity x = m.at != null && m.at.isAlive() ? m.at : above(p, f, lv, 36); if (x == null) return; m.at = x; Vec3 g = gun(f, side); beam(lv, g, mid(x), side > 0 ? 0x73D9FF : 0xFFDC73); hit(p, f, lv, x, flying(lv, x) ? 4 : 2, x.position().subtract(f.position()), flying(lv, x) ? .25 : .08, .02); sound(f, "entity.firework_rocket.blast", .7, 1.7); sound(f, "entity.blaze.shoot", .3, 1.9); }); } return 40; }
 			// ---- 6.4: the great one's own
 			case "barrage" -> { begin(f, m, mv, 44, e); sound(f, "block.iron_door.open", 1, .7); for (int i = 0; i < 9; i++) { int side = i % 2 == 0 ? 1 : -1, q = i; then(m, 10 + i * 3, () -> { List<LivingEntity> all = near(p, lv, f.position(), 30); all.removeIf(x -> !f.hasLineOfSight(x)); LivingEntity x = q % 3 == 0 && m.at != null && m.at.isAlive() || all.isEmpty() ? m.at : all.get(Rooms.rnd(all.size())); if (x == null || !x.isAlive()) return; tube(p, f, lv, side, q, x); }); } return 44; }
 			// (the owner: "a devastating slam attack that can wedge enemies into the ground, suffocating them"; "a AoE quake attack ... does more damage to wedged enemies")
@@ -176,7 +188,11 @@ final class AxiomFight {
 				if (t == null || flying(lv, t) || Rooms.rnd(3) == 0) { m.gunsNext = Life.now + 60; move(p, f, lv, m, mega ? "barrage" : "guns", u); return; }
 			}
 		}
+		// (the owner: "Axiom is the only follower not scared to take on a Warden": he goes and stands in its way)
+		if (t == null && Life.now % 10 == 0 && mode(p) == 0) for (var w : lv.getEntitiesOfClass(net.minecraft.world.entity.monster.warden.Warden.class, f.getBoundingBox().inflate(18), w -> w.isAlive() && (w.getTarget() == p || p.getLastHurtMob() == w) && !Foes.spared(w, p))) { f.setTarget(w); t = w; break; }
 		if (t == null) return;
+		// ("Axiom should be able to use his turrets against faraway ground enemies, too. Just in balance": half what they do to a flier, and then they've to cool)
+		if (Life.now % 5 == 0 && Life.now > m.gunsNext && t.distanceTo(f) > 8 && t.distanceTo(f) < 28 && !flying(lv, t) && f.hasLineOfSight(t)) { m.gunsNext = Life.now + 130; m.seq++; move(p, f, lv, m, "guns", t); return; }
 		double d = t.distanceTo(f); List<String> known = Axiom.known(p);
 		if (Life.now > m.oreNext && !known.isEmpty() && d < 11 && f.hasLineOfSight(t)) { m.oreNext = Life.now + 150 + Rooms.rnd(70); ore(p, f, lv, a, t, known.get(Rooms.rnd(known.size()))); return; }
 		if (mega && Life.now > m.bigNext && Life.now >= m.next && d < 14) { m.bigNext = Life.now + 130 + Rooms.rnd(60); m.seq++; combo(p, f, lv, m, d > 6.5 ? new String[] { "barrage", "rush", "wedge", "quake" } : new String[] { "wedge", "quake", "barrage" }, t, 0); return; }
@@ -199,7 +215,9 @@ final class AxiomFight {
 			m.clickNext = Life.now + 7 - Axiom.tier(p); Vec3 d = p.getLookAngle(), from = p.getEyePosition().add(d.scale(1.9)).add(0, -.4, 0); WindCharge w = new WindCharge(p, lv, from.x, from.y, from.z); w.setDeltaMovement(d.scale(1.7 + .25 * Axiom.tier(p))); w.setOwner(p); lv.addFreshEntity(w);
 			sound(f, "entity.wind_charge.throw", 1, .7); sound(f, "block.piston.extend", .4, 1.6); lv.sendParticles(ParticleTypes.GUST, from.x, from.y, from.z, 1, 0, 0, 0, 0); return;
 		}
-		if (Life.now < m.until || a.charge > 0) return; m.seq++; boolean mega = Grip.mega(f); LivingEntity y = mega && Life.now > m.eatNext ? meal(p, f, lv, 5.5) : null; if (y != null) { m.eatNext = Life.now + 50; m.clickNext = Life.now + move(p, f, lv, m, "devour", y); return; } String[] MINE = mega ? GREAT : AxiomFight.MINE; int n = move(p, f, lv, m, MINE[Life.now - m.since > 50 ? m.combo = 0 : ++m.combo % MINE.length], null); m.clickNext = Life.now + n - 2;
+		if (Life.now < m.until || a.charge > 0) return; LivingEntity far = aim(p, lv, 34);
+		if (far != null && far.distanceTo(f) > 7.5 * k(f)) { if (Life.now < m.hot) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Turrets cooling: " + (m.hot - Life.now + 19) / 20 + "s").withColor(0x8AD4F8)); return; } m.seq++; m.hot = Life.now + 40 + (flying(lv, far) ? 20 : 70); m.clickNext = Life.now + move(p, f, lv, m, "guns", far); return; }
+		m.seq++; boolean mega = Grip.mega(f); LivingEntity y = mega && Life.now > m.eatNext ? meal(p, f, lv, 5.5) : null; if (y != null) { m.eatNext = Life.now + 50; m.clickNext = Life.now + move(p, f, lv, m, "devour", y); return; } String[] MINE = mega ? GREAT : AxiomFight.MINE; int n = move(p, f, lv, m, MINE[Life.now - m.since > 50 ? m.combo = 0 : ++m.combo % MINE.length], null); m.clickNext = Life.now + n - 2;
 	}
 	static void hands(ServerPlayer p, TamableAnimal f) {
 		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); if (a.mind.sky) return;

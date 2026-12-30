@@ -67,6 +67,7 @@ public final class Stomp {
 			case "ax_flurry" -> { float k = bell(t, 0, 4, n - 6, n); a.y = -3 * k; a.pitch = 4 * k; int q = (int) ((t - 4) / 5); float h = (t - 4) - q * 5; if (t > 4 && q < 6) { int i = q % 2; float s = i == 0 ? 1 : -1, w = bell(h, 0, 1.6f, 1.6f, 2.6f), j = bell(h, 2, 3.6f, 3.9f, 5) * (q == 5 ? 1.25f : 1); a.yaw = s * (-18 * w + 26 * j); a.z = 5 * j; foot(a, i, Math.max(w, j), 0, 8 * w + 12 * j, -6 * w + 23 * j); } a.x = .25f * sh * k; }
 			case "ax_breath" -> { float k = bell(t, 0, 7, n - 8, n); a.pitch = 10 * k - 14 * bell(t, 30, 33, 35, 38); a.yaw = k * (42 - 84 * in(t, 8, 31)); a.y = -4 * k; a.brace = k; a.x = .3f * sh * k; }
 			case "ax_meteor" -> { float w = bell(t, 0, 8, 8.5f, 10), h = in(t, 8.5f, 18), d = in(t, 34, 40); a.y = -8 * w + 520 * h * (1 - d * d * d); if (t > 40) a.y = -8 * bell(t, 40, 40.5f, 43, 51); a.brace = bell(t, 40, 41, 44, 52); a.over.rotateY((float) Math.PI * 6 * in(t, 10, 40)); for (int i = 0; i < 4; i++) foot(a, i, t > 9 && t < 40 ? 1 : 0, i % 2 == 0 ? 3 : -3, t < 30 ? 6 : 2, i < 2 ? -4 : 4); }
+			case "ax_ram" -> { float k = in(t, 0, 10); a.pitch = 15 * k + 2.5f * k * Mth.sin(now * .9f); a.y = -3.2f * k; a.z = -3.5f * k; }                              // (head down, horns first)
 			case "ax_charge" -> { float k = in(t, 0, 30); a.y = -10.5f * k; a.brace = k * 1.7f; a.x = .5f * sh * k * k; a.roll = .7f * k * Mth.sin(now * 3.3f); a.pitch = -4 * k; }
 			case "ax_launch" -> { float k = bell(t, 0, 1.5f, 5, n); a.pitch = -12 * k; a.y = 4 * k; for (int i = 0; i < 4; i++) foot(a, i, bell(t, 0, 1, n - 6, n), 0, -5, i < 2 ? -9 : -13); }
 			case "ax_land" -> { float l = bell(t, 0, 1, 3, n); a.y = -9 * l; a.brace = l * 1.5f; a.pitch = 6 * l; }
@@ -93,6 +94,7 @@ public final class Stomp {
 		}
 		return a;
 	}
+	private static final java.util.Set<String> FUN = java.util.Set.of("ax_flip", "ax_twist", "ax_turret", "ax_dance", "ax_stretch", "ax_bow", "ax_hop");
 	/** anything else it's asked for, in its own way */
 	private static String own(String g) { return g.startsWith("ax_") ? g : g.startsWith("dance") ? "ax_dance" : switch (g) { case "bow", "nod", "pray" -> "ax_bow"; case "hop", "cheer", "jacks", "laugh", "pounce" -> "ax_hop"; case "spin", "tumble", "roll" -> "ax_flip"; case "wave", "point", "wag" -> "ax_twist"; case "stretch", "yawn" -> "ax_stretch"; default -> ""; }; }
 
@@ -114,6 +116,7 @@ public final class Stomp {
 			s.vx.to(v.x, q, dt); s.vy.to(v.y, q, dt); s.vz.to(v.z, q, dt); s.tn.to(Math.clamp(Mth.wrapDegrees(yaw - s.yaw) / dt, -200f, 200f), 6, dt); s.turn = s.tn.x; s.px = root.x; s.py = root.y; s.pz = root.z; s.yaw = yaw;
 		}
 		float vx = s.vx.x, vy = s.vy.x, vz = s.vz.x; ClientLife.State cs = ClientLife.STATES.get(host); String g = cs == null ? "" : cs.g; float el = cs == null ? 0 : now - cs.gAt; if (!g.isEmpty() && (el > cs.gTicks + 1 || el < -5)) { if (el > cs.gTicks + 4 || el < -5) cs.g = ""; g = ""; } g = own(g);
+		if (h.getPassengers().stream().anyMatch(e -> e instanceof net.minecraft.world.entity.player.Player) && FUN.contains(g)) g = "";                           // (6.4, the owner: "cancel his idle animations whilst he's being ridden")
 		Act a = act(g, Math.max(0, el), cs == null ? 1 : cs.gTicks, now); boolean acting = !g.isEmpty(); if (h.getControllingPassenger() != null || h.getPassengers().stream().anyMatch(e -> e instanceof net.minecraft.world.entity.player.Player)) a.y = Math.min(a.y, 5);
 		// what the pack has it doing: standing about, or something of its own
 		Quaternionf rl = left(raw.get("legfr")), rb = left(raw.get("body")), r2 = left(raw.get("legbl")); boolean plain = acting || grip != 0 || jets || Grip.mega(h) || turned(rl) < 9 && turned(rb) < 8 && turned(r2) < 9;
@@ -143,7 +146,7 @@ public final class Stomp {
 		s.all.set(all); s.allO.set(over); Vector3f ring = new Vector3f(0, Grip.MID * u, 0), lo = new Vector3f(ring).sub(hq.transform(new Vector3f(0, s.d * u, 0))); s.legQ.set(new Quaternionf(a.over).mul(hq)); s.legO.set(a.over.transform(new Vector3f(lo))).add(over); float tall = (s.d - Grip.MID) * u;
 		if (grip != 0) { rot.slerp(new Quaternionf(), .55f); off.mul(.4f); }
 		for (var e : part.entrySet()) {
-			String r = e.getKey(); if (r.startsWith("leg") || r.startsWith("shin")) continue; Transformation t = raw.get(r); Vector3f n = s.rest.get(r), tr = new Vector3f(t.translation()); Quaternionf q0 = left(t); float sc = large ? size : 0;
+			String r = e.getKey(); if (r.startsWith("leg") || r.startsWith("shin") || large && (r.equals("pulse") || r.equals("orbs") && drill.isEmpty() || r.equals("beam") && !mega)) continue; Transformation t = raw.get(r); Vector3f n = s.rest.get(r), tr = new Vector3f(t.translation()); Quaternionf q0 = left(t); float sc = large ? size : 0;
 			boolean gun = r.startsWith("gun") || r.startsWith("bar") || r.startsWith("fla"); if (acting || grip != 0 || large) { tr.zero(); q0.identity(); }
 			if (mega && r.equals("beam")) {                                                       // (his jaw, on its hinge)
 				float jw = (3 + 1.6f * breath + 44 * a.jaw) * D; Vector3f hg = new Vector3f(0, -4.6f * u, 7.6f * u); Quaternionf j = new Quaternionf().rotateX(jw); tr = j.transform(new Vector3f(n).sub(hg)).add(hg).sub(n); q0 = j; sc = size;

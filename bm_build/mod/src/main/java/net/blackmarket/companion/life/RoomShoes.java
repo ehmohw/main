@@ -335,7 +335,7 @@ final class RoomShoes {
 		Coat c = coat(l);
 		if (c != null && c.color != 0) {
 			setPolish(l.r.owner, l.r.key, c.color);
-			also(l.r.owner, l.r.key, c.second);
+			also(l.r.owner, l.r.key, c.second); setAccentMask(l.r.owner, l.r.key, c.accent);
 			if (c.finish >= 0) setFinish(l.r.owner, l.r.key, c.finish);
 			if (c.jewel >= 0) setJewel(l.r.owner, l.r.key, c.jewel);
 			dirty = true;
@@ -346,7 +346,7 @@ final class RoomShoes {
 	static boolean trims(Rooms.Live l) { if (l.host == null || !Barefoot.off(l.host) || nails(l.r.owner, l.r.key).held < 0) return false; of(l).trimNow = true; of(l).nextTrim = 0; l.nextAct = 0; return true; }
 
 	// ------------------------------------------------------------------------------------------------ the rack
-	private static final class Coat { boolean trim, bold; int color, second, finish, jewel; String name = ""; float yaw; boolean begun; }
+	private static final class Coat { boolean trim, bold; int color, second, finish, jewel, accent; String name = ""; float yaw; boolean begun; }
 	private static final class Feet {
 		boolean quick, trimNow, show; int nextLook, nextTrim, nextShoes, nextNails, holdUntil, lookAt = -1000; Coat coat; List<BlockPos> racks = List.of(); final Map<BlockPos, Integer> cannot = new HashMap<>();      // (cannot: a shelf it couldn't get to, till when)
 		int guest, until, nextCold, nextBed; BlockPos rack; int slot; Vec3 spot; float yaw;                                  // (calling on somebody: 1 on its way to leave them, 2 taking them off, 3 done, 4 kept on, 5 going back for them)
@@ -475,7 +475,7 @@ final class RoomShoes {
 				if (!st.arrived && Life.now < l.taskUntil) return true;
 				if (!st.arrived || x.coat == null || !Barefoot.off(f) || !(x.coat.trim ? Barefoot.trim(f, x.coat.yaw) : Barefoot.nails(f, x.coat.color, x.coat.yaw))) { if (l.task.equals("ft:trim")) x.nextTrim = Life.now + 600; else x.nextNails = Life.now + 1200; x.coat = null; Rooms.stop(l); return true; }
 				x.coat.begun = true;
-				if (x.coat.trim) cut(l.r.owner, l.r.key); else { setPolish(l.r.owner, l.r.key, x.coat.color); also(l.r.owner, l.r.key, x.coat.second); if (x.coat.finish >= 0) setFinish(l.r.owner, l.r.key, x.coat.finish); if (x.coat.jewel >= 0) setJewel(l.r.owner, l.r.key, x.coat.jewel); dirty = true; }
+				if (x.coat.trim) cut(l.r.owner, l.r.key); else { setPolish(l.r.owner, l.r.key, x.coat.color); also(l.r.owner, l.r.key, x.coat.second); setAccentMask(l.r.owner, l.r.key, x.coat.accent); if (x.coat.finish >= 0) setFinish(l.r.owner, l.r.key, x.coat.finish); if (x.coat.jewel >= 0) setJewel(l.r.owner, l.r.key, x.coat.jewel); dirty = true; }
 			}
 		}
 		return true;
@@ -826,7 +826,14 @@ final class RoomShoes {
 		c.name = w[0].trim();
 		c.color = Integer.parseInt(w[1].trim(), 16);
 		c.second = w.length > 2 ? Integer.parseInt(w[2].trim(), 16) : 0;
-		c.finish = Life.chance(0.55) ? 1 + Rooms.rnd(3) : 0;   // Plain, French tips, Glow, or Glitter
+		c.finish = Life.chance(0.65) ? 1 + Rooms.rnd(3) : 0;   // Plain, French tips, Glow, or Glitter
+		// (6.4, the owner: "I've never seen a female follower apply a custom top coat, assign an accent toe, or do multiple alternating colors?": they'd only ever picked a color. Now one time in three it's just that; the rest, it's got something to it)
+		if (c.second == 0) {
+			int k = Rooms.rnd(100); int[] metal = { 0xF0C040, 0xE8ECF4, 0xFFFFFF, 0xF2B8A0 }; List<Integer> two = new ArrayList<>(); for (String q : pool) { int v = Integer.parseInt(q.split("#")[1].trim(), 16); if (v != c.color && v > 0) two.add(v); } int other = two.isEmpty() || Life.chance(0.4) ? metal[Rooms.rnd(metal.length)] : two.get(Rooms.rnd(two.size())); if (other == c.color) other = 0xFFFFFF;
+			if (k < 26) { c.second = other; c.accent = new int[] { 1, 8, 8, 9, 17 }[Rooms.rnd(5)]; c.finish = Math.max(c.finish, Rooms.rnd(4)); }                 // (one toe of another color: the big one, the ring one; or two)
+			else if (k < 50) c.second = other;                                                                                                       // (turn and turn about)
+			else if (k < 62) c.second = -1 - Rooms.rnd(SETS.length); else if (k < 68) c.second = -9;                                                   // (a set of five; or any five)
+		}
 		if (Life.chance(0.55)) c.jewel = 1 + Rooms.rnd(maxJewel);  // Any anklet/jewelry from day 1!
 		else if (Life.chance(0.18)) c.jewel = 0;
 		return c;

@@ -54,7 +54,7 @@ final class Dangers {
 		if (st == null || !Life.sayText(st, line(st, k), kind)) return null;
 		boolean glad = k.equals("n.lucky") || k.equals("h.vault") || k.equals("h.win");
 		Life.face(st.f, st.r, glad ? "happy" : k.startsWith("v.") || k.equals("h.boss") ? "angry" : "surprised", 70);
-		if (!Life.busy(st)) Life.gesture(st.f, glad ? "hop" : k.startsWith("n.") ? "lookup" : k.equals("v.warden") ? "shiver" : k.startsWith("v.") || k.equals("h.boss") ? "block" : "flinch", glad ? 24 : 30, -1);
+		if (!Life.busy(st)) Life.gesture(st.f, glad ? "hop" : k.startsWith("n.") ? "lookup" : k.equals("v.warden") ? st.r.key.equals("axiom") ? "block" : "shiver" : k.startsWith("v.") || k.equals("h.boss") ? "block" : "flinch", glad ? 24 : 30, -1);
 		return st;
 	}
 

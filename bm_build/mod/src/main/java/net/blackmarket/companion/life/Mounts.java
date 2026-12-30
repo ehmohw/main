@@ -48,6 +48,14 @@ public final class Mounts {
 			return InteractionResult.SUCCESS;
 		});
 	}
+	/** 6.4: Mega Axiom's legs and all count, not just the small of him that the game knows about */
+	public static void punched(ServerPlayer p) {
+		if (!p.isShiftKeyDown() || p.isSpectator() || p.isPassenger() || WAIT.containsKey(p.getUUID())) return;
+		for (Life.S st : Life.crew(p)) if (st.r.key.equals("axiom") && st.f.level() == p.level() && Grip.mega(st.f) && st.f.isAlive()) {
+			var box = st.f.getBoundingBox().inflate(2.2, 0, 2.2).expandTowards(0, 3.2, 0); var a = p.getEyePosition();
+			if (box.contains(a) || box.clip(a, a.add(p.getLookAngle().scale(5.5))).isPresent()) { WAIT.put(p.getUUID(), new Up(st.f, Life.now + 100)); p.sendOverlayMessage(Component.literal("Let go of sneak to climb on.").withColor(0xE8D8B0)); return; }
+		}
+	}
 	/** (Axiom.run: each tick, before it's sent) */
 	static void run(MinecraftServer s) {
 		if (!WAIT.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) {

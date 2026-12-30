@@ -198,7 +198,7 @@ public final class Ufos {
 
 	// ================================================================ and down they come
 	private static final class Bit { Display.ItemDisplay d; Vec3 p, v; float yaw, spin, tilt, roll, way, scale; boolean still; }
-	private static final class Wreck { ServerLevel lv; final List<Bit> hull = new ArrayList<>(), scraps = new ArrayList<>(); String mark; int age, down = -1, size, color; double half; }
+	private static final class Wreck { ServerLevel lv; final List<Bit> hull = new ArrayList<>(), scraps = new ArrayList<>(); String mark; int age, down = -1, blown = -1, size, color; double half; }
 	private static final List<Wreck> WRECKS = new ArrayList<>();
 
 	private static void died(LivingEntity e, Entity by) {
@@ -251,6 +251,24 @@ public final class Ufos {
 			if (h.p.y < lv.getMinY() - 10 || !lv.isLoaded(BlockPos.containing(h.p))) return false;
 			boolean hit = solid(lv, h.p.add(0, -w.half, 0)) || solid(lv, h.p) || solid(lv, h.p.add(h.v.normalize().scale(w.half + 0.4))), splash = !hit && wet(lv, h.p.add(0, -w.half, 0));
 			if (hit || splash || w.age > 320) land(w, h, splash);
+		} else if (w.mark.equals("v")) {
+			// 6.4, the owner: "crashed vorn UFOs should explode shortly after crashing, instead of shrinking away": it lies there, something in it winds up, and up it goes. (Nothing's broken by it, and nobody's hurt.)
+			int t = w.age - w.down, last = 46 + w.size * 10, left = last - t;
+			if (w.blown < 0) {
+				if (t % 2 == 0) puff(lv, ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, h.p.add(0, 0.4, 0), 1, w.size * 0.4, 0.1, 0.012); if (t % 3 == 0) { puff(lv, ParticleTypes.FLAME, h.p, 3 * w.size, w.size * 0.6, 0.3, 0.03); puff(lv, ParticleTypes.LAVA, h.p, 1, w.size * 0.4, 0.2, 0); }
+				if (t % Math.max(2, left / 5) == 0) { float up = 1 - left / (float) last; sound(lv, h.p, "block.note_block.bit", 1.2f + w.size * 0.3f, 0.7f + 1.3f * up); puff(lv, dust(w.color, 2.6f), h.p, 6 + (int) (14 * up) * w.size, w.size * 0.7, 0.4, 0); puff(lv, ParticleTypes.ELECTRIC_SPARK, h.p, 4 + (int) (16 * up), w.size * 0.7, 0.4, 0.5); }
+				if (left < 16) shape(h.d, h.yaw + (float) rnd(-0.03, 0.03), h.tilt + (float) rnd(-0.03, 0.03), h.way, h.scale * (1 + 0.05f * (16 - left) / 16f), 0);                                  // (it shakes, and swells)
+				if (left <= 0) {
+					w.blown = w.age; Vec3 at = h.p.add(0, w.half * 0.5, 0); for (Bit b : w.hull) b.d.discard();
+					puff(lv, ParticleTypes.EXPLOSION_EMITTER, at, 1 + w.size, w.size * 0.8, w.size * 0.4, 0); puff(lv, ParticleTypes.EXPLOSION, at, 6 * w.size, w.size, w.size * 0.5, 0); puff(lv, ParticleTypes.FLAME, at, 60 * w.size, w.size * 0.4, 0.4, 0.28); puff(lv, dust(w.color, 3.4f), at, 50 * w.size, w.size * 1.3, w.size * 0.7, 0); puff(lv, ParticleTypes.ELECTRIC_SPARK, at, 50 * w.size, w.size, 0.8, 1.1); puff(lv, ParticleTypes.LARGE_SMOKE, at, 36 * w.size, w.size, 0.8, 0.09);
+					sound(lv, at, "entity.generic.explode", 3f + w.size, 0.75f); sound(lv, at, "entity.dragon_fireball.explode", 2f + w.size * 0.5f, 0.7f); sound(lv, at, "entity.lightning_bolt.thunder", 1.2f, 1.6f);
+					for (Bit b : w.scraps) { b.still = false; Vec3 o = b.p.subtract(at).multiply(1, 0, 1); o = o.length() < 0.2 ? new Vec3(rnd(-1, 1), 0, rnd(-1, 1)) : o; b.v = o.normalize().scale(rnd(0.2, 0.5)).add(0, rnd(0.45, 0.9), 0); b.roll = (float) rnd(-0.3, 0.3); }
+					w.scraps.removeIf(b -> { if (w.scraps.indexOf(b) > 7) { b.d.discard(); return true; } return false; }); shed(w, at, 5 + w.size, 1.1);
+				}
+			} else {
+				int q = w.age - w.blown; if (q % 5 == 0) puff(lv, ParticleTypes.CAMPFIRE_COSY_SMOKE, h.p, w.size, w.size * 0.5, 0.2, 0.02);
+				if (q > 70) { if (w.scraps.isEmpty()) return false; if (q % 5 == 0) { Bit b = w.scraps.remove(0); puff(lv, ParticleTypes.POOF, b.p, 5, 0.2, 0.15, 0.03); puff(lv, ParticleTypes.FLAME, b.p, 4, 0.1, 0.1, 0.04); sound(lv, b.p, "block.fire.extinguish", 0.4f, 1.5f); b.d.discard(); } }           // (what's left of it burns out, a bit at a time)
+			}
 		} else {
 			int t = w.age - w.down, last = 130 + w.size * 45;
 			if (t < last - 30) {
