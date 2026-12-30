@@ -1246,3 +1246,77 @@ vivi: I painted one of those. I was eleven. I fell off.
 aristo: ...Which one?
 vivi: The one with the swans.
 aristo: I used to talk to those swans.
+@any fract+emma
+emma: You've put a rainbow on EVERYTHING!
+fract: (it's put one on her, too. Just now)
+emma: Am I pretty?
+fract: (it goes round her once, to be sure. It chimes)
+@any fract+emma
+emma: Did it hurt? When you broke?
+fract: (it thinks about it. Then it shows her: a dark place, and then light, going everywhere)
+emma: ...Oh! It LET you OUT!
+@any fract+leo
+leo: Does it see us?
+fract: (its eye turns to him. It dips)
+leo: Good watch. Carry on.
+@any fract+celi
+celi: Hold still. I'm doing my hair in you.
+fract: (it holds still. It's doing the light for her)
+celi: ...Okay, you can STAY.
+@any fract+keeper
+keeper: I know that thread. It was cut before there was a loom.
+fract: (it lets a little light down along her hands)
+keeper: Yes. It can be tied to this end just as well.
+@any fract+omega
+omega: YOU WERE THERE AT THE FIRST OF IT.
+fract: (seven colors, one after another)
+omega: IT WAS LOUDER THAN THAT.
+@any fract+cecil
+cecil: That's the best chandelier I've ever seen, and it LOOKED at me.
+fract: (it winks)
+cecil: It WINKED! Nobody move! I want to buy it a drink!
+@any fract+patch
+patch: You're BROKEN! I'M broken! Want some GOLD?
+fract: (it holds out one cracked pane, very carefully)
+patch: There! Now you've got a bit of ME!
+fract: (it's shining from there. It won't stop shining from there)
+@any galax+emma
+emma: Who's a tiny little universe? Who IS it?
+galax: BA!
+emma: YOU are! Yes, you ARE!
+@any galax+emma
+galax: Weeeee!
+emma: Can I hold a planet?
+galax: Ba! (it's given her the ringed one. It's never given ANYBODY the ringed one)
+@any galax+leo
+galax: Ba?
+leo: ...Ba.
+galax: BA! BABA! WEE! (he SPEAKS it!)
+@any galax+celi
+celi: It drooled a moon on me.
+galax: Goo!
+celi: ...It's a cute moon. Shut up.
+@any galax+pearl
+pearl: Hello! I'm Pearlman! Can you say "Pearlman"?
+galax: Puh-puh!
+pearl: CLOSE ENOUGH! That's my NAME now!
+@any galax+vexis
+vexis: You were made out of one of mine.
+galax: Ba? (it's holding on to one of the claws)
+vexis: ...That is the best use that anybody ever found for him.
+@any galax+cecil
+cecil: Whose baby is this?
+galax: Goo! (it's in his hood)
+cecil: Mine, apparently. All right. First lesson: palming a coin.
+@any galax+vivi
+vivi: A galaxy. A whole galaxy. How much?
+galax: Pbbbbt!
+vivi: ...It's negotiating.
+@any galax+omega
+omega: SMALL ONE. WHERE IS YOUR MOTHER.
+galax: Ba! (it's pointing at the Gem of Creativity. Then the Lightbringer. Then him)
+omega: ...I AM NOT. ...VERY WELL.
+@any fract+axiom
+axiom: STRUCTURAL REPORT: YOU ARE NOT ATTACHED TO YOURSELF.
+fract: (it lifts one wing right off, to show him, and puts it back)
+axiom: UNSETTLING. IMPRESSIVE. DO IT AGAIN.

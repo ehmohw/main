@@ -39,16 +39,22 @@ public final class AxiomPlus {
 	// ================================================================ the shield
 	private static final int LASTS = 1200, AGAIN = 6000;
 	private static final class Shield { TamableAnimal f; ServerPlayer p; ServerLevel lv; int from = Life.now, hitAt = -100, hot = -1; float hp, most; double r; final List<Display.ItemDisplay> pane = new ArrayList<>(); final List<Vec3> way = new ArrayList<>(); boolean told; }
-	private static final Map<TamableAnimal, Shield> UP = new HashMap<>(); private static final Map<TamableAnimal, Integer> NEXT = new java.util.WeakHashMap<>(), SPIN = new java.util.WeakHashMap<>();
+	private static final Map<TamableAnimal, Shield> UP = new HashMap<>(); private static final Map<java.util.UUID, Integer> NEXT = new HashMap<>(), SPIN = new HashMap<>();
 	static void init() {
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> UP.isEmpty() || !stops(e, src, n));
 	}
 	static void stopping() { for (Shield s : List.copyOf(UP.values())) for (Display d : s.pane) d.discard(); UP.clear(); NEXT.clear(); SPIN.clear(); }
+	/** 7.0, the owner: "Axiom had two overlapping shields for a moment": it was kept by the body he had on, and he's had a new one since (called back, swapped, through a portal), that knew nothing of the shield, nor of the wait. They're his owner's: one shield, one wait, whichever body it is, and it goes over to the new one */
+	private static java.util.UUID whose(TamableAnimal f) { return f.getOwnerReference() != null ? f.getOwnerReference().getUUID() : f.getUUID(); }
+	private static void adopt(TamableAnimal f, ServerLevel lv) { if (UP.containsKey(f) || f.isRemoved()) return; for (Shield s : List.copyOf(UP.values())) if (s.f != f && whose(s.f).equals(whose(f))) { UP.remove(s.f); if (UP.containsKey(f) || s.lv != lv) { for (Display d : s.pane) d.discard(); continue; } s.f = f; UP.put(f, s); } }
+	/** (each second) nobody's: down with it */
+	static void sweep() { if (UP.isEmpty() || Life.now % 20 != 3) return; for (Shield s : List.copyOf(UP.values())) if (s.f.isRemoved() || !s.f.isAlive()) { TamableAnimal now = null; if (!s.p.isRemoved()) for (Life.S st : Life.crew(s.p)) if (st.r.key.equals("axiom") && st.f.isAlive() && st.f.level() == s.lv) now = st.f; if (now != null) adopt(now, s.lv); else down(s, false); } }
 	static boolean shielded(TamableAnimal f) { return UP.containsKey(f); }
 
 	/** (the key; or himself) */
 	static void shield(ServerPlayer p, TamableAnimal f, boolean asked) {
-		if (!(f.level() instanceof ServerLevel lv) || UP.containsKey(f)) { if (asked) say(p, "The forcefield's up already."); return; } int left = NEXT.getOrDefault(f, 0) - Life.now; if (left > 0) { if (asked) say(p, "Forcefield: ready in " + time(left)); return; } if (Axiom.jammed(f)) return;
+		if (f.level() instanceof ServerLevel l0) adopt(f, l0);
+		if (!(f.level() instanceof ServerLevel lv) || UP.containsKey(f)) { if (asked) say(p, "The forcefield's up already."); return; } int left = NEXT.getOrDefault(whose(f), 0) - Life.now; if (left > 0) { if (asked) say(p, "Forcefield: ready in " + time(left)); return; } if (Axiom.jammed(f)) return;
 		Shield s = new Shield(); s.f = f; s.p = p; s.lv = lv; s.r = Grip.mega(f) ? 7.2 : f.getBbHeight() < 2 ? 3.6 : 5; s.hp = s.most = 180 + 90 * Axiom.tier(p) + (Grip.mega(f) ? 150 : 0); int n = 42;
 		for (int i = 0; i < n; i++) { double y = 1 - 2 * (i + .5) / n, q = Math.sqrt(1 - y * y), a = i * 2.399963; s.way.add(new Vec3(Math.cos(a) * q, y, Math.sin(a) * q)); Display.ItemDisplay d = Shadows.show(lv, f.position(), "axf_hex", .01f, 0); ((DisplayAccess) d).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); s.pane.add(d); }
 		UP.put(f, s); Life.at(f, "playsound minecraft:block.beacon.activate neutral @a[distance=..32] ~ ~ ~ 1.4 1.6"); Life.at(f, "playsound minecraft:block.conduit.activate neutral @a[distance=..32] ~ ~ ~ 1.4 1.2"); if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, "FORCEFIELD: RAISED. STAY INSIDE.", Chatter.Kind.URGENT);
@@ -70,7 +76,7 @@ public final class AxiomPlus {
 		s.lv.sendParticles(new DustParticleOptions(0x8AE0FF, 1.6f), at.x, at.y, at.z, 14, .5, .5, .5, 0); s.lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 10, .4, .4, .4, .2); Shadows.run(s.lv, at, "playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..24] ~ ~ ~ 1.4 " + (.7 + .8 * s.hp / s.most)); if (s.hp < s.most * .3f && s.hp > 0) say(s.p, "The forcefield's cracking!");
 	}
 	private static void down(Shield s, boolean broken) {
-		UP.remove(s.f); NEXT.put(s.f, Life.now + AGAIN); Vec3 c = mid(s); Shadows.run(s.lv, c, broken ? "playsound minecraft:block.glass.break neutral @a[distance=..32] ~ ~ ~ 2 0.6" : "playsound minecraft:block.beacon.deactivate neutral @a[distance=..32] ~ ~ ~ 1.4 1.4"); say(s.p, broken ? "The forcefield's broken! Ready again in 5 minutes." : "The forcefield's down. Ready again in 5 minutes.");
+		UP.remove(s.f); NEXT.put(whose(s.f), Life.now + AGAIN); Vec3 c = mid(s); Shadows.run(s.lv, c, broken ? "playsound minecraft:block.glass.break neutral @a[distance=..32] ~ ~ ~ 2 0.6" : "playsound minecraft:block.beacon.deactivate neutral @a[distance=..32] ~ ~ ~ 1.4 1.4"); say(s.p, broken ? "The forcefield's broken! Ready again in 5 minutes." : "The forcefield's down. Ready again in 5 minutes.");
 		for (int i = 0; i < s.pane.size(); i++) { Display.ItemDisplay d = s.pane.get(i); Vec3 w = s.way.get(i); int k0 = i; for (int k = 0; k < 14; k++) { int q = k; Duo.later(k, () -> { if (d.isRemoved()) return; Vec3 a = c.add(w.scale(s.r + (broken ? q * .28 : 0))).add(0, broken ? -q * q * .03 : 0, 0); d.setPos(a.x, a.y, a.z); Shadows.turn(d, (float) (size(s) * (1 - q / 14.0)), broken ? face(w).rotateX(q * .3f + k0) : face(w)); }); } Duo.later(14, d::discard); }
 	}
 	private static float size(Shield s) { return (float) (s.r * .72); }
@@ -84,8 +90,8 @@ public final class AxiomPlus {
 	// ================================================================ the spin
 	/** (the key; or himself) */
 	static void spin(ServerPlayer p, TamableAnimal f, boolean asked) {
-		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); AxiomFight.Mind m = a.mind; int left = SPIN.getOrDefault(f, 0) - Life.now; if (left > 0) { if (asked) say(p, "Dread Spin: ready in " + time(left)); return; } if (m.sky || Axiom.jammed(f) || a.grip != 0 || a.sea != 0) return;
-		SPIN.put(f, Life.now + 1200); m.seq++; m.dash = null; m.sky = true; m.dread = true; m.since = Life.now; m.rams = 0; m.at = null; m.been.clear(); a.charge = 0; f.getNavigation().stop(); Life.gesture(f, "ax_dspin", 200, -1); AxiomFight.sound(f, "block.piston.contract", 1, .5); AxiomFight.sound(f, "entity.wither.ambient", .8, .6);
+		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); AxiomFight.Mind m = a.mind; int left = SPIN.getOrDefault(whose(f), 0) - Life.now; if (left > 0) { if (asked) say(p, "Dread Spin: ready in " + time(left)); return; } if (m.sky || Axiom.jammed(f) || a.grip != 0 || a.sea != 0) return;
+		SPIN.put(whose(f), Life.now + 1200); m.seq++; m.dash = null; m.sky = true; m.dread = true; m.since = Life.now; m.rams = 0; m.at = null; m.been.clear(); a.charge = 0; f.getNavigation().stop(); Life.gesture(f, "ax_dspin", 200, -1); AxiomFight.sound(f, "block.piston.contract", 1, .5); AxiomFight.sound(f, "entity.wither.ambient", .8, .6);
 	}
 	/** (AxiomFight.sky) */
 	static void spinning(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, boolean on) {
@@ -127,9 +133,9 @@ public final class AxiomPlus {
 	// ================================================================ once a second or so, on his own; and every tick
 	/** (AxiomFight.run) */
 	static void mind(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, boolean on) {
-		Shield s = UP.get(f); if (s != null) keep(s); if (on || Life.now % 20 != 0 || a.mind.sky) return; List<LivingEntity> l = AxiomFight.near(p, lv, f.position(), 24); if (l.isEmpty()) return;
-		if (s == null && Axiom.knows(p, "vorn") && NEXT.getOrDefault(f, 0) < Life.now && (f.getHealth() < f.getMaxHealth() * .55 || p.getHealth() < p.getMaxHealth() * .45 && p.distanceTo(f) < 5 || l.size() >= 6)) shield(p, f, false);
-		if (Axiom.knows(p, "dread") && SPIN.getOrDefault(f, 0) < Life.now && lv.canSeeSky(f.blockPosition())) { boolean worth = l.size() >= 3; for (LivingEntity e : l) { if (e.entityTags().contains(Shadows.HOST)) return; if (AxiomFight.flying(lv, e) || AxiomFight.big(e)) worth = true; } if (worth && Life.chance(.35)) spin(p, f, false); }
+		adopt(f, lv); Shield s = UP.get(f); if (s != null) keep(s); if (on || Life.now % 20 != 0 || a.mind.sky) return; List<LivingEntity> l = AxiomFight.near(p, lv, f.position(), 24); if (l.isEmpty()) return;
+		if (s == null && Axiom.knows(p, "vorn") && NEXT.getOrDefault(whose(f), 0) < Life.now && (f.getHealth() < f.getMaxHealth() * .55 || p.getHealth() < p.getMaxHealth() * .45 && p.distanceTo(f) < 5 || l.size() >= 6)) shield(p, f, false);
+		if (Axiom.knows(p, "dread") && SPIN.getOrDefault(whose(f), 0) < Life.now && lv.canSeeSky(f.blockPosition())) { boolean worth = l.size() >= 3; for (LivingEntity e : l) { if (e.entityTags().contains(Shadows.HOST)) return; if (AxiomFight.flying(lv, e) || AxiomFight.big(e)) worth = true; } if (worth && Life.chance(.35)) spin(p, f, false); }
 	}
 	private static void keep(Shield s) {
 		if (s.f.isRemoved() || !s.f.isAlive()) { down(s, true); return; } int age = Life.now - s.from; if (s.hp <= 0) { down(s, true); return; } if (age > LASTS) { down(s, false); return; } if (age == LASTS - 200) say(s.p, "The forcefield has 10 seconds left."); if (age % 40 == 0) Life.at(s.f, "playsound minecraft:block.beacon.ambient neutral @a[distance=..20] ~ ~ ~ 1 1.7");

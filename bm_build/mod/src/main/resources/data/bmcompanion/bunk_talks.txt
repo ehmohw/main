@@ -58,3 +58,12 @@
 -vivi chaos | vivi: Something's swapped all of my gold for cheese. | vivi: ...It's quite GOOD cheese. | vivi: That's not the POINT.
 +vivi axiom | axiom: I WILL GUARD THE DOOR. | vivi: All night? What's your rate? | axiom: GOOD NIGHT. | vivi: ...That isn't a rate. | axiom: GOOD NIGHT.
 ~vivi leo | vivi: Do you sleep with your eyes OPEN? | leo: Yes. | vivi: So do I. | leo: Good.
++galax emma | emma: Night night, whole galaxy! | galax: Goo... (it's put itself on the ceiling, for her) | emma: ...I can see my HOUSE from here.
++galax gem | galax: Ba. Ba. Hwaaah. | gem: (it draws a blanket. The blanket's real) :3 | galax: ...goo.
+~galax leo | leo: Lights out. | galax: Nnn! | leo: ...One star. | galax: Goo! | leo: Good night.
+-galax aristo | aristo: Something is orbiting my head. | galax: Wee! | aristo: I have asked it to stop. It thinks that I'm singing.
++fract keeper | keeper: Leave one lit, if you would. | fract: (it leaves the blue) | keeper: Thank you. That was always the one.
++fract kettle | kettle: Do the bunny! Do the BUNNY! | fract: (there's a bunny on the wall. It's got nine ears) | kettle: BEST bunny!
+~fract celi | celi: You're GLOWING. Again. | fract: (it dims. It dims a bit more) | celi: ...No. Put it back. I can't see my moisturizer.
+-fract kw | kw: You used to be such a lovely dark. | fract: (it turns one cold, white pane to him, and keeps it there all night) | kw: ...Point taken.
++fract galax | galax: OOOOOH. | fract: (it's making it a very small sunset) | galax: ...goo. (it's asleep before the pink bit)
