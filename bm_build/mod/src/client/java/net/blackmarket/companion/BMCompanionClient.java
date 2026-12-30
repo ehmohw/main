@@ -57,7 +57,7 @@ public class BMCompanionClient implements ClientModInitializer {
 	private static boolean firing;
 	/** 6.5, the owner: "Right click should let me shoot mega axiom's rocket launchers. And holding right click should unleash the turrets!!!": on his back, with nothing in hand that has a use of its own, the right button's his */
 	public static boolean guns(net.minecraft.client.Minecraft mc) {
-		if (mc.player == null || !(mc.player.getVehicle() instanceof net.minecraft.world.entity.TamableAnimal f) || !f.isInvisible() || !net.blackmarket.companion.life.Mounts.roof(f)) return false; var it = mc.player.getMainHandItem(); if (it.isEmpty()) return true;
+		if (mc.player == null || !(mc.player.getVehicle() instanceof net.minecraft.world.entity.TamableAnimal f) || !f.isInvisible() || !f.isOwnedBy(mc.player) || !net.blackmarket.companion.life.Mounts.roof(f)) return false; var it = mc.player.getMainHandItem(); if (it.isEmpty()) return true;
 		var cd = it.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA); return it.getUseAnimation() == net.minecraft.world.item.ItemUseAnimation.NONE && !(it.getItem() instanceof net.minecraft.world.item.BlockItem) && (cd == null || !cd.copyTag().contains("bm") || it.has(net.minecraft.core.component.DataComponents.WEAPON) || it.has(net.minecraft.core.component.DataComponents.TOOL)) && !it.has(net.minecraft.core.component.DataComponents.FOOD) && !it.is(net.minecraft.world.item.Items.FIREWORK_ROCKET);
 	}
 	private static void fire(net.minecraft.client.Minecraft mc) {

@@ -2,7 +2,7 @@
   `..._rust`: every one of its parts again, in iron that's stood in leaves for a hundred years: orange paint gone to rust in runs, moss in the seams, brass where it was white. (life/Axiom puts it on: the pack never knows.)
   `qm_head_xnetherite..`: netherite's own eyes. `qj_drill_<down|side|up>`: the drill (one model; its name says where it goes: client Stomp draws it there, and turns it).
 Run after jet_art (gen_rp), or on its own: python3 axiom2_art.py <pack>"""
-import glob, json, os, random, sys
+import math, glob, json, os, random, sys
 from PIL import Image
 from fol5_kit import Rig, hexc, mix, put
 import axiom_art as A

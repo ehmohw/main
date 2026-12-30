@@ -23,6 +23,7 @@ final class Unwell {
 	private Unwell() {}
 
 	private static final class At { int next = Life.now + 2400 + Rooms.rnd(16000), n, yawn = Life.now + 200 + Rooms.rnd(900); boolean sick, chilly; int snore = Life.now + 40; Props.Prop bubble; int blown; }
+	private static final java.util.Set<String> DEEP = java.util.Set.of("leo", "demo", "tul", "omega", "emerson", "apo", "bloo", "dennis", "sovereign", "bones"), MEN = java.util.Set.of("cecil", "axel", "aristo", "chef", "neighbor", "pistachio", "capshun", "steve", "pearl", "fishy", "kw", "vexis");
 	private static final Map<Life.S, At> ALL = new WeakHashMap<>();
 	static void stopping() { for (At a : ALL.values()) if (a.bubble != null) a.bubble.discard(); ALL.clear(); }
 
@@ -83,7 +84,7 @@ final class Unwell {
 		return !Life.busy(st) && !Care.on(st) && !Lounge.on(st) && st.sat.isEmpty() && st.f.getTarget() == null && !st.f.isPassenger() && !Life.hovering(st.f) && !Zoomies.in(st); }
 
 	static void now(Life.S st, String what) {
-		TamableAnimal f = st.f; float pitch = 0.8f + (Math.floorMod(st.r.key.hashCode(), 7)) * 0.1f;
+		TamableAnimal f = st.f; float pitch = DEEP.contains(st.r.key) ? 0.5f + Math.floorMod(st.r.key.hashCode(), 4) * 0.04f : MEN.contains(st.r.key) ? 0.68f + Math.floorMod(st.r.key.hashCode(), 4) * 0.05f : 0.95f + Math.floorMod(st.r.key.hashCode(), 6) * 0.08f;          // (6.5, the owner: "Leo sneezes like a girl btw")
 		switch (what) {
 			case "sneeze" -> {
 				Life.gesture(f, "sneeze", 26, -1); Life.face(f, st.r, "asleep", 24);

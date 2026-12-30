@@ -85,11 +85,11 @@ public final class Axiom {
 		ORES.put("coal", new Ore("Coal", 0x8A8A92, "Furnace Breath: a cone of fire, 5 to all in it", Set.of("coal", "charcoal")));
 		ORES.put("netherite", new Ore("Netherite", 0xB07AE0, "Blackout: he goes up out of sight, and comes down on them. 24 damage, and all round it", Set.of("netherite_ingot", "netherite_scrap", "ancient_debris")));
 	}
-	private static final class Kept { boolean auto; Set<String> learned = new LinkedHashSet<>(); boolean dig; int take = 1; JsonElement bin; String paint; boolean kingdom, mega; JsonElement gem; int bottles, xp; }
+	private static final class Kept { boolean auto; int tool; Set<String> learned = new LinkedHashSet<>(); boolean dig; int take = 1; JsonElement bin; String paint; boolean kingdom, mega; JsonElement gem; int bottles, xp; }
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	static final class At { int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
+	static final class At { int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
 	// ================================================================ kept
@@ -145,11 +145,12 @@ public final class Axiom {
 		for (Life.S st : List.copyOf(Life.STATES.values())) {
 			if (!st.r.key.equals("axiom") || !st.f.isAlive() || !(st.f.level() instanceof ServerLevel lv) || !(st.f.getOwner() instanceof ServerPlayer p)) continue;
 			At a = at(st.f);
-			boolean up = p.getVehicle() == st.f; adopt(p, st.f, a); stride(st.f, up && a.grip == 0 && !a.fly);
+			boolean up = p.getVehicle() == st.f; adopt(p, st.f, a); stride(st.f, up && a.grip == 0 && !a.fly && of(p).tool != 2);
 			if (a.mind.sky) { a.chase = a.land = false; if (a.grip != 0) let(st.f, a); } else if (up) { a.chase = false; steer(p, st.f, lv, a); } else { a.charge = 0; if (a.grip != 0) let(st.f, a); fly(p, st.f, lv, a, st); }
 			boolean jets = a.fly || a.chase || a.land || a.mind.sky; if (!jets && !up && !a.riders.isEmpty()) off(st.f, a);
-			Mounts.mark(st.f, Mounts.ROOF, up || jets || !a.riders.isEmpty()); Mounts.mark(st.f, Grip.WALL, a.grip == 1); Mounts.mark(st.f, Grip.CEIL, a.grip == 2);
+			Mounts.mark(st.f, Mounts.ROOF, up || jets || Mounts.guests(st.f) || !a.riders.isEmpty()); Mounts.mark(st.f, Grip.WALL, a.grip == 1); Mounts.mark(st.f, Grip.CEIL, a.grip == 2);
 			if (a.trig && !up) a.trig = false; if (a.heat > 0 && !(a.trig && Life.now - a.trigAt >= 7)) a.heat--; if (a.trig && Life.now - a.trigAt >= 7) AxiomFight.turrets(p, st.f, lv, a);
+			if (up && of(p).tool == 3 && tier(p) >= 3 && Life.now % 3 == 0) pump(p, st.f, lv, a);
 			if (up && !(a.trig && Life.now - a.trigAt >= 7) && of(p).auto) AxiomFight.auto(p, st.f, lv, a); if (!up && a.sea > 0) ashore(st.f, a);
 			if (Life.now > a.drillTill) a.drill = ""; shape(st.f, jets && !a.mind.sky || a.mind.sky && Life.now - a.mind.since > 16, up || jets, a.drill);
 			if (jets != st.f.entityTags().contains("bm.xjet")) { if (jets) st.f.addTag("bm.xjet"); else { st.f.removeTag("bm.xjet"); st.f.setNoGravity(false); if (!up) off(st.f, a); } }
@@ -174,7 +175,7 @@ public final class Axiom {
 		int d = Math.floorMod(i.value(), 1000), lo = Math.min(d / 100, Math.min(d / 10 % 10, d % 10)); return lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0;
 	}
 	/** (mixin/RideHandsMixin) @return it was his to answer */
-	public static boolean hand(ServerPlayer p, boolean swap) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f)) return false; if (swap) AxiomFight.hands(p, f); else AxiomFight.click(p, f); return true; }
+	public static boolean hand(ServerPlayer p, boolean swap) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) return false; if (swap) AxiomFight.hands(p, f); else AxiomFight.click(p, f); return true; }
 	// ================================================================ the great form
 	/** (the owner: "large enough to carry even big followers like Apophiss") */
 	static final Set<String> GREAT = Set.of("apo", "omega", "kw", "bloo", "sovereign", "lightbringer", "bones", "rex", "talus", "ferro", "trivyrn");
@@ -205,7 +206,7 @@ public final class Axiom {
 		f.setOrderedToSit(false); f.setInSittingPose(false); if (Life.STATES.get(f) instanceof Life.S st) { st.moveTo = null; if (st.lying != 0) return; }
 		Mounts.mark(f, Mounts.ROOF, true); if (!p.startRiding(f, true, true)) return;
 		Life.at(f, "playsound minecraft:block.iron_door.open neutral @a[distance=..16] ~ ~ ~ 0.7 0.7");
-		p.sendOverlayMessage(Component.literal("Riding Axiom. Right-click: rockets (hold: turrets). N: auto turrets. B: drill. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire. Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
+		p.sendOverlayMessage(Component.literal("Riding Axiom. Right-click: rockets (hold: turrets). N: auto turrets. B: his tools. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire. Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
 	}
 	/** how high the water over (or just under) him comes; -1000: there's none */
 	private static double sea(ServerLevel lv, TamableAnimal f) {
@@ -235,7 +236,7 @@ public final class Axiom {
 		else if (sp > .12) { Vec3 sd = new Vec3(-w.z, 0, w.x); int n = (int) (sp * 12); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, st.x, top + .1, st.z, 6 + n * 2, .4, .1, .4, .2); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, st.x - w.x * .5, top + .1, st.z - w.z * .5, 1 + n / 3, .2, .05, .2, .02); if (sp > .4) for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 3; i++) { Vec3 q = f.position().add(w.scale(1.6 - i * .9)).add(sd.scale(s * (1.2 + i * .35))); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, q.x, top + .1, q.z, 0, sd.x * s, .55, sd.z * s, .16 * sp); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, q.x, top + .2, q.z, 5, .2, .1, .2, .3); } }          // (a rooster's tail, and a bow wave)
 	}
 	/** 6.5, the owner: "pls... give me an auto-target mode... so he can fire automatically at flying enemies if i'm riding him. would be amazing on invasions nights" */
-	public static void autoKey(ServerPlayer p) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f)) { p.sendOverlayMessage(Component.literal("Ride Axiom to set his turrets.").withColor(0x8AD4F8)); return; } Kept k = of(p); k.auto = !k.auto; dirty = true; p.sendOverlayMessage(Component.literal(k.auto ? "Auto turrets: On. He'll fire on anything flying at you." : "Auto turrets: Off").withColor(k.auto ? 0xFFD75A : 0xB0B0B0)); Life.at(f, "playsound minecraft:block.iron_door.open neutral @a[distance=..16] ~ ~ ~ 0.7 " + (k.auto ? "1.6" : "0.9")); }
+	public static void autoKey(ServerPlayer p) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) { p.sendOverlayMessage(Component.literal("Ride Axiom to set his turrets.").withColor(0x8AD4F8)); return; } Kept k = of(p); k.auto = !k.auto; dirty = true; p.sendOverlayMessage(Component.literal(k.auto ? "Auto turrets: On. He'll fire on anything flying at you." : "Auto turrets: Off").withColor(k.auto ? 0xFFD75A : 0xB0B0B0)); Life.at(f, "playsound minecraft:block.iron_door.open neutral @a[distance=..16] ~ ~ ~ 0.7 " + (k.auto ? "1.6" : "0.9")); }
 	private static final net.minecraft.resources.Identifier STRIDE = net.minecraft.resources.Identifier.fromNamespaceAndPath("bmcompanion", "stride");
 	/** 6.4, the owner: "Axiom cannot travel up a wall if there's an incline ... he's basically an ATV": between a step and a wall he'd do neither. Ridden, he strides up two blocks at once (three and a half, as big as he gets); past that it's a wall, and he climbs it */
 	private static void stride(TamableAnimal f, boolean on) {
@@ -277,7 +278,7 @@ public final class Axiom {
 				if (f.verticalCollision && Life.now - a.leap > 1 && ceiling(lv, f, 0.6) >= 0) { grab(f, a, 2, null); return; }
 			} else walk(p, f, in, a);
 			if (!f.isInWater() && a.air >= 2 && press) up(f, a, 0.5);
-			if (in.forward() && f.horizontalCollision && !of(p).dig && a.mantle == 0) { Direction d = Direction.fromYRot(p.getYRot()); if (wall(lv, f, d, 0.7) >= 0 && tall(lv, f, d)) { grab(f, a, 1, d); return; } }
+			if (in.forward() && f.horizontalCollision && !of(p).dig && of(p).tool != 2 && a.mantle == 0) { Direction d = Direction.fromYRot(p.getYRot()); if (wall(lv, f, d, 0.7) >= 0 && tall(lv, f, d)) { grab(f, a, 1, d); return; } }
 			if (a.mantle > 0) { a.mantle--; Vec3 fw = Vec3.atLowerCornerOf(a.wall.getUnitVec3i()); f.setDeltaMovement(fw.x * 0.34, Math.max(f.getDeltaMovement().y, a.mantle > 5 ? 0.42 : -1), fw.z * 0.34); }
 		} else {
 			f.setNoGravity(true); float yaw = p.getYRot(); turnTo(f, yaw, 24);
@@ -307,20 +308,41 @@ public final class Axiom {
 			if (f.onGround() && Life.now - a.flew > 14 && !in.jump() && !(of(p).dig && pitch > 50)) down(f, a);
 		}
 		if ((in.forward() || p.getXRot() > 62) && of(p).dig && Life.now >= a.dug) dig(p, f, lv, a);
+		if (of(p).tool == 2 && tier >= 3) level(p, f, lv, a, in.forward()); else a.flat = Integer.MIN_VALUE;
 	}
 	/** (the right button: down, and up) a tap's a volley; held, the turrets */
-	public static void trigger(ServerPlayer p, boolean on) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f)) return; At a = at(f); if (on) { a.trig = true; a.trigAt = Life.now; } else if (a.trig) { a.trig = false; if (Life.now - a.trigAt < 7) AxiomFight.volley(p, f, a); else { Life.gesture(f, "stop", 0, -1); Life.at(f, "playsound minecraft:block.piston.contract neutral @a[distance=..20] ~ ~ ~ 0.7 0.8"); } } }
+	public static void trigger(ServerPlayer p, boolean on) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) return; At a = at(f); if (on) { a.trig = true; a.trigAt = Life.now; } else if (a.trig) { a.trig = false; if (Life.now - a.trigAt < 7) AxiomFight.volley(p, f, a); else { Life.gesture(f, "stop", 0, -1); Life.at(f, "playsound minecraft:block.piston.contract neutral @a[distance=..20] ~ ~ ~ 0.7 0.8"); } } }
 	/** 6.4, the owner: "I need a keybind for the drill system. I don't like turning it on thru a menu" */
 	public static void drillKey(ServerPlayer p) {
-		if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f)) { p.sendOverlayMessage(Component.literal("Ride Axiom to use his drill.").withColor(0x8AD4F8)); return; }
-		Kept k = of(p); k.dig = !k.dig; dirty = true; p.sendOverlayMessage(Component.literal(k.dig ? "Drill: On. Look down to dig straight down." : "Drill: Off").withColor(k.dig ? 0xFFD75A : 0xB0B0B0)); Life.at(f, "playsound minecraft:block.grindstone.use neutral @a[distance=..16] ~ ~ ~ 0.6 " + (k.dig ? "1.4" : "0.7"));
+		if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) { p.sendOverlayMessage(Component.literal("Ride Axiom to use his tools.").withColor(0x8AD4F8)); return; }
+		Kept k = of(p); int t = k.dig ? 1 : k.tool; tool(k, t = t >= (tier(p) >= 3 ? 3 : 1) ? 0 : t + 1); String[] w = { "Axiom's tools: put away", "Drill: On. Walk to dig, or look down to dig straight down.", "Leveler: On. Walk, and there's a road.", "Pump: On. He drinks the water and lava round him." }; int[] c = { 0xB0B0B0, 0xFFD75A, 0x9AE08A, 0x6AC8F8 };
+		p.sendOverlayMessage(Component.literal(w[t]).withColor(c[t])); Life.at(f, "playsound minecraft:block.grindstone.use neutral @a[distance=..16] ~ ~ ~ 0.6 " + (t == 0 ? "0.7" : "1." + (t * 2)));
+	}
+	private static void tool(Kept k, int t) { k.tool = t; k.dig = t == 1; dirty = true; }
+	/** 6.5, the owner: "give my tier 3 war machine a mode for rowing thru level. don't ask me how. he just built like dat": five wide, six high (seven and eight, as big as he gets), all at the height he set off at: what's in the way goes in his bin, and any hole in the floor's filled out of it */
+	private static final Set<net.minecraft.world.item.Item> FILL = Set.of(Items.COBBLESTONE, Items.COBBLED_DEEPSLATE, Items.DIRT, Items.STONE, Items.NETHERRACK, Items.TUFF, Items.ANDESITE, Items.DIORITE, Items.GRANITE, Items.SAND, Items.GRAVEL, Items.END_STONE);
+	private static void level(ServerPlayer p, TamableAnimal f, ServerLevel lv, At a, boolean go) {
+		if (a.fly || a.sea > 0 || a.grip != 0) { a.flat = Integer.MIN_VALUE; return; } if (a.flat == Integer.MIN_VALUE || Math.abs(a.flat - f.getY()) > 3) a.flat = (int) Math.floor(f.getY() + .3); if (!go) return; Direction d = Direction.fromYRot(p.getYRot()), side = d.getClockWise(); boolean mega = Grip.mega(f); int half = mega ? 3 : 2, high = mega ? 8 : 6, n = 0, reach = mega ? 5 : 4; BlockPos o = BlockPos.containing(f.getX(), a.flat, f.getZ()); Vec3 at = null;
+		for (int deep = 0; deep <= reach && n < 45; deep++) for (int w = -half; w <= half; w++) { for (int h = 0; h < high; h++) { BlockPos b = o.relative(d, deep).relative(side, w).above(h); if (n < 45 && breaks(p, lv, b)) { n++; at = Vec3.atCenterOf(b); } } BlockPos b = o.relative(d, deep).relative(side, w).below(); BlockState u = lv.getBlockState(b); if (u.getCollisionShape(lv, b).isEmpty() && u.getDestroySpeed(lv, b) < 1.6f && !u.hasBlockEntity() && p.mayInteract(lv, b)) { BlockState put = fill(p); if (put != null) { lv.setBlock(b, put, 3); n++; } } }
+		if (Math.abs(f.getY() - a.flat) > .05 && Math.abs(f.getY() - a.flat) < 3 && lv.noCollision(f, f.getDimensions(f.getPose()).makeBoundingBox(new Vec3(f.getX(), a.flat, f.getZ())))) f.setPos(f.getX(), a.flat, f.getZ());
+		if (at != null) { lv.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, at.x, at.y, at.z, 4, 1.4, .8, 1.4, .02); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, at.x, at.y, at.z, 14, 1.4, 1, 1.4, .3); } if (n > 0 && Life.now % 5 == 0) Life.at(f, "playsound minecraft:block.grindstone.use neutral @a[distance=..24] ~ ~ ~ 0.8 0.5");
+	}
+	private static BlockState fill(ServerPlayer p) { if (p.isCreative()) return net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(); SimpleContainer c = bin(p); for (int i = 0; i < c.getContainerSize(); i++) { ItemStack it = c.getItem(i); if (FILL.contains(it.getItem()) && it.getItem() instanceof net.minecraft.world.item.BlockItem q) { it.shrink(1); c.setChanged(); return q.getBlock().defaultBlockState(); } } return null; }
+	/** ...and "he also has a mode for sucking up water & lava in bulk... for those tedious builds...": all of it within nine blocks (twelve), the nearest first; and what's past that stands where it is, and doesn't come running in after, till something moves it */
+	private static void pump(ServerPlayer p, TamableAnimal f, ServerLevel lv, At a) {
+		int r = Grip.mega(f) ? 12 : 9, most = 90; BlockPos o = f.blockPosition(); List<BlockPos> all = new ArrayList<>(); boolean lava = false; if (!p.mayBuild()) return;
+		for (int q = 0; q <= r && all.size() < most; q++) for (int x = -q; x <= q && all.size() < most; x++) for (int y = -q; y <= q && all.size() < most; y++) for (int z = -q; z <= q && all.size() < most; z++) { if (Math.max(Math.abs(x), Math.max(Math.abs(y), Math.abs(z))) != q || x * x + y * y + z * z > r * r) continue; BlockPos b = o.offset(x, y, z); BlockState s = lv.getBlockState(b); if (s.getFluidState().isEmpty() || !p.mayInteract(lv, b)) continue; if (s.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock || s.is(net.minecraft.world.level.block.Blocks.SEAGRASS) || s.is(net.minecraft.world.level.block.Blocks.TALL_SEAGRASS) || s.is(net.minecraft.world.level.block.Blocks.KELP) || s.is(net.minecraft.world.level.block.Blocks.KELP_PLANT) || s.is(net.minecraft.world.level.block.Blocks.BUBBLE_COLUMN) || s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)) all.add(b); }
+		if (all.isEmpty()) { if (a.drunk > 0) { p.sendOverlayMessage(Component.literal("Pump: " + String.format("%,d", a.drunk) + " blocks. All dry.").withColor(0x6AC8F8)); a.drunk = 0; } return; }
+		for (BlockPos b : all) { BlockState s = lv.getBlockState(b); lava |= s.getFluidState().is(net.minecraft.tags.FluidTags.LAVA); if (s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED)) lv.setBlock(b, s.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, false), 2 | 16); else lv.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16); a.drunk++; }
+		Vec3 m = f.position().add(0, 1.6 * (Grip.mega(f) ? 1.6 : 1), 0); for (int i = 0; i < 8; i++) { BlockPos b = all.get(Rooms.rnd(all.size())); Vec3 v = Vec3.atCenterOf(b), w = m.subtract(v); lv.sendParticles(lava ? net.minecraft.core.particles.ParticleTypes.FLAME : net.minecraft.core.particles.ParticleTypes.SPLASH, v.x, v.y, v.z, 0, w.x, w.y, w.z, .12); lv.sendParticles(lava ? net.minecraft.core.particles.ParticleTypes.LAVA : net.minecraft.core.particles.ParticleTypes.BUBBLE_POP, v.x, v.y, v.z, 2, .3, .3, .3, .02); }
+		if (Life.now % 9 == 0) { Life.at(f, "playsound minecraft:item.bucket.fill" + (lava ? "_lava" : "") + " neutral @a[distance=..24] ~ ~ ~ 1 0.6"); p.sendOverlayMessage(Component.literal("Pump: " + String.format("%,d", a.drunk) + " blocks").withColor(lava ? 0xFF9A4A : 0x6AC8F8)); }
 	}
 	static void turnTo(TamableAnimal f, float yaw, float most) { float n = net.minecraft.util.Mth.approachDegrees(f.getYRot(), yaw, most); f.setYRot(n); f.yBodyRot = n; f.setYHeadRot(n); }
 	/** (the owner: "Pls stop him from walking when I'm mounted on him") he stands where he is till you push, whichever way you look */
 	private static void walk(ServerPlayer p, TamableAnimal f, net.minecraft.world.entity.player.Input in, At a) {
 		boolean push = in.forward() || in.backward() || in.left() || in.right(); if (push) turnTo(f, p.getYRot(), 16); Vec3 v = push ? Mounts.push(p, in.sprint() ? 0.42 : 0.27) : Vec3.ZERO; double y = f.getDeltaMovement().y; if (f.isInWater()) y = in.jump() ? 0.2 : -0.08;
-		boolean fast = in.sprint() && in.forward() && f.onGround() && !f.isInWater() && Life.now > a.drillTill && Life.now > a.mind.until;
-		if (!fast) { if (a.run > 14) Life.gesture(f, "stop", 0, -1); a.run = 0; } else { double up = Math.min(1, ++a.run / 30.0); v = v.scale(1 + 0.45 * up); if (a.run == 14) { Life.gesture(f, "ax_ram", 4000, -1); Life.at(f, "playsound minecraft:entity.ravager.roar neutral @a[distance=..24] ~ ~ ~ 0.5 1.5"); } }
+		if (f.onGround()) a.foot = Life.now; boolean fast = in.sprint() && in.forward() && Life.now - a.foot < 14 && !f.isInWater() && Life.now > a.drillTill && Life.now > a.mind.until;
+		if (!fast) { if (a.run > 14) Life.gesture(f, "stop", 0, -1); a.run = 0; } else { double up = Math.min(1, ++a.run / 30.0); v = v.scale(1 + 0.45 * up); if (a.run == 14) { Life.gesture(f, "ax_ram", 4000, -1); if (Life.now > a.roar) { a.roar = Life.now + 600; Life.at(f, "playsound minecraft:entity.ravager.roar neutral @a[distance=..24] ~ ~ ~ 0.4 1.5"); } } }
 		f.setDeltaMovement(v.x, y, v.z); f.syncVelocity = true; f.needsSync = true; if (a.run > 12 && f.level() instanceof ServerLevel lv) AxiomFight.ram(p, f, lv, a, a.run);
 	}
 
@@ -332,6 +354,8 @@ public final class Axiom {
 	}
 	/** more of a wall than a step */
 	private static boolean tall(ServerLevel lv, TamableAnimal f, Direction d) { double h = f.getBbWidth() * 0.5; int n = 0; for (int i = 0; i < 4; i++) for (double q = 0; q <= 2.2; q += 0.4) if (solid(lv, f.getX() + d.getStepX() * (h + q + 0.05), f.getY() + i + 0.3, f.getZ() + d.getStepZ() * (h + q + 0.05))) { n++; break; } return n >= 3; }
+	/** is there more of it, past this ledge? */
+	private static boolean further(ServerLevel lv, TamableAnimal f, Vec3 d) { double h = f.getBbWidth() * 0.5; for (double up : new double[] { 1.6, 2.6, 3.6 }) for (double q = 0; q <= 3.2; q += 0.4) if (solid(lv, f.getX() + d.x * (h + q + 0.05), f.getY() + up, f.getZ() + d.z * (h + q + 0.05))) return true; return false; }
 	private static double ceiling(ServerLevel lv, TamableAnimal f, double most) { double t = f.getY() + f.getBbHeight(); for (double q = 0; q <= most; q += 0.1) if (solid(lv, f.getX(), t + q + 0.02, f.getZ())) return q; return -1; }
 	private static double under(ServerLevel lv, TamableAnimal f, double x, double z, double most) { double t = f.getY() + f.getBbHeight(); for (double q = 0; q < most; q += 0.25) if (solid(lv, f.getX() + x, t + q + 0.02, f.getZ() + z)) return q; return -1; }
 	private static void grab(TamableAnimal f, At a, int g, Direction d) {
@@ -344,8 +368,9 @@ public final class Axiom {
 		if (a.grip == 1) {
 			Vec3 d = Vec3.atLowerCornerOf(a.wall.getUnitVec3i()), left = new Vec3(d.z, 0, -d.x); turnTo(f, a.wall.toYRot(), 40);
 			if (press) { let(f, a); f.setDeltaMovement(d.scale(-0.7).add(0, 0.4, 0)); up(f, a, 0.4); a.way = d.scale(-0.7).add(0, 0.4, 0); return; }
-			double gap = wall(lv, f, a.wall, 2.6 + Grip.wall(f)), hold = Grip.wall(f); if (gap < 0) { let(f, a); if (fw > 0) { a.mantle = 12; f.setDeltaMovement(d.scale(0.2).add(0, 0.5, 0)); } else up(f, a, 0); return; }
-			if (fw > 0 && !solid(lv, f.getX() + d.x * (f.getBbWidth() * 0.5 + gap + 0.1), f.getY() + 1.5, f.getZ() + d.z * (f.getBbWidth() * 0.5 + gap + 0.1)) && !solid(lv, f.getX() + d.x * (f.getBbWidth() * 0.5 + gap + 0.1), f.getY() + 0.9, f.getZ() + d.z * (f.getBbWidth() * 0.5 + gap + 0.1))) { let(f, a); a.mantle = 12; f.setDeltaMovement(d.scale(0.2).add(0, 0.55, 0)); return; }       // (the top: over it)
+			double gap = wall(lv, f, a.wall, 2.6 + Grip.wall(f)), hold = Grip.wall(f); if (gap < 0 && fw > 0 && further(lv, f, d)) gap = 1.2; if (gap < 0) { let(f, a); if (fw > 0) { a.mantle = 12; f.setDeltaMovement(d.scale(0.2).add(0, 0.5, 0)); } else up(f, a, 0); return; }
+			boolean on = fw > 0 && further(lv, f, d);                                        // (6.5, the owner: "he keeps briefly jumping 1 block inclines and exiting wall climbing mode": a ledge with more wall behind it isn't the top)
+			if (fw > 0 && !on && !solid(lv, f.getX() + d.x * (f.getBbWidth() * 0.5 + gap + 0.1), f.getY() + 1.5, f.getZ() + d.z * (f.getBbWidth() * 0.5 + gap + 0.1)) && !solid(lv, f.getX() + d.x * (f.getBbWidth() * 0.5 + gap + 0.1), f.getY() + 0.9, f.getZ() + d.z * (f.getBbWidth() * 0.5 + gap + 0.1))) { let(f, a); a.mantle = 12; f.setDeltaMovement(d.scale(0.2).add(0, 0.55, 0)); return; }       // (the top: over it)
 			if (fw > 0 && ceiling(lv, f, Grip.ceil(f) + 0.2) >= 0) { a.grip = 2; return; }       // (and along the ceiling)
 			if (fw < 0 && f.onGround()) { let(f, a); return; }
 			v = d.scale(Math.clamp(gap - hold, -0.3, 0.5)).add(left.scale(sd * sp * 0.85)).add(0, fw * sp, 0);
@@ -528,7 +553,7 @@ public final class Axiom {
 		Kept k = of(p); TamableAnimal f = out(p); List<ActionButton> a = new ArrayList<>(); int in = 0; for (int i = 0; i < 54; i++) if (!bin(p).getItem(i).isEmpty()) in++;
 		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Or sneak + left-click it. Hold jump and let go to leap where you look. Jump in the air to fly. Double-tap: jump to dive (or grab a wall or ceiling), left or right to roll, back to loop. Left-click attacks. Swap hands (F) is the Skyfire. Get off in the air and it hovers.", 1));
 		a.add(b("Storage bin: " + in + "/54", 0xFFE08A, "Open Axiom's storage. It keeps this even while it's away.", 2));
-		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look straight down and he digs down by himself. There's a key for it too (B). It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
+		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look straight down and he digs down by himself. B goes through his tools as you ride: the drill, and with all three of Ava's honors a leveler (a flat road through anything) and a pump (water and lava). It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
 		a.add(b("Paint: " + ("blue".equals(k.paint) ? "Kingdom Blue" : "Rusted Autumn"), "blue".equals(k.paint) ? 0x4A92E0 : 0xD2702A, k.kingdom ? "Click to change. Your chosen plating color goes over either one." : "Kingdom Blue: bring Axiom to the Underwater Kingdom.", 5));
 		if (tier(p) < 3) a.add(b("Mega Axiom: Locked", 0x808080, "Raise Axiom to Queen Ava's third honor, then give him an Ethereal Gem.", 6));
 		else if (k.gem == null) a.add(b("Mega Axiom: Needs a gem", 0xE8B0FF, "Right-click Axiom with an Ethereal Gem to power his Mega form.", 6));
@@ -546,7 +571,7 @@ public final class Axiom {
 		switch (c - CODE) {
 			case 1 -> { ride(p, f); return true; }
 			case 2 -> { p.openMenu(new SimpleMenuProvider((id, inv, q) -> ChestMenu.sixRows(id, inv, bin(p)), Component.literal("Axiom's Bin"))); return true; }
-			case 3 -> { k.dig = !k.dig; dirty = true; }
+			case 3 -> tool(k, k.dig ? 0 : 1);
 			case 6 -> { if (k.gem != null && tier(p) >= 3) { k.mega = !k.mega; dirty = true; } }
 			case 7 -> { if (k.gem != null) { SimpleContainer g = new SimpleContainer(1); Bags.read(Life.server, k.gem, g); ItemStack it = g.getItem(0); k.gem = null; k.mega = false; dirty = true; save(); if (!it.isEmpty() && !p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }
 			case 8 -> { int n = Math.min(16, k.bottles); if (n > 0) { k.bottles -= n; dirty = true; ItemStack it = new ItemStack(Items.EXPERIENCE_BOTTLE, n); if (!p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }

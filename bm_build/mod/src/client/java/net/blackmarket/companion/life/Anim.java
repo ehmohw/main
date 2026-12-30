@@ -864,8 +864,8 @@ public final class Anim {
 		// 4.1d/4.1k: Keep umbrella / lantern carry arm poses active on whichever free hand actually holds them
 		if (!quad && sp == null && sitA < 0.01f && !sleep && !WORKOUT.contains(g)) {
 			if (umb) {
-				if (umbLeft) al.identity().rotateX(-74 * D).rotateZ(8 * D);
-				else ar.identity().rotateX(-74 * D).rotateZ(-8 * D);
+				if (umbLeft) al.identity().rotateX(-74 * D).rotateZ(24 * D);
+				else ar.identity().rotateX(-74 * D).rotateZ(-24 * D);
 			}
 			if (lnt) {
 				if (lntLeft) al.identity().rotateX(-56 * D).rotateZ(8 * D);

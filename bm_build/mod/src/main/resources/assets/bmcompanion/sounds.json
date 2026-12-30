@@ -1,0 +1,92 @@
+{
+ "shadow.rise": {
+  "sounds": [
+   "bmcompanion:shadow/rise"
+  ]
+ },
+ "shadow.whisper": {
+  "sounds": [
+   "bmcompanion:shadow/whisper"
+  ]
+ },
+ "shadow.lance": {
+  "sounds": [
+   "bmcompanion:shadow/lance"
+  ]
+ },
+ "shadow.draw": {
+  "sounds": [
+   "bmcompanion:shadow/draw"
+  ]
+ },
+ "shadow.moon": {
+  "sounds": [
+   "bmcompanion:shadow/moon"
+  ]
+ },
+ "shadow.claw": {
+  "sounds": [
+   "bmcompanion:shadow/claw"
+  ]
+ },
+ "shadow.sun": {
+  "sounds": [
+   "bmcompanion:shadow/sun"
+  ]
+ },
+ "shadow.burst": {
+  "sounds": [
+   "bmcompanion:shadow/burst"
+  ]
+ },
+ "shadow.mirror": {
+  "sounds": [
+   "bmcompanion:shadow/mirror"
+  ]
+ },
+ "shadow.scream": {
+  "sounds": [
+   "bmcompanion:shadow/scream"
+  ]
+ },
+ "shadow.hit": {
+  "sounds": [
+   "bmcompanion:shadow/hit"
+  ]
+ },
+ "shadow.die": {
+  "sounds": [
+   "bmcompanion:shadow/die"
+  ]
+ },
+ "shadow.heart": {
+  "sounds": [
+   "bmcompanion:shadow/heart"
+  ]
+ },
+ "shadow.bind": {
+  "sounds": [
+   "bmcompanion:shadow/bind"
+  ]
+ },
+ "axiom.motor": {
+  "sounds": [
+   "bmcompanion:axiom/motor"
+  ]
+ },
+ "axiom.screw": {
+  "sounds": [
+   "bmcompanion:axiom/screw"
+  ]
+ },
+ "axiom.sonar": {
+  "sounds": [
+   "bmcompanion:axiom/sonar"
+  ]
+ },
+ "axiom.torpedo": {
+  "sounds": [
+   "bmcompanion:axiom/torpedo"
+  ]
+ }
+}

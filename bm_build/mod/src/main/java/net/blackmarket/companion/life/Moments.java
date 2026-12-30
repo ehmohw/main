@@ -746,7 +746,7 @@ final class Moments {
 				String mod = umbrellaModel(st.r.key);
 				float[] at = palm(bone);
 				if (at == null) continue;
-				float x = at[0], y = at[1], z = at[2], rx = 74f, rDeg = role.equals("arml") ? 8f : -8f, sc = 0.95f;
+				float x = at[0], y = at[1], z = at[2], rx = 74f, rDeg = role.equals("arml") ? 24f : -24f, sc = 0.95f;                // (6.5, the owner: "Emma has an umbrella in her head": out to the side, and the pole goes by her)
 				Props.Prop p = glueToBone(level, st.f, attach, mod, x, y, z, 0.05f, rx, rDeg);
 				if (p != null) {
 					UMBRELLAS.put(st.f, new GearHold(p, role, mod, x, y, z, sc, rx, rDeg, Life.now));

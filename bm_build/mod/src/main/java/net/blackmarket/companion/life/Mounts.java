@@ -38,6 +38,13 @@ public final class Mounts {
 	}
 	static void stopping() { WAIT.clear(); }
 
+	/** 6.5, the owner: "Allow my frens (actual other players) to mount my war machine.. As long as I'm the only one that can control him": while you're about, sneak and punch him: a seat each, and no say in where he goes */
+	private static boolean friend(ServerPlayer p, TamableAnimal f) {
+		if (!f.isAlive() || !Crewed.key(f).equals("axiom") || !(f.getOwner() instanceof ServerPlayer o) || o == p || o.level() != p.level() || o.distanceTo(f) > 48 || f.entityTags().contains(Rooms.PET) || f.entityTags().contains("bm.ffpet")) return false;
+		long n = f.getPassengers().stream().filter(q -> q instanceof net.minecraft.world.entity.player.Player && q != o).count(); if (n >= (Grip.mega(f) ? 4 : 2)) { p.sendOverlayMessage(Component.literal("Axiom's full.").withColor(0x8AD4F8)); return true; } Duo.later(1, () -> { if (f.isAlive() && !p.isPassenger()) { p.setShiftKeyDown(false); if (p.startRiding(f, true, true)) { p.sendOverlayMessage(Component.literal("Aboard Axiom. " + o.getGameProfile().name() + " is driving. Sneak to get off.").withColor(0x8AD4F8)); o.sendOverlayMessage(Component.literal(p.getGameProfile().name() + " climbs on.").withColor(0x8AD4F8)); } } }); return true;
+	}
+	/** how many friends are up */
+	static boolean guests(TamableAnimal f) { for (Entity q : f.getPassengers()) if (q instanceof net.minecraft.world.entity.player.Player w && !f.isOwnedBy(w)) return true; return false; }
 	/** Axiom, with somebody up (both sides know: a modifier) */
 	public static boolean roof(TamableAnimal f) { var a = f.getAttribute(Attributes.SCALE); return a != null && a.hasModifier(ROOF); }
 	static boolean can(TamableAnimal f) { for (String t : f.entityTags()) if (PACK.containsKey(t) || t.equals("bm.ompet")) return true; return Crewed.key(f).equals("axiom"); }
@@ -45,6 +52,7 @@ public final class Mounts {
 		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || p.isSpectator() || p.isPassenger()) return InteractionResult.PASS;
 			Entity e = target instanceof Interaction i ? Axiom.deckOf(i) instanceof TamableAnimal d ? d : Touch.owner(i, p) : target;
+			if (e instanceof TamableAnimal w && friend(p, w)) return InteractionResult.SUCCESS;
 			if (!(e instanceof TamableAnimal f) || !f.isAlive() || f.getOwner() != p || f.entityTags().contains(Rooms.PET) || f.entityTags().contains("bm.ffpet") || !can(f)) return InteractionResult.PASS;
 			WAIT.put(p.getUUID(), new Up(f, Life.now + 100)); p.sendOverlayMessage(Component.literal("Let go of sneak to climb on.").withColor(0xE8D8B0));
 			return InteractionResult.SUCCESS;
@@ -115,7 +123,9 @@ public final class Mounts {
 		if (a.hasModifier(SHOULDER)) { double k = a.getValue() / 2.8; x = -1.42 * k; y = 5.0 * k; z = 0.35 * k; }
 		else if (a.hasModifier(ROOF)) {
 			double k = a.getBaseValue() / 1.925; int i = 0; boolean mega = Grip.mega(t); if (mega) k = Grip.GROWN;
-			if (mega && rider instanceof TamableAnimal q) {                                           // (6.4: one on each launcher; and a big one astride behind the cage)
+			if (rider instanceof net.minecraft.world.entity.player.Player w && !t.isOwnedBy(w)) {                // (6.5: a friend: behind you, one to a side; as big as he gets, along his back)
+				int n = 0; for (Entity e : f.getPassengers()) { if (e == rider) break; if (e instanceof net.minecraft.world.entity.player.Player v && !t.isOwnedBy(v)) n++; } double[][] at = mega ? new double[][] { { -1.1, 4.3, -.9 }, { 1.1, 4.3, -.9 }, { -.5, 3.3, -2 }, { .5, 3.3, -2 } } : new double[][] { { -.5 * k, 1.95 * k, -.75 * k }, { .5 * k, 1.95 * k, -.75 * k } }; double[] v = at[n % at.length]; x = v[0]; y = v[1]; z = v[2];
+			} else if (mega && rider instanceof TamableAnimal q) {                                           // (6.4: one on each launcher; and a big one astride behind the cage)
 				double u = 2.2 / 16; int n = 0; for (Entity e : f.getPassengers()) { if (e == rider) break; if (e instanceof TamableAnimal o && Axiom.great(o) == Axiom.great(q)) n++; } double[][] at = Axiom.great(q) ? new double[][] { { 0, 23, -11.5 }, { 0, 31, 1 }, { -8, 31.6, -.5 }, { 8, 31.6, -.5 } } : new double[][] { { -7.8, 31.6, -.5 }, { 7.8, 31.6, -.5 }, { 0, 25.2, 11.5 }, { -8.4, 23, -10 }, { 8.4, 23, -10 }, { 0, 29.5, -7 } }; double[] v = at[n % at.length]; x = v[0] * u; y = v[1] * u; z = v[2] * u; y += rider.getVehicleAttachmentPoint(f).y;
 			} else if (rider instanceof TamableAnimal) { for (Entity e : f.getPassengers()) { if (e == rider) break; if (e instanceof TamableAnimal) i++; } x = (i == 0 ? -0.62 : 0.62) * k; y = 1.92 * k + rider.getVehicleAttachmentPoint(f).y; z = -0.55 * k; } else if (mega && !a.hasModifier(Grip.CEIL)) { x = 0; y = 4.45; z = 0.1; }                                      // (the owner: "kind of hard to see when I'm riding him": over the launchers, not between them)
 			else { x = 0; y = 1.98 * k; z = 0.32 * k; }
