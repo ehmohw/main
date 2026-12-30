@@ -226,13 +226,13 @@ public final class GemSongs {
 		return true;
 	}
 
-	private static String keyOf(TamableAnimal f) {
+	static String keyOf(TamableAnimal f) {
 		if (f instanceof Wolf w && w.entityTags().contains(ChaosGem.HOST_TAG)) return "chaos";
 		Roster.F rf = Roster.of(f);
 		return rf != null ? rf.key : "";
 	}
 
-	private static TamableAnimal resolveTarget(ServerLevel lv, Entity target) {
+	static TamableAnimal resolveTarget(ServerLevel lv, Entity target) {
 		if (target instanceof TamableAnimal t && t.isAlive()) return t;
 		if (target instanceof Interaction inter) {
 			if (inter.getVehicle() instanceof TamableAnimal v && v.isAlive()) return v;

@@ -1,5 +1,5 @@
 """6.9b: FRACTURED LIGHT - what became of a Shadow Essence that the Gem of Chaos took apart: the first light there was, broken, with the dark still in it. The owner: "no humanoid appearance ... It's conceptual and mythological"; not like the Gem of Chaos; not round, and not noisy; and, with two pictures, a rose window and a pane with a hole through it: "Broken, iridescent glass shards with wings of beaming light... and some darkness mixed in (its imperfect, yet beautiful). An eye centerpiece is still fine."
-So: a rose window at the moment that it broke. An eye, where the stone went through; eight long petals of glass burst out from round it, and slipped, so that the two halves don't meet; black lead between them; and at either side a wing, that's only light coming through what's left. Three of its pieces are black. Prefix fl_."""
+So: a rose window at the moment that it broke. An eye, where the stone went through; eight long petals of glass burst out from round it, and slipped, so that the two halves don't meet; black lead between them; and at either side a wing, that's only light coming through what's left. Three of its pieces are black. Prefix ij_."""
 import math
 import random
 from fol5_kit import Rig, hexc, mix, T, put, canvas, glow
@@ -7,7 +7,7 @@ from fol5_kit import Rig, hexc, mix, T, put, canvas, glow
 PIVOT = {'body': (0, 18.0, 0), 'head': (0, 18.0, 0), 'lith': (0, 18.0, 0), 'umbra': (0, 18.0, 0), 'wingr': (5.0, 19.0, 1.6), 'wingl': (-5.0, 19.0, 1.6), 'tail': (0, 11.0, .8), 'lance': (0, 18.0, -3.0), 'rose': (0, 18.0, 5.0), 'burst': (0, 17.0, 0)}
 PARENT = {'body': None, 'head': 'body', 'lith': 'body', 'umbra': 'body', 'wingr': 'body', 'wingl': 'body', 'tail': 'body', 'lance': 'body', 'rose': None, 'burst': None}
 FACES = ('happy', 'blink', 'wide', 'hurt', 'soft', 'stern')
-R = Rig('fl_', 0.95, PIVOT, PARENT, FACES, face_part='head', opt=('lance', 'rose', 'burst')); B = R.box
+R = Rig('ij_', 0.95, PIVOT, PARENT, FACES, face_part='head', opt=('lance', 'rose', 'burst')); B = R.box
 # ir: what each piece of glass goes through, from its root to its tip
 C = dict(ir=(('#f4fbff', '#8ae0ff', '#4a9cf8', '#8a7af4'), ('#fff4ff', '#f4b4f8', '#b08af8', '#6ab8ff'), ('#fffbe8', '#ffc88a', '#f88ab0', '#a87af0'), ('#f0fff8', '#8af0e0', '#4ac0e8', '#5a78f0')), dk=('#4a3a78', '#1c1430', '#0a0614', '#2a4a8a'), lead='#1a1428', core='#ffffff', halo='#cfeeff', ink='#140c24', eye='#ffffff')
 LOOK = {'_dawn': dict(ir=(('#fffaf0', '#ffe0a8', '#ffb07a', '#f87a8a'), ('#fff4f0', '#ffc8c0', '#f890a8', '#c87ad8'), ('#fffde8', '#ffe88a', '#ffc04a', '#f88a5a'), ('#fff0f8', '#f8b8e0', '#e08ad0', '#a88af0')), dk=('#7a3048', '#34101e', '#14060c', '#a84a5a'), lead='#2c1018', halo='#ffe8d0', ink='#2a0c18'),

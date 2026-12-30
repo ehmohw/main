@@ -22,7 +22,7 @@ import java.util.Set;
 final class Nests {
 	private Nests() {}
 
-	private static final Set<String> SMALL = Set.of("bender", "henry", "nia", "gem", "gdoodle", "pearl", "glitch", "kettle", "fishy", "gameboy", "patch");
+	private static final Set<String> SMALL = Set.of("galax", "bender", "henry", "nia", "gem", "gdoodle", "pearl", "glitch", "kettle", "fishy", "gameboy", "patch");
 	static boolean small(Life.S st) { return SMALL.contains(st.r.key); }
 	static boolean small(Rooms.Live l) { return SMALL.contains(l.r.key) || !(Life.STATES.get(l.host) instanceof Life.S); }
 

@@ -16,7 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public final class Dexes {
 	private Dexes() {}
-	private static final List<String> FIRST = List.of("emma", "leo", "cecil", "celi", "ava", "pearlq", "emerson", "aristo", "demo", "gem", "chaos", "omega", "apo", "kw", "sovereign", "lightbringer", "ashur", "keeper", "tul", "vexis", "axel", "axiom", "vivi", "allie", "steve", "fishy", "pearl", "dennis", "pistachio", "neighbor", "chef", "kettle", "bloo", "gameboy", "patch", "glitch", "gdoodle", "bender", "capshun", "henry", "nia", "bones");
+	private static final List<String> FIRST = List.of("emma", "leo", "cecil", "celi", "ava", "pearlq", "emerson", "aristo", "demo", "gem", "chaos", "fract", "galax", "omega", "apo", "kw", "sovereign", "lightbringer", "ashur", "keeper", "tul", "vexis", "axel", "axiom", "vivi", "allie", "steve", "fishy", "pearl", "dennis", "pistachio", "neighbor", "chef", "kettle", "bloo", "gameboy", "patch", "glitch", "gdoodle", "bender", "capshun", "henry", "nia", "bones");
 	public static List<String> keys() { var l = new LinkedHashSet<>(FIRST); for (Crew.Info i : Crew.everyone()) l.add(i.key()); return new ArrayList<>(l); }
 	private static String name(String k) { if (k.equals("chaos")) return "The Gem of Chaos"; for (Crew.Info i : Crew.everyone()) if (i.key().equals(k)) return i.name(); return Roster.get(k) != null ? Roster.get(k).name : k; }
 	public static void order(ServerPlayer p, CompoundTag t) {

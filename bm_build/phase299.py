@@ -33,6 +33,7 @@ ROSTER = {
     'emerson': ('f5art_emerson', None, 'biped'), 'axel': ('f5art_axel', None, 'biped'), 'gameboy': ('f5art_gameboy', None, 'biped'), 'aristo': ('f5art_aristo', None, 'biped'),       # (5.6)
     'axiom': ('f5art_axiom', None, 'quad'), 'patch': ('f5art_patch', None, 'biped'),
     'allie': ('f5art_allie', None, 'biped'), 'steve': ('f5art_steve', None, 'biped'), 'vivi': ('f5art_vivi', None, 'biped'),        # (5.7)
+    'fract': ('f5art_fract', None, 'float'), 'galax': ('f5art_galax', None, 'float'),       # (7.0)
     'vexis': ('vexis_art', None, 'biped'),                      # (3.6i, the owner: "Vexis needs to be added to the followers' full of life")
     'keeper': ('keeper_art', None, 'float'),                    # (3.4e: the Keeper of Bonds - its idle weaving and wings, and its threads)
 }
@@ -48,7 +49,7 @@ SPRING_NAMES = {'tail': (9, 70), 'tail1': (10, 40), 'tail2': (8, 45), 'tail3': (
                 'w1l': (11, 20), 'w1r': (11, 20), 'w2l': (10, 24), 'w2r': (10, 24), 'w3l': (9, 28), 'w3r': (9, 28), 'trail': (6, 60), 'shards': (8, 30),
                 'lid': (10, 30), 'threadr': (7, 55), 'threadl': (7, 55), 'wing_r': (11, 25), 'wing_l': (11, 25), 'bubble': (6, 30), 'chunk': (8, 40), 'pool': (4, 0), 'tab': (9, 30), 'train': (18, 26), 'cart': (14, 6), 'core': (10, 14)}
 NOT_SPRINGS = {'pool', 'bubble'}            # (3.4g: a bubble holds its follower - Bones's; swung, it tipped into a great flat disc)
-HEAD = {'gameboy': 'body', 'fishy': 'fish', 'cecil': 'head'}
+HEAD = {'galax': 'body', 'gameboy': 'body', 'fishy': 'fish', 'cecil': 'head'}
 
 
 def parts_of(key, A):

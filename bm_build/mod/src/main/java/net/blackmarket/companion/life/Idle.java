@@ -254,6 +254,8 @@ final class Idle {
 
 	private static String bedSleepLine(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it folds up where it is, and leaves one lamp on)";
+			case "galax" -> "Hwaaah. Goo... (it is asleep already)";
 			case "vivi" -> "Closing my eyes. I'm not asleep. I'm UNAVAILABLE.";
 			case "allie" -> "Hero nap! In the BOOTS! ...Okay, no boots!";
 			case "steve" -> "setting spawn";
@@ -296,6 +298,8 @@ final class Idle {
 
 	private static String groundNightNapLine(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it lies down flat, like a window on the grass)";
+			case "galax" -> "Goo! (the ground! Its bed is the GROUND!)";
 			case "vivi" -> "On the ground, darling? I've done it before. I know which rock's a pillow.";
 			case "allie" -> "The whole ground's my bed! It's got a ROOT in it!";
 			case "steve" -> "no bed. ok";
@@ -357,6 +361,8 @@ final class Idle {
 
 	private static String cushionSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it settles into the soft, and the soft turns seven colors)";
+			case "galax" -> "Oooh! Boing! (sooooft!)";
 			case "vivi" -> "Ooh! It gives! Like a customer!";
 			case "allie" -> "PLOOF! It's a cloud that gave UP!";
 			case "steve" -> "soft block";
@@ -404,6 +410,8 @@ final class Idle {
 
 	private static String slabSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it folds its wings, and hangs just over the seat)";
+			case "galax" -> "Ba! (a seat! It goes round on it)";
 			case "vivi" -> "I'll sit. It's worth more now.";
 			case "allie" -> "A hero's perch! It's very LOW!";
 			case "steve" -> "half block";
@@ -451,6 +459,8 @@ final class Idle {
 
 	private static String groundSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it dips its light to whoever is already there)";
+			case "galax" -> "Ba! (hi! Shove up!)";
 			case "vivi" -> "Is this seat taken? It's taken. It's MINE.";
 			case "allie" -> "Team meeting! On the FLOOR!";
 			case "steve" -> "(he sits. His legs go straight out)";

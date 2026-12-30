@@ -53,7 +53,7 @@ final class Town {
 	static void stopping() { Arms.stopping(); ASKED.clear(); Holidays.stopping(); Outlook.stopping(); Outside.stopping(); Concert.stopping(); Baking.stopping(); Villainy.stopping(); Tidy.stopping(); Band.stopping(); Nights.stopping(); Tricks.stopping(); Trimmings.stopping(); HomeWear.stopping(); Week.stopping(); Welcome.stopping(); News.stopping(); Habits.stopping(); Size.stopping(); Quiet.stopping(); Zoomies.stopping(); Lounge.stopping(); Care.stopping(); Duo.stopping(); Team.stopping(); March.stopping(); save(); }
 
 	// ------------------------------------------------------------------------------------------------ up with the lark, or not
-	private static final Set<String> LARKS = Set.of("leo", "dennis", "pistachio", "chef", "ava", "lightbringer", "vexis", "capshun", "bender", "gdoodle", "emerson", "axel", "axiom", "allie", "vivi", "steve"), OWLS = Set.of("cecil", "pearlq", "celi", "kw", "nia", "neighbor", "glitch", "henry", "tul", "apo", "keeper", "demo", "gameboy", "aristo", "patch");
+	private static final Set<String> LARKS = Set.of("fract", "galax", "leo", "dennis", "pistachio", "chef", "ava", "lightbringer", "vexis", "capshun", "bender", "gdoodle", "emerson", "axel", "axiom", "allie", "vivi", "steve"), OWLS = Set.of("cecil", "pearlq", "celi", "kw", "nia", "neighbor", "glitch", "henry", "tul", "apo", "keeper", "demo", "gameboy", "aristo", "patch");
 	/** (Rooms) is it time this one was in bed? */
 	static boolean abed(ServerLevel lv, Rooms.Live l) {
 		long t = lv.getServer().overworld().getDefaultClockTime() % 24000L;
@@ -66,7 +66,7 @@ final class Town {
 
 	// ------------------------------------------------------------------------------------------------ birthdays
 	static final int YEAR = 100;
-	private static final List<String> BORN = List.of("bender", "cecil", "gem", "nia", "leo", "fishy", "ava", "kettle", "apo", "dennis", "keeper", "celi", "bones", "tul", "pistachio", "vexis", "emma", "chef", "omega", "ashur", "henry", "demo", "neighbor", "bloo", "pearl", "lightbringer", "capshun", "kw", "pearlq", "glitch", "sovereign", "gdoodle", "emerson", "axel", "gameboy", "aristo", "axiom", "patch", "allie", "steve", "vivi");
+	private static final List<String> BORN = List.of("bender", "cecil", "gem", "nia", "leo", "fishy", "ava", "kettle", "apo", "dennis", "keeper", "celi", "bones", "tul", "pistachio", "vexis", "emma", "chef", "omega", "ashur", "henry", "demo", "neighbor", "bloo", "pearl", "lightbringer", "capshun", "kw", "pearlq", "glitch", "sovereign", "gdoodle", "emerson", "axel", "gameboy", "aristo", "axiom", "patch", "allie", "steve", "vivi", "fract", "galax");
 	/** days till its birthday (0: it's today); -1: it hasn't one */
 	static int birthday(String key) { int i = BORN.indexOf(key); return i < 0 ? -1 : (int) Math.floorMod(i * 3 + 4 - Ties.today(), (long) YEAR); }
 	private static boolean known(UUID p, String key) { Bonds.Memo m = Bonds.peek(p, key); return m != null && (m.met >= 0 || m.greeted); }

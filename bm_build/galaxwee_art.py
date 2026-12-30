@@ -1,4 +1,4 @@
-"""6.9b: GALAX-WEE - a baby galaxy. The Gem of Creativity drew it out of a bit of Vorn DNA, and the Lightbringer said it might stay. It's just that: a bright soft middle, with a face on it, two arms of stars going round, and three planets that it's very proud of (and throws). When it's really cross it falls in on itself, and it's a black hole for a bit. It's four hundred million years old, which is very small. Prefix gw_.
+"""6.9b: GALAX-WEE - a baby galaxy. The Gem of Creativity drew it out of a bit of Vorn DNA, and the Lightbringer said it might stay. It's just that: a bright soft middle, with a face on it, two arms of stars going round, and three planets that it's very proud of (and throws). When it's really cross it falls in on itself, and it's a black hole for a bit. It's four hundred million years old, which is very small. Prefix ih_.
 (The owner, of the first one, which had mitts and boots: "eyes are not minecraftian enough and its design is a bit noisy ... It should look more like a galaxy that can launch the celestial bodies or morph into a black hole for a charged attack. No arms or legs for the lil guy")"""
 import math
 import random
@@ -8,7 +8,7 @@ from fol5_kit import Rig, hexc, mix, T, cells, put
 PIVOT = {'body': (0, 9.0, 0), 'disc': (0, 6.6, 0), 'm1': (0, 7.6, 0), 'm2': (0, 7.6, 0), 'm3': (0, 7.6, 0), 'hole': (0, 9.0, 0), 'pulsar': (0, 9.0, 0), 'comet': (0, 9.0, -14.0), 'planet': (0, 9.0, -14.0), 'nova': (0, 9.0, 0)}
 PARENT = {'body': None, 'disc': 'body', 'm1': 'body', 'm2': 'body', 'm3': 'body', 'hole': None, 'pulsar': None, 'comet': None, 'planet': None, 'nova': None}
 FACES = ('happy', 'blink', 'wow', 'hurt', 'sleepy', 'grin')
-R = Rig('gw_', 1.0, PIVOT, PARENT, FACES, face_part='body', opt=('hole', 'pulsar', 'comet', 'planet', 'nova')); B = R.box
+R = Rig('ih_', 1.0, PIVOT, PARENT, FACES, face_part='body', opt=('hole', 'pulsar', 'comet', 'planet', 'nova')); B = R.box
 C = dict(mid=('#fffdf2', '#fff0d0', '#ffc4dc', '#e08af0'), arm=('#ff9ad4', '#d070f0', '#8a5cf4', '#4a62f0', '#38a8f0'), star='#ffffff', ink='#241a4a', cheek='#ff8a9a', hole=('#fff6d0', '#ffc84a', '#ff8a2a', '#d84a1a', '#8a2430'), p1=('#c87a3a', '#f0b060', '#ffe0a8'), p2=('#2a6ad8', '#4ab0f0', '#5ac87a'), p3=('#b03a3a', '#e86050', '#ff9a7a'), beam=('#ffffff', '#c8f0ff', '#7ac8ff'))
 LOOK = {'_ember': dict(mid=('#fffbe0', '#ffe48a', '#ffb84a', '#ff7a3a'), arm=('#ffc04a', '#ff8a3a', '#f0503a', '#b82c48', '#6a1c4a'), ink='#4a1410', cheek='#ff6a3a'), '_aurora': dict(mid=('#f8fff0', '#d0ffd8', '#8af0c0', '#4ad0b8'), arm=('#a8f8b0', '#4ae0b0', '#2ab0c8', '#3a70d8', '#5a48b8'), ink='#0c3a40', cheek='#ff9ac0')}
 SHINY = dict(mid=('#ffffff', '#fff8e0', '#ffe9a0', '#ffd45a'), arm=('#ffffff', '#f8ecff', '#ffe08a', '#ffc83a', '#e8a020'), star='#ff9ad0', ink='#5a3a08', cheek='#ffb0d0')

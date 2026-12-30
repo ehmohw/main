@@ -21,7 +21,7 @@ final class News {
 	private News() {}
 
 	static final class Item { String kind, x, y; long day; Map<String, Integer> knows = new HashMap<>(); Set<String> saw = new HashSet<>(), told = new HashSet<>(); }
-	private static final Set<String> SPICE = Set.of("pearl", "cecil", "pearlq", "capshun", "tul", "kettle", "ashur", "gdoodle", "glitch", "nia", "neighbor", "apo", "axel", "aristo", "gameboy", "patch", "allie", "vivi"), PLAIN = Set.of("leo", "vexis", "omega", "bloo", "demo", "axiom", "steve");
+	private static final Set<String> SPICE = Set.of("galax", "pearl", "cecil", "pearlq", "capshun", "tul", "kettle", "ashur", "gdoodle", "glitch", "nia", "neighbor", "apo", "axel", "aristo", "gameboy", "patch", "allie", "vivi"), PLAIN = Set.of("leo", "vexis", "omega", "bloo", "demo", "axiom", "steve");
 	/** S: you; H: your (his, her, their); Y: you (he, she, they). x, y: whoever, or whatever it was */
 	private static final Map<String, String[]> TELL = Map.of(
 		"boss", new String[] { "S beat x", "S beat x and never even sat down after", "S beat x with one hand", "S beat x with one hand, and it was the wrong hand", "S beat x with H eyes shut, twice" },

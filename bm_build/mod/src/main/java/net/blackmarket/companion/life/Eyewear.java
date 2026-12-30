@@ -139,7 +139,7 @@ public final class Eyewear {
 	}
 
 	static String on(String owner, String key) { load(); return owner == null || key == null ? null : worn.get(owner + "|" + key); }
-	static boolean fitsKey(String key) { return key != null && !key.equals("neighbor") && !key.equals("gem"); }
+	static boolean fitsKey(String key) { return key != null && !key.equals("neighbor") && !key.equals("gem") && !key.equals("fract"); }
 
 	/** (Life, every tick) 4.1e: throttled to 2Hz with 20-tick biome cache */
 	static void tick() {

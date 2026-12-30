@@ -26,7 +26,7 @@ public final class March {
 	private March() {}
 
 	private static final List<String> BOLD = List.of("leo", "bender", "vexis", "celi", "tul", "bloo", "sovereign", "emerson", "axiom", "steve", "allie", "vivi");
-	private static final Set<String> FLOWERS = Set.of("emma", "ava", "keeper", "kettle", "pistachio", "gem", "lightbringer", "nia", "gdoodle", "ashur", "axel", "patch", "allie");
+	private static final Set<String> FLOWERS = Set.of("fract", "galax", "emma", "ava", "keeper", "kettle", "pistachio", "gem", "lightbringer", "nia", "gdoodle", "ashur", "axel", "patch", "allie");
 	private static final class Way { Vec3 last, dir = Vec3.ZERO; double speed; int moving; long planned = -1000; int nextDrift, nextAsk = Life.now + 6000, still; final Map<UUID, double[]> slots = new HashMap<>(); Life.S who; BlockPos at; int since, stage; }
 	private static final Map<UUID, Way> WAYS = new HashMap<>();
 	static void stopping() { WAYS.clear(); }

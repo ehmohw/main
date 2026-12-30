@@ -235,7 +235,7 @@ public final class Accessories {
 		Crew.Info ci = Crew.info(f);
 		if (ci == null) return null;
 		Roster.F r = Roster.get(ci.key());
-		if (r == null || r.kind.equals("quad") || r.kind.equals("fish") || r.key.equals("gem")) return null;
+		if (r == null || r.kind.equals("quad") || r.kind.equals("fish") || r.key.equals("gem") || r.key.equals("fract")) return null;
 		var oref = f.getOwnerReference();
 		String owner = oref == null ? null : oref.getUUID().toString();
 		if (owner == null || !Rooms.isSmart(owner, ci.key())) return null;
@@ -366,7 +366,7 @@ public final class Accessories {
 			}
 			case NECK, BACK, SCARF, BUDDY, WAIST -> new String[] { "chest", "body", "core" };
 			case WRIST -> {
-				if (r.kind.equals("quad") || r.kind.equals("fish") || r.kind.equals("bird") || r.key.equals("gem")) yield new String[] {};
+				if (r.kind.equals("quad") || r.kind.equals("fish") || r.kind.equals("bird") || r.key.equals("gem") || r.key.equals("fract")) yield new String[] {};
 				yield new String[] { "forer", "armr", "arm" };
 			}
 		};
@@ -856,7 +856,7 @@ public final class Accessories {
 		a.add(Hearts.btn(Component.literal("← Wardrobe").withColor(0xFFD098), "Go back to the wardrobe.", Dresser.CODE, 200));
 		if (tgt != null ? Eyewear.fits(tgt) : rf != null && Eyewear.fitsKey(l.r.key)) { Eyewear.at(p, l); a.add(Hearts.btn(Component.literal("Glasses" + (gl != null ? " •" : "")).withColor(0x9AD0FF), "Glasses and sunglasses.", Eyewear.CODE + 1, 200)); }
 		for (Slot s : Slot.values()) {
-			if (tgt != null ? !fits(tgt, s) : (rf != null && s == Slot.WRIST && (rf.kind.equals("quad") || rf.kind.equals("fish") || rf.kind.equals("bird") || rf.key.equals("gem")))) continue;
+			if (tgt != null ? !fits(tgt, s) : (rf != null && s == Slot.WRIST && (rf.kind.equals("quad") || rf.kind.equals("fish") || rf.kind.equals("bird") || rf.key.equals("gem") || rf.key.equals("fract")))) continue;
 			boolean has = m != null && m.containsKey(s.id);
 			a.add(Hearts.btn(Component.literal(s.label + (has ? " •" : "")).withColor(s.color),
 				"Browse " + s.label.toLowerCase(java.util.Locale.ROOT) + " for " + name + ".", CODE + 10 + s.ordinal(), 200));

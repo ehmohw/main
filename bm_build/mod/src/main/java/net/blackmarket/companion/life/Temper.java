@@ -221,6 +221,8 @@ public final class Temper {
 		if (e instanceof ServerPlayer || e instanceof Enemy || Followers.isPackFollower(e) || e.isInvisible() || e instanceof Mob m && m.getTarget() == p) return false;
 		if (e instanceof net.minecraft.world.entity.NeutralMob n && n.isAngry()) return false;
 		for (String t : e.entityTags()) if (t.equals("bm.boss") || t.equals("bm.elite") || t.equals("bm.champion") || t.equals("bm.blood")) return false;
+		// (7.0, the owner: "no bond loss if you kill a zombie horse, nautilus, or skeleton horse", "oh and zombie camel": the dead ones, unless they're somebody's)
+		if (e.isInvertedHealAndHarm() && !pet(e)) return false;
 		return KIND.contains(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()) || pet(e);
 	}
 

@@ -25,7 +25,7 @@ final class Zoomies {
 
 	/** who, and how likely, beside the others */
 	private static final Map<String, Double> WHO = Map.ofEntries(Map.entry("kettle", 1.6), Map.entry("bender", 1.6), Map.entry("nia", 1.6), Map.entry("emma", 1.2), Map.entry("ashur", 1.2), Map.entry("gdoodle", 1.2), Map.entry("bones", 0.8), Map.entry("glitch", 0.8), Map.entry("gem", 0.7),
-		Map.entry("henry", 0.6), Map.entry("cecil", 0.6), Map.entry("pearlq", 0.5), Map.entry("pearl", 0.5), Map.entry("celi", 0.3), Map.entry("axel", 1.2), Map.entry("gameboy", 1.0), Map.entry("patch", 1.6), Map.entry("vivi", 0.5), Map.entry("allie", 1.6));
+		Map.entry("henry", 0.6), Map.entry("cecil", 0.6), Map.entry("pearlq", 0.5), Map.entry("pearl", 0.5), Map.entry("celi", 0.3), Map.entry("axel", 1.2), Map.entry("gameboy", 1.0), Map.entry("fract", 0.5), Map.entry("galax", 1.8), Map.entry("patch", 1.6), Map.entry("vivi", 0.5), Map.entry("allie", 1.6));
 	private static final Set<String> FLIPS = Set.of("emma", "ashur", "kettle", "nia", "celi", "cecil", "axel", "patch", "allie");
 
 	private static final class Run { Life.S st; ServerPlayer p; Rooms.Live l; boolean bed, second, said, seen; List<Vec3> way = new ArrayList<>(); int i, left, stage, at = Life.now, since = Life.now, jump, jumps; BlockPos on; Vec3 mid; }

@@ -154,6 +154,8 @@ SIG = {
     'aristo': hold(P('idle_b'), 34, [snd('minecraft:entity.generic.drink', 0.35, 1.2), face('blink', 14)]),
     'axiom': [(1, P('idle_c'), [snd('minecraft:block.piston.extend', 0.2, 0.7)]), (20, P('idle_b'), [px('minecraft:electric_spark', 0.6, 0.4, 0.05, 6)]), (40, IDLE, [snd('minecraft:block.piston.contract', 0.2, 0.7)]), (46, IDLE, [])],
     'patch': [(1, P('wobble'), [snd('minecraft:block.note_block.xylophone', 0.4, 1.0)]), (8, P('apart'), [px('minecraft:wax_on', 0.0, 0.4, 0.02, 6), snd('minecraft:block.amethyst_block.break', 0.4, 1.2)]), (18, P('together'), [face('happy', 14), snd('minecraft:block.amethyst_block.chime', 0.5, 1.5)]), (32, IDLE, [])],
+    'fract': [(1, P('idle_b'), [snd('minecraft:block.amethyst_block.chime', 0.4, 1.4)]), (14, P('happy'), [px('minecraft:end_rod', 0.6, 0.6, 0.01, 6)]), (32, P('idle_c'), []), (48, IDLE, [])],
+    'galax': [(1, P('idle_b'), [face('happy', 20), snd('minecraft:entity.allay.ambient_without_item', 0.5, 1.8)]), (10, P('happy'), [px('minecraft:end_rod', 0.5, 0.2, 0.03, 5)]), (24, P('idle_b'), []), (36, IDLE, [])],
     'vivi': [(1, P('cast_up'), [face('happy', 14), snd('minecraft:block.chain.place', 0.4, 1.8)]), (14, P('happy'), [snd('minecraft:block.note_block.bell', 0.4, 1.9), px('minecraft:wax_on', 0.3, 0.3, 0.0, 3)]), (34, IDLE, [])],
     'allie': [(1, P('great_up'), [face('serious', 14), snd('minecraft:block.note_block.bell', 0.4, 1.4)]), (14, P('hurt'), [snd('minecraft:entity.player.small_fall', 0.4, 1.4)]), (22, P('happy'), [face('happy', 14), px('minecraft:heart', 0.4, 0.3, 0.0, 2)]), (38, IDLE, [])],
     'steve': [(1, P('crouch'), []), (6, IDLE, []), (11, P('crouch'), []), (16, IDLE, []), (24, P('swing'), [snd('minecraft:entity.player.attack.nodamage', 0.3, 1.0)]), (30, IDLE, [])],

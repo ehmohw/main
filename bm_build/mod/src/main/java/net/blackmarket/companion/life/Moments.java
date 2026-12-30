@@ -394,6 +394,8 @@ final class Moments {
 
 	private static String campfireOpen(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it takes a little of the fire, and gives it back in colors)";
+			case "galax" -> "Oooooh! (hot star!)";
 			case "vivi" -> "A fire that's just for SITTING by. Imagine.";
 			case "allie" -> "Fire! ...The GOOD kind! Everybody, hero circle!";
 			case "steve" -> "s'mores mod when";
@@ -434,6 +436,8 @@ final class Moments {
 
 	private static String campfireReply(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it tells it in shadows, on the smoke)";
+			case "galax" -> "Ba ba goo! And BOOM! (that is the whole story)";
 			case "vivi" -> "We used to burn chair legs. Then chairs. I bought a chair factory. Guess why.";
 			case "allie" -> "I once saved a marshmallow from a fire like this! I ATE it! But I SAVED it!";
 			case "steve" -> "(he looks at the fire. He puts a steak on it)";
@@ -474,6 +478,8 @@ final class Moments {
 
 	private static String campfireClose(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it will be the lamp tonight)";
+			case "galax" -> "Nnn! (not sleepy! ...Hwaaah)";
 			case "vivi" -> "I'll take first watch. Nobody robs MY camp.";
 			case "allie" -> "I'll keep watch! All ni... (snore)";
 			case "steve" -> "gn all";
@@ -761,7 +767,7 @@ final class Moments {
 	}
 
 	/** they shine: by nature, or for the form they're in */
-	private static final Set<String> SHINE = Set.of("kw", "lightbringer", "ashur", "keeper", "gem", "chaos", "lantern", "sky", "glitch", "pxemma");
+	private static final Set<String> SHINE = Set.of("fract", "galax", "kw", "lightbringer", "ashur", "keeper", "gem", "chaos", "lantern", "sky", "glitch", "pxemma");
 	private static boolean bright(Life.S st) {
 		if (SHINE.contains(st.r.key)) return true;
 		return st.owner instanceof ServerPlayer p && !Forms.of(p, st).isEmpty();
@@ -885,6 +891,8 @@ final class Moments {
 						case "aristo" -> bname + ". How tiresome. Do hold my glass.";
 						case "axiom" -> bname + ": THREAT CONFIRMED. I WILL TAKE THE FRONT.";
 						case "patch" -> bname + "'s REALLY big! It'll make LOADS of bits!";
+						case "fract" -> "(it goes sharp at every edge)";
+						case "galax" -> "GRRR! (big one! Big BAD one!)";
 						case "vivi" -> bname + "! Is that a crown?! Is that a REAL crown?!";
 						case "allie" -> bname + "! A SUPERVILLAIN! A real one! Hold my COOKIE!";
 						case "steve" -> bname + ". ok. sword out";
@@ -930,6 +938,8 @@ final class Moments {
 					case "aristo" -> "It's flagging! Finish it, before I say something clever!";
 					case "axiom" -> "ENEMY AT 50 PERCENT. WE ARE AT 100. PROCEED.";
 					case "patch" -> "It's got a CRACK! Hit it in the CRACK!";
+					case "fract" -> "(it has cracked! It points, with one long ray: THERE)";
+					case "galax" -> "Ba! BA! (it said OW!)";
 					case "vivi" -> "It's flinching! Raise the price!";
 					case "allie" -> "It's WINCING! I saw a WINCE! Keep going!";
 					case "steve" -> "half hp";
@@ -989,6 +999,8 @@ final class Moments {
 
 	private static String sunriseLine(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it opens like a shutter, and lets the morning through)";
+			case "galax" -> "BA! (sun! SUN!)";
 			case "vivi" -> "Good morning! It's already up nine percent!";
 			case "allie" -> "GOOD MORNING, CITY! ...Morning, field!";
 			case "steve" -> "mobs are burning";
@@ -1025,6 +1037,8 @@ final class Moments {
 
 	private static String sunsetLine(Roster.F r) {
 		return switch (r.key) {
+			case "fract" -> "(it is gold, all over, and it holds it as long as it can)";
+			case "galax" -> "Buh-bye, sun! Buh-bye!";
 			case "vivi" -> "Gold! The whole SKY! Somebody get a bucket!";
 			case "allie" -> "The sky's gone my COLORS! It's a FAN!";
 			case "steve" -> "should sleep soon";

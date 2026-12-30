@@ -20,7 +20,7 @@ final class Nights {
 	private Nights() {}
 
 	/** who jumps out of their skin; the rest say they didn't */
-	private static final Set<String> JUMPY = Set.of("emma", "pearl", "fishy", "pistachio", "kettle", "ashur", "glitch", "nia", "bender", "bones", "gem", "gdoodle", "sovereign", "apo", "bloo", "chef");
+	private static final Set<String> JUMPY = Set.of("galax", "emma", "pearl", "fishy", "pistachio", "kettle", "ashur", "glitch", "nia", "bender", "bones", "gem", "gdoodle", "sovereign", "apo", "bloo", "chef");
 	private static final class Fly { Props.Prop p; Vec3 to; Rooms.Live at; int t0 = Life.now; }
 	private static final List<Fly> AIR = new ArrayList<>();
 	private static final List<Rooms.Live> UP = new ArrayList<>();

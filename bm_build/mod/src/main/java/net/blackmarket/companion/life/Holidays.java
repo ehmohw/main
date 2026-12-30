@@ -498,7 +498,7 @@ final class Holidays {
 		if (d.hat != null && !d.hat.done && d.hat.e != null && !d.hat.e.isRemoved() && d.bone != null && !d.bone.isRemoved()) return;
 		if (d.hat != null) d.hat.discard();
 		d.hat = null; d.bone = null;
-		if (!Week.masked(l) && (l.r.key.equals("gem") || l.r.key.equals("chaos"))) return;                         // (6.5, the owner: "not the party hat on the Gem": it sat on its face)
+		if (!Week.masked(l) && (l.r.key.equals("gem") || l.r.key.equals("chaos") || l.r.key.equals("fract"))) return;                         // (6.5, the owner: "not the party hat on the Gem": it sat on its face)
 		String[] as = Week.masked(l) ? new String[] { "bm:home_facemask", "a mask" } : new String[] { "bm:home_partyhat", "a party hat" };
 		String role = !(st.r.j.get("bones") instanceof com.google.gson.JsonObject b) || !b.has("head") || b.get("head").isJsonNull() ? "head" : b.get("head").getAsString();
 		Display.ItemDisplay head = Seat.part(l.host, role);

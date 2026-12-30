@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
  */
 final class Thrones {
 	private Thrones() {}
-	private static final Set<String> QUICK = Set.of("celi", "leo", "henry", "nia", "allie", "steve", "axel", "ava", "emerson", "glitch", "gem", "chaos", "demo");
+	private static final Set<String> QUICK = Set.of("fract", "celi", "leo", "henry", "nia", "allie", "steve", "axel", "ava", "emerson", "glitch", "gem", "chaos", "demo");
 	private static final class War { int quake = Life.now + 160, hold = Life.now + 260, chill = Life.now + 60; Snare snare; final Set<UUID> met = new HashSet<>(); boolean said; }
 	private static final Map<Entity, War> WARS = new HashMap<>();
 	private static final class Down { Life.S st; int until; Vec3 at; }

@@ -2,7 +2,7 @@
 phase100's trios: what they give each second side by side, how they meet, what they say to each other after, a card on the wall and an achievement. The mod keeps only their joint blow (life/Ensemble)."""
 import phase100 as P100, phase125 as P125, phase188 as P188
 O, REGEN = P188.O, P188.REGEN
-NEWS = ('emerson', 'axel', 'gameboy', 'aristo', 'axiom', 'patch', 'allie', 'steve', 'vivi')
+NEWS = ('emerson', 'axel', 'gameboy', 'aristo', 'axiom', 'patch', 'allie', 'steve', 'vivi', 'fract', 'galax')
 e = lambda x, t=3, a=0: f'effect give {O} minecraft:{x} {t} {a} true'
 me = lambda x, t=3, a=0: f'effect give @s minecraft:{x} {t} {a} true'
 foes = lambda x, a=0: f'effect give @e[{P188.FOE},distance=..8] minecraft:{x} 3 {a}'
@@ -60,6 +60,24 @@ PAIRS = {
         [('kw', 'All that metal. Standing so very straight. Doesn\'t it ever ache to be good?'), ('axiom', 'STORM DETECTED. STORM MAY STAND BEHIND ME. NOT ON ME.')],
         [('kw', 'I could stop your heart, you know. It\'s only a stone.', 'axiom', 'YOU COULD. THEN WHO WOULD CARRY YOU.'), ('axiom', 'CHARGE AT ONE HUNDRED PERCENT. THANK YOU.', 'kw', '...I was trying to hurt you.')]),
     # Vivienne: she thinks that Emma's her rival. Emma thinks that they're friends
+    'n7_fract_chaos': ('fract', 'chaos', 'Broken on Purpose', '#c8a8ff', 'Fractured Light and the Gem of Chaos - it never said sorry. It made it wings', [e('night_vision'), e('resistance'), me('night_vision'), REGEN],
+        [('chaos', '(it goes all round it, slowly, looking at the breaks. It did those)'), ('fract', '(it holds quite still, and lets it look)')],
+        [('fract', '(it throws a rainbow over it)', 'chaos', '(it pretends that it hasn\'t seen)'), ('chaos', '(it nudges one of the panes, a hair to the left)', 'fract', '(that\'s better. It chimes)')]),
+    'n7_fract_light': ('fract', 'lightbringer', 'Before the Lamp', '#fff0b8', 'Fractured Light and the Lightbringer - one\'s got light to spare, and the other knows where to put it', [e('regeneration'), REGEN, me('resistance'), foes('weakness')],
+        [('lightbringer', 'Ah. I have not seen that color since the first morning.'), ('fract', '(it opens, all the way, and the whole hill lights up)')],
+        [('lightbringer', 'You are not less for being broken. You go further.', 'fract', '(it\'s got no answer, in seven colors)'), ('fract', '(it shows them its black panes)', 'lightbringer', 'Yes. Those, too.')]),
+    'n7_galax_gem': ('galax', 'gem', 'Crayon and Comet', '#ff9ad4', 'Galax-Wee and the Gem of Creativity - it drew that. It\'s never been so proud of a drawing', [e('speed'), e('luck'), OR, me('luck')],
+        [('galax', 'BA! BA BA! (it\'s HER! It\'s IT! It\'s its GEM!)'), ('gem', '<3 <3 <3 :D')],
+        [('gem', '(it draws a cookie) :3', 'galax', 'NUM! ...Ptoo. (paper)'), ('galax', 'Goo! (it\'s drawn it a picture)', 'gem', 'T_T <3')]),
+    'n7_galax_light': ('galax', 'lightbringer', 'Under a Wing', '#ffe9a0', 'Galax-Wee and the Lightbringer - bedtime\'s at eight. That\'s eight in the evening, of the whole universe', [e('regeneration'), e('slow_falling'), REGEN],
+        [('lightbringer', 'Come here, little one. You have jam on your spiral.'), ('galax', 'Nnn! ...Goo. (all right)')],
+        [('galax', 'Ba? (up?)', 'lightbringer', 'Up, then. Mind the halo.'), ('lightbringer', 'I have seen a great many of you begin. None of them ever called me "Ba."', 'galax', 'Ba!')]),
+    'n7_fract_galax': ('fract', 'galax', 'Night Sky', '#b8b0ff', 'Fractured Light and Galax-Wee - one\'s the oldest light there is, and one\'s the newest', [e('speed'), e('night_vision'), OR, me('luck')],
+        [('galax', 'OOOOOH. (pretty! PRETTY!)'), ('fract', '(it lowers a wing. Galax-Wee slides down it)')],
+        [('galax', 'WEE! (again!)', 'fract', '(the other wing)'), ('fract', '(it\'s made a small sky, on the ground)', 'galax', 'Ba! (that\'s its STREET!)')]),
+    'n7_galax_kettle': ('galax', 'kettle', 'Two Small Things', '#ffb0a0', 'Galax-Wee and Kettle - somebody ought to be watching them', [e('jump_boost'), e('speed'), OR, me('jump_boost')],
+        [('kettle', 'It\'s a BABY! I\'m the BIG one! I\'ve never been the BIG one!'), ('galax', 'BA!')],
+        [('kettle', 'Say "Kettle"! Ket-tle!', 'galax', 'Buh-buh!'), ('galax', 'WEEE! (it\'s in the teapot)', 'kettle', 'That\'s MY lid!')]),
     'n6_vivi_emma': ('vivi', 'emma', 'Best Frenemies', '#ff7ab8', 'Vivienne Vault and Emma - a rivalry that only one of them has noticed', [e('luck'), e('speed'), OR, me('luck'), REGEN],
         [('vivi', 'So. We meet at last. My RIVAL.'), ('emma', 'Hi! Oh, I love your hat! Do you want to be friends?'), ('vivi', '...That isn\'t what a rival is.')],
         [('emma', 'I made you a bracelet!', 'vivi', 'What\'s it worth? ...What do you mean, NOTHING? ...Give it here.'), ('vivi', 'I have MORE than you now. I have more than ANYONE.', 'emma', 'That\'s great! Do you want half my sandwich?'), ('emma', 'You\'re wearing the bracelet!', 'vivi', 'It\'s EVIDENCE.'), ('vivi', 'Doesn\'t it ever make you ANGRY? Being this... this NICE?', 'emma', 'Sometimes! Then I chop something. Want to chop something?')]),
@@ -90,7 +108,7 @@ TALK = {
     'n6t_takeover': [('vivi', 'With HER smile and HIS cannons, I could own the MOON.', 'emma', 'We could just go and visit it?'), ('axiom', 'PLAN: UNCLEAR. COMPANY: ACCEPTABLE.', 'vivi', 'That\'s going on the brochure.')],
 }
 GIFTS = {'n6t_autumn': (('strength', 'resistance'), 1), 'n6t_supper': (('resistance', 'luck'), 1), 'n6t_score': (('speed', 'haste'), 0), 'n6t_olddays': (('strength', 'luck'), 0), 'n6t_fixit': (('haste', 'jump_boost'), 1), 'n6t_takeover': (('luck', 'strength', 'resistance'), 0)}
-SAMPLE = {'emerson': 'kings_signet', 'axel': 'maple_signet', 'gameboy': 'pocket_cartridge', 'aristo': 'heirs_goblet', 'axiom': 'guardian_key', 'patch': 'golden_seam', 'allie': 'hero_beeper', 'steve': 'grass_block_steve', 'vivi': 'worn_penny'}
+SAMPLE = {'emerson': 'kings_signet', 'axel': 'maple_signet', 'gameboy': 'pocket_cartridge', 'aristo': 'heirs_goblet', 'axiom': 'guardian_key', 'patch': 'golden_seam', 'allie': 'hero_beeper', 'steve': 'grass_block_steve', 'vivi': 'worn_penny', 'fract': 'broken_beam', 'galax': 'tiny_orrery'}
 
 
 def apply():

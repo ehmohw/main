@@ -47,7 +47,7 @@ public final class Keep {
 	static List<Unr> unr = List.of();
 	static List<Kind> salve = List.of(), blood = List.of();
 	static List<Slot> wheel = List.of();
-	static List<Back> back = List.of();
+	static List<Back> back = List.of(); private static final java.util.Map<String, Integer> REST = new java.util.HashMap<>();
 	static List<Unr> unlit = List.of();
 	static String bloodTag = "bm.blood", keepTag = "bm.pwkeep";
 	static ResourceKey<Level> gutter;
@@ -224,8 +224,10 @@ public final class Keep {
 				Objective cd = sb.getObjective(b.cd);
 				if (cd == null) continue;
 				Integer c = Faces.get(pl, cd);
+				// (7.0, the owner: "followers who faint to dread shadows don't return even with return after fainting on", "Emma & Leo didn't even respawn after 2 minutes tho": it looked for a rest of two minutes only just begun; and with the perk that makes it 45 seconds, or 80, there's never one of those. Now it's a rest that's begun: none a second ago, and most of a minute of it now)
+				String rk = pl.getStringUUID() + b.cd; int was = REST.getOrDefault(rk, 0), is = c == null ? 0 : c; if (is > 0) REST.put(rk, is); else REST.remove(rk);
 				if (!pl.entityTags().contains(b.tag)) {
-					if (!inGutter && c != null && c >= b.min) pl.addTag(b.tag);
+					if (!inGutter && c != null && (c >= b.min || is >= 36 && was <= 1)) pl.addTag(b.tag);
 					continue;
 				}
 				if (c != null && c >= 1) continue;

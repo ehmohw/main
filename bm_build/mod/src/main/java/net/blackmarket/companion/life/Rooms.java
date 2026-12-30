@@ -939,7 +939,7 @@ public final class Rooms {
 
 	static int rnd(int n) { return ThreadLocalRandom.current().nextInt(n); }
 
-	private static final Set<String> SCARED = Set.of("pearl", "fishy", "pistachio", "kettle", "ashur", "capshun", "glitch", "nia", "bender", "gem", "bones", "vexis", "gdoodle", "chef", "axel", "gameboy", "aristo", "patch");
+	private static final Set<String> SCARED = Set.of("galax", "pearl", "fishy", "pistachio", "kettle", "ashur", "capshun", "glitch", "nia", "bender", "gem", "bones", "vexis", "gdoodle", "chef", "axel", "gameboy", "aristo", "patch");
 	/** a Dread Night: it stays in. The nervous get into a corner; the rest stand where they can see the door. Come in, and they'll tell you to stay safe. */
 	private static void night(ServerLevel lv, Live l, Life.S st, ServerPlayer p) {
 		TamableAnimal f = l.host;
@@ -1292,7 +1292,7 @@ public final class Rooms {
 		Map.entry("gdoodle", Set.of("Tribute", "Lesser Feather")),
 		Map.entry("gem", Set.of(". . .")),
 		Map.entry("keeper", Set.of("The Red That Runs")),
-		Map.entry("vexis", Set.of("Cookie, Second Kind")), Map.entry("emerson", Set.of("Bent Quill")), Map.entry("axel", Set.of("Emergency Snack", "From a Really Good Goose")), Map.entry("gameboy", Set.of("Battery Crumbs", "A Spare A")), Map.entry("aristo", Set.of("A Button", "The Last of the '09")), Map.entry("axiom", Set.of("Oil, Emergency", "Off-cut")), Map.entry("patch", Set.of("Not Broken Yet", "A Good Corner")), Map.entry("vivi", Set.of("Spare Heart Part", "Perfume")), Map.entry("allie", Set.of("Mystery Goo", "Aerodynamics")), Map.entry("steve", Set.of("Still No Flint", "Extra Stick")));
+		Map.entry("vexis", Set.of("Cookie, Second Kind")), Map.entry("emerson", Set.of("Bent Quill")), Map.entry("axel", Set.of("Emergency Snack", "From a Really Good Goose")), Map.entry("gameboy", Set.of("Battery Crumbs", "A Spare A")), Map.entry("aristo", Set.of("A Button", "The Last of the '09")), Map.entry("axiom", Set.of("Oil, Emergency", "Off-cut")), Map.entry("fract", Set.of("Sweepings", "A Friend's Tooth")), Map.entry("galax", Set.of("Goo", "Comet")), Map.entry("patch", Set.of("Not Broken Yet", "A Good Corner")), Map.entry("vivi", Set.of("Spare Heart Part", "Perfume")), Map.entry("allie", Set.of("Mystery Goo", "Aerodynamics")), Map.entry("steve", Set.of("Still No Flint", "Extra Stick")));
 	/** one of its own out of that chest (its mark's on it: never anything of yours, nor what it's left there for you): which slot it was in, or -1. It finds itself another in a week */
 	private static int throwOut(ServerLevel lv, Live l, BlockPos b, Container c) {
 		List<Thing> all = THINGS.get(l.r.key); Set<String> junk = JUNK.getOrDefault(l.r.key, Set.of());
@@ -1973,7 +1973,7 @@ public final class Rooms {
 					Life.gesture(f, "bow", 24, -1);
 					Life.at(f, "playsound minecraft:block.wool.place neutral @a[distance=..12] ~ ~ ~ 0.6 1.2");
 					if (close && !Chatter.hushed(near)) {
-						String msg = st.r.animal() || l.r.key.equals("gem") ? "(leaves a little wrapped gift for " + name + ".)" : l.r.key.equals("leo") ? "Left a gift for " + name + "." : "Left a little surprise for " + name + "!";
+						String msg = st.r.animal() || l.r.key.equals("gem") || l.r.key.equals("fract") ? "(leaves a little wrapped gift for " + name + ".)" : l.r.key.equals("leo") ? "Left a gift for " + name + "." : "Left a little surprise for " + name + "!";
 						Words.say(near, f, msg, Chatter.Kind.PACK, "happy", "");
 					}
 					l.visitAt = Life.now - 1380;
@@ -2018,7 +2018,7 @@ public final class Rooms {
 		Life.at(l.host, "playsound minecraft:entity.item.pickup neutral @a[distance=..12] ~ ~ ~ 0.7 1.3");
 		Hearts.feel(st, 10);
 		if (close && near != null && !Chatter.hushed(near)) {
-			String msg = st.r.animal() || l.r.key.equals("gem") ? "(opens the gift " + fromName + " left behind, thrilled!)" : l.r.key.equals("leo") ? fromName + " left a gift. Nice." : "Ooh, " + fromName + " stopped by and left a gift for me!";
+			String msg = st.r.animal() || l.r.key.equals("gem") || l.r.key.equals("fract") ? "(opens the gift " + fromName + " left behind, thrilled!)" : l.r.key.equals("leo") ? fromName + " left a gift. Nice." : "Ooh, " + fromName + " stopped by and left a gift for me!";
 			Words.say(near, l.host, msg, Chatter.Kind.REACT, "happy", "");
 		}
 		l.nextAct = Life.now + 100;

@@ -42,7 +42,7 @@ public final class Townsfolk {
 		return true;
 	}
 	public static void thanks(ServerPlayer p, String key, String text) { for (Life.S st : Life.crew(p)) if (st.r.key.equals(key) && st.f.distanceTo(p) < 16) { Life.sayText(st, text, Chatter.Kind.ANSWER); return; } p.sendOverlayMessage(net.minecraft.network.chat.Component.literal(name(key) + " will be glad of that.").withColor(0xFFE08A)); }
-	private static final Set<String> NO_WORK = Set.of("bender", "henry", "bones", "gdoodle", "glitch", "gem", "chaos");
+	private static final Set<String> NO_WORK = Set.of("fract", "galax", "bender", "henry", "bones", "gdoodle", "glitch", "gem", "chaos");
 	/** whoever's with you, or has a room of theirs: nine at the most, so that they fit on the page */
 	public static List<String> workers(ServerPlayer p) {
 		List<String> out = new ArrayList<>();

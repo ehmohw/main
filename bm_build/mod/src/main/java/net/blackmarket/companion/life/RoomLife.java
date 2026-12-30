@@ -86,14 +86,14 @@ public final class RoomLife {
 		Map.entry("pistachio", "tea tea train read"), Map.entry("ashur", "snack dance fit fit"), Map.entry("chef", "snack snack train tea"), Map.entry("neighbor", "dance dance tea read"), Map.entry("ava", "tea tea read snack"), Map.entry("pearlq", "snack tea dance train"),
 		Map.entry("bloo", "loaf loaf loaf snack"), Map.entry("bender", "snack loaf dance fit"), Map.entry("bones", "snack fit loaf"), Map.entry("capshun", "read read read tea"), Map.entry("kettle", "tea tea dance snack"), Map.entry("henry", "loaf loaf loaf snack train"),
 		Map.entry("nia", "dance train snack loaf"), Map.entry("lightbringer", "tea read loaf dance"), Map.entry("sovereign", "read tea fit"), Map.entry("glitch", "dance loaf snack"), Map.entry("gdoodle", "dance dance snack loaf"), Map.entry("gem", "train train dance read"),
-		Map.entry("keeper", "tea train read"), Map.entry("vexis", "read tea train fit"), Map.entry("emerson", "read tea snack train"), Map.entry("axel", "snack snack dance dance fit"), Map.entry("gameboy", "dance dance loaf fit"), Map.entry("aristo", "tea read dance loaf"), Map.entry("axiom", "loaf train dance"), Map.entry("patch", "dance snack loaf tea"), Map.entry("vivi", "tea dance read fit"), Map.entry("allie", "dance fit train snack"), Map.entry("steve", "snack loaf shelf train"));
+		Map.entry("keeper", "tea train read"), Map.entry("vexis", "read tea train fit"), Map.entry("emerson", "read tea snack train"), Map.entry("axel", "snack snack dance dance fit"), Map.entry("gameboy", "dance dance loaf fit"), Map.entry("aristo", "tea read dance loaf"), Map.entry("axiom", "loaf train dance"), Map.entry("fract", "dance read loaf tea"), Map.entry("galax", "dance snack loaf dance"), Map.entry("patch", "dance snack loaf tea"), Map.entry("vivi", "tea dance read fit"), Map.entry("allie", "dance fit train snack"), Map.entry("steve", "snack loaf shelf train"));
 	private static final String[] ALL = { "snack", "read", "tea", "fit", "dance", "loaf", "train" };
 
 	/** pets, animals, and non-humanoids that shouldn't drink tea/coffee, brew, read books, play cards, or toss pillows */
 	static boolean petLike(String key) {
 		Roster.F f = Roster.get(key);
 		if (f != null && (f.animal() || Set.of("quad", "fish", "bird").contains(f.kind))) return true;
-		return Set.of("bender", "henry", "nia", "bones", "gdoodle", "gem", "glitch", "gameboy", "axiom").contains(key);
+		return Set.of("fract", "galax", "bender", "henry", "nia", "bones", "gdoodle", "gem", "glitch", "gameboy", "axiom").contains(key);
 	}
 	static boolean humanParty(String kind) { return kind.equals("game") || kind.equals("tea") || kind.equals("books"); }
 
@@ -635,7 +635,7 @@ public final class RoomLife {
 	/** what each thinks of a record: loves ; can't stand (the songs' ids; anything else, it doesn't mind). Everybody loves their own */
 	private static final Map<String, String[]> EARS = new HashMap<>();
 	static {
-		for (String s : ("emma: bm:emma cat mellohi creator_music_box lava_chicken ; 13 11 5 ward bm:dread bm:dread2 bm:blood_moon|celi: otherside precipice blocks ; mall 11|leo: strad wait relic ; 11 13 bm:pxapo|cecil: bm:medley chirp pigstep lava_chicken ; 5 bm:hollow|"
+		for (String s : ("fract: bm:aurel creator otherside relic ; 13 11 bm:dread|galax: cat chirp lava_chicken wait ; 11 13 5|emma: bm:emma cat mellohi creator_music_box lava_chicken ; 13 11 5 ward bm:dread bm:dread2 bm:blood_moon|celi: otherside precipice blocks ; mall 11|leo: strad wait relic ; 11 13 bm:pxapo|cecil: bm:medley chirp pigstep lava_chicken ; 5 bm:hollow|"
 			+ "kw: bm:killerwatt 13 11 bm:blood_moon ; cat chirp lava_chicken|demo: bm:democratus stal far ; creator_music_box bm:apophiss|apo: bm:apophiss mellohi stal ; pigstep lava_chicken chirp|pearl: bm:market chirp mall ; 13 11|tul: bm:tullius far wait ; 11 ward|"
 			+ "omega: bm:omega relic far strad ; pigstep bm:invasion|fishy: mellohi mall cat ; ward 5 bm:invasion|dennis: blocks pigstep bm:big_score ; mellohi 13|pistachio: mellohi creator_music_box bm:omega ; 13 11 5 bm:hollow|ashur: pigstep lava_chicken chirp ; 5 relic|"
 			+ "chef: lava_chicken chirp stal ; 11 bm:pxapo|neighbor: bm:medley stal wait otherside ; 11 5|ava: relic cat bm:emma creator_music_box ; 13 ward bm:dread|pearlq: bm:tullius otherside precipice ; creator_music_box 5|bloo: far wait ; chirp bm:invasion|"
@@ -1112,7 +1112,7 @@ public final class RoomLife {
 	/** somebody who isn't there to hear it */
 	private static String absent(Party p) {
 		List<String> can = new ArrayList<>();
-		for (Roster.F f : Roster.all()) if (p.who.stream().noneMatch(l -> l.r.key.equals(f.key)) && !f.key.equals("gem")) can.add(f.name);
+		for (Roster.F f : Roster.all()) if (p.who.stream().noneMatch(l -> l.r.key.equals(f.key)) && !f.key.equals("gem") && !f.key.equals("fract")) can.add(f.name);
 		return can.isEmpty() ? null : can.get(rnd(can.size()));
 	}
 

@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 /**
  * 3.6h: THE ONES WHO DON'T TALK. The owner: "please make sure non-verbal characters don't accidentally get speaking lines". The animals (their own noises
- * are allowed), the Gem of Chaos (what it does, no more) and the Gem of Creativity (faces and drawings). Every line
+ * are allowed), the Gem of Chaos and Fractured Light (what they do, no more) and the Gem of Creativity (faces and drawings). Every line
  * anyone says goes through Chatter.offer, and so through here: words from one of these are turned into something it does, wherever they came from.
  */
 final class Silent {
@@ -25,9 +25,10 @@ final class Silent {
 		"henry", List.of("(a long, slow blink)", "(one ear turns. The rest of him doesn't.)"),
 		"nia", List.of("(jingle!)", "(she bumps your hand with her head)"),
 		"gdoodle", List.of("(HONK.)", "(she lifts her chin a little higher)"),
+		"fract", List.of("(a slow wash of color, from one side of it to the other)", "(its eye finds you, and opens a little wider)", "(tink)", "(it tips one wing)"),
 		"chaos", List.of("(it turns, very slowly, until it's facing you)", "(its needles tick round, one place)"));
 
-	static boolean silent(String key) { return key.equals("chaos") || key.equals("gem") || BEASTS.contains(key); }
+	static boolean silent(String key) { return key.equals("chaos") || key.equals("fract") || key.equals("gem") || BEASTS.contains(key); }
 
 	private static String pick(List<String> l) { return l.get(ThreadLocalRandom.current().nextInt(l.size())); }
 
@@ -40,7 +41,7 @@ final class Silent {
 		if (key.equals("gem")) return faces(s);
 		String o = outside(s);
 		boolean words = false;
-		for (Matcher m = WORD.matcher(o); m.find(); ) if (key.equals("chaos") || !NOISE.matcher(m.group()).matches()) { words = true; break; }
+		for (Matcher m = WORD.matcher(o); m.find(); ) if (key.equals("chaos") || key.equals("fract") || !NOISE.matcher(m.group()).matches()) { words = true; break; }
 		if (!words) return s;
 		StringBuilder kept = new StringBuilder();
 		for (Matcher m = DOING.matcher(s); m.find(); ) kept.append(kept.isEmpty() ? "" : " ").append('(').append(m.group(), 1, m.group().length() - 1).append(')');

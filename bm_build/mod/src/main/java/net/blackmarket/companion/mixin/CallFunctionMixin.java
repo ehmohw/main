@@ -50,6 +50,7 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			ci.cancel();
 			return;
 		}
+		if (fn.equals("life/axiom/home_host") && net.blackmarket.companion.life.Liftoff.go(c.getEntity())) { if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); } ci.cancel(); return; }          // (7.0: Mega Axiom goes home as he is)
 		if (!OneOfEach.gate(this.function.id(), c.getEntity())) return;
 		if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }
 		ci.cancel();
