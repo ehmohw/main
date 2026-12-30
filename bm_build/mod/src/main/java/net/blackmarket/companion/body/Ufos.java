@@ -158,7 +158,7 @@ public final class Ufos {
 		if (big) {
 			if (x.ring == null || x.ring.isRemoved()) { x.ring = part(lv, mid, "ufo_vm_ring_" + x.brood, 8, true); }
 			x.ring.setPos(mid);
-			if (now % 2 == 0) shape(x.ring, now * 0.02f, 0, 0, 8, 0);
+			if (now % 2 == 0) shape(x.ring, (float) Math.toRadians(x.yaw + 180), 0, 0, 8, (float) Math.sin(now * .05) * 1.6f);      // (7.1b: it's square now, and one that turned would go through the hull: it goes slowly up and down around it)
 			if (now % 4 == 0) puff(lv, dust(COLOR.get(x.brood), 2.6f), mid.add(0, -6, 0), 5, 1.4, 2.5, 0);
 			if (now % 70 == 0) sound(lv, mid, "block.beacon.ambient", 5, 0.5f);
 			if (mbar == null) { mbar = new ServerBossEvent(UUID.randomUUID(), Component.literal("Vorn Mothership").withColor(COLOR.get(x.brood)), BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10); }
@@ -349,7 +349,7 @@ public final class Ufos {
 		Vec3 way = to.subtract(x.p); if (way.length() > top) way = way.normalize().scale(top);
 		if (way.horizontalDistance() > 0.05) x.yaw = ease(x.yaw, yaw(Vec3.ZERO, way), turn);
 		x.p = x.p.add(way); x.hull.setPos(x.p);
-		if (now % 2 == 0) { float y = (float) Math.toRadians(x.yaw + 180), lean = (float) Math.min(0.2, way.horizontalDistance() * 0.4); shape(x.hull, y, -lean, 0, x.scale, 0); if (x.ring != null) shape(x.ring, now * -0.05f, 0, 0, x.scale, 0); }
+		if (now % 2 == 0) { float y = (float) Math.toRadians(x.yaw + 180), lean = (float) Math.min(0.2, way.horizontalDistance() * 0.4); shape(x.hull, y, -lean, 0, x.scale, 0); if (x.ring != null) shape(x.ring, y, -lean, 0, x.scale, (float) Math.sin(now * .07) * .12f * x.scale); }
 		if (x.ring != null) x.ring.setPos(x.p);
 	}
 	/** false: it's gone */

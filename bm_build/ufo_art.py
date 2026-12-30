@@ -43,8 +43,12 @@ def textures(A):
 
 
 class Ship:
+    junk = False
     def __init__(s, brood): s.b, s.e, s.n = brood, [], 0
     def box(s, a, b, t, rot=None, k=1.0):
+        if rot and not s.junk:                                 # (7.1b: nothing's at a slant but wreckage. Ribs that ran corner to corner go; the rest stand straight)
+            if t == 'chit' and rot[0] == 'y': return s
+            rot = None
         a, b = [min(p, q) for p, q in zip(a, b)], [max(p, q) for p, q in zip(a, b)]; s.n += 1; j = (s.n % 7) * .006; a[1] -= j; b[1] += j          # (never two faces in one plane)
         w, h, d = (b[i] - a[i] for i in range(3)); f = {}
         for n, (u, v) in {'up': (w, d), 'down': (w, d), 'north': (w, h), 'south': (w, h), 'east': (d, h), 'west': (d, h)}.items():
@@ -143,7 +147,7 @@ def cring(d):
     for p, q in (((7.2, 7, -10.4), (8.8, 9.3, -7.6)), ((7.2, 7, 23.6), (8.8, 9.3, 26.4)), ((-10.4, 7, 7.2), (-7.6, 9.3, 8.8)), ((23.6, 7, 7.2), (26.4, 9.3, 8.8))): s.box(p, q, 'plate')
     return s.e
 def scrap(i, v):
-    s = Ship(v); a, b, c = ('plate', 'plate_l', 'skin') if v in ('hive',) else ('plate', 'deck', 'trim')
+    s = Ship(v); s.junk = True; a, b, c = ('plate', 'plate_l', 'skin') if v in ('hive',) else ('plate', 'deck', 'trim')
     if i == 1: s.box((3, 7, 4), (13, 8.4, 12), a, ('z', 22.5, [8, 8, 8])).box((9, 7.4, 2), (14, 8.2, 8), b).box((4, 8, 9), (7, 10, 12), c)
     elif i == 2: s.box((6.6, 2, 6.6), (9.4, 14, 9.4), c, ('x', 22.5, [8, 8, 8])).box((5.6, 11, 5.6), (10.4, 13, 10.4), a).box((7.2, 1, 7.2), (8.8, 3, 8.8), b)
     else: s.disc(5, 7.3, 8.6, b).box((8, 6.4, 1), (12, 9, 6), a, ('y', 45, [8, 8, 8]))
