@@ -71,7 +71,7 @@ public final class Roster {
 
 	/** a part's role in its follower's body: the rest of its tag after the follower's prefix (bm.ep_head -> head) */
 	public static String role(F f, Entity part) {
-		if (f == null) return null;
+		if (f == null) return null; if (f.key.equals("axiom") && part.entityTags().contains("bm.chp_axiom")) return "medal";          // (6.3: it goes where his turret goes: client Stomp)
 		for (String t : part.entityTags()) if (t.startsWith(f.pre)) {
 			String r = t.substring(f.pre.length());
 			if (!r.equals("pet") && !r.equals("boss") && !r.isEmpty()) return r;

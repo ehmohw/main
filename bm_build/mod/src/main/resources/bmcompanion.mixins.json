@@ -83,7 +83,10 @@
 		"Bond100AnvilMixin",
 		"Bond100ItemEntityMixin",
 		"SeatMixin",
-		"DryHostMixin"
+		"DryHostMixin",
+		"HeldMixin",
+		"PortalMixin",
+		"RideHandsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

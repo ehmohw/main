@@ -70,7 +70,7 @@ public final class Life {
 		BlockPos bedPos;                                         // (3.5p: the bed HEAD block it's headed to / sleeping on at night)
 		String seatKind = "";                                    // (3.5p: "cushion", "slab", "stair", or "ground" — so lines match!)
 		int lying;                                               // (3.5t: 0 up, 1 flat on its back, 2 curled or dozing where it sits - a state, not a gesture)
-		Vec3 laidAt, riseAt; float laidYaw; int noSleepUntil;
+		Vec3 laidAt, riseAt; float laidYaw; int noSleepUntil, flown = -1000, quirk, quirks;
 		float holdYaw, holdNow; int holdTill; double nest = Double.NaN;       // (nest: curled up on something that high)
 		//                               // (busy with something: the way it's turned, till then)
 		String sat = ""; int satAt, satEnds, heldAt; float satYaw; Vec3 root;                     // (a sitting move of SitPose's, and since when: Seat has its skirt follow it)   // [skirts]
@@ -107,7 +107,7 @@ public final class Life {
 	 *  animation let go, the bonds saved. */
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
-		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Pocket.stopping(); HeroFlight.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
+		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Pocket.stopping(); HeroFlight.stopping(); AxiomFight.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
 		Seat.stopping();   // [skirts]
 		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping();
 		Arms.save();
@@ -243,7 +243,7 @@ public final class Life {
 			Outdoors.run(p, fight);
 			Sights.night(p);
 			if (now % 10 == 0) { boolean war = p.tickCount - p.getLastHurtByMobTimestamp() < 100 || p.tickCount - p.getLastHurtMobTimestamp() < 100; Blasts.tick(p); Away.tick(p, war); Bits.tick(p, war); }
-			if (now % 20 == 0) { net.blackmarket.companion.body.HeistSize.tick(p); if (p.level() instanceof ServerLevel here && !pp.sleeping) { Dangers.tick(here, p, crew, fight); Dress.tick(p, crew, fight); Outdoors.tick(here, p, pp, crew, fight); Haunts.tick(here, p, pp, crew, fight); Vistas.tick(here, p, pp, crew, fight); Forms.tick(here, p, crew, fight); Rooms.abroad(p, crew, fight); Gear.tick(here, p, crew, fight); Perils.tick(p); Opinions.tick(here, p, fight); Homecoming.tick(here, p, crew, fight); Doubles.tick(here, p, crew, fight); Wardrobe.tick(p, crew, fight); Doings.tick(p, crew, fight); Temper.tick(here, p, fight); } }
+			if (now % 20 == 0) { net.blackmarket.companion.body.HeistSize.tick(p); if (p.level() instanceof ServerLevel here && !pp.sleeping) { Dangers.tick(here, p, crew, fight); Dress.tick(p, crew, fight); Quirks.tick(p, crew, fight); Outdoors.tick(here, p, pp, crew, fight); Haunts.tick(here, p, pp, crew, fight); Vistas.tick(here, p, pp, crew, fight); Forms.tick(here, p, crew, fight); Rooms.abroad(p, crew, fight); Gear.tick(here, p, crew, fight); Perils.tick(p); Opinions.tick(here, p, fight); Homecoming.tick(here, p, crew, fight); Doubles.tick(here, p, crew, fight); Wardrobe.tick(p, crew, fight); Doings.tick(p, crew, fight); Temper.tick(here, p, fight); } }
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
 		}
@@ -341,6 +341,8 @@ public final class Life {
 	/** (/bmcompanion town) */
 	public static String town(ServerPlayer p, String what) { return what.equals("after") ? "after: " + Team.now(p) : Town.now(p, what); }
 	public static final List<String> TOWN = Town.THINGS;
+	/** (/bmcompanion town quirks: everybody's next one, now) */
+	public static int quirks(ServerPlayer p) { int n = 0; for (S st : crew(p)) if (Quirks.show(st)) n++; return n; }
 	/** (/bmcompanion prank) */
 	public static int prank(ServerPlayer p, String kind) { return kind.equals("even") ? Pranks.due(p) : Pranks.now(p, kind) ? 1 : 0; }
 	/** (body/FollowerAI) it isn't stuck: it's sat down with its legs out, or is where a moment of its own has it */
