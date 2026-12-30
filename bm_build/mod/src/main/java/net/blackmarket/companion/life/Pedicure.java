@@ -26,6 +26,8 @@ import org.joml.Vector3f;
  */
 final class Pedicure {
 	private Pedicure() {}
+	/** (-Dbmcompanion.kit=true) no waiting for it, for a look */
+	private static final boolean NOW = Boolean.getBoolean("bmcompanion.kit");
 	private static final class Do { int at = Life.now, color; String who; Props.Prop pot, brush; float yaw; SitPose.Rig r; Vec3 sits; boolean done; }
 	private static final Map<TamableAnimal, Do> ON = new HashMap<>(); private static final Map<TamableAnimal, Integer> NEXT = new WeakHashMap<>(); private static final Map<TamableAnimal, Integer> TRIES = new WeakHashMap<>();
 	static boolean on(TamableAnimal f) { return ON.containsKey(f); }
@@ -47,10 +49,10 @@ final class Pedicure {
 	/** (each second, for whoever's out with you) */
 	private static void field(Life.S st, String who) {
 		TamableAnimal f = st.f; String key = st.r.key, id = who + "|" + key; if (on(f) || !RoomShoes.kit(who, key) || RoomShoes.kitOff(who, key) || !RoomShoes.hasRack(who, key) || RoomShoes.polishLocked(who, key) || !can(who, key) || st.owner == null) return;
-		long day = Ties.today(); if (RoomShoes.data.kitDay.getOrDefault(id, -1L) == day) return; int next = NEXT.computeIfAbsent(f, k -> Life.now + 1200 + Rooms.rnd(6000)); if (Life.now < next) return;
+		long day = Ties.today(); if (RoomShoes.data.kitDay.getOrDefault(id, -1L) == day) return; int next = NEXT.computeIfAbsent(f, k -> Life.now + 1200 + (NOW ? 0 : Rooms.rnd(6000))); if (Life.now < (NOW ? next - 1100 : next)) return;
 		String on = Footwear.showing(f); boolean seen = Barefoot.off(f) && Barefoot.sock(f) == null || "__bare".equals(on) || Footwear.isOpenToe(on);
 		if (seen && (Footwear.stillBlocked(f, st.owner) && !Barefoot.off(f) || !Life.free(st) || st.lying != 0 || f.getTarget() != null || Life.hovering(f) || Outfits.pending(f) || Footwear.swapping(f) || Chatter.hushed(st.owner) || !f.onGround())) return;
-		if (Rooms.rnd(10) < 4) { RoomShoes.data.kitDay.put(id, day); RoomShoes.dirty = true; return; }                    // (it likes what it has on)
+		if (!NOW && Rooms.rnd(10) < 4) { RoomShoes.data.kitDay.put(id, day); RoomShoes.dirty = true; return; }                    // (it likes what it has on)
 		Integer c = RoomShoes.fancy(who, key); if (c == null) { RoomShoes.data.kitDay.put(id, day); RoomShoes.dirty = true; return; }
 		if (!seen) { RoomShoes.lay(who, key); RoomShoes.data.kitDay.put(id, day); RoomShoes.dirty = true; return; }           // (closed shoes: nobody saw it done)
 		if (Barefoot.off(f)) { if (Barefoot.nails(f, c, f.yBodyRot)) { Duo.later(ShoePose.COAT[0] - 1, () -> RoomShoes.lay(who, key)); done(st, id, day); } else NEXT.put(f, Life.now + 600); return; }
