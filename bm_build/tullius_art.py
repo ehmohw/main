@@ -441,7 +441,7 @@ def P(**kw):
 # The harpoon's turn is given as where it points in the world (_hw: from straight ahead of him); its turn in his fist is
 # worked out from his body and left arm, so the harpoon holds its aim whatever the arm does.
 CARRY = qs(('y', -62), ('x', 14))                       # (the art: held low across his body, the head toward his right foot)
-SHOULDER = qs(('y', 8), ('x', -138))                     # (6.1, the owner: "Would be nice if Tullius leaned either his harpoon or his blunderbuss across his shoulder": over the left one, its head up behind him)
+SHOULDER = qs(('y', 6), ('x', -123))                     # (6.1, the owner: "Would be nice if Tullius leaned either his harpoon or his blunderbuss across his shoulder": over the left one, its head up behind him)
 UPRIGHT = qs(('x', -84))                                # (stood on its butt like a staff, head up)
 AHEAD = qs(('x', -3))                                   # (levelled at you)
 GDOWN = qs(('x', 32))                                   # (the blunderbuss hanging at his side, muzzle down - 2.88b: slanted, clear of the floor)

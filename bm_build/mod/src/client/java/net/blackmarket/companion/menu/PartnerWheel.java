@@ -551,7 +551,7 @@ public class PartnerWheel extends Screen {
 
 	// ================================================================ favourites (config/bmcompanion_favourites.txt, one name a line)
 	public static final class Favourites {
-		public static final int MAX = 65;
+		public static final int MAX = Integer.MAX_VALUE;     // (6.1, the owner: "I can only have 65 favorites. Please remove the limit")
 		private static List<String> list;
 		private static Path file() { return FabricLoader.getInstance().getConfigDir().resolve("bmcompanion_favourites.txt"); }
 		public static List<String> list() {
@@ -562,7 +562,7 @@ public class PartnerWheel extends Screen {
 			return list;
 		}
 		public static boolean has(String name) { return list().contains(name); }
-		/** on or off; paged wheel holds up to MAX (64) favourites */
+		/** on or off; the wheel has as many pages as it takes */
 		public static boolean toggle(String name) {
 			List<String> l = list();
 			if (l.remove(name)) { save(); return true; }

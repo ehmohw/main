@@ -162,6 +162,15 @@ public final class Steve {
 		SimpleContainer c = bag(p); ItemStack it = c.getItem(slot); if (!it.isDamageableItem()) return;
 		it.hurtAndBreak(by, lv, null, x -> { p.sendOverlayMessage(Component.literal(called(p) + "'s " + ROW[slot] + " broke.").withColor(0xFFB060)); Life.at(p, "playsound minecraft:entity.item.break neutral @s ~ ~ ~ 0.8 1"); }); c.setChanged();
 	}
+	/** the floor there, near this height: with room for him on it. NaN: none */
+	private static double ground(ServerLevel lv, double x, double y, double z) {
+		for (int i : new int[] { 0, -1, 1, -2, 2, -3, 3, -4, -5, -6, -7, -8 }) {
+			BlockPos b = BlockPos.containing(x, y + i, z); var in = lv.getBlockState(b).getCollisionShape(lv, b); var under = lv.getBlockState(b.below()).getCollisionShape(lv, b.below()); double top = !in.isEmpty() ? in.max(Direction.Axis.Y) : 0;
+			if (top > 0.6 || in.isEmpty() && (under.isEmpty() || under.max(Direction.Axis.Y) < 0.99) && top == 0 || !lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty() || !lv.getFluidState(b).isEmpty()) continue;
+			return b.getY() + top;
+		}
+		return Double.NaN;
+	}
 	private static void where(ServerPlayer p) {
 		if (p.isRemoved() || !p.isAlive()) return;
 		for (Life.S s : Life.crew(p)) if (s.r.key.equals(KEY)) { Life.sayText(s, "right here lol", Chatter.Kind.ANSWER); return; }
@@ -171,7 +180,8 @@ public final class Steve {
 			Life.at(p, "loot give @s loot bm:items/grass_block_steve"); p.sendSystemMessage(Component.literal("<" + called(p) + "> you dropped this lol").withColor(0xE8E8E8)); return;
 		}
 		p.sendSystemMessage(Component.literal("Steve joined the game").withColor(0xFFFF55));
-		Vec3 l = p.getLookAngle(); double n = Math.max(0.01, Math.sqrt(l.x * l.x + l.z * l.z)); String at = String.format(java.util.Locale.ROOT, "%.2f %.2f %.2f", p.getX() + l.x / n * 3, p.getY(), p.getZ() + l.z / n * 3);
+		Vec3 l = p.getLookAngle(); double n = Math.max(0.01, Math.sqrt(l.x * l.x + l.z * l.z)); double sx = p.getX() + l.x / n * 3, sz = p.getZ() + l.z / n * 3, sy = ground(p.level(), sx, p.getY(), sz); if (Double.isNaN(sy)) { sx = p.getX(); sz = p.getZ(); sy = ground(p.level(), sx, p.getY(), sz); if (Double.isNaN(sy)) sy = p.getY(); }          // (6.1, the owner: "Steve is floating when he summoned": it was at your own height, whatever the ground did)
+		String at = String.format(java.util.Locale.ROOT, "%.2f %.3f %.2f", sx, sy, sz);
 		Life.at(p, "execute positioned " + at + " run function bm:p311/enc/place"); Life.at(p, "execute unless entity @e[type=minecraft:interaction,tag=bm.zvenc,distance=..64] run function bm:p311/enc/spawn");
 		Duo.later(30, () -> p.sendSystemMessage(Component.literal("<Steve> hey. you called? (right-click me)").withColor(0xE8E8E8)));
 	}
