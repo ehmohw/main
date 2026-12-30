@@ -54,6 +54,8 @@ public final class Concert {
 	/** (body/Hush) nothing rises round a show */
 	public static boolean still(ServerLevel lv, BlockPos at) { for (Show x : ON) if (x.lv == lv && x.mid.distanceToSqr(at.getX(), at.getY(), at.getZ()) < 40 * 40) return true; return false; }
 
+	public static boolean duel(ServerLevel lv, BlockPos at) { return Duel.still(lv, at); }
+
 	// ================================================================ where they stand
 	private static boolean free(ServerLevel lv, BlockPos b) { return lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getFluidState(b).isEmpty(); }
 	/** the floor in that column, about that high: null if there's none to stand on */

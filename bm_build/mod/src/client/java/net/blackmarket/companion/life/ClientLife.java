@@ -103,7 +103,7 @@ public final class ClientLife {
 			}
 			case "say" -> Bubbles.say(t.getBooleanOr("q", false), t.getIntOr("a", 0), t.getStringOr("k", ""), t.getStringOr("n", ""), t.getIntOr("c", 0xFFFFFF), t.getStringOr("t", ""));
 			case "saynote" -> Bubbles.note(t.getIntOr("a", 0), t.getStringOr("t", ""), t.getIntOr("c", 0xFFFFFF));
-			case "battle" -> BattleMusic.told(t.getBooleanOr("on", false));
+			case "battle" -> BattleMusic.told(t.getBooleanOr("on", false) ? t.getStringOr("k", "shadow.battle") : "");
 			case "night" -> NightMusic.told(t.getStringOr("k", ""));
 			case "show" -> { if (t.getBooleanOr("on", false)) Stage.start(t.getStringOr("k", ""), t.getIntOr("m", 0), t.getIntOr("g", -1), t.getIntOr("c", -1), t.getIntOr("e", -1), new double[] { t.getDoubleOr("x", 0), t.getDoubleOr("y", 0), t.getDoubleOr("z", 0), t.getDoubleOr("fx", 0), t.getDoubleOr("fz", 1) }); else Stage.stop(); }
 			case "humstop" -> Bubbles.stopHum(t.getIntOr("a", 0));

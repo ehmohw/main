@@ -120,5 +120,69 @@
     "stream": true
    }
   ]
+ },
+ "shadow.wake": {
+  "sounds": [
+   "bmcompanion:shadow/wake"
+  ]
+ },
+ "shadow.rage": {
+  "sounds": [
+   {
+    "name": "bmcompanion:shadow/rage",
+    "stream": true
+   }
+  ]
+ },
+ "shadow.ooze": {
+  "sounds": [
+   "bmcompanion:shadow/ooze"
+  ]
+ },
+ "shadow.blaze": {
+  "sounds": [
+   "bmcompanion:shadow/blaze"
+  ]
+ },
+ "shadow.lash": {
+  "sounds": [
+   "bmcompanion:shadow/lash"
+  ]
+ },
+ "shadow.hands": {
+  "sounds": [
+   "bmcompanion:shadow/hands"
+  ]
+ },
+ "shadow.dread": {
+  "sounds": [
+   "bmcompanion:shadow/dread"
+  ]
+ },
+ "shadow.parry": {
+  "sounds": [
+   "bmcompanion:shadow/parry"
+  ]
+ },
+ "vorn.battle": {
+  "sounds": [
+   {
+    "name": "bmcompanion:vorn/battle",
+    "stream": true
+   }
+  ]
+ },
+ "vorn.rage": {
+  "sounds": [
+   {
+    "name": "bmcompanion:vorn/rage",
+    "stream": true
+   }
+  ]
+ },
+ "shadow.holy": {
+  "sounds": [
+   "bmcompanion:shadow/holy"
+  ]
  }
 }

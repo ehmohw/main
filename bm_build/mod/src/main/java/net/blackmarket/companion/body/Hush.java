@@ -52,7 +52,7 @@ public final class Hush {
 
 	/** no monster may rise here: a totem or a Golden Donado is near */
 	public static boolean warded(ServerLevel l, BlockPos at) {
-		if (net.blackmarket.companion.life.Outside.still(l, at) || net.blackmarket.companion.life.Concert.still(l, at)) return true;                      // (5.3: followers, out for the evening)
+		if (net.blackmarket.companion.life.Outside.still(l, at) || net.blackmarket.companion.life.Concert.still(l, at) || net.blackmarket.companion.life.Concert.duel(l, at)) return true;                      // (5.3: followers, out for the evening)
 		for (ServerPlayer p : TOTEMS) if (p.level() == l && p.distanceToSqr(at.getX() + 0.5, at.getY(), at.getZ() + 0.5) <= R * R) return true;
 		for (Entity e : Present.watched("bm.gstat")) if (e.level() == l && Math.abs(e.getX() - at.getX() - 0.5) <= R && Math.abs(e.getZ() - at.getZ() - 0.5) <= R) return true;
 		return false;

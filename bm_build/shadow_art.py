@@ -30,7 +30,10 @@ def tex():
     t = Image.new('RGBA', (16, 16)); rr = random.Random(31)       # (teeth: in pixels, like everything else)
     for x in range(16):
         for y in range(16): t.putpixel((x, y), tuple(hexc(('#b8ac94', '#a89a82', '#978872', '#c6bba4')[rr.choice((0, 0, 1, 1, 2, 3))])[:3]) + (255,))
-    return {'dsh_tooth': t, 'dsh_skin': k, 'dsh_void': v, 'dsh_seam': s, 'dsh_fire': c, 'dsh_eye': e, **q}
+    ho = {}                                                                 # (light: the heart of it, and two veils round that)
+    for hk, a, b, al in (('dsh_holy', '#ffffff', '#fff2c0', 255), ('dsh_holy1', '#fff6d0', '#ffe08a', 120), ('dsh_holy2', '#ffe9a8', '#ffd060', 52)):
+        ho[hk] = Image.new('RGBA', (16, 16)); [ho[hk].putpixel((x, y), tuple(hexc(mix(a, b, .5 + .5 * math.sin(x * 1.7 + (y % 4) * .3)))[:3]) + (al,)) for x in range(16) for y in range(16)]
+    return {**ho, 'dsh_blaze': blaze(('#ff5a4a', '#e01024', '#8a0a1c', '#3a0412', '#14020a', '#08020a'), 5), 'dsh_tooth': t, 'dsh_skin': k, 'dsh_void': v, 'dsh_seam': s, 'dsh_fire': c, 'dsh_eye': e, **q}
 
 
 F6 = ('north', 'south', 'east', 'west', 'up', 'down')
@@ -39,6 +42,35 @@ def box(a, b, t, rot=None, light=0):
     if rot: e['rotation'] = {'axis': rot[0], 'angle': rot[1], 'origin': list(rot[2])}
     if light: e['light_emission'] = light; e['shade'] = False
     return e
+
+
+def blaze(cols, seed, n=8):
+    """fire, in pixels, n pictures of it one under another (block/<name>.png.mcmeta turns them): cols from the heart of it out"""
+    r = random.Random(seed); im = Image.new('RGBA', (16, 16 * n)); ph = [r.uniform(0, 6.28) for _ in range(5)]
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        for x in range(16):
+            u = (x - 7.5) / 7.5; h = (1 - abs(u) ** 1.6) * (10.5 + 2.4 * math.sin(t + ph[0] + x * .9) + 1.9 * math.sin(2 * t + ph[1] - x * 1.7)) + 1.6 * math.sin(3 * t + ph[2] + x * 2.6)
+            for y in range(16):
+                up = 15 - y; v = up / max(.1, h) + abs(u) * .34
+                if up < h and v < 1.15: c = cols[min(len(cols) - 1, int(max(0, v) * len(cols) / 1.02))]; put(im, x, y + 16 * k, c)
+            if r.random() < .16: y = max(0, int(15 - h - r.randint(1, 3))); put(im, x, y + 16 * k, cols[r.choice((1, 2))])                              # (a spark, let go of)
+    return im
+def flames(t): return [dict(box((0, 0, 8), (16, 16, 8), t, ('y', a, (8, 8, 8)), 15), faces={q: {'texture': '#' + t, 'uv': [0, 0, 16, 16]} for q in ('north', 'south')}) for a in (45, -45)]
+def ooze(t, lit, seed, tall=20):
+    """a lump of it standing up off the floor, about to fall over"""
+    r = random.Random(seed); m = []; x = z = 8.0; w = 3.4; y = 0
+    while y < tall: h = r.uniform(2.4, 4.4); m += [box((x - w, y - .4, z - w), (x + w, min(32, y + h), z + w), t, ('y', q, (x, 8, z))) for q in (0, 45)]; y += h; x += r.uniform(-.9, .9); z += r.uniform(-.9, .9); w *= .80
+    for _ in range(3): q = r.uniform(2, tall * .6); m.append(box((8 - 3.6, q, 7.5), (8 + 3.6, q + .7, 8.5), lit, ('y', r.choice((0, 45, 22.5)), (8, 8, 8)), 11))
+    return m
+def limb(t, lit):
+    """a length of tentacle, down z, and its end: it's as long as it's drawn (life/Limbs)"""
+    return [box((8 - 2.2, 8 - 2.2, 0), (8 + 2.2, 8 + 2.2, 16), t, ('z', q, (8, 8, 8))) for q in (0, 45)] + [box((8 - 2.7, 8 - 2.7, 5.5), (8 + 2.7, 8 + 2.7, 9.5), t), box((8 - .45, 5.1, 1), (8 + .45, 5.7, 5), lit, None, 11), box((8 - .45, 5.1, 10.5), (8 + .45, 5.7, 14), lit, None, 11)], [box((8 - 2.2, 8 - 2.2, 8), (8 + 2.2, 8 + 2.2, 16), t, ('z', q, (8, 8, 8))) for q in (0, 45)] + [box((8 - 1.5, 8 - 1.5, 1), (8 + 1.5, 8 + 1.5, 9), t, ('z', q, (8, 8, 8))) for q in (0, 45)] + [box((8 - .8, 8 - .8, -7), (8 + .8, 8 + .8, 2), lit, None, 13)] + [box((8 + sx * 1.6 - .4, 8 + sy * 1.6 - .4, 6), (8 + sx * 1.6 + .4, 8 + sy * 1.6 + .4, 11), lit, ('y' if sx else 'x', (22.5 if sx > 0 or sy < 0 else -22.5), (8, 8, 10)), 9) for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+def hand(t, lit):
+    """an open hand, reaching down -z, all fingers"""
+    m = [box((5.2, 6.9, 7), (10.8, 9.1, 13), t), box((6.6, 7.1, 12.4), (9.4, 8.9, 20), t), box((7.1, 7.4, 19), (8.9, 8.6, 28), t), box((6.4, 6.6, 8), (9.6, 7.0, 11.4), lit, None, 12)]
+    for i, (x, l, a) in enumerate(((5.7, 5.4, 14), (7.2, 7.2, 4), (8.8, 7.2, -4), (10.3, 5.4, -14))): m += [box((x - .75, 7.3, 7.6 - l), (x + .75, 8.8, 7.6), t, ('y', a, (x, 8, 7.6))), box((x - .5, 6.3, 7.6 - l - 2.6), (x + .5, 7.6, 7.6 - l + .6), t, ('y', a, (x, 8, 7.6))), box((x - .28, 5.9, 7.6 - l - 4), (x + .28, 6.6, 7.6 - l - 2), lit, ('y', a, (x, 8, 7.6)), 14)]
+    return m + [box((10.6, 7.2, 5.4), (12.2, 8.7, 11.4), t, ('y', -35, (10.8, 8, 11))), box((11.0, 6.7, 3.4), (11.8, 7.6, 6), lit, ('y', -35, (10.8, 8, 11)), 13)]
 
 
 def models():
@@ -69,6 +101,12 @@ def models():
     M['dsh_pool'] = m + [box((8 + x - .7, 8.05, 8 + z - .5), (8 + x + .7, 8.2, 8 + z + .5), S, ('y', x * 9, (8 + x, 8, 8 + z)), 10) for x, z in ((3.2, 1.4), (-2.6, 3.1), (-1.2, -3.8))]
     # ---- Axiom's torpedo: his own yellow and blue, a glow at the tail (its nose at -z)
     M['axiom_torpedo'] = [box((8 - w, 8 - w, a), (8 + w, 8 + w, b), t, ('z', q, (8, 8, 8)), l) for w, a, b, t, l in ((1.0, -3, 0, 'y', 0), (1.7, -.6, 13, 'b', 0), (1.8, 2, 4, 'y', 0), (1.3, 13, 17, 'k', 0), (.8, 17, 18.5, 'g', 14)) for q in (0, 45)] + [box((8 - 3.4, 7.75, 12.5), (8 + 3.4, 8.25, 16.5), 'y', ('z', q, (8, 8, 8))) for q in (0, 90)]
+    # ---- 6.7: how it comes, how it gets worse, and how it goes
+    M['dsh_blaze'] = flames('f'); M['dsh_ooze'] = ooze('v', 's', 3); M['dsh_limb'], M['dsh_limbtip'] = limb('v', 's'); M['dsh_hand'] = hand('v', 's')
+    # (the owner: "a beam of holy light falling from the heavens to eradicate it ... implying the Divine One permanently eradicated that shadow": sixteen high, drawn out to the sky; the ring it stands in; a cross of light)
+    M['dsh_beam'] = [box((8 - w, 0, 8 - w), (8 + w, 16, 8 + w), t, ('y', q, (8, 8, 8)), 15) for w, t in ((2.2, 'h'), (4.6, 'i'), (7.4, 'j')) for q in (0, 45)]
+    M['dsh_halo'] = [box((8 + 15 * math.cos(a) - 3.1, 7.8, 8 + 15 * math.sin(a) - .55), (8 + 15 * math.cos(a) + 3.1, 8.2, 8 + 15 * math.sin(a) + .55), 'h', ('y', round((math.degrees(-a) + 90 + 90) % 180 - 90, 2), (8 + 15 * math.cos(a), 8, 8 + 15 * math.sin(a))), 15) for a in (math.tau * i / 16 for i in range(16))]
+    M['dsh_cross'] = [box((6.9, -8, 7.4), (9.1, 24, 8.6), 'h', None, 15), box((-1, 12, 7.4), (17, 14.2, 8.6), 'h', None, 15)]
     return M
 
 
@@ -168,6 +206,17 @@ def sounds():
     A['die'] = hall(mixd(env(choir(2.8, (220, 207.6, 146.8, 73.4), 17) * np.linspace(1, .2, int(SR * 2.8)), .02, 1.0), env(tone(2.8, 240, 30, .03, 6), .01, 1.0) * .7, at(env(bell(146.8, 2.0), .002, .8) * .6, .7)), 2.4, .5)
     A['heart'] = low(mixd(env(tone(.9, 62, 38), .006, .09) * 1.2, at(env(tone(.6, 56, 34), .006, .1), .26)), 400)
     A['bind'] = hall(mixd(sum(np.pad(at(env(bell(f, 1.6), .002, .5), i * .16), (0, int(SR * 2.8) - len(at(env(bell(f, 1.6), .002, .5), i * .16)))) for i, f in enumerate((146.8, 174.6, 220, 293.7))) * .6, env(choir(2.8, (73.4, 110, 146.8), 18), .8, 1.0) * .6), 2.0, .45)
+    # 6.7: it comes; it gets worse; it goes ("spooky ambience", "goopy sludge")
+    T4 = np.arange(int(SR * 4)) / SR; A['wake'] = hall(mixd(choir(4, (55, 58.3, 77.8, 110), 41) * np.linspace(0, 1, len(T4)) ** 2, env(low(noise(4, 42), 90) * 4, 3.0, .6), at(env(bell(146.8, 2), .002, .7) * .4, 1), at(env(bell(155.6, 2), .002, .7) * .4, 2), at(rev(env(band(noise(1.5, 43), 1500, 8000), .002, .4)) * .5, 2.45)), 1.6, .4)
+    A['rage'] = hall(mixd(env(choir(2.6, (92.5, 98, 146.8, 155.6, 207.7), 44, .5), .03, .9) * 1.2, env(np.tanh((tone(2.6, 190, 62, .06, 23) + tone(2.6, 97, 40, .05, 17)) * 3), .02, .8), env(low(noise(2.6, 45), 700) * 3, .02, .5), env(band(noise(2.6, 46), 1800, 7000), .01, .25) * .6), 1.8, .35)
+    A['ooze'] = hall(sum(np.pad(at(env(tone(.22, 150 + 70 * (i * 5 % 4), 60 + 30 * (i % 3), .2, 30), .02, .05) + env(low(noise(.22, 50 + i), 900) * 1.4, .015, .035), i * .13 + .03 * (i % 2)), (0, int(SR * 1.5) - len(at(snd(.22), i * .13 + .03 * (i % 2))))) for i in range(9)), .5, .25)
+    A['blaze'] = hall(mixd(env(low(noise(1.2, 60), 700) * 3, .05, .3), env(band(noise(1.2, 61), 900, 5000) * (np.random.default_rng(5).random(int(SR * 1.2)) > .985) * 6, .01, .5), env(tone(1.2, 60, 110), .04, .2) * .7), .8, .3)
+    A['lash'] = hall(mixd(env(band(noise(.6, 62), 500, 3800) * np.linspace(.2, 1, int(SR * .6)) ** 2, .16, .05), at(env(tone(.4, 130, 38), .002, .09) * 1.3 + env(low(noise(.4, 63), 1400) * 2, .001, .04), .2)), .6, .25)
+    A['hands'] = hall(mixd(env(band(noise(.34, 64), 700, 3000), .05, .06), env(tone(.34, 260, 90, .1, 20), .02, .08) * .7), .5, .3)
+    n = 8.0; tt = np.arange(int(SR * n)) / SR; q = low(noise(n, 65), 140) * 3 * (.6 + .4 * np.sin(2 * np.pi * tt / 4)) + choir(n, (36.7, 38.9, 55), 66, .05) * .7 * (.5 + .5 * np.sin(2 * np.pi * tt / 8 - 1.57)) + band(noise(n, 67), 2200, 4200) * .10 * np.maximum(0, np.sin(2 * np.pi * tt / 2.7)) ** 6; A['dread'] = hall(q * np.minimum(1, np.minimum(tt / 1.2, (n - tt) / 1.2)), 1.5, .4)
+    up = lambda fs, n, d: sum(np.pad(at(env(bell(f, 2.6), .002, .8), i * d), (0, max(0, int(SR * n) - len(at(snd(2.6), i * d)))))[:int(SR * n)] for i, f in enumerate(fs))
+    A['holy'] = hall(mixd(env(choir(4.6, (146.8, 220, 293.7, 370, 440), 70, .08), .5, 2.4) * 1.1, up((293.7, 370, 440, 587.3, 740, 880, 1174.7), 4.6, .09) * .30, env(tone(4.6, 73.4), .03, 1.6) * .9, env(low(noise(4.6, 71), 500) * 3, .01, .35) * .8, env(band(noise(4.6, 72), 5000, 14000), .4, 1.2) * .18), 3.0, .45)
+    A['parry'] = hall(mixd(env(bell(880, 1.3), .001, .35), env(bell(1318.5, 1.3), .001, .3) * .7, env(tone(1.3, 90, 40), .001, .15) * .8, env(band(noise(1.3, 68), 3000, 12000), .001, .04) * .8), 1.0, .3)
     # Axiom's: the outboard (a big four stroke, a third of a second of it), the screw under water, a ping, a tube emptied
     t = np.arange(int(SR * .42)) / SR; put4 = sum(np.sin(2 * np.pi * 46 * k * t + k * k * .7) / k ** .75 for k in range(1, 16)); A['axiom/motor'] = np.tanh((put4 * (1 + .35 * np.sin(2 * np.pi * 23 * t)) + band(noise(.42, 31), 200, 1600) * .8) * .5) * np.minimum(1, np.minimum(t / .04, (t[-1] - t) / .05))
     A['axiom/screw'] = low(band(noise(.45, 32), 60, 700) * (1 + .7 * np.sin(2 * np.pi * 15 * np.arange(int(SR * .45)) / SR)) * 2 + tone(.45, 88) * .6, 900) * np.minimum(1, np.minimum(np.arange(int(SR * .45)) / SR / .06, (.45 - np.arange(int(SR * .45)) / SR) / .06))
@@ -178,8 +227,10 @@ def sounds():
 def apply(rp, assets):
     """rp: the resource pack; assets: the mod's own (its sounds)"""
     T = f'{rp}/assets/bm/textures/block'; M = f'{rp}/assets/bm/models/item'; I = f'{rp}/assets/bm/items'; n = 0; jd = lambda o, f: json.dump(o, open(f, 'w'), separators=(',', ':'))
-    for k, im in tex().items(): im.save(f'{T}/{k}.png')
-    tx = {'v': 'bm:block/dsh_void', 's': 'bm:block/dsh_seam', 'c': 'bm:block/dsh_fire', 'e': 'bm:block/dsh_eye', 'y': 'bm:block/ax_y', 'b': 'bm:block/ax_b', 'k': 'bm:block/ax_k', 'g': 'bm:block/ax_g', 't': 'bm:block/dsh_tooth', 'particle': 'bm:block/dsh_void'}; ms = models()
+    for k, im in tex().items():
+        im.save(f'{T}/{k}.png')
+        if im.height > im.width: jd({'animation': {'frametime': 2}}, f'{T}/{k}.png.mcmeta')
+    tx = {'v': 'bm:block/dsh_void', 's': 'bm:block/dsh_seam', 'c': 'bm:block/dsh_fire', 'e': 'bm:block/dsh_eye', 'y': 'bm:block/ax_y', 'b': 'bm:block/ax_b', 'k': 'bm:block/ax_k', 'g': 'bm:block/ax_g', 't': 'bm:block/dsh_tooth', 'f': 'bm:block/dsh_blaze', 'h': 'bm:block/dsh_holy', 'i': 'bm:block/dsh_holy1', 'j': 'bm:block/dsh_holy2', 'particle': 'bm:block/dsh_void'}; ms = models()
     here = os.path.dirname(os.path.abspath(__file__)); ms.update({'dsh_eyes_' + k: eyes(v) for k, v in json.load(open(here + '/mod/src/main/resources/data/bmcompanion/eyes.json')).items()})
     for h, v in MORE_EYES.items(): ms['dsh_eyes_' + h] = eyes(v)
     for b, v in bellies(rp, here).items(): ms.update({f'dsh_gut{i}_{b}': gut(v, i) for i in (1, 2, 3)})
@@ -195,9 +246,10 @@ def apply(rp, assets):
         with wave.open(w, 'wb') as q: q.setnchannels(1); q.setsampwidth(2); q.setframerate(SR); q.writeframes((x * 32000).astype('<i2').tobytes())
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-c:a', 'libvorbis', '-q:a', '3', f'{assets}/sounds/{q0}.ogg'], check=True); os.remove(w); n += 1
     import night_music; [night_music.make(n, f'{assets}/sounds/night/{n}.ogg') for n in night_music.ALL if not os.path.exists(f'{assets}/sounds/night/{n}.ogg')]                    # (6.6)
+    import rage_music; [rage_music.make(n, assets) for n, (q, _) in rage_music.ALL.items() if not os.path.exists(f'{assets}/sounds/{q}.ogg')]                    # (6.7)
     if not os.path.exists(f'{assets}/sounds/shadow/battle.ogg'): import shadow_music; shadow_music.make(f'{assets}/sounds/shadow/battle.ogg')          # (6.5b)
     print('shadow_art:', n)
-    f = f'{assets}/sounds.json'; j = json.load(open(f)) if os.path.exists(f) else {}; j.update({q.replace('/', '.'): {'sounds': [f'bmcompanion:{q}']} for q in names}); j.update({f'night.{n}': {'sounds': [{'name': f'bmcompanion:night/{n}', 'stream': True}]} for n in ('blood', 'lucky', 'invasion')}); j['shadow.battle'] = {'sounds': [{'name': 'bmcompanion:shadow/battle', 'stream': True}]}; json.dump(j, open(f, 'w'), indent=1); return names
+    f = f'{assets}/sounds.json'; j = json.load(open(f)) if os.path.exists(f) else {}; j.update({q.replace('/', '.'): {'sounds': [f'bmcompanion:{q}']} for q in names}); j.update({f'night.{n}': {'sounds': [{'name': f'bmcompanion:night/{n}', 'stream': True}]} for n in ('blood', 'lucky', 'invasion')}); j.update({q.replace('/', '.'): {'sounds': [{'name': f'bmcompanion:{q}', 'stream': True}]} for q, _ in rage_music.ALL.values()}); j['shadow.battle'] = {'sounds': [{'name': 'bmcompanion:shadow/battle', 'stream': True}]}; json.dump(j, open(f, 'w'), indent=1); return names
 
 
 if __name__ == '__main__': print(apply(sys.argv[1], sys.argv[2]))

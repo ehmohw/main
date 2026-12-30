@@ -46,7 +46,9 @@ import java.util.UUID;
  *   MIRRORS four more of it, round whoever it's after; each goes through in turn, and the real one's last.   THE BLACK SUN up it goes; everything leans in; then it lets go. Stand behind something.
  *   Under six tenths of its health it knows the last two; under three it doesn't rest between. Every blow's shown before it lands.
  *   Weak to: anything holy (it's of the Dread, bm.dread: the pack's own holy bane; here a holy blow stops whatever it was doing), a Golden Cross within twelve blocks (it can do nothing but back away, and burns), and light.
- *   Two or three champions, and a Dread Mire. Hard mode only, for followers with at least one of Ava's honors; once in a good while, twice as often for whoever wears a boss's crown or armor, and then it's after you as well.
+ *   6.7: it comes up out of a ring of black fire, and what it does is in phrases, one move into the next, with a breath after. CUTS, BEHIND, THE LEAP. At half its health it goes down on a knee and gets up worse: tentacles out of its back, THE FLURRY (hands, and hands), THE STORM, and no blessing of yours takes till it's over (Duel). THE BLACK SUN can be hit back.
+ *   And when it's beaten there's a light comes down on it, and there isn't one any more.
+ *   Two or three champions, and a Dread Mire. In hard mode, and on a Blood Moon in any; for followers with at least one of Ava's honors; once in a good while, twice as often for whoever wears a boss's crown or armor, and then it's after you as well.
  * Nothing of it's saved: it's gone at a stop, and at dawn. /bmcompanion switch dreadshadows; /bmcompanion town shadow (operators).
  */
 public final class Shadows {
@@ -54,13 +56,23 @@ public final class Shadows {
 	public static final String HOST = "bm.zqhost", PART = "bm.zq_p";
 	private static final class Beat { final Map<Integer, Object[]> at = new HashMap<>(); }
 	private static final class Sh {
-		Mob host; TamableAnimal of; ServerPlayer p; final Map<Integer, Display.ItemDisplay> parts = new HashMap<>(); final Deque<Beat> film = new ArrayDeque<>(); ServerBossEvent bar; int born = Life.now, blow = Life.now + 40, lunge = Life.now + 120, n, lost; String name = ""; double tall = 1.8; boolean going, eager, crossed, kept, seen; int seq, busy, last = -1, second, maw = Life.now + 300; Display.ItemDisplay eyes; int head = -1; String eye = ""; LivingEntity prey; final List<Mob> crew = new ArrayList<>(); final List<Display> held = new ArrayList<>(); int stun; final OwnShadow.Drips drip = new OwnShadow.Drips(); final OwnShadow.Belly belly = new OwnShadow.Belly(); OwnShadow.Puppet pup; Display.ItemDisplay trunk; String trunkOf = ""; Vec3 stood = Vec3.ZERO; String as = ""; OwnShadow.Belly belly() { return pup != null ? pup.belly : belly; }
+		Mob host; TamableAnimal of; ServerPlayer p; final Map<Integer, Display.ItemDisplay> parts = new HashMap<>(); final Deque<Beat> film = new ArrayDeque<>(); ServerBossEvent bar; int born = Life.now, blow = Life.now + 40, lunge = Life.now + 120, n, lost; String name = ""; double tall = 1.8; boolean going, eager, crossed, kept, seen; int seq, busy, last = -1, second, maw = Life.now + 300; Display.ItemDisplay eyes; int head = -1; String eye = ""; LivingEntity prey; final List<Mob> crew = new ArrayList<>(); final List<Display> held = new ArrayList<>(); int stun; final OwnShadow.Drips drip = new OwnShadow.Drips(); final OwnShadow.Belly belly = new OwnShadow.Belly(); OwnShadow.Puppet pup; Display.ItemDisplay trunk; String trunkOf = ""; Vec3 stood = Vec3.ZERO; String as = ""; float sink; int rageAt, dying, swing = -100, rest, gone; boolean raging; final Deque<Integer> verse = new ArrayDeque<>(); int way = 1, gone0; Limbs limbs; Duel.Volley ball; Display.ItemDisplay beam, halo, cross; OwnShadow.Belly belly() { return pup != null ? pup.belly : belly; }
 	}
 	private static final List<Sh> ALL = new ArrayList<>();
 	private static final Map<UUID, Integer> NEXT = new HashMap<>();
 	static final boolean LIVE = true;
 	private static final int LATE = 10;
-	static void stopping() { for (Display d : THINGS) d.discard(); THINGS.clear(); for (Sh s : List.copyOf(ALL)) end(s, false); ALL.clear(); NEXT.clear(); }
+	static void init() {
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((e, src, n) -> {
+			if (!e.entityTags().contains(HOST)) return true; if (src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) { e.addTag("bm.zqkill"); return true; } for (Sh x : ALL) if (x.host == e) {
+				if (!x.raging) { e.setHealth(e.getMaxHealth() * .5f); if (x.rageAt == 0) worse(x); return false; }          // (it doesn't go down without the second half of it, whatever you hit it with)
+				if (x.dying == 0) { e.setHealth(1); x.dying = Life.now; e.setPermanentlyInvulnerable(true); } return false;
+			} return true;
+		});
+	}
+	/** (Duel) one of them's near there */
+	static boolean at(ServerLevel lv, BlockPos b, double r) { for (Sh x : ALL) if (x.host.level() == lv && x.host.distanceToSqr(b.getX(), b.getY(), b.getZ()) < r * r) return true; return false; }
+	static void stopping() { for (Display d : THINGS) d.discard(); THINGS.clear(); for (Sh s : List.copyOf(ALL)) end(s, false); ALL.clear(); NEXT.clear(); MOON.clear(); }
 
 	static int score(MinecraftServer s, String who, String obj) { var o = s.getScoreboard().getObjective(obj); var i = o == null ? null : s.getScoreboard().getPlayerScoreInfo(net.minecraft.world.scores.ScoreHolder.forNameOnly(who), o); return i == null ? 0 : i.value(); }
 	static boolean hard(MinecraftServer s) { return score(s, "#hard", "bm.cfg") == 1; }
@@ -79,13 +91,17 @@ public final class Shadows {
 
 	/** what'd draw one: a boss's crown on your head, or its armor, or what it fought with */
 	static boolean bait(ServerPlayer p) { for (net.minecraft.world.entity.EquipmentSlot e : net.minecraft.world.entity.EquipmentSlot.values()) { String id = ChaosGem.bmId(p.getItemBySlot(e)); if (id != null && (id.startsWith("apo") || id.startsWith("dread_") || id.startsWith("hollow_") || id.contains("sovereign") || id.contains("unbound") || id.equals("admiral_crown"))) return true; } return false; }
+	private static final Map<UUID, Long> MOON = new HashMap<>();
 	/** (Life, each second, for each of you) */
 	static void look(MinecraftServer s, ServerPlayer p) {
-		if (!LIVE || p.isSpectator() || p.isCreative() || !hard(s) || score(s, "#sw_shadow", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
+		// (6.7, the owner: "Shadow followers can spawn on blood moon nights": hard mode or not, once in the night, more nights than not)
+		boolean moon = p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD && Nightfall.which(s).equals("blood"); if (moon && !hard(s) || moon && MOON.getOrDefault(p.getUUID(), -1L) != Ties.today() && Life.chance(.004)) { if (MOON.getOrDefault(p.getUUID(), -1L) == Ties.today() || !moon || !hard(s) && !Life.chance(.004)) return; NEXT.put(p.getUUID(), 0); }
+		if (!LIVE || p.isSpectator() || p.isCreative() || !hard(s) && !moon || score(s, "#sw_shadow", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
 		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + 5000 + Rooms.rnd(7000)); if (Life.now < at) return;
 		if (!dark(lv, p.blockPosition()) || ALL.stream().anyMatch(x -> x.p == p) || Hunters.on(p) || Chatter.hushed(p) || p.isPassenger()) { NEXT.put(p.getUUID(), Life.now + 200); return; }
 		Life.S st = best(p); if (st == null) { NEXT.put(p.getUUID(), Life.now + 1200); return; }
-		NEXT.put(p.getUUID(), Life.now + (rise(p, st) ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
+		boolean up = rise(p, st); if (up && moon) MOON.put(p.getUUID(), Ties.today());
+		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
 	}
 	/** a bit of floor, out of the light, some way off */
 	static Vec3 spot(ServerLevel lv, ServerPlayer p, double near, double far, boolean must) {
@@ -110,15 +126,15 @@ public final class Shadows {
 		double hp = Math.min(1300, 260 + 120 * tier + st.f.getMaxHealth() * 1.4); set(h, Attributes.MAX_HEALTH, hp); h.setHealth((float) hp); set(h, Attributes.ATTACK_DAMAGE, 6 + 3 * tier); set(h, Attributes.MOVEMENT_SPEED, .3); set(h, Attributes.FOLLOW_RANGE, 48); set(h, Attributes.KNOCKBACK_RESISTANCE, .6); set(h, Attributes.ARMOR, 4 + 3 * tier); set(h, Attributes.STEP_HEIGHT, 1.2); set(h, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
 		var sc = h.getAttribute(Attributes.SCALE); if (sc != null) sc.setBaseValue(Math.clamp(st.f.getBbHeight() / 1.95 * (Grip.mega(st.f) ? 1.6 : 1), .5, 2.6)); h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setInvisible(true);
 		var u = body.bounds(); x.tall = Math.clamp(u.maxY - st.f.getY(), .8, 6); lv.addFreshEntity(h); h.setTarget(st.f); String as = as(p, st); if (as.isEmpty()) { film(x); dress(lv, x); } else { x.as = as; x.pup = new OwnShadow.Puppet(lv, p, as, at); x.name = OwnShadow.label(as); h.setCustomName(Component.literal("Dread Shadow of " + (x.name.startsWith("The ") ? "the " + x.name.substring(4) : x.name)).withColor(0xB01838)); }
-		x.bar = new ServerBossEvent(UUID.randomUUID(), h.getCustomName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6); x.bar.setDarkenScreen(true); ALL.add(x);
+		x.bar = new ServerBossEvent(UUID.randomUUID(), h.getCustomName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6); ALL.add(x);
 		// its champions: a skeleton and a zombie; and a third by the third honor
-		String[] who = { "zombie", "skeleton", "spider" }; for (int i = 0; i < (tier >= 3 ? 3 : 2); i++) { int q = i; Vec3 c = at; Duo.later(24 + i * 10, () -> { if (x.host.isAlive()) crew(lv, x, who[q], c.add(Math.cos(q * 2.1) * 2.4, 0, Math.sin(q * 2.1) * 2.4)); }); }
-		x.eager = bait(p); x.busy = Life.now + 60; h.addTag("bm.dread"); Vec3 at0 = at; Display.ItemDisplay rift = show(lv, at.add(0, .06, 0), "dsh_rift", .2f, 0); for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i, () -> size(rift, .2f + q * .16f)); } for (int i = 0; i < 12; i++) { int q = i; Duo.later(50 + i, () -> size(rift, 2.1f - q * .17f)); } Duo.later(64, rift::discard);
-		Duo.later(40, () -> { if (x.host.isAlive()) { Vec3 m = spot(lv, p, 7, 13, false); if (m != null && Present0(lv, m)) run(lv, m, "function bm:p246/spawn"); } });       // (and a Mire, somewhere near)
+		String[] who = { "zombie", "skeleton", "spider" }; for (int i = 0; i < (tier >= 3 ? 3 : 2); i++) { int q = i; Vec3 c = at; Duo.later(COMES + 6 + i * 12, () -> { if (x.host.isAlive()) crew(lv, x, who[q], c.add(Math.cos(q * 2.1) * 2.4, 0, Math.sin(q * 2.1) * 2.4)); }); }
+		x.eager = bait(p); x.busy = Life.now + COMES; x.sink = (float) x.tall + .4f; h.setPermanentlyInvulnerable(true); h.addTag("bm.dread"); Vec3 at0 = at; Display.ItemDisplay rift = show(lv, at.add(0, .06, 0), "dsh_rift", .2f, 0); for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i, () -> size(rift, .2f + q * .16f)); } for (int i = 0; i < 12; i++) { int q = i; Duo.later(50 + i, () -> size(rift, 2.1f - q * .17f)); } Duo.later(64, rift::discard);
+		Duo.later(COMES + 30, () -> { if (x.host.isAlive()) { Vec3 m = spot(lv, p, 7, 13, false); if (m != null && Present0(lv, m)) run(lv, m, "function bm:p246/spawn"); } });       // (and a Mire, somewhere near)
 		for (int i = 0; i < 24; i++) { int q = i; Vec3 c = at; Duo.later(i, () -> { for (int j = 0; j < 6; j++) { double a = q * .5 + j * Math.PI / 3, r = 1.9 - q * .06; lv.sendParticles(ParticleTypes.LARGE_SMOKE, c.x + Math.cos(a) * r, c.y + q * .05, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); lv.sendParticles(new DustParticleOptions(0x2A0410, 2.2f), c.x + Math.cos(a) * r, c.y + .1 + q * .07, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); } }); }
-		snd(lv, at, "rise", 2, 1); Duo.later(50, () -> snd(lv, at0, "whisper", 1.6, 1)); p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 70, 0, false, false));
+		snd(lv, at, "wake", 2.4, 1); Duo.later(50, () -> snd(lv, at0, "whisper", 1.6, 1));
 		p.sendSystemMessage(Component.literal("Something gets up out of the dark. It has " + x.name + "'s shape.").withColor(0xB01838).withStyle(z -> z.withItalic(true)));
-		Life.face(st.f, st.r, BRAVE.contains(st.r.key) ? "serious" : "surprised", 60); others(p, x, st); Duo.later(30, () -> { if (st.f.isAlive() && x.host.isAlive()) Words.say(p, st.f, Dangers.word(st.r.key, "ds.me"), Chatter.Kind.URGENT, BRAVE.contains(st.r.key) ? "serious" : "panic", BRAVE.contains(st.r.key) ? "point" : "flinch"); });
+		Life.face(st.f, st.r, BRAVE.contains(st.r.key) ? "serious" : "surprised", 90); Duo.later(COMES - 14, () -> { if (x.host.isAlive()) others(p, x, st); }); Duo.later(COMES + 4, () -> { if (st.f.isAlive() && x.host.isAlive()) Words.say(p, st.f, Dangers.word(st.r.key, "ds.me"), Chatter.Kind.URGENT, BRAVE.contains(st.r.key) ? "serious" : "panic", BRAVE.contains(st.r.key) ? "point" : "flinch"); });
 		return true;
 	}
 	private static boolean Present0(ServerLevel lv, Vec3 at) { return lv.getEntitiesOfClass(Entity.class, new AABB(at, at).inflate(48), e -> e.entityTags().contains("bm.mire")).isEmpty(); }
@@ -156,7 +172,7 @@ public final class Shadows {
 		x.film.addLast(f); while (x.film.size() > LATE) x.film.removeFirst();
 	}
 	private static void dress(ServerLevel lv, Sh x) {
-		Beat f = x.film.peekFirst(); if (f == null) return; Vec3 o = x.host.position(); double r = Math.toRadians(x.host.yBodyRot), c = Math.cos(r), s = Math.sin(r); boolean more = false;
+		Beat f = x.film.peekFirst(); if (f == null) return; Vec3 o = stands(x); double r = Math.toRadians(x.host.yBodyRot), c = Math.cos(r), s = Math.sin(r); boolean more = false;
 		for (var e : f.at.entrySet()) {
 			Object[] v = e.getValue(); Vec3 q = (Vec3) v[0]; Display.ItemDisplay d = x.parts.get(e.getKey()); Vec3 to = o.add(c * q.x - s * q.z, q.y, s * q.x + c * q.z); float yr = x.host.yBodyRot + (Float) v[1]; Transformation t = (Transformation) v[2]; net.minecraft.world.item.ItemStack it = dark((net.minecraft.world.item.ItemStack) v[3]);
 			if (d != null && x.trunk != d && x.trunkOf.isEmpty() && ((net.minecraft.world.item.ItemStack) v[3]).get(net.minecraft.core.component.DataComponents.ITEM_MODEL) instanceof net.minecraft.resources.Identifier id && OwnShadow.Belly.of(id.getPath()) != null) { x.trunk = d; x.trunkOf = id.getPath(); }
@@ -180,21 +196,38 @@ public final class Shadows {
 			x.eyes.setPos(on.getX(), on.getY(), on.getZ()); x.eyes.setYRot(on.getYRot()); Transformation t = (Transformation) e.getValue()[2], was = DisplayAccess.bm$transformation(x.eyes.getEntityData()); if (!was.translation().equals(t.translation()) || !was.leftRotation().equals(t.leftRotation()) || !was.scale().equals(t.scale())) { DisplayAccess a = (DisplayAccess) x.eyes; a.bm$setTransformation(t); a.bm$setInterpolation(3); a.bm$setInterpolationDelay(0); } return;
 		}
 	}
+	/** where it's drawn: down in the floor, as it comes; shaking, when it's hurt badly enough */
+	private static Vec3 stands(Sh x) { double j = x.dying > 0 && x.beam == null || x.rageAt > 0 && !x.raging ? .05 : 0; return x.host.position().add((Rooms.rnd(100) - 50) / 50.0 * j, -x.sink, (Rooms.rnd(100) - 50) / 50.0 * j); }
 	/** (body/Glue.beforeSend) */
-	public static void each(ServerLevel lv) { for (Sh x : ALL) if (x.host.level() == lv && x.host.isAlive()) { if (x.pup != null) { LivingEntity t = x.host.getTarget(); x.pup.each(lv, x.host.position(), x.host.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(x.host.getYHeadRot() - x.host.yBodyRot), -60, 60) * (float) Math.PI / 180, Life.now < x.blow && x.blow - Life.now > 16 && t != null); x.tall = x.pup.tall(); continue; } if (x.of.isAlive() && x.of.level() == lv) film(x); dress(lv, x); if (x.belly.on() && x.trunk != null && !x.trunk.isRemoved()) x.belly.each(lv, x.trunk, x.trunkOf); else x.belly.gone(); Vec3 at = x.host.position(); x.drip.each(lv, at, x.host.yBodyRot, x.tall, at.distanceToSqr(x.stood) > .003); x.stood = at; } }
+	public static void each(ServerLevel lv) {
+		for (Sh x : ALL) if (x.host.level() == lv && x.host.isAlive()) {
+			if (x.gone > 0) continue; Vec3 at = x.host.position(), o = stands(x); if (x.limbs != null) x.limbs.each(lv, o, x.host.yBodyRot, x.tall);
+			if (x.pup != null) { LivingEntity t = x.host.getTarget(); x.pup.each(lv, o, x.host.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(x.host.getYHeadRot() - x.host.yBodyRot), -60, 60) * (float) Math.PI / 180, Life.now - x.swing < 2 || Life.now < x.blow && x.blow - Life.now > 16 && t != null); x.tall = x.pup.tall(); continue; }
+			if (x.of.isAlive() && x.of.level() == lv) film(x); dress(lv, x); if (x.belly.on() && x.trunk != null && !x.trunk.isRemoved()) x.belly.each(lv, x.trunk, x.trunkOf); else x.belly.gone(); x.drip.each(lv, at, x.host.yBodyRot, x.tall, at.distanceToSqr(x.stood) > .003); x.stood = at;
+		}
+	}
 
 	// ================================================================ what it does
 	/** (Life, every tick) */
 	static void tick(MinecraftServer s) { if (Life.now % 40 == 0) THINGS.removeIf(Entity::isRemoved); for (Sh x : List.copyOf(ALL)) try { one(x); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a Dread Shadow", e); end(x, false); } }
 	private static void one(Sh x) {
 		Mob h = x.host; if (!(h.level() instanceof ServerLevel lv)) { end(x, false); return; }
+		// (some of what's done to it doesn't ask first: a follower's extra blow takes the health straight off. It still has its second half, and its end)
+		if (!h.isRemoved() && !h.isAlive() && !h.entityTags().contains("bm.zqkill")) { h.deathTime = 0; if (x.dying > 0) h.setHealth(1); else if (!x.raging) { h.setHealth(h.getMaxHealth() * .5f); if (x.rageAt == 0) worse(x); } else { h.setHealth(1); x.dying = Life.now; h.setPermanentlyInvulnerable(true); } }
 		if (h.isRemoved() || !h.isAlive()) { fell(lv, x); return; }
-		boolean there = x.of.isAlive() && !x.of.isRemoved() && x.of.level() == lv && x.of.distanceTo(h) < 56 && !x.p.isRemoved() && x.p.level() == lv; x.lost = there ? 0 : x.lost + 1;
+		boolean with = x.of.isAlive() && !x.of.isRemoved() && x.of.level() == lv && x.of.distanceTo(h) < 56, me = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 56, there = !x.p.isRemoved() && x.p.level() == lv && (with || me || x.dying > 0);      // (6.7: whoever it copied has fainted, or gone home: then it's you)
+		 x.lost = there ? 0 : x.lost + 1;
 		if (x.lost > 100 || Life.now - x.born > 7200 || lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && lv.getBrightness(LightLayer.SKY, h.blockPosition()) > 9 && !lv.isDarkOutside()) { end(x, true); return; }
 		if (Life.now % 20 == 0) { h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setRemainingFireTicks(0); }
-		x.bar.setProgress(Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) { for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 48) x.bar.addPlayer(q); else x.bar.removePlayer(q); } /* (6.6: it's there from when it's seen you, as the music is) */
+		int age = Life.now - x.born; x.bar.setProgress(age < COMES ? Math.clamp((age - 20) / (float) (COMES - 26), 0, 1) : Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) { for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 48) x.bar.addPlayer(q); else x.bar.removePlayer(q); } /* (6.6: it's there from when it's seen you, as the music is) */
+		if (x.dying > 0) { goes(lv, x, Life.now - x.dying); return; }
+		if (age <= COMES) { comes(lv, x, age); return; }
 		// (6.5b, the owner: "their own tense battle music that kicks in when they first see/target you (not simply when you're near them)": up out of the ground, after one of yours or you, and it can see you)
-		if (!x.seen && Life.now - x.born > 44 && h.getTarget() != null && x.p.isAlive() && h.distanceTo(x.p) < 32 && h.hasLineOfSight(x.p)) { x.seen = true; x.bar.addPlayer(x.p); music(lv, x, true); } if (x.seen && Life.now % 20 == 0) music(lv, x, true);
+		if (!x.seen && h.getTarget() != null && x.p.isAlive() && h.distanceTo(x.p) < 32 && h.hasLineOfSight(x.p)) { x.seen = true; x.bar.addPlayer(x.p); music(lv, x, true); } if (x.seen && Life.now % 20 == 0) music(lv, x, true);
+		if (!x.raging && x.rageAt == 0 && h.getHealth() <= h.getMaxHealth() * .5f) worse(x); if (x.rageAt > 0 && !x.raging) { worsens(lv, x, Life.now - x.rageAt); return; }
+		if (x.raging) for (ServerPlayer q : lv.players()) if (q.distanceTo(h) < Duel.RING) Duel.nullify(q, "it", 0xE04060);      // (till it's down, or you're away)
+		if (Life.now % 150 == 0) snd(lv, h.position(), "dread", 1.3, x.raging ? 1.12 : 1);
+		if (x.ball != null) { x.busy = Math.max(x.busy, Life.now + 6); if (!x.ball.step()) { x.ball = null; h.setNoGravity(false); } }
 		int light = lv.getBrightness(LightLayer.BLOCK, h.blockPosition()); boolean lit = light > 7;
 		// smoke where its feet would be; two red points; and it burns in the light
 		if (Life.now % 2 == 0) {
@@ -202,30 +235,151 @@ public final class Shadows {
 			if (lit) lv.sendParticles(ParticleTypes.SCULK_SOUL, h.getX(), h.getY() + x.tall * .5, h.getZ(), 1, .3, .4, .3, .02);
 		}
 		if (lit && Life.now % 20 == 0) { h.setInvulnerableTime(0); h.hurtServer(lv, lv.damageSources().magic(), 2 + (light - 7) * .8f); h.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1, false, false)); if (!x.going) { x.going = true; x.p.sendOverlayMessage(Component.literal("It can't stand the light!").withColor(0xFFE08A)); } }
-		if (!there) return; TamableAnimal t = x.of; if (t.getTarget() == null && !t.isOrderedToSit() && Life.now % 20 == 0) t.setTarget(h); if (Life.now % 24 == 0) snd(lv, h.position(), "heart", .9, 1 + .3 * (1 - h.getHealth() / h.getMaxHealth()));
+		if (!there) return; LivingEntity t = with ? x.of : x.p; if (with && x.of.getTarget() == null && !x.of.isOrderedToSit() && Life.now % 20 == 0) x.of.setTarget(h); if (Life.now % 24 == 0) snd(lv, h.position(), "heart", .9, 1 + .3 * (1 - h.getHealth() / h.getMaxHealth()));
 		// (a Golden Cross: it can do nothing but back away)
 		if (Life.now % 10 == 0) { Entity c = cross(lv, h); if (c != null) { if (!x.crossed) { x.crossed = true; stop(x); snd(lv, h.position(), "scream", 1.8, 1); x.p.sendOverlayMessage(Component.literal("It can't come near the cross!").withColor(0xFFE08A)); } h.setInvulnerableTime(0); h.hurtServer(lv, lv.damageSources().magic(), 3 + h.getMaxHealth() * .012f); Vec3 w = h.position().subtract(c.position()).multiply(1, 0, 1).normalize().scale(.75); h.setDeltaMovement(w.x, .2, w.z); h.needsSync = true; x.busy = Life.now + 30; lv.sendParticles(ParticleTypes.END_ROD, h.getX(), h.getY() + x.tall * .5, h.getZ(), 6, .3, .5, .3, .05); } else x.crossed = false; }
-		boolean you = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 24; LivingEntity prey = x.eager && you && (Life.now / 160) % 2 == 1 ? x.p : t; x.prey = prey; if (h.getTarget() != prey) h.setTarget(prey);
+		boolean you = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 24; LivingEntity prey = you && (x.eager || x.raging) && (Life.now / 160) % 2 == 1 ? x.p : t; x.prey = prey; if (h.getTarget() != prey) h.setTarget(prey);
 		// (the Lightbringer: she lifts a hand, and it flinches)
 		if (Life.now % 160 == 0 && !x.crossed) for (Life.S o : Life.crew(x.p)) if (o.r.key.equals("lightbringer") && o.f.isAlive() && o.f.distanceTo(h) < 12) { stop(x); x.belly().gone(); x.busy = Life.now + 40; h.setInvulnerableTime(0); h.hurtServer(lv, lv.damageSources().magic(), 6 + h.getMaxHealth() * .03f); snd(lv, h.position(), "scream", 1.3, 1.2); Vec3 a = o.f.position().add(0, 1.6, 0), b = h.position().add(0, x.tall * .6, 0); for (int i = 0; i <= 14; i++) { Vec3 q = a.lerp(b, i / 14.0); lv.sendParticles(ParticleTypes.END_ROD, q.x, q.y, q.z, 1, .03, .03, .03, 0); } lv.sendParticles(ParticleTypes.END_ROD, b.x, b.y, b.z, 24, .3, .6, .3, .12); Life.gesture(o.f, "point", 30, h.getId()); }
 		if (x.belly().on()) { x.belly().pull(h, prey, n -> harm(lv, x, prey, n), 18 + 7 * Math.max(1, tier(x.p, Roster.of(x.of) == null ? "" : Roster.of(x.of).key))); }
 		TamableAnimal wh = wheel(x); if (wh != null) { Vec3 w = h.position().subtract(wh.position()).multiply(1, 0, 1); if (w.length() < 11) { w = w.lengthSqr() < .01 ? new Vec3(1, 0, 0) : w.normalize(); double k = w.length() < 6 ? .5 : .24; h.setDeltaMovement(w.x * k, h.onGround() ? .08 : h.getDeltaMovement().y, w.z * k); h.needsSync = true; h.getNavigation().stop(); if (Life.now % 4 == 0) lv.sendParticles(ParticleTypes.END_ROD, h.getX() - w.x * .7, h.getY() + x.tall * .5, h.getZ() - w.z * .7, 2, .2, .5, .2, .02); if (!x.kept) { x.kept = true; snd(lv, h.position(), "scream", 1.3, 1.1); x.p.sendOverlayMessage(Component.literal("It can't come near the wheel. It's drawing a bow.").withColor(0xFFE08A)); } } if (Life.now >= x.busy && prey.isAlive()) { face(h, prey.position()); if (Life.now >= x.lunge && h.distanceTo(prey) < 30) { x.seq++; if (Life.chance(.65)) arrows(lv, x, prey); else lances(lv, x, prey); x.lunge = x.busy + 26 + Rooms.rnd(24); } return; } }
 		if (x.crossed || Life.now < x.busy) { if (Life.now < x.busy) { h.getNavigation().stop(); if (prey.isAlive()) face(h, prey.position()); } return; }
 		double d = h.distanceTo(prey), reach = 1.9 + (h.getBbWidth() + prey.getBbWidth()) * .5, hp = h.getHealth() / h.getMaxHealth();
+		// ---- 6.7, the owner: "Make these enemies fight very choreographed": it walks round you, a little way off; it does a whole phrase, one move into the next; and it stops for breath, and that's yours
+		if (x.raging && x.limbs != null && Life.now >= x.gone0 && d < 9 + x.tall) { x.gone0 = Life.now + 44 + Rooms.rnd(26); Vec3 g = floor(lv, prey.position()); stab(lv, x, g, 18, 9); }
+		if (!x.verse.isEmpty()) { int k = x.verse.poll(); x.last = k; x.seq++; h.getNavigation().stop(); face(h, prey.position()); play(lv, x, prey, k); x.busy += x.raging ? 3 : 7; if (x.verse.isEmpty()) { x.rest = x.busy + (x.raging ? 16 : 30); x.lunge = x.rest + (x.raging ? 12 + Rooms.rnd(16) : 34 + Rooms.rnd(34)); } return; }
+		if (Life.now < x.rest) { h.getNavigation().stop(); if (Life.now % 5 == 0) lv.sendParticles(ParticleTypes.LARGE_SMOKE, h.getX(), h.getY() + x.tall * .8, h.getZ(), 2, .12, .08, .12, .01); return; }
 		if (Life.now >= x.lunge && d < 22 && h.hasLineOfSight(prey)) {
-			if (d < 6 && Life.now > x.maw && Life.chance(.22) && (x.pup != null ? x.pup.toothy() : x.trunk != null)) { x.maw = Life.now + 900; x.last = -1; h.getNavigation().stop(); x.belly().open(lv, h.position()); x.busy = Life.now + OwnShadow.Belly.LONG; x.lunge = x.busy + 50; ring(lv, h.position(), 6, 0x8A1024, 1.4f); return; }                    // (rare: its belly)
-			List<Integer> can = new ArrayList<>(List.of(0, 1, 2)); if (d > 7 || !prey.onGround()) { can.add(5); can.add(5); } if (hp < .6) { can.add(3); can.add(4); } can.remove((Integer) x.last); int k = can.get(Rooms.rnd(can.size())); if (hp < .6 && x.second == 0) { x.second = 1; k = 4; } x.last = k; x.seq++; h.getNavigation().stop();
-			switch (k) { case 0 -> lances(lv, x, prey); case 1 -> waltz(lv, x, prey); case 2 -> claws(lv, x, prey); case 3 -> mirrors(lv, x, prey); case 5 -> arrows(lv, x, prey); default -> sun(lv, x); } x.lunge = x.busy + (hp < .3 ? 14 : 50 + Rooms.rnd(50)); return;
+			if (d < 6 && Life.now > x.maw && Life.chance(.18) && (x.pup != null ? x.pup.toothy() : x.trunk != null)) { x.maw = Life.now + 900; x.last = -1; h.getNavigation().stop(); x.belly().open(lv, h.position()); x.busy = Life.now + OwnShadow.Belly.LONG; x.lunge = x.busy + 50; ring(lv, h.position(), 6, 0x8A1024, 1.4f); return; }                    // (rare: its belly)
+			boolean far = d > 7 || !prey.onGround(); int[][] can = x.raging ? far ? RAGE_FAR : RAGE_NEAR : far ? FAR : NEARBY; int[] v = can[Rooms.rnd(can.length)]; if (v[0] == x.last) v = can[Rooms.rnd(can.length)]; if (x.second == 0 && (hp < .74 || x.raging)) { x.second = 1; v = new int[] { SUN }; } else if (x.raging && x.second == 1) { x.second = 2; v = new int[] { STORM, FLURRY }; } else if (hp > .74 && !x.raging && (v[0] == MIRRORS || v[0] == SUN)) v = far ? FAR[0] : NEARBY[0];
+			for (int k : v) x.verse.add(k); return;
 		}
-		if (Life.now >= x.blow && d < reach && h.hasLineOfSight(prey)) { x.blow = Life.now + (lit ? 34 : 22); x.n++; blow(lv, x, prey, 1); }
+		if (d < 9 && h.onGround() && prey.isAlive()) {                                                 // (round, and round, and its eyes don't leave you)
+			if (Rooms.rnd(90) == 0) x.way = -x.way; h.getNavigation().stop(); Vec3 v = prey.position().subtract(h.position()).multiply(1, 0, 1); double n = Math.max(.1, v.length()); v = v.scale(1 / n); double go = x.raging ? .19 : .13; Vec3 m = new Vec3(-v.z * x.way * go + v.x * (n - 4.6) * .07, -.08, v.x * x.way * go + v.z * (n - 4.6) * .07); double was = h.position().distanceToSqr(prey.position()); h.move(net.minecraft.world.entity.MoverType.SELF, m); if (h.horizontalCollision) x.way = -x.way; h.needsSync = true; face(h, prey.position());
+		}
+		if (Life.now >= x.blow && d < reach && h.hasLineOfSight(prey)) { x.blow = Life.now + (lit ? 36 : x.raging ? 20 : 26); x.swing = Life.now; x.n++; blow(lv, x, prey, .8); }
+	}
+	private static final int LANCES = 0, WALTZ = 1, CLAWS = 2, MIRRORS = 3, SUN = 4, ARROWS = 5, CUTS = 6, BEHIND = 7, LEAP = 8, FLURRY = 9, STORM = 10;
+	private static final int[][] FAR = { { ARROWS, BEHIND, CUTS }, { LANCES, LEAP }, { LEAP, CUTS }, { WALTZ, BEHIND }, { MIRRORS }, { SUN } }, NEARBY = { { CUTS, WALTZ }, { BEHIND, CUTS, LEAP }, { CLAWS, LEAP }, { CUTS, BEHIND, LANCES }, { MIRRORS }, { WALTZ, CUTS } };
+	private static final int[][] RAGE_FAR = { { BEHIND, FLURRY }, { ARROWS, LEAP, CUTS, STORM }, { LANCES, BEHIND, CUTS }, { LEAP, STORM, FLURRY }, { SUN }, { MIRRORS, FLURRY } }, RAGE_NEAR = { { CUTS, FLURRY }, { STORM, CUTS, BEHIND }, { BEHIND, CUTS, LEAP, STORM }, { WALTZ, FLURRY }, { CLAWS, LEAP, CUTS }, { FLURRY, SUN }, { MIRRORS, STORM } };
+	private static void play(ServerLevel lv, Sh x, LivingEntity t, int k) {
+		switch (k) { case LANCES -> lances(lv, x, t); case WALTZ -> waltz(lv, x, t); case CLAWS -> claws(lv, x, t); case MIRRORS -> mirrors(lv, x, t); case ARROWS -> arrows(lv, x, t); case CUTS -> cuts(lv, x, t); case BEHIND -> behind(lv, x, t); case LEAP -> leap(lv, x, t); case FLURRY -> flurry(lv, x, t); case STORM -> storm(lv, x, t); default -> sun(lv, x, t); }
+	}
+
+	// ================================================================ how it comes (the owner: "really cool battle start animations and battle death animations. With black/red fire, goopy sludge, and spooky ambience")
+	private static final int COMES = 82;
+	private static void comes(ServerLevel lv, Sh x, int k) {
+		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); if (x.p.isAlive()) face(h, x.p.position()); double full = x.tall + .4;
+		if (k >= 6 && k < 38 && (k - 6) % 4 == 0) { int i = (k - 6) / 4; double a = i * Math.PI / 4 + Math.toRadians(h.yBodyRot); Vec3 g = floor(lv, c.add(Math.cos(a) * 5, 0, Math.sin(a) * 5)); Duel.rise(lv, g, "dsh_blaze", 1.7f, COMES + 10 - k); snd(lv, g, "blaze", 1.1, .7 + i * .05); snd(lv, c, "hit", .5, .5); }      // (eight fires, one after another, all the way round)
+		if (k == 26 || k == 38 || k == 50) { snd(lv, c, "ooze", 1.8, .7 + k * .004); for (int i = 0; i < 4; i++) { double a = i * 1.571 + k; Duel.rise(lv, floor(lv, c.add(Math.cos(a) * (1.2 + k * .02), 0, Math.sin(a) * (1.2 + k * .02))), "dsh_ooze", .7f + k * .008f, 14); } }
+		if (k > 22 && k % 2 == 0) lv.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y + .1, c.z, 6, .5, .05, .5, .04); if (k > 24 && k % 12 == 0) snd(lv, c, "heart", 1.6, .8 + k * .005);
+		x.sink = k < 22 ? (float) full : (float) (full * Math.pow(1 - Math.min(1, (k - 22) / 40.0), 1.5));                    // (and up it comes, not quickly)
+		if (k == 66) {
+			x.sink = 0; x.swing = Life.now; snd(lv, c, "rage", 2.2, 1.15); Shadows.run(lv, c, "playsound minecraft:entity.generic.explode hostile @a[distance=..40] ~ ~ ~ 0.5 0.6"); for (int i = 1; i <= 9; i++) { int q = i; Duo.later(i, () -> { ring(lv, c, q * .9, 0xFF1028, 1.8f); ring(lv, c, q * .9 - .4, 0x12040A, 2.4f); }); }
+			for (LivingEntity e : near(lv, c, 5)) { Vec3 v = e.position().subtract(c).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * .9, .35, v.z * .9); e.syncVelocity = true; } if (x.p.isAlive() && h.distanceTo(x.p) < 32) { x.seen = true; x.bar.addPlayer(x.p); music(lv, x, true); Duel.title(lv, c, "Dread Shadow", "It has " + x.name + "'s shape", 0xD01838); }
+		}
+		if (k == COMES) { h.setPermanentlyInvulnerable(false); x.sink = 0; x.lunge = Life.now + 24; if (x.p.isAlive() && h.getTarget() == null) h.setTarget(x.of.isAlive() ? x.of : x.p); }
+	}
+	// ================================================================ how it gets worse (the owner: "Dread shadow fights should transition into a phase 2... They permanently nullify blessings in this (until the player escapes or defeats them). And they become enraged")
+	private static final int TURNS = 78;
+	private static void worse(Sh x) { x.rageAt = Life.now; x.verse.clear(); stop(x); x.belly().gone(); x.host.setPermanentlyInvulnerable(true); x.busy = Life.now + TURNS; if (x.host.level() instanceof ServerLevel lv) { music(lv, x, false); snd(lv, x.host.position(), "scream", 2, .7); } }
+	private static void worsens(ServerLevel lv, Sh x, int k) {
+		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); x.sink = (float) (x.tall * .22 * Math.min(1, k / 12.0) * (k > 58 ? Math.max(0, 1 - (k - 58) / 6.0) : 1));      // (down on a knee)
+		if (java.util.Set.of(6, 20, 32, 42, 50, 56, 61).contains(k)) { snd(lv, c, "heart", 2, .8 + k * .012); lv.sendParticles(new DustParticleOptions(0xFF1028, 2.2f), c.x, c.y + x.tall * .5, c.z, 26, .3, .4, .3, 0); }
+		if (k % 9 == 0 && k < 60) { double a = k * 1.1, r = 1.4 + k * .06; Vec3 g = floor(lv, c.add(Math.cos(a) * r, 0, Math.sin(a) * r)); Duel.rise(lv, g, k % 18 == 0 ? "dsh_ooze" : "dsh_blaze", .8f + k * .01f, 30); snd(lv, g, k % 18 == 0 ? "ooze" : "blaze", 1, .8); }
+		if (k > 24 && k < 62) for (int i = 0; i < 5; i++) { double a = k * .21 + i * 1.257, r = 7 * (1 - (k % 19) / 19.0) + .4; lv.sendParticles(new DustParticleOptions(i % 2 == 0 ? 0x14040A : 0xFF1028, 1.8f), c.x + Math.cos(a) * r, c.y + .2 + (7 - r) * .22, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); }
+		if (k == 64) {
+			x.sink = 0; x.limbs = new Limbs(Math.min(6, 4 + (x.tall > 2.6 ? 2 : 0)), "dsh_limb", "dsh_limbtip", .8f); x.gone0 = Life.now + 60; snd(lv, c, "rage", 3, .9); snd(lv, c, "lash", 2, .7); lv.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + x.tall * .6, c.z, 3, .6, .5, .6, 0); lv.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y + x.tall * .7, c.z, 60, .3, .3, .3, .35);
+			for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i, () -> { ring(lv, c, q, 0xFF1028, 2f); ring(lv, c, q - .5, 0x12040A, 2.6f); }); } for (int i = 0; i < 6; i++) { double a = i * Math.PI / 3; Duel.rise(lv, floor(lv, c.add(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4)), "dsh_blaze", 2.2f, 26); }
+			for (LivingEntity e : near(lv, c, 7)) { Vec3 v = e.position().subtract(c).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * 1.3, .45, v.z * 1.3); e.syncVelocity = true; }
+			Duel.title(lv, c, "Enraged", "Your blessings can't reach you", 0xFF2038); x.bar.setName(Component.literal(h.getCustomName().getString() + ", Enraged").withColor(0xFF2038)); x.bar.setCreateWorldFog(true); set(h, Attributes.MOVEMENT_SPEED, .37);
+		}
+		if (k >= TURNS) { x.raging = true; h.setPermanentlyInvulnerable(false); x.busy = x.rest = 0; x.lunge = Life.now + 6; x.second = Math.max(1, x.second); x.last = -1; if (x.seen) music(lv, x, true); }
+	}
+	// ================================================================ and how it goes (the owner: "a beam of holy light falling from the heavens to eradicate it (in its defeated animation), implying the Divine One permanently eradicated that shadow")
+	private static void goes(ServerLevel lv, Sh x, int k) {
+		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setNoGravity(false); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0);
+		if (k <= 1) { x.verse.clear(); stop(x); x.belly().gone(); music(lv, x, false); snd(lv, c, "scream", 2.4, .8); for (Mob m : x.crew) if (m.isAlive()) { m.setTarget(null); } }
+		if (k < 58) {                                                                                 // (it won't have it)
+			x.sink = (float) (x.tall * .28 * Math.min(1, k / 26.0)); if (k % 4 == 0) { double a = k * 2.4, r = .4 + (k % 12) * .1; Duel.rise(lv, c.add(Math.cos(a) * r, 0, Math.sin(a) * r), "dsh_blaze", .8f + (k % 3) * .3f, 9); } if (k % 11 == 0) { snd(lv, c, "ooze", 1.8, .6); Duel.rise(lv, floor(lv, c.add(Math.cos(k) * 1.8, 0, Math.sin(k) * 1.8)), "dsh_ooze", 1.1f, 16); snd(lv, c, "blaze", 1, .7); }
+			if (x.limbs != null && k % 7 == 2 && k < 44) { double a = Rooms.rnd(628) / 100.0; x.limbs.strike(floor(lv, c.add(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4)), 6); snd(lv, c, "lash", 1, .8 + Rooms.rnd(40) / 100.0); } lv.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y + x.tall * .5, c.z, 3, .3, .4, .3, .08);
+		}
+		if (k == 34) { x.halo = show(lv, c.add(0, .08, 0), "dsh_halo", .05f, 0); bright(x.halo); run(lv, c, "playsound minecraft:block.beacon.power_select master @a[distance=..40] ~ ~ ~ 1.2 0.7"); }
+		if (k > 34 && k < 60) { size(x.halo, .05f + (k - 34) * .075f); for (int i = 0; i < 4; i++) lv.sendParticles(ParticleTypes.END_ROD, c.x + (Rooms.rnd(400) - 200) / 100.0, c.y + 3 + Rooms.rnd(700) / 100.0, c.z + (Rooms.rnd(400) - 200) / 100.0, 0, 0, -.35, 0, 1); }
+		if (k == 46) { if (x.limbs != null) x.limbs.limp = true; x.beam = show(lv, c, "dsh_beam", .01f, 0); bright(x.beam); column(x.beam, .12f, 3.4f, 3); }                                                                                              // (first a thread of it)
+		if (k == 60) {
+			snd(lv, c, "holy", 4, 1); run(lv, c, "playsound minecraft:entity.lightning_bolt.thunder weather @a[distance=..64] ~ ~ ~ 1.6 1.3"); column(x.beam, 2.3f, 3.4f, 3); lv.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 1.5, c.z, 1, 0, 0, 0, 0); lv.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 1, c.z, 160, .5, 1.2, .5, .35);
+			for (int i = 1; i <= 14; i++) { int q = i; Duo.later(i, () -> { ring(lv, c, q * .8, 0xFFF0B8, 2f); ring(lv, c, q * .8 - .3, 0xFFFFFF, 1.4f); }); } x.cross = show(lv, c.add(0, x.tall + 5, 0), "dsh_cross", .05f, x.p.isAlive() ? (float) Math.toDegrees(Math.atan2(-(x.p.getX() - c.x), x.p.getZ() - c.z)) : 0); bright(x.cross); if (x.limbs != null) { x.limbs.gone(); x.limbs = null; }
+			for (Mob m : x.crew) if (m.isAlive() && m.distanceTo(h) < 24) { lv.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1, m.getZ(), 20, .3, .6, .3, .1); m.setInvulnerableTime(0); m.hurtServer(lv, lv.damageSources().magic(), m.getMaxHealth() * .6f); }          // (and what it brought feels it, too)
+		}
+		if (k > 60 && k < 98) { x.sink = (float) (x.tall * .28 * Math.max(-.6, 1 - (k - 60) / 12.0)); if (k < 70) size(x.cross, (k - 60) * .25f); lv.sendParticles(ParticleTypes.END_ROD, c.x, c.y + .4, c.z, 7, .45, .3, .45, .02); for (int i = 0; i < 5; i++) { double a = k * .4 + i * 1.257, r = 1.5; lv.sendParticles(new DustParticleOptions(0xFFE8A0, 1.4f), c.x + Math.cos(a) * r, c.y + (k * .13 + i * .7) % 4.5, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); } if (k % 6 == 0) column(x.beam, 2.3f + (k % 12 == 0 ? .25f : 0), 3.4f, 5); }
+		if (k == 84) { x.gone = 1; lv.sendParticles(ParticleTypes.END_ROD, c.x, c.y + x.tall * .5, c.z, 220, .25, x.tall * .3, .25, .16); lv.sendParticles(ParticleTypes.WHITE_ASH, c.x, c.y + 1, c.z, 60, .5, 1, .5, .02); body(x, false); run(lv, c, "playsound minecraft:block.amethyst_block.resonate master @a[distance=..40] ~ ~ ~ 2 1.2"); }                                   // (there's nothing left of it to come back)
+		if (k == 100) { column(x.beam, .04f, 3.4f, 12); size(x.halo, .3f); } if (k > 100 && k < 112) size(x.cross, Math.max(.01f, 2.4f * (1 - (k - 100) / 12f)));
+		if (k >= 114) { for (Display d : new Display[] { x.beam, x.halo, x.cross }) if (d != null) d.discard(); x.host.setPermanentlyInvulnerable(false); fell(lv, x); }
+	}
+	private static void bright(Display d) { ((DisplayAccess) d).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); }
+	private static void column(Display d, float wide, float high, int ticks) { if (d == null || d.isRemoved()) return; DisplayAccess a = (DisplayAccess) d; a.bm$setTransformation(new Transformation(new org.joml.Vector3f(0, high * 8, 0), NO, new org.joml.Vector3f(wide, high * 16, wide), NO)); a.bm$setInterpolation(ticks); a.bm$setInterpolationDelay(0); }
+	/** all of what you see of it */
+	private static void body(Sh x, boolean keep) { for (Display d : x.parts.values()) d.discard(); x.parts.clear(); if (x.pup != null) x.pup.gone(); if (x.eyes != null) x.eyes.discard(); x.drip.gone(); x.belly.gone(); if (x.limbs != null) { x.limbs.gone(); x.limbs = null; } }
+
+	// ================================================================ its new moves
+	private static void step(Sh x, Vec3 v) { x.host.move(net.minecraft.world.entity.MoverType.SELF, v); x.host.needsSync = true; }
+	/** what a cut looks like: a crescent, on edge or over, that opens as it goes */
+	private static void slash(ServerLevel lv, Sh x, float roll, float k) { Mob h = x.host; double r = Math.toRadians(h.yBodyRot); Vec3 f = new Vec3(-Math.sin(r), 0, Math.cos(r)), a = h.position().add(0, x.tall * .5, 0).add(f.scale(.5)); Display.ItemDisplay d = show(lv, a, "dsh_moon", .1f, h.yBodyRot + 180); x.held.add(d); x.swing = Life.now; snd(lv, a, "moon", 1.1, 1.15 + Rooms.rnd(20) / 100.0); for (int i = 1; i <= 5; i++) { int q = i; Duo.later(i, () -> { if (d.isRemoved()) return; Vec3 w = a.add(f.scale(q * .42)); d.setPos(w.x, w.y, w.z); turn(d, k * (.45f + q * .14f), new org.joml.Quaternionf().rotateZ(roll)); }); } Duo.later(7, d::discard); for (int i = 0; i < 16; i++) { double u = (i / 15.0 - .5) * 2.2; Vec3 w = a.add(f.scale(1.9 * Math.cos(u))).add(-f.z * Math.sin(u) * 1.9 * Math.cos(roll), Math.sin(u) * 1.9 * Math.sin(roll), f.x * Math.sin(u) * 1.9 * Math.cos(roll)); lv.sendParticles(new DustParticleOptions(i % 3 == 0 ? 0xFF1028 : 0x1A0610, 1.5f), w.x, w.y, w.z, 1, 0, 0, 0, 0); } }
+	/** whoever's in front of it, that near */
+	private static List<LivingEntity> front(ServerLevel lv, Sh x, double r) { Mob h = x.host; double a = Math.toRadians(h.yBodyRot); Vec3 f = new Vec3(-Math.sin(a), 0, Math.cos(a)); List<LivingEntity> l = new ArrayList<>(near(lv, h.position(), r)); l.removeIf(e -> { Vec3 v = e.position().subtract(h.position()).multiply(1, 0, 1); return v.length() > 1.1 && v.normalize().dot(f) < .3; }); return l; }
+	private static void arc(ServerLevel lv, Sh x, double r) { Mob h = x.host; double b = Math.toRadians(h.yBodyRot) + Math.PI / 2; Vec3 c = h.position(); for (int i = -7; i <= 7; i++) { double a = b + i * .165; lv.sendParticles(new DustParticleOptions(0xFF1028, 1.1f), c.x + Math.cos(a) * r, c.y + .12, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); } }
+	// ---- CUTS: in, and across; and back; and then, a beat late, straight down
+	private static void cuts(ServerLevel lv, Sh x, LivingEntity t) {
+		int n = x.raging ? 4 : 3, gap = x.raging ? 11 : 14; x.busy = Life.now + n * gap + 16; Mob h = x.host;
+		for (int s = 0; s < n; s++) { boolean end = s == n - 1; int st = s, t0 = s * gap + (end ? 8 : 0);
+			then(x, t0 + 1, () -> { face(h, t.position()); arc(lv, x, end ? 3.9 : 3.3); if (end) { snd(lv, h.position(), "draw", 1, 1.6); lv.sendParticles(ParticleTypes.LARGE_SMOKE, h.getX(), h.getY() + x.tall + .3, h.getZ(), 8, .2, .1, .2, .01); } });
+			for (int k = 3; k < 7; k++) then(x, t0 + k, () -> { Vec3 v = t.position().subtract(h.position()).multiply(1, 0, 1); double d = v.length(); if (d > 2) step(x, v.scale(Math.min(1.05, d - 1.9) / d).add(0, -.1, 0)); lv.sendParticles(new DustParticleOptions(0x1A0610, 2f), h.getX(), h.getY() + x.tall * .4, h.getZ(), 5, .2, .4, .2, 0); });
+			then(x, t0 + 8, () -> { slash(lv, x, end ? 1.45f : st % 2 == 0 ? .45f : -.45f, end ? 1.5f : 1.15f); for (LivingEntity e : front(lv, x, end ? 3.9 : 3.3)) { harm(lv, x, e, end ? 15 : 8); Vec3 v = e.position().subtract(h.position()).multiply(1, 0, 1).normalize().scale(end ? .9 : .25); e.setDeltaMovement(v.x, end ? .4 : .12, v.z); e.syncVelocity = true; } if (end) { Vec3 c = h.position(); double b = Math.toRadians(h.yBodyRot) + Math.PI / 2; for (int i = 1; i <= 6; i++) { int q = i; Duo.later(i, () -> { Vec3 g = floor(lv, c.add(Math.cos(b) * q * 1.1, 0, Math.sin(b) * q * 1.1)); Duel.rise(lv, g, "dsh_blaze", .7f, 6); }); } AxiomFight.dust(lv, h.position(), 1.6, 16); } });
+		}
+	}
+	// ---- BEHIND: it's not there. It's never there. You've time to hear it
+	private static void behind(ServerLevel lv, Sh x, LivingEntity t) {
+		x.busy = Life.now + 38; Mob h = x.host; Vec3 was = h.position(); lv.sendParticles(ParticleTypes.LARGE_SMOKE, was.x, was.y + x.tall * .5, was.z, 26, .3, .6, .3, .02); snd(lv, was, "mirror", .9, 1.3); for (int k = 0; k < 5; k++) { int q = k; then(x, k, () -> x.sink = (float) (x.tall + .3) * (q + 1) / 5f); }
+		then(x, 9, () -> { double r = Math.toRadians(t.getYHeadRot()); Vec3 b = floor(lv, t.position().add(Math.sin(r) * 2.3, 0, -Math.cos(r) * 2.3)); if (!lv.noCollision(h, h.getDimensions(h.getPose()).makeBoundingBox(b.add(0, .05, 0)))) b = floor(lv, t.position().add(-Math.sin(r) * 2.3, 0, Math.cos(r) * 2.3)); if (Math.abs(b.y - t.getY()) < 3 && lv.noCollision(h, h.getDimensions(h.getPose()).makeBoundingBox(b.add(0, .05, 0)))) h.teleportTo(b.x, b.y, b.z); face(h, t.position()); snd(lv, h.position(), "whisper", 1.5, 1.5); lv.sendParticles(ParticleTypes.SQUID_INK, h.getX(), h.getY() + .2, h.getZ(), 18, .4, .1, .4, .05); });
+		for (int k = 10; k < 16; k++) { int q = k; then(x, k, () -> x.sink = (float) (x.tall + .3) * Math.max(0, 15 - q) / 5f); } then(x, 13, () -> arc(lv, x, 3.4));
+		then(x, 22, () -> { x.sink = 0; slash(lv, x, .1f, 1.5f); for (LivingEntity e : front(lv, x, 3.5)) { harm(lv, x, e, 13); Vec3 v = e.position().subtract(h.position()).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * .7, .3, v.z * .7); e.syncVelocity = true; } });
+	}
+	// ---- THE LEAP: up; there's a ring where it's coming down; and there it is
+	private static void leap(ServerLevel lv, Sh x, LivingEntity t) {
+		int up = x.raging ? 17 : 22; x.busy = Life.now + up + 24; Mob h = x.host; Vec3 a = h.position(); Vec3[] b = { floor(lv, t.position()) }; snd(lv, a, "lash", 1.4, .7); h.setNoGravity(true); AxiomFight.dust(lv, a, 1.2, 14);
+		for (int k = 1; k <= up; k++) { int q = k; then(x, k, () -> { if (q == up / 2) b[0] = floor(lv, t.position()); double u = q / (double) up; Vec3 w = a.lerp(b[0], u).add(0, Math.sin(u * Math.PI) * 5.5, 0); if (lv.noCollision(h, h.getDimensions(h.getPose()).makeBoundingBox(w))) h.teleportTo(w.x, w.y, w.z); h.setDeltaMovement(Vec3.ZERO); face(h, t.position()); if (q % 2 == 0 && q >= up / 2) ring(lv, b[0], 3.2, 0xFF1028, 1.3f); lv.sendParticles(ParticleTypes.LARGE_SMOKE, w.x, w.y + .4, w.z, 2, .2, .2, .2, .01); }); }
+		then(x, up + 1, () -> { h.setNoGravity(false); Vec3 c = floor(lv, h.position()); x.swing = Life.now; snd(lv, c, "claw", 2, .7); run(lv, c, "playsound minecraft:entity.generic.explode hostile @a[distance=..40] ~ ~ ~ 0.6 0.7"); AxiomFight.dust(lv, c, 3, 40); for (int i = 0; i < 8; i++) { double w = i * Math.PI / 4; Duel.rise(lv, floor(lv, c.add(Math.cos(w) * 2.4, 0, Math.sin(w) * 2.4)), i % 2 == 0 ? "dsh_ooze" : "dsh_blaze", 1.1f, 8); } for (LivingEntity e : near(lv, c, 3.3)) { harm(lv, x, e, 15); Vec3 v = e.position().subtract(c).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * .8, .6, v.z * .8); e.syncVelocity = true; } });
+	}
+	// ---- THE FLURRY (the owner: "Give them a shadow hand flurry attack"): the split opens behind it, and it's full of hands. Never stand still; and when they stop, jump back
+	private static void flurry(ServerLevel lv, Sh x, LivingEntity t) {
+		int n = 20; x.busy = Life.now + 18 + n * 3 + 34; Mob h = x.host; double r0 = Math.toRadians(h.yBodyRot); Vec3 back = h.position().add(Math.sin(r0) * .9, x.tall * .62, -Math.cos(r0) * .9); Display.ItemDisplay[] gate = { show(lv, back, "dsh_rift", .1f, h.yBodyRot) }; x.held.add(gate[0]); snd(lv, back, "sun", 1.2, 1.9); snd(lv, back, "whisper", 1.6, .7);
+		for (int k = 1; k <= 14; k++) { int q = k; then(x, k, () -> { face(h, t.position()); turn(gate[0], q * .13f, new org.joml.Quaternionf().rotateX(1.571f)); if (q % 3 == 0) { double b = Math.toRadians(h.yBodyRot) + Math.PI / 2; for (int m = -1; m <= 1; m += 2) for (double w = 1.5; w < 11; w += .7) lv.sendParticles(new DustParticleOptions(0xFF1028, .9f), h.getX() + Math.cos(b + m * .3) * w, h.getY() + .12, h.getZ() + Math.sin(b + m * .3) * w, 1, 0, 0, 0, 0); } }); }
+		for (int i = 0; i < n; i++) { int q = i; then(x, 16 + i * 3, () -> {
+			if (!t.isAlive()) return; face(h, t.position()); double r = Math.toRadians(h.yBodyRot), sd = (q % 2 == 0 ? 1 : -1) * (.4 + Rooms.rnd(100) / 90.0), hi = x.tall * .45 + Rooms.rnd(100) / 100.0 * x.tall * .75; Vec3 a = h.position().add(-Math.cos(r) * sd + Math.sin(r) * .6, hi, -Math.sin(r) * sd - Math.cos(r) * .6), b = t.position().add((Rooms.rnd(100) - 50) / 70.0, t.getBbHeight() * (.25 + Rooms.rnd(60) / 100.0), (Rooms.rnd(100) - 50) / 70.0), v = b.subtract(a); double L = Math.min(11, v.length() + .8); Vec3 w = v.normalize(); Display.ItemDisplay d = show(lv, a, "dsh_hand", .2f, 0); x.held.add(d); turn(d, .95f, aim(w).rotateZ((q % 5 - 2) * .5f)); if (q % 2 == 0) snd(lv, a, "hands", 1, .85 + q * .02); if (q % 5 == 0) x.swing = Life.now; boolean[] hit = { false };
+			for (int k = 1; k <= 9; k++) { int u = k; Duo.later(k, () -> { if (d.isRemoved()) return; double g = u <= 5 ? u / 5.0 : (9 - u) / 4.0; Vec3 p1 = a.add(w.scale(L * g)), p0 = a.add(w.scale(L * Math.max(0, u - 1) / 5.0)); d.setPos(p1.x, p1.y, p1.z); lv.sendParticles(new DustParticleOptions(u % 2 == 0 ? 0x14060E : 0x8A0A1E, 1.3f), p1.x, p1.y, p1.z, 1, .05, .05, .05, 0); if (u <= 5 && !hit[0]) for (LivingEntity e : near(lv, p1, 2.5)) if (e.getBoundingBox().inflate(.25).clip(p0, p1).isPresent()) { hit[0] = true; harm(lv, x, e, 5); break; } if (u == 9) d.discard(); }); }
+		}); }
+		int e0 = 16 + n * 3 + 2; Vec3[] c = { null }; for (int k = 0; k < 16; k += 2) { int q = k; then(x, e0 + k, () -> { if (c[0] == null) { c[0] = floor(lv, t.position()); snd(lv, c[0], "draw", 1.4, .8); } ring(lv, c[0], 2.1, q % 4 == 0 ? 0xFF1028 : 0x8A0A1E, 1.4f); }); }
+		then(x, e0 + 8, () -> { double b = Math.toRadians(h.yBodyRot); for (int m = -1; m <= 1; m += 2) { Vec3 sd = new Vec3(-Math.cos(b) * m, 0, -Math.sin(b) * m), a = c[0].add(sd.scale(4.2)).add(0, 1.1, 0); Display.ItemDisplay d = show(lv, a, "dsh_hand", .4f, 0); x.held.add(d); turn(d, 2.6f, aim(sd.scale(-1)).rotateZ(m * 1.4f)); for (int k = 1; k <= 10; k++) { int q = k; Duo.later(k, () -> { if (d.isRemoved()) return; Vec3 w = a.subtract(sd.scale(q < 5 ? 0 : (q - 4) / 6.0 * 3.4)); d.setPos(w.x, w.y, w.z); }); } Duo.later(18, d::discard); } });
+		then(x, e0 + 18, () -> { gate[0].discard(); snd(lv, c[0], "claw", 2, .8); snd(lv, c[0], "burst", 1, 1.5); lv.sendParticles(ParticleTypes.SQUID_INK, c[0].x, c[0].y + 1, c[0].z, 40, .3, .5, .3, .25); for (LivingEntity e : near(lv, c[0], 2.1)) { harm(lv, x, e, 16); e.setDeltaMovement(0, .7, 0); e.syncVelocity = true; } });
+	}
+	// ---- THE TENTACLES: one at a time, wherever you were; and then all of them, round, along the ground. Jump
+	private static void stab(ServerLevel lv, Sh x, Vec3 g, int wind, double n) {
+		if (x.limbs == null || !x.limbs.strike(g, wind)) return; for (int k = 0; k < wind; k += 3) { int q = k; Duo.later(k, () -> { ring(lv, g, 1.2, 0xFF1028, 1.1f); ring(lv, g, 1.2 * (1 - q / (double) wind), 0x2A0410, 1.5f); }); }
+		Duo.later(wind + 1, () -> { if (!ALL.contains(x) || x.dying > 0) return; snd(lv, g, "lash", 1.4, .85 + Rooms.rnd(30) / 100.0); lv.sendParticles(ParticleTypes.SQUID_INK, g.x, g.y + .2, g.z, 14, .2, .1, .2, .14); AxiomFight.dust(lv, g, .8, 10); for (LivingEntity e : near(lv, g, 1.2)) { harm(lv, x, e, n); e.setDeltaMovement(0, .35, 0); e.syncVelocity = true; } });
+	}
+	private static void storm(ServerLevel lv, Sh x, LivingEntity t) {
+		if (x.limbs == null) { claws(lv, x, t); return; } Mob h = x.host; x.busy = Life.now + 96; snd(lv, h.position(), "rage", 1.1, 1.5); for (int i = 0; i < 6; i++) { int q = i; then(x, 4 + i * 7, () -> { if (t.isAlive()) stab(lv, x, floor(lv, t.position().add(t.getDeltaMovement().multiply(q % 2 * 7, 0, q % 2 * 7))), 14, 10); }); }
+		for (int k = 52; k < 66; k += 2) then(x, k, () -> ring(lv, h.position(), 5.2, 0xFF1028, 1.5f)); then(x, 52, () -> { if (x.limbs != null) x.limbs.sweep(14, 14); for (ServerPlayer q : lv.players()) if (q.distanceTo(h) < 9) q.sendOverlayMessage(Component.literal("Jump!").withColor(0xFF5A6A)); });
+		java.util.Set<LivingEntity> had = new java.util.HashSet<>(); for (int k = 66; k < 80; k++) { int q = k; then(x, k, () -> { if (q % 5 == 1) snd(lv, h.position(), "lash", 1.5, .8); for (LivingEntity e : near(lv, h.position(), 5.4)) if (e.getY() < h.getY() + .45 && e.onGround() && had.add(e)) { harm(lv, x, e, 12); Vec3 v = e.position().subtract(h.position()).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * .7, .45, v.z * .7); e.syncVelocity = true; } }); }
 	}
 	private static void face(Mob h, Vec3 to) { float y = (float) Math.toDegrees(Math.atan2(-(to.x - h.getX()), to.z - h.getZ())); h.setYRot(y); h.yBodyRot = y; h.setYHeadRot(y); }
 	private static Entity cross(ServerLevel lv, Mob h) { for (Entity e : lv.getEntities((Entity) null, h.getBoundingBox().inflate(12), e -> e instanceof Display.ItemDisplay)) { var m = ((Display.ItemDisplay) e).getItemStack().get(net.minecraft.core.component.DataComponents.ITEM_MODEL); if (m != null && m.getPath().startsWith("golden_cross")) return e; } return null; }
-	private static void stop(Sh x) { x.seq++; for (Display d : x.held) d.discard(); x.held.clear(); x.host.setNoGravity(false); }
+	private static void stop(Sh x) { x.seq++; x.verse.clear(); if (x.ball != null) { x.ball.over = true; x.ball.d.discard(); x.ball = null; } for (Display d : x.held) d.discard(); x.held.clear(); x.host.setNoGravity(false); }
 	/** (Touch's ALLOW_DAMAGE) something holy: whatever it was doing, it isn't */
 	static void holy(LivingEntity e, ServerPlayer p) {
 		if (!e.entityTags().contains(HOST) || !(e.level() instanceof ServerLevel lv)) return; var cd = p.getMainHandItem().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA); if (cd == null || !cd.copyTag().contains("bm_angel")) return;
-		for (Sh x : ALL) if (x.host == e && Life.now > x.stun) { x.stun = Life.now + 60; stop(x); x.busy = Life.now + 34; x.lunge = Math.max(x.lunge, Life.now + 60); snd(lv, e.position(), "scream", 1.6, 1.15); lv.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + x.tall * .6, e.getZ(), 40, .3, .6, .3, .16); Shadows.run(lv, e.position(), "playsound minecraft:block.bell.use player @a[distance=..24] ~ ~ ~ 1 1.6"); }
+		for (Sh x : ALL) if (x.host == e && Life.now > x.stun && x.dying == 0 && (x.rageAt == 0 || x.raging) && Life.now - x.born > COMES) { x.stun = Life.now + 60; stop(x); x.busy = Life.now + 34; x.lunge = Math.max(x.lunge, Life.now + 60); snd(lv, e.position(), "scream", 1.6, 1.15); lv.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + x.tall * .6, e.getZ(), 40, .3, .6, .3, .16); Shadows.run(lv, e.position(), "playsound minecraft:block.bell.use player @a[distance=..24] ~ ~ ~ 1 1.6"); }
 	}
 	/** the Dread Sovereign: "smiles at his pawns (the only follower they won't attack)" (the owner) */
 	static boolean pawn(Entity e) { return e instanceof TamableAnimal f && Roster.of(f) instanceof Roster.F r && r.key.equals("sovereign"); }
@@ -255,7 +409,7 @@ public final class Shadows {
 	private static void then(Sh x, int n, Runnable r) { int q = x.seq; Duo.later(n, () -> { if (x.seq == q && x.host.isAlive() && ALL.contains(x)) try { r.run(); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a shadow's blow", e); } }); }
 	/** to a follower: so much, and a share of all it has (three honors are no use to it); to you, as anything would */
 	private static void harm(ServerLevel lv, Sh x, LivingEntity t, double n) {
-		if (t == null || !t.isAlive() || pawn(t)) return; double k = x.eager ? 1.25 : 1; t.setInvulnerableTime(0); if (t instanceof TamableAnimal f && Followers.isPackFollower(f)) { t.hurtServer(lv, lv.damageSources().indirectMagic(x.host, x.host), (float) ((n * (t == x.of ? 1.5 : 1) + Math.min(24, t.getMaxHealth() * .05)) * k)); } else t.hurtServer(lv, x.host.damageSources().mobAttack(x.host), (float) (n * k));
+		if (t == null || !t.isAlive() || pawn(t)) return; double k = (x.eager ? 1.25 : 1) * (x.raging ? 1.2 : 1); t.setInvulnerableTime(0); if (t instanceof TamableAnimal f && Followers.isPackFollower(f)) { t.hurtServer(lv, lv.damageSources().indirectMagic(x.host, x.host), (float) ((n * (t == x.of ? 1.3 : 1) + Math.min(12, t.getMaxHealth() * .03)) * k)); } else t.hurtServer(lv, x.host.damageSources().mobAttack(x.host), (float) (n * k));
 		x.host.heal((float) (n * .3)); lv.sendParticles(new DustParticleOptions(0xFF1028, 1.5f), t.getX(), t.getY() + t.getBbHeight() * .6, t.getZ(), 12, .25, .3, .25, 0); snd(lv, t.position(), "hit", 1.1, .9 + Rooms.rnd(20) / 100.0);
 	}
 	/** whoever's yours, and you, round a spot */
@@ -316,17 +470,26 @@ public final class Shadows {
 		}
 	}
 	// ---------------- THE BLACK SUN: up, and it grows, and everything leans in to it; and it lets go. Anything solid between you and it's enough
-	private static void sun(ServerLevel lv, Sh x) {
-		x.busy = Life.now + 132; Mob h = x.host; Vec3 c = h.position(); h.setNoGravity(true); snd(lv, c, "sun", 2.4, 1); for (ServerPlayer p : lv.players()) if (p.distanceTo(h) < 26) { p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 110, 0, false, false)); p.sendOverlayMessage(Component.literal("Get behind something!").withColor(0xFF5A6A)); }
+	private static void sun(ServerLevel lv, Sh x, LivingEntity prey) {
+		x.busy = Life.now + 112; Mob h = x.host; Vec3 c = h.position(); h.setNoGravity(true); snd(lv, c, "sun", 2.4, 1); for (ServerPlayer p : lv.players()) if (p.distanceTo(h) < 26) { p.sendOverlayMessage(Component.literal("Get behind something, or get ready to hit it back!").withColor(0xFF5A6A)); }
 		for (int k = 1; k <= 14; k++) { int q = k; then(x, k, () -> { double y = c.y + Math.min(3, q * .22); if (lv.noCollision(h, h.getDimensions(h.getPose()).makeBoundingBox(new Vec3(c.x, y, c.z)))) h.teleportTo(c.x, y, c.z); }); } Display.ItemDisplay[] d = { null };
 		then(x, 10, () -> { d[0] = show(lv, h.position().add(0, x.tall + 1.8, 0), "dsh_sun", .05f, 0); x.held.add(d[0]); });
 		for (int k = 12; k < 88; k += 2) { int q = k; then(x, k, () -> { if (d[0] == null || d[0].isRemoved()) return; h.setDeltaMovement(Vec3.ZERO); Vec3 o = h.position().add(0, x.tall + 1.8, 0); d[0].setPos(o.x, o.y, o.z); float g = .05f + (q - 10) / 78f * 2.7f; turn(d[0], g, new org.joml.Quaternionf().rotateY(q * .05f).rotateZ(q * .11f)); for (int j = 0; j < 8; j++) { double a = j * Math.PI / 4 + q * .07, r = 11 - (q % 20) * .5; lv.sendParticles(new DustParticleOptions(j % 2 == 0 ? 0x2A0410 : 0xFF1028, 1.4f), o.x + Math.cos(a) * r, c.y + .4 + (11 - r) * .45, o.z + Math.sin(a) * r, 1, 0, 0, 0, 0); } ring(lv, c, 10, 0x8A0A1E, 1.2f);
 			for (LivingEntity e : near(lv, c, 11)) { Vec3 v = c.subtract(e.position()).multiply(1, 0, 1); if (v.length() > 1.5) { v = v.normalize().scale(.055); e.setDeltaMovement(e.getDeltaMovement().add(v)); e.syncVelocity = true; } } }); }
-		then(x, 90, () -> { Vec3 o = h.position().add(0, x.tall + 1.8, 0); snd(lv, o, "burst", 3, 1); if (d[0] != null) d[0].discard(); lv.sendParticles(ParticleTypes.EXPLOSION, o.x, o.y, o.z, 6, 1.2, .8, 1.2, 0); lv.sendParticles(ParticleTypes.SCULK_SOUL, o.x, o.y, o.z, 60, .6, .6, .6, .22); for (int k = 1; k <= 11; k++) { int q = k; then(x, k, () -> { ring(lv, c, q, 0xFF1028, 1.9f); ring(lv, c, q - .4, 0x12040A, 2.4f); }); }
-			for (LivingEntity e : near(lv, c, 11)) { Vec3 to = e.getEyePosition(); var hit = lv.clip(new net.minecraft.world.level.ClipContext(o, to, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, h)); if (hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) continue; then(x, 1 + (int) e.distanceTo(h) / 2, () -> { harm(lv, x, e, 17); Vec3 v = e.position().subtract(c).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * 1.5, .55, v.z * 1.5); e.syncVelocity = true; }); }
-			for (int i = 0; i < 9; i++) { double a = Rooms.rnd(628) / 100.0, r = 2 + Rooms.rnd(80) / 10.0; Vec3 g = floor(lv, c.add(Math.cos(a) * r, 0, Math.sin(a) * r)); int w = 14 + i * 2; for (int k = 0; k < w; k += 3) then(x, k, () -> ring(lv, g, .9, 0xFF1028, .9f)); then(x, w - 6, () -> { Display.ItemDisplay l = show(lv, g.add(0, 9, 0), "dsh_lance", 1, 0); x.held.add(l); turn(l, 1, aim(new Vec3(0, -1, 0))); for (int k = 1; k <= 6; k++) { int q = k; then(x, k, () -> { if (!l.isRemoved()) l.setPos(g.x, g.y + 9 - q * 1.4, g.z); }); } then(x, 6, () -> { snd(lv, g, "lance", .8, 1.2); for (LivingEntity e : near(lv, g, 1)) harm(lv, x, e, 8); }); then(x, 22, l::discard); }); }
+		// (6.7, the owner: "Allow players to parry the blackened sun attack back at them": it's thrown, now, and not fast. Swing at it as it gets to you. In its second half it'll send it back, and you'll have to again)
+		then(x, 90, () -> {
+			if (d[0] == null || d[0].isRemoved()) { h.setNoGravity(false); return; } x.held.remove(d[0]); LivingEntity to = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 30 && h.hasLineOfSight(x.p) ? x.p : prey; if (to == null || !to.isAlive()) { d[0].discard(); h.setNoGravity(false); return; } x.swing = Life.now; snd(lv, h.position(), "lance", 2, .6); snd(lv, h.position(), "blaze", 2, .7);
+			Duel.Volley q = new Duel.Volley(); q.lv = lv; q.d = d[0]; q.at = d[0].position(); q.from = h; q.to = to; q.rally = x.raging ? 1 + Rooms.rnd(2) : 0; q.speed = x.raging ? .52 : .42; q.k = 2.5f; q.burst = at -> sunburst(lv, x, at);
+			q.swat = () -> { x.swing = Life.now; slash(lv, x, .2f, 1.4f); snd(lv, h.position(), "parry", 2, .7); lv.sendParticles(ParticleTypes.SCULK_SOUL, q.at.x, q.at.y, q.at.z, 16, .3, .3, .3, .1); };
+			q.struck = by -> { Vec3 o = h.position().add(0, x.tall * .6, 0); h.setNoGravity(false); stop(x); snd(lv, o, "burst", 2.4, 1.2); snd(lv, o, "scream", 1.8, .9); lv.sendParticles(ParticleTypes.EXPLOSION, o.x, o.y, o.z, 5, .7, .7, .7, 0); lv.sendParticles(ParticleTypes.END_ROD, o.x, o.y, o.z, 50, .4, .6, .4, .2); h.setInvulnerableTime(0); h.hurtServer(lv, by != null ? lv.damageSources().playerAttack(by) : lv.damageSources().magic(), 1); h.setHealth(Math.max(1, h.getHealth() - h.getMaxHealth() * .09f)); x.busy = Life.now + 74; x.rest = x.busy; x.lunge = x.busy + 24; if (by != null) by.sendOverlayMessage(Component.literal("It's staggered! Now!").withColor(0xFFE08A)); };
+			x.ball = q;
 		});
-		then(x, 104, () -> h.setNoGravity(false));
+	}
+	/** and if nobody does: it lets go of everything it's drawn in, wherever it's got to. Anything solid between you and that's enough */
+	private static void sunburst(ServerLevel lv, Sh x, Vec3 o) {
+		Vec3 c = floor(lv, o); snd(lv, o, "burst", 3, 1); lv.sendParticles(ParticleTypes.EXPLOSION, o.x, o.y, o.z, 6, 1.2, .8, 1.2, 0); lv.sendParticles(ParticleTypes.SCULK_SOUL, o.x, o.y, o.z, 60, .6, .6, .6, .22); for (int k = 1; k <= 8; k++) { int q = k; Duo.later(k, () -> { ring(lv, c, q, 0xFF1028, 1.9f); ring(lv, c, q - .4, 0x12040A, 2.4f); }); }
+		for (LivingEntity e : near(lv, c, 8)) { var hit = lv.clip(new net.minecraft.world.level.ClipContext(o.add(0, .4, 0), e.getEyePosition(), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, x.host)); if (hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) continue; harm(lv, x, e, 17); Vec3 v = e.position().subtract(c).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * 1.3, .55, v.z * 1.3); e.syncVelocity = true; }
+		for (int i = 0; i < 9; i++) { double a = Rooms.rnd(628) / 100.0, r = 2 + Rooms.rnd(70) / 10.0; Vec3 g = floor(lv, c.add(Math.cos(a) * r, 0, Math.sin(a) * r)); int w = 14 + i * 2; for (int k = 0; k < w; k += 3) then(x, k, () -> ring(lv, g, .9, 0xFF1028, .9f)); then(x, w - 6, () -> { Display.ItemDisplay l = show(lv, g.add(0, 9, 0), "dsh_lance", 1, 0); x.held.add(l); turn(l, 1, aim(new Vec3(0, -1, 0))); for (int k = 1; k <= 6; k++) { int q = k; then(x, k, () -> { if (!l.isRemoved()) l.setPos(g.x, g.y + 9 - q * 1.4, g.z); }); } then(x, 6, () -> { snd(lv, g, "lance", .8, 1.2); for (LivingEntity e : near(lv, g, 1)) harm(lv, x, e, 8); }); then(x, 22, l::discard); }); }
 	}
 	/** half as hard again as it'd be to anybody else; and it takes a little of what it takes */
 	private static void blow(ServerLevel lv, Sh x, LivingEntity t, double k) {
@@ -337,19 +500,26 @@ public final class Shadows {
 
 	// ================================================================ and that's the end of it
 	private static void fell(ServerLevel lv, Sh x) {
-		Vec3 at = x.host.position(); int tier = Math.max(1, tier(x.p, Roster.of(x.of) == null ? "" : Roster.of(x.of).key)); lv.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y + x.tall * .5, at.z, 50, .5, x.tall * .3, .5, .06); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + x.tall * .5, at.z, 40, .4, x.tall * .3, .4, .04); snd(lv, at, "die", 2.4, 1); stop(x);
+		Vec3 at = x.host.position(); int tier = Math.max(1, tier(x.p, Roster.of(x.of) == null ? "" : Roster.of(x.of).key)); if (x.dying == 0) { lv.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y + x.tall * .5, at.z, 50, .5, x.tall * .3, .5, .06); snd(lv, at, "die", 2.4, 1); } stop(x);
 		run(lv, at, "summon minecraft:experience_orb ~ ~0.6 ~ {Value:" + (120 + 60 * tier) + "s}"); run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:entities/champion/zombie"); for (int i = 0; i < tier; i++) run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:items/dread_token"); net.minecraft.world.entity.item.ItemEntity es = new net.minecraft.world.entity.item.ItemEntity(lv, at.x, at.y + .6, at.z, OwnShadow.essence(1 + tier + (x.eager ? 1 : 0))); lv.addFreshEntity(es);
-		if (x.of.isAlive() && Life.STATES.get(x.of) instanceof Life.S st && x.p.level() == lv) { Bonds.of(x.p.getUUID(), st.r.key); Memory.gain(st, 6); OwnShadow.beat(x.p, st.r.key); st.f.heal(st.f.getMaxHealth() * .5f); st.f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 2400, 0, true, false)); Life.face(st.f, st.r, "happy", 60); x.p.sendSystemMessage(Component.literal("The Dread Shadow comes apart. " + st.r.name + " stands a little taller.").withColor(0xE8B0C0).withStyle(z -> z.withItalic(true))); Duo.later(30, () -> { if (st.f.isAlive()) Words.say(x.p, st.f, Dangers.word(st.r.key, "ds.won"), Chatter.Kind.REACT, "happy", "cheer"); }); }
+		if (x.of.isAlive() && Life.STATES.get(x.of) instanceof Life.S st && x.p.level() == lv) { Bonds.of(x.p.getUUID(), st.r.key); Memory.gain(st, 6); OwnShadow.beat(x.p, st.r.key); st.f.heal(st.f.getMaxHealth() * .5f); st.f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 2400, 0, true, false)); Life.face(st.f, st.r, "happy", 60); x.p.sendSystemMessage(Component.literal("The light closes, and there's nothing where it stood. That one won't be back. " + st.r.name + " stands a little taller.").withColor(0xE8B0C0).withStyle(z -> z.withItalic(true))); Duo.later(26, () -> { if (st.f.isAlive()) Words.say(x.p, st.f, Dangers.word(st.r.key, "ds.won"), Chatter.Kind.SCENE, "happy", "cheer"); }); relief(x.p, st, "ds.slain", 140); }
 		end(x, false);
 	}
-	/** (client BattleMusic) it plays while it's told to, once a second, and fades when it isn't */
-	private static void music(ServerLevel lv, Sh x, boolean on) { var t = new net.minecraft.nbt.CompoundTag(); t.putString("screen", "battle"); t.putBoolean("on", on); for (ServerPlayer q : lv.players()) if ((q == x.p || q.distanceTo(x.host) < 40) && net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(q, net.blackmarket.companion.net.BmPayload.ToClient.TYPE)) net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(q, new net.blackmarket.companion.net.BmPayload.ToClient(t)); }
+	/** the owner: "Followers are greatly relieved when these things are slain (maybe minus some of the villainous ones or the dread sovereign)": two or three of them say so, one after another */
+	static void relief(ServerPlayer p, Life.S but, String what, int first) {
+		List<Life.S> l = new ArrayList<>(Life.crew(p)); java.util.Collections.shuffle(l); int n = 0; for (Life.S o : l) { if (o == but || !o.f.isAlive() || o.f.distanceTo(p) > 28) continue; boolean sour = Temper.EVIL.contains(o.r.key) || o.r.key.equals("sovereign"); int w = 16 + Rooms.rnd(24); Duo.later(w, () -> { if (o.f.isAlive()) { Life.face(o.f, o.r, sour ? "serious" : "happy", 120); Life.gesture(o.f, sour ? "tilt" : new String[] { "cheer", "lean", "hug", "pray" }[Rooms.rnd(4)], 34, p.getId()); } });
+			if (n < 3 && Dangers.has(o.r.key, what)) { int at = first + 110 * n++; Duo.later(at, () -> { if (o.f.isAlive() && !p.isRemoved()) Words.say(p, o.f, Dangers.word(o.r.key, what), Chatter.Kind.SCENE, sour ? "serious" : "happy", ""); }); } }
+	}
+	/** (client BattleMusic) it plays while it's told to, once a second, and fades when it isn't; and the second half has its own (rage_music.py) */
+	private static void music(ServerLevel lv, Sh x, boolean on) { Duel.music(lv, x.host.position(), x.p, !on || x.dying > 0 || x.rageAt > 0 && !x.raging ? "" : x.raging ? "shadow.rage" : "shadow.battle"); }
 	private static void end(Sh x, boolean seen) {
-		ALL.remove(x); if (x.seen && x.host.level() instanceof ServerLevel ml && ALL.stream().noneMatch(o -> o.seen && o.p == x.p)) music(ml, x, false); stop(x); x.drip.gone(); x.belly.gone(); if (x.pup != null) x.pup.gone(); if (x.eyes != null) x.eyes.discard(); if (x.bar != null) x.bar.removeAllPlayers(); if (seen && x.host.level() instanceof ServerLevel lv && !x.host.isRemoved()) { Vec3 at = x.host.position(); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + x.tall * .5, at.z, 50, .4, x.tall * .3, .4, .02); run(lv, at, "playsound minecraft:entity.phantom.death hostile @a[distance=..24] ~ ~ ~ 0.8 0.5"); }
+		ALL.remove(x); if (x.limbs != null) x.limbs.gone(); for (Display d : new Display[] { x.beam, x.halo, x.cross }) if (d != null) d.discard(); if (x.seen && x.host.level() instanceof ServerLevel ml && ALL.stream().noneMatch(o -> o.seen && o.p == x.p)) music(ml, x, false); stop(x); x.drip.gone(); x.belly.gone(); if (x.pup != null) x.pup.gone(); if (x.eyes != null) x.eyes.discard(); if (x.bar != null) x.bar.removeAllPlayers(); if (seen && x.host.level() instanceof ServerLevel lv && !x.host.isRemoved()) { Vec3 at = x.host.position(); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + x.tall * .5, at.z, 50, .4, x.tall * .3, .4, .02); run(lv, at, "playsound minecraft:entity.phantom.death hostile @a[distance=..24] ~ ~ ~ 0.8 0.5"); }
 		for (Display d : x.parts.values()) d.discard(); x.parts.clear(); if (!x.host.isRemoved() && x.host.isAlive()) x.host.discard();
 	}
 	/** anything of one left over from a crash: gone as it loads */
 	static void sweep(MinecraftServer s) { for (ServerLevel lv : s.getAllLevels()) for (ServerPlayer p : lv.players()) for (Entity e : lv.getEntities((Entity) null, p.getBoundingBox().inflate(64), e -> e.entityTags().contains(HOST) || e.entityTags().contains(PART))) if (ALL.stream().noneMatch(x -> x.host == e || x.parts.containsValue(e) || x.eyes == e || THINGS.contains(e))) e.discard(); }
+	/** (/bmcompanion town shadowsun, and so on) whatever it's at, it does this next */
+	static boolean force(ServerPlayer p, int k) { for (Sh x : ALL) if (x.p == p && Life.now - x.born > COMES && x.dying == 0) { x.verse.clear(); x.verse.add(k); x.second = 2; x.rest = 0; return true; } return false; }
 	/** (/bmcompanion town shadow) */
 	static boolean now(ServerPlayer p) { Life.S b = best(p); if (b == null) for (Life.S st : Life.crew(p)) if (st.f.isAlive() && Bodies.of(st.f) instanceof Bodies.Body) b = st; return b != null && rise(p, b); }
 }

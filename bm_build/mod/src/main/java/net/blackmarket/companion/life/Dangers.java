@@ -32,7 +32,7 @@ final class Dangers {
 
 	static void init() {
 		Present.watch("bm.gvinst");
-		for (String f : new String[] { "dangers.txt", "shadows.txt", "sightsee.txt", "perils.txt", "foes.txt", "mirror.txt", "doings.txt", "trance.txt", "outdoors.txt", "vistas.txt", "carry.txt", "rooms.txt", "forms.txt", "notes.txt", "pajamas.txt", "bunks.txt", "blasts.txt", "away.txt", "room_life.txt", "pets.txt", "days.txt", "beds.txt", "dreams.txt", "diary.txt", "pranks.txt", "hobbies.txt", "ties.txt", "zoomies.txt", "abode.txt", "crafts.txt", "fiddle.txt", "brew.txt", "match.txt", "homelife.txt", "week.txt", "nights.txt", "screen.txt", "accessories.txt", "outside.txt", "fits.txt", "pastimes.txt", "bake.txt", "paint.txt", "evil.txt", "concert.txt" }) for (var e : Words.read(f).entrySet()) LINES.computeIfAbsent(e.getKey(), k -> new HashMap<>()).putAll(e.getValue());
+		for (String f : new String[] { "dangers.txt", "shadows.txt", "sightsee.txt", "perils.txt", "foes.txt", "mirror.txt", "doings.txt", "trance.txt", "outdoors.txt", "vistas.txt", "carry.txt", "rooms.txt", "forms.txt", "notes.txt", "pajamas.txt", "bunks.txt", "blasts.txt", "away.txt", "room_life.txt", "pets.txt", "days.txt", "beds.txt", "dreams.txt", "diary.txt", "pranks.txt", "hobbies.txt", "ties.txt", "zoomies.txt", "abode.txt", "crafts.txt", "fiddle.txt", "brew.txt", "match.txt", "homelife.txt", "week.txt", "nights.txt", "screen.txt", "accessories.txt", "outside.txt", "fits.txt", "pastimes.txt", "bake.txt", "paint.txt", "evil.txt", "concert.txt", "slain.txt" }) for (var e : Words.read(f).entrySet()) LINES.computeIfAbsent(e.getKey(), k -> new HashMap<>()).putAll(e.getValue());
 	}
 
 	static boolean has(String key, String what) { var m = LINES.get(key); return m != null && m.containsKey(what); }

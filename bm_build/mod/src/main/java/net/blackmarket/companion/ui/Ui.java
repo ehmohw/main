@@ -165,7 +165,7 @@ public final class Ui {
 		net.blackmarket.companion.life.Hearts.rows(p, acts);
 		CompoundTag t = new CompoundTag();
 		t.putString("screen", "partners");
-		t.put("acts", acts);
+		t.put("acts", acts); net.blackmarket.companion.life.Dexes.order(p, t);
 		send(p, t);
 	}
 }

@@ -80,6 +80,15 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 	/** the page came back (a call or a send-home reopens it): the same screen, its rows asked for again */
 	public void refresh() { ask(); }
 
+	// ---- 6.7, the owner: "Allow me to sort the partners page in true met order, alphabetical order, or default pack order": here, and not the pack's (its own only knew who'd been met since 3.2). What order, and when each was met, come with the list
+	private static final String[] SORTS = { "Pack order", "Order met", "A to Z" };
+	private final Map<String, Integer> rank = new HashMap<>(); private final Map<String, Long> met = new HashMap<>();
+	private static String bare(String n) { String s = n.toLowerCase(Locale.ROOT).trim(); return s.startsWith("the ") ? s.substring(4) : s; }
+	private void sort() {
+		net.blackmarket.companion.life.LifeSettings.read(); int how = net.blackmarket.companion.life.LifeSettings.partners; Comparator<Who> pack = Comparator.comparingInt(x -> rank.getOrDefault(bare(x.name), 9999)), az = Comparator.comparing(x -> bare(x.name));
+		all.sort(how == 2 ? az : how == 1 ? Comparator.<Who>comparingLong(x -> met.getOrDefault(bare(x.name), Long.MAX_VALUE)).thenComparing(pack) : pack);
+	}
+
 	private void ask() {
 		CompoundTag t = new CompoundTag(); t.putString("op", "pw_list");
 		ClientPlayNetworking.send(new BmPayload.ToServer(t));
@@ -121,6 +130,7 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 			}
 		}
 		global.removeIf(b -> rowCodes.contains(BmMenus.code(b)) && BmMenus.code(b) != 3507);
+		rank.clear(); met.clear(); int n = 0; for (Tag x : t.getListOrEmpty("order")) rank.put(bare(x.asString().orElse("")), n++); t.getCompound("met").ifPresent(c -> { for (String k : c.keySet()) met.put(bare(k), c.getLongOr(k, Long.MAX_VALUE)); }); sort();
 		loaded = true;
 		if (picked == null || find(picked) == null) picked = all.isEmpty() ? null : all.get(0).name;
 		clampScroll();
@@ -204,6 +214,7 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 		for (ActionButton b : global) {
 			int code = BmMenus.code(b);
 			if (code == 8672) { back = b; continue; }
+			if (b.button().label().getString().contains("Sort:")) continue;           // (ours, below)
 			if (code == 2 || code < 0) continue;                               // (Close: the cross does it)
 			String words = b.button().label().getString().trim();
 			boolean dim = BmMenus.dimmed(b.button().label());
@@ -215,6 +226,11 @@ public class PartnersScreen extends MultiButtonDialogScreen {
 			final ActionButton fb = b;
 			if (!dim) hits.add(leftX, ly, leftW, 16, () -> { click(); runAction(fb.action().flatMap(x -> x.createAction(Map.of())), page.common().afterAction()); });
 			ly += 18;
+		}
+		{
+			int how = net.blackmarket.companion.life.LifeSettings.partners; boolean hov = in(mx, my, leftX, ly, leftW, 16); Pixel.button(g, leftX, ly, leftW, 16, 0x8B6CC8, hov, false); g.text(f, Component.literal("Sort: " + SORTS[how]), leftX + 4, ly + 4, 0xFFFFFFFF, true);
+			if (hov) tip = switch (how) { case 1 -> "The order you met them in. Click for A to Z."; case 2 -> "By name. Click for the pack's order."; default -> "The best known first. Click for the order you met them in."; };
+			hits.add(leftX, ly, leftW, 16, () -> { click(); net.blackmarket.companion.life.LifeSettings.partners = (net.blackmarket.companion.life.LifeSettings.partners + 1) % 3; net.blackmarket.companion.life.LifeSettings.save(); sort(); scroll = 0; }); ly += 18;
 		}
 		if (back != null) {
 			int byy = y0 + h - 26;

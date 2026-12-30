@@ -33,6 +33,8 @@ public final class LifeSettings {
 	public static Where where = Where.BUBBLES;
 	public static boolean blips = true, fetch = true, motion = true, gear = true;
 	public static int chatter = 1, pron = 0;                    // (pron: they, he, she - 3.7i)
+	/** (PartnersScreen) the pack's order, the order you met them, A to Z */
+	public static int partners;
 	private static boolean read;
 
 	private static Path cfg() { return FabricLoader.getInstance().getConfigDir().resolve("bmcompanion.properties"); }
@@ -57,6 +59,7 @@ public final class LifeSettings {
 		gear = !"off".equalsIgnoreCase(p.getProperty("life.gear", "on").trim());
 		motion = !"off".equalsIgnoreCase(p.getProperty("life.motion", "on").trim());
 		try { chatter = Math.max(0, Math.min(2, Integer.parseInt(p.getProperty("life.chatter", "1").trim()))); } catch (Exception e) { chatter = 1; }
+		try { partners = Math.floorMod(Integer.parseInt(p.getProperty("life.partners", "0").trim()), 3); } catch (Exception e) { partners = 0; }
 		pron = switch (p.getProperty("life.pron", "they").trim().toLowerCase(java.util.Locale.ROOT)) { case "he" -> 1; case "she" -> 2; default -> 0; };
 	}
 
@@ -69,6 +72,7 @@ public final class LifeSettings {
 			p.setProperty("life.gear", gear ? "on" : "off");
 			p.setProperty("life.motion", motion ? "on" : "off");
 			p.setProperty("life.chatter", Integer.toString(chatter));
+			p.setProperty("life.partners", Integer.toString(partners));
 			p.setProperty("life.pron", pron == 1 ? "he" : pron == 2 ? "she" : "they");
 			Files.createDirectories(cfg().getParent());
 			try (Writer w = Files.newBufferedWriter(cfg())) { p.store(w, "Black Market companion"); }
