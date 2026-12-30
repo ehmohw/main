@@ -66,7 +66,7 @@ def apply(rp):
     for y in range(W):
         for x in range(W):
             u, v = (x + .5 - W / 2) / (W / 2), (y + .5 - W / 2) / (W / 2); d = max(abs(u) * .866 + abs(v) * .5, abs(v)) / .9
-            if d <= 1: px[x, y] = (170, 236, 255, 250) if d > .93 else (92, 196, 255, 215) if d > .85 else (64, 160, 255, int(46 + 70 * max(0, d - .35)) + (34 if (x + y) % 11 == 0 else 0))
+            if d <= 1: px[x, y] = (170, 236, 255, 200) if d > .94 else (92, 196, 255, 130) if d > .88 else (64, 160, 255, int(28 + 60 * max(0, d - .35)) + (34 if (x + y) % 11 == 0 else 0))
     pane.save(f'{T}/axf_pane.png')
     els = [{'from': [0, 0, 8], 'to': [16, 16, 8.01], 'light_emission': 15, 'shade': False, 'faces': {q: {'uv': [0, 0, 16, 16], 'texture': '#p'} for q in ('north', 'south')}}]
     json.dump({'textures': {'p': 'bm:block/axf_pane', 'particle': 'bm:block/axf_pane'}, 'elements': els}, open(f'{M}/axf_hex.json', 'w')); json.dump({'model': {'type': 'minecraft:model', 'model': 'bm:item/axf_hex'}}, open(f'{I}/axf_hex.json', 'w'))

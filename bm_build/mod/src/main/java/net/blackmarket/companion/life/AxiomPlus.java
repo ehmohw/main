@@ -32,7 +32,7 @@ import org.joml.Vector3f;
  *   THE VORN FORCEFIELD (Vorn DNA; the owner: "a blue, hexagonal, spherical forcefield that repels enemies and projectiles. Elite vorn know how to bypass it. 5 min cool down once broken. Last 60 seconds or can be broken by damage"): forty-two panes about him (axiom3_art's axf_hex), and whoever's in there with him.
  *   THE DREAD SPIN (Shadow Essence; "Axiom launches himself up, folding his legs and turning them parallel, then firing his boosters so he rotates quickly. He then rams into airborne or ground enemies... Airborne enemies (such as Vorn UFOs or phantoms) crash. Vorn UFOs (minus bosses) instantly die. Ground enemies get launched up. Wither
  *   effect and dread damage are applied. 1 minute cooldown. Dread shadows know how to counter this move"). How he looks at it is client Stomp's ("ax_dspin").
- * Riding: G is the shield, H the spin. By himself, he uses either when it's called for.
+ * Riding: J is the shield, H the spin. By himself, he uses either when it's called for.
  */
 public final class AxiomPlus {
 	private AxiomPlus() {}

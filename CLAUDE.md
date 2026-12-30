@@ -146,6 +146,8 @@ Every follower ships with all of these, built alongside it (never "later"):
 follower by its position, so a new follower goes on the END of those lists (anything not listed is appended for you). Inserting
 one mid-list renumbers everyone after it in every existing world (2.98b's repair, `REPAIR` in phase179, fixed one such shift).
 
+11. **The Follower Dex** (the owner's "pokedex"): its own entry (`mod/design/dex.txt`, `dex_data.py`), with its picture, its looks and what's written of it. (The owner, Dec 2026.)
+
 `tools/bots/t163.js` (Fishy) walks the whole list as a regular player, for when a sweep is asked for. Also add the new
 follower to the every-follower tests (t138 figurines, t146 frames, t156 dolls, the `KINDS` lists in t145 and t158).
 

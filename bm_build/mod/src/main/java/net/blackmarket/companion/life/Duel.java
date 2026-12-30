@@ -1,6 +1,7 @@
 package net.blackmarket.companion.life;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.blackmarket.companion.body.Present;
@@ -76,9 +77,21 @@ final class Duel {
 		void skip(LivingEntity h) { last = h.getHealth(); }
 		void each(LivingEntity h, boolean open) { float now = h.getHealth(); if (last < 0) last = now; at = (at + 1) % 20; was[at] = Math.max(0, last - now); float sum = 0; for (float f : was) sum += f; float cap = h.getMaxHealth() * (open ? .034f : .013f); if (sum > cap && was[at] > 0) { float over = Math.min(was[at], sum - cap), back = over * .72f; h.setHealth(Math.min(h.getMaxHealth(), now + back)); was[at] -= back; } last = h.getHealth(); }
 	}
+	/** 6.9, the owner: "dread shadows and elite vorn should scare off or insta-faint any follower that isn't tier 3": they look at it, and look at you, and they're gone home. (Whoever isn't afraid of anything stays; and falls to the first good blow: hit) */
+	private static final Map<UUID, Integer> COWED = new HashMap<>();
+	static void cow(ServerPlayer p, net.minecraft.world.entity.Mob host, Life.S but, String line) {
+		if (Life.now % 10 != 0) return; int n = 0; for (Life.S st : List.copyOf(Life.crew(p))) {
+			if (st == but || but != null && st.f == but.f || !st.f.isAlive() || st.f.distanceTo(host) > 34 || Shadows.pawn(st.f) || st.f.isPassenger() || Axiom.ridden(st.f) || Shadows.tier(p, st.r.key) >= 3 || Elites.kin(st.f) && line.equals("fl.vorn")) continue; boolean stays = Shadows.BRAVE.contains(st.r.key); if (Life.now - COWED.getOrDefault(st.f.getUUID(), -9000) < (stays ? 6000 : 200)) continue; COWED.put(st.f.getUUID(), Life.now);
+			if (!(net.blackmarket.companion.body.Crew.info(st.f) instanceof net.blackmarket.companion.body.Crew.Info i)) continue; int w = 6 + n++ * (stays ? 60 : 14); Life.S s = st;
+			if (stays) { Duo.later(w + 30, () -> { if (s.f.isAlive() && Dangers.has(s.r.key, line)) Words.say(p, s.f, Dangers.word(s.r.key, line), Chatter.Kind.URGENT, "serious", "point"); }); continue; }
+			Duo.later(w, () -> { if (!s.f.isAlive()) return; if (!s.act.isEmpty()) Life.end(s); s.f.setTarget(null); Life.face(s.f, s.r, "panic", 80); Life.gesture(s.f, "flinch", 24, host.getId()); if (Dangers.has(s.r.key, line)) Words.say(p, s.f, Dangers.word(s.r.key, line), Chatter.Kind.URGENT, "panic", ""); });
+			for (int k = 0; k < 26; k++) Duo.later(w + 26 + k, () -> { if (!s.f.isAlive()) return; Vec3 v = s.f.position().subtract(host.position()).multiply(1, 0, 1); v = v.length() < .1 ? new Vec3(1, 0, 0) : v.normalize(); s.f.setTarget(null); Life.go(s, s.f.position().add(v.scale(7)), 1, 1.5); });
+			Duo.later(w + 62, () -> { if (!s.f.isAlive() || p.isRemoved()) return; p.sendSystemMessage(Component.literal(s.r.name + " was too frightened to stay, and ran home. ").withColor(0xFF9A5A).append(Component.literal("Only a follower with Queen Ava's third honor will stand up to this.").withColor(0xC8C8C8))); var src = p.level().getServer().createCommandSourceStack().withSuppressedOutput(); String as = "execute as " + p.getStringUUID() + " at @s run "; p.level().getServer().getCommands().performPrefixedCommand(src, as + "scoreboard players operation #me bm.pid = @s bm.pid"); p.level().getServer().getCommands().performPrefixedCommand(src, as + "function bm:" + i.home()); });
+		}
+	}
 	/** a blow of theirs: to one of yours, so much and a share of all it has; to you, as anything would, but that some of it goes past whatever you've got on (bm:sunder) */
 	static void hit(ServerLevel lv, net.minecraft.world.entity.Mob by, LivingEntity t, double n) {
-		t.setInvulnerableTime(0); if (t instanceof net.minecraft.world.entity.TamableAnimal && net.blackmarket.companion.Followers.isPackFollower(t)) { t.hurtServer(lv, lv.damageSources().indirectMagic(by, by), (float) (n * 1.35 + Math.min(18, t.getMaxHealth() * .04))); return; }
+		t.setInvulnerableTime(0); if (t instanceof net.minecraft.world.entity.TamableAnimal && net.blackmarket.companion.Followers.isPackFollower(t)) { boolean green = ((net.minecraft.world.entity.TamableAnimal) t).getOwner() instanceof ServerPlayer o && Life.STATES.get(t) instanceof Life.S st && Shadows.tier(o, st.r.key) < 3; t.hurtServer(lv, lv.damageSources().indirectMagic(by, by), (float) (n * 1.35 + Math.min(18, t.getMaxHealth() * .04)) * (green ? 6 : 1)); return; }
 		t.hurtServer(lv, by.damageSources().mobAttack(by), (float) (n * .7)); if (!t.isAlive()) return; t.setInvulnerableTime(0); t.hurtServer(lv, lv.damageSources().source(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "sunder")), by, by), (float) (n * .32));
 	}
 
@@ -86,7 +99,7 @@ final class Duel {
 	private static final Map<UUID, float[]> ARM = new HashMap<>();
 	private static final class Said { int at, told; }
 	private static final Map<UUID, Said> NUL = new HashMap<>();
-	static void stopping() { DRY.clear(); ARM.clear(); NUL.clear(); }
+	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); }
 	/** (Life, every tick, before the fights) */
 	static void tick(MinecraftServer s) {
 		Nulls.tick(s);

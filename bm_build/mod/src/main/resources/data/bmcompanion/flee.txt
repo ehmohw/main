@@ -1,0 +1,127 @@
+# 6.9: not ready (no third honor yet), and one of the great ones is here (life/Duel.cow). fl.dread: a Dread Shadow, or the Sovereign. fl.vorn: an Elite of the Vorn, or the Admiral. They're off home as they say it. (Leo, Omega, Axiom, the Lightbringer and the Sovereign stay, ready or not, and say so.)
+@emma
+fl.dread: I'm not strong enough for this one! I'm sorry! I'M SORRY! | My light won't come on! I have to go! Come WITH me!
+fl.vorn: That's TOO MUCH robot! I'm getting my mom! | I can't fight something that big! Not yet! Not YET!
+@celi
+fl.dread: Nope! Tactical retreat! It's a real thing! I'm doing it! | I'm not ready. I hate that I'm not ready. RUN!
+fl.vorn: My shield's smaller than its FOOT! Bye! | I'll train! I'll train so hard! Tomorrow! GO!
+@leo
+fl.dread: Not ready for this. Staying anyway. | One hit, maybe. I'll make it count.
+fl.vorn: Outmatched. Still here. | I don't run. Watch my back.
+@cecil
+fl.dread: I just remembered! I left the cauldron on! In ANOTHER COUNTRY! | A great sorcerer knows when to TELEPORT! ...How do I teleport?!
+fl.vorn: Dude's got a DRILL for a HAND! I'm a HAT GUY! I'm OUT! | Take my wallet! Take THEIR wallet! I'm GONE!
+@kw
+fl.dread: It's older hatred than mine. I know better than to stand in front of it. | Not today, little lamb. I'm not enough yet. Neither of us is.
+fl.vorn: How dull, to be crushed by a machine. I'll decline. | I'd need more in me to frighten that. Feed me honors. Goodbye.
+@demo
+fl.dread: I'm a hateful old man, not a stupid one. Out. OUT! | My arm isn't what it needs to be. Mend that, and ask me again.
+fl.vorn: I'll not be stepped on by a shrimp. Good day! | Pride's a fine thing. So's having legs. Come on!
+@apo
+fl.dread: If it takes me again, I'll be the thing you're running from. I have to go. | I'm not strong enough to say no to it twice. Forgive me.
+fl.vorn: I'd only be a big target. Get clear, small one. | Not like this. Not yet. Fly!
+@pearl
+fl.dread: SALE'S OVER! EVERYBODY OUT! OUT OUT OUT! | Pal, I sell hats! I don't sell FUNERALS! Scram!
+fl.vorn: I ain't got a hat that big! I'm goin' home! | Flippers, don't fail me now!
+@tul
+fl.dread: Every man for himself, Captain, and that's no shame! ABANDON SHIP! | I've died once and didn't care for it! Away!
+fl.vorn: That's a ship with FEET! Hard about! HARD ABOUT! | I'd need finer rigging than this to board that! Off I go!
+@omega
+fl.dread: A king who's not ready is still a king. Stand behind me. | I may fall. I'll not kneel. Mind the difference.
+fl.vorn: I've been knocked down by better machines. Come on, then! | One good blow and I'm rubble. It hasn't landed it yet!
+@fishy
+fl.dread: I say, I've just recalled an urgent appointment! With a WALL! On the far side of it! | One is frightfully underprepared! Toodle-pip!
+fl.vorn: That would go straight through the glass! Do excuse me! | A splendid specimen! I shall admire it from MUCH further away!
+@dennis
+fl.dread: Dennis has never been brave, and Dennis isn't starting now! | Dennis was never here! You never saw Dennis!
+fl.vorn: That is NOT a Dennis-sized problem! | Dennis's mother told Dennis about days like this! She said RUN!
+@pistachio
+fl.dread: I'm a NUT! What do you want from me?! I'm a NUT! | Crikey, no! Not without a bit more puff in me! Cheerio!
+fl.vorn: It's a NUTCRACKER! It's a giant bloody NUTCRACKER! | Right! Lovely! Off home! Mind how you go!
+@ashur
+fl.dread: I can't stand on ground that thing's stood on. I'm going. Come on! | I'm not ready. I know it in my feet. Run!
+fl.vorn: One step from that and I'm a flat Ashur. No, thank you! | Bare feet against THAT? Not until I'm stronger!
+@chef
+fl.dread: The kitchen is CLOSED! The chef has GONE HOME! | I am not seasoned enough for this! I admit it! ADIEU!
+fl.vorn: It has a BLENDER for an ARM! I know what blenders do! AU REVOIR! | I cook the shellfish! The shellfish does not cook ME!
+@neighbor
+fl.dread: Oh! Look at the time! It's RUN o'clock! | I'm not that kind of neighbor! I'm the kind who LEAVES!
+fl.vorn: Is that parked legally?! Never mind! NEVER MIND! | Call me when you've moved somewhere nicer!
+@ava
+fl.dread: I can't hold this one back, sweetheart. Not yet. Take my hand, we're leaving. | I won't be brave at the cost of you. Run!
+fl.vorn: The tide goes out for a reason, honey. This is the reason. Go! | I need more strength than I've got. I hate saying so. Move!
+@pearlq
+fl.dread: A queen knows when to live. Ava taught me that one. GO! | I've seen what that does to a crown. Not today!
+fl.vorn: I'm not dressed for this! I'm not ANYTHING for this! | We'll come back with my sister, and an ocean!
+@bloo
+fl.dread: (it turns round so fast that its tail knocks over a tree) | (thud thud thud thud thud, getting quieter)
+fl.vorn: (it looks at the suit. It looks at its own arms. It leaves) | (it's never met something its own size that wasn't a friend. It's off to tell somebody)
+@bender
+fl.dread: (he runs. He stops, and comes back, and tugs your sleeve. Then he runs) | (gone, with his ears back, yelping the whole way)
+fl.vorn: (he barks at it once, from behind you. That's all he had) | (tail tucked, four legs going, no looking back)
+@bones
+fl.dread: (he comes apart, and every piece of him leaves separately) | (clatter clatter clatter clatter clatter)
+fl.vorn: (he throws it one of his own ribs and runs while it's looking) | (he's holding his head on with one paw, and going)
+@capshun
+fl.dread: I'm small. It's very big. I'm going to go and be small somewhere else. | It'd put me back together wrong. Please, let's go.
+fl.vorn: They take things apart. I'm already apart. Goodbye! | I'm not enough. I'm hardly ever enough. RUN!
+@kettle
+fl.dread: I WANT TO GO HOME! I'M GOING HOME! I'M GOING HOME NOW! | It's gonna spill me! IT'S GONNA SPILL ME!
+fl.vorn: That's not a toy! You SAID it was a toy! WAAAH! | I'm only little! I'M ONLY LITTLE!
+@henry
+fl.dread: (a black streak, about knee high, headed for home) | (he goes up you, over you, and away)
+fl.vorn: (hiss. Swipe. Reconsider. Leave) | (there's a cat-shaped gap in the dust)
+@nia
+fl.dread: (jingle jingle jingle jingle, very fast) | (all her fur's up, and all her feet are moving)
+fl.vorn: (she smacks it on the toe, and runs for her life) | (the bell's halfway home already)
+@lightbringer
+fl.dread: I'm not at my brightest. It doesn't matter. I won't leave you in the dark. | It may put me down. It can't put me out.
+fl.vorn: I'm not strong enough, and I'm staying. Both of those are true. | Whoever's in there, I'd rather save than fight. Get behind me.
+@sovereign
+fl.dread: "I AM LESS THAN I WAS. SO IS IT. WE SHALL SEE." | "I WILL NOT RUN FROM MY OWN FACE."
+fl.vorn: "SMALL THING. BIG SHELL. I KNOW THAT TRICK. I STAY." | "IF I FALL, I HAVE FALLEN FURTHER."
+@glitch
+fl.dread: "4B0RT! 4B0RT! CTRL+Z! CTRL+Z!" | "R3SP4WN1NG 3LS3WH3R3 0N PURP0S3."
+fl.vorn: "THE1R F1R3W4LL H4S 4N ACTU4L F1R3. BY3." | "L3V3L T00 L0W. L0GG1NG 0UT."
+@gdoodle
+fl.dread: (HONK! Feathers. No goose) | (it's running and honking, and it's better at the honking)
+fl.vorn: (it bites the suit's ankle, regrets everything, and goes) | (flap flap flap flap HONK flap flap)
+@gem
+fl.dread: D: => (it's drawn an arrow, and gone the way that it points) | >_< !! (a very small white flag)
+fl.vorn: O_O => (it's drawn a big robot, and itself, leaving) | T_T (it waves, all the way home)
+@chaos
+fl.dread: (it bursts into sparks, and every one of them goes a different way) | (it throws everything it's got, sees that it did nothing, and vanishes)
+fl.vorn: (a pop, a puff of purple, and nobody) | (it hides behind you, then behind your house)
+@keeper
+fl.dread: I've a page to keep, and it isn't going to be mine. Come away! | I'm not grown into this yet. The dead will wait. So must we.
+fl.vorn: I've no graves deep enough for that. Run! | I should like more honors before I'm buried. Go, go!
+@vexis
+fl.dread: Probability of my survival: insulting. I'm withdrawing. | I ran a fleet by knowing when to leave. NOW!
+fl.vorn: I know every bolt in that. I know precisely how fast to run. | They'll not touch me, but I can't bear to look. I'll wait at home.
+@emerson
+fl.dread: I've somebody to come home to. So have you. Fall back! | I was a better swordsman once. I'll be one again. Not TODAY. Go!
+fl.vorn: A good king counts his chances. I've counted. RUN! | There's no honor in being flattened. Back! Get back!
+@axel
+fl.dread: I'm not wiping out on THAT! Later! LATER! | Steepest exit! Fastest line! GO GO GO!
+fl.vorn: Whoa, big dude! Too big! I'm taking the lift down! | I need way more practice before I drop in on that!
+@gameboy
+fl.dread: UNDERLEVELED! WE'RE UNDERLEVELED! RUN FROM BATTLE! | GOT AWAY SAFELY! ...DID WE? KEEP RUNNING!
+fl.vorn: WRONG AREA! WE CAME HERE TOO EARLY! TURN BACK! | START, SELECT, A, B, GOODBYE!
+@aristo
+fl.dread: I'm the family coward, and I intend to live up to it! | Do give it my regrets! And my coat, if it wants one!
+fl.vorn: One simply cannot be stepped on in these shoes! | I'd fight it, but I've my reputation to consider! Ta-ta!
+@axiom
+fl.dread: CAPABILITY: INSUFFICIENT. LOYALTY: SUFFICIENT. STAYING. | ONE GOOD BLOW WILL DROP ME. I ADVISE YOU TO USE THE TIME.
+fl.vorn: THEY BUILT IT TO BREAK ME. LET THEM TRY. | HONORS REQUIRED: THREE. COURAGE REQUIRED: PRESENT.
+@patch
+fl.dread: I'll come undone! I'll come all undone! Bye! BYE! | I'm not sewn tight enough for this! Need more thread!
+fl.vorn: It's got SCISSORS! Big ones! I don't DO scissors! | My stuffing's staying IN! I'm going HOME!
+@steve
+fl.dread: (he puts down a block, looks over it, and digs straight down) | (he's bridging away. Backwards. Very quickly)
+fl.vorn: (he checks his armor. He checks the suit. He goes to bed) | (he throws an ender pearl as far as he can)
+@allie
+fl.dread: A hero knows her limits! Mine's right about HERE! | I'll be back! With a training montage!
+fl.vorn: Okay! Bigger villain than I packed for! Up, up and AWAY! | This isn't running! It's a DRAMATIC EXIT!
+@vivi
+fl.dread: I pay people to die for me! Where ARE they?! I'm leaving! | You can't take it with you, so I'm NOT GOING!
+fl.vorn: That suit's worth more than I am. That's never HAPPENED before! Out of my way! | I'll buy one! I'll buy a bigger one! LATER!

@@ -136,7 +136,7 @@ public final class Elites {
 	private static boolean bait(ServerPlayer p) { if (Shadows.bait(p)) return true; for (EquipmentSlot e : EquipmentSlot.values()) { var cd = p.getItemBySlot(e).get(net.minecraft.core.component.DataComponents.CUSTOM_DATA); if (cd != null && cd.copyTag().contains("bm_angel")) return true; } return false; }
 	/** (Life, each second, for each of you) */
 	static void look(MinecraftServer s, ServerPlayer p) {
-		if (p.isSpectator() || p.isCreative() || Shadows.score(s, "#vornmet", "bm.bm") < 1 || Shadows.score(s, "#sw_elite", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || lv.dimension() != Level.OVERWORLD || on(p) || Chatter.hushed(p) || Rooms.dread(s, lv) || Shadows.at(lv, p.blockPosition(), 64)) return;
+		if (p.isSpectator() || p.isCreative() || Shadows.score(s, "#vornmet", "bm.bm") < 1 || Shadows.score(s, "#sw_evorn", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || lv.dimension() != Level.OVERWORLD || on(p) || Chatter.hushed(p) || Rooms.dread(s, lv) || Shadows.at(lv, p.blockPosition(), 64)) return;
 		long t = s.overworld().getDefaultClockTime() % 24000L; boolean night = t > 13000 && t < 23000, sky = lv.canSeeSky(p.blockPosition().above()); double odds = 0;
 		if (Nightfall.which(s).equals("invasion") && sky) odds = .0045;
 		for (Entity e : Present.watched("bm.crash_seed")) if (e.level() == lv && e.entityTags().contains("bm.built") && e.distanceTo(p) < 40) odds = Math.max(odds, night ? .012 : t < 6000 ? .0012 : .0022);
@@ -173,6 +173,7 @@ public final class Elites {
 		int age = Life.now - x.born; if (age > COMES && x.dying == 0 && (x.rageAt == 0 || x.raging)) x.hide.each(h, Life.now < x.rest && x.verse.isEmpty() || x.snare != null && x.snare.busy()); x.bar.setProgress(age < COMES ? Math.clamp((age - 46) / 50f, 0, 1) : Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 56) x.bar.addPlayer(q); else x.bar.removePlayer(q);
 		if (x.dying > 0) { goes(lv, x, Life.now - x.dying); return; } if (age <= COMES) { comes(lv, x, age); return; }
 		if (x.seen && Life.now % 20 == 0) music(lv, x); if (!x.raging && x.rageAt == 0 && h.getHealth() <= h.getMaxHealth() * .5f) worse(x); if (x.rageAt > 0 && !x.raging) { worsens(lv, x, Life.now - x.rageAt); return; }
+		Duel.cow(x.p, h, null, "fl.vorn");
 		if (x.raging) { for (ServerPlayer q : lv.players()) if (q.distanceTo(h) < Duel.RING) Duel.nullify(q, NAME.get(x.k), x.col); if (Life.now >= x.orbit) { x.orbit = Life.now + 220 + Rooms.rnd(120); guns(lv, x); } }
 		if (Life.now % 150 == 0) snd(lv, h.position(), "hum", 1.2, x.raging ? 1.15 : 1); if (Life.now % 110 == 40) snd(lv, h.position(), "chitter", 1, .8 + Rooms.rnd(40) / 100.0); if (Life.now % 3 == 0) { Vec3 b = x.rig.at("chest"); dust(lv, x.col, .9f, b, 2, .35); }
 		if (x.ball != null) { x.busy = Math.max(x.busy, Life.now + 6); if (!x.ball.step()) x.ball = null; }

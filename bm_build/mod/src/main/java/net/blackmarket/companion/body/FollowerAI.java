@@ -204,6 +204,8 @@ public final class FollowerAI {
 		net.minecraft.world.phys.Vec3 stood; int tries;
 		private boolean reach(net.minecraft.world.phys.Vec3 v) { var path = f.getNavigation().createPath(net.minecraft.core.BlockPos.containing(v), 0); return path != null && path.canReach(); }
 
+		private static boolean great(TamableAnimal e) { return net.blackmarket.companion.life.Grip.mega(e); }
+		private static boolean ahead(TamableAnimal a, TamableAnimal b) { return great(a) != great(b) ? great(a) : a.getId() < b.getId(); }
 		SpaceGoal(TamableAnimal f) { this.f = f; setFlags(java.util.EnumSet.of(Flag.MOVE)); }
 
 		@Override
@@ -230,12 +232,14 @@ public final class FollowerAI {
 			}
 			TamableAnimal closer = null;
 			double best = 1e9, step = 1.9;
-			for (TamableAnimal o : level.getEntitiesOfClass(TamableAnimal.class, f.getBoundingBox().inflate(6),
-					e -> e != f && e.isAlive() && e.getId() < f.getId() && Followers.isPackFollower(e) && !e.isPassenger())) {
-				if (Math.abs(o.getY() - f.getY()) > 1.5) continue;
+			for (TamableAnimal o : level.getEntitiesOfClass(TamableAnimal.class, f.getBoundingBox().inflate(7),
+					// (6.9, the owner, of Leo with a claw of Mega Axiom's on his shoulder: "he also doesn't properly space out from other followers in mega form. leo is probably afwaid": whoever's smaller gets out from under, whichever was here first; and on a slope as well)
+					e -> e != f && e.isAlive() && ahead(e, f) && Followers.isPackFollower(e) && !e.isPassenger())) {
+				if (Math.abs(o.getY() - f.getY()) > (great(o) ? 4 : 1.5)) continue;
 				double dx = f.getX() - o.getX(), dz = f.getZ() - o.getZ();
 				double d2 = dx * dx + dz * dz;
 				double want = Math.min(1.5, 0.5 * (me + net.blackmarket.companion.life.March.wide(o)) + GAP + 0.4) + Math.max(0, me + net.blackmarket.companion.life.March.wide(o) - 1.6) * 0.8;
+				if (great(o)) want = Math.max(want, 3.6 + me * .5);
 				if (d2 < want * want && d2 < best) { best = d2; closer = o; step = want + 0.4; }
 			}
 			if (closer == null) { cooldown = 10; return false; }
@@ -252,7 +256,7 @@ public final class FollowerAI {
 					double ox = o.getX() - cand.x, oz = o.getZ() - cand.z;
 					if (ox * ox + oz * oz < 1.3 * 1.3) { busy = true; break; }
 				}
-				if (!busy && Math.abs(cand.y - f.getY()) < 1.1 && reach(cand)) { dest = cand; return true; }
+				if (!busy && Math.abs(cand.y - f.getY()) < (great(closer) ? 3.1 : 1.1) && reach(cand)) { dest = cand; return true; }
 			}
 			cooldown = 20;
 			return false;

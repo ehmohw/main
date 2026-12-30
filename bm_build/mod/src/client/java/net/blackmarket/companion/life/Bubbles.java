@@ -50,6 +50,8 @@ public final class Bubbles {
 		say(host, key, name, col, text);
 	}
 
+	/** 6.9, the owner: "Chatter text boxes are still jittering really bad when in flight on Axiom. Maybe have them appear in chat ... only whilst mounted on Axiom": so there's no box, then, and what's said goes in chat */
+	static boolean onAxiom(Minecraft mc) { return mc.player != null && mc.player.getVehicle() instanceof Entity v && ClientLife.BODIES.get(v.getId()) instanceof ClientLife.Body b && b.key.equals("axiom"); }
 	private static void say(int host, String key, String name, int col, String text) {
 		if (text.isBlank()) return;
 		String tune = "";
@@ -63,7 +65,7 @@ public final class Bubbles {
 		//  never your chat or your hotbar)
 		boolean yours = mc.level == null || !(mc.level.getEntity(host) instanceof net.minecraft.world.entity.TamableAnimal f) || f.getOwnerReference() == null || mc.player == null
 			|| f.getOwnerReference().getUUID().equals(mc.player.getUUID()) || !(f.getOwner() instanceof net.minecraft.world.entity.player.Player);
-		if (mc.player != null && yours && LifeSettings.where.chat) mc.player.sendSystemMessage(ClientLife.chatLine(n, c, text));
+		if (mc.player != null && yours && (LifeSettings.where.chat || LifeSettings.where.bubbles && onAxiom(mc))) mc.player.sendSystemMessage(ClientLife.chatLine(n, c, text));
 		if (mc.player != null && yours && LifeSettings.where == LifeSettings.Where.HOTBAR) mc.player.sendOverlayMessage(ClientLife.chatLine(n, c, text));
 		boolean gemEnsemble = text.startsWith("♪") && (tune.startsWith("eg_") || tune.startsWith("ec_") || tune.startsWith("trio_") || tune.startsWith("duo_"));
 		// (3.6c + 4.1g + 4.2f: Launch audio even if bubble HUD is OFF, and NEVER let chatter stop an active ensemble song!)
@@ -144,7 +146,7 @@ public final class Bubbles {
 			g.pose().popMatrix();
 		}
 		notes(g, mc, eye, now, pt);
-		if (!LifeSettings.where.bubbles) {          // (blips alone, with no bubble: they still type, unseen)
+		if (!LifeSettings.where.bubbles || onAxiom(mc)) {          // (blips alone, with no bubble: they still type, unseen)
 			for (Line l : LINES.values()) type(mc, l, now);
 			return;
 		}

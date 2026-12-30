@@ -28,3 +28,5 @@
 - "Vorn forcefield - a blue, hexagonal, spherical forcefield that repels enemies and projectiles. Elite vorn know how to bypass it. 5 min cool down once broken. Last 60 seconds or can be broken by damage."
 - "Dread spin - Axiom launches himself up, folding his legs and turning them parallel, then firing his boosters so he rotates quickly. He then rams into airborne or ground enemies, hitting them with a devastating leg blow. Airborne enemies (such as Vorn UFOs or phantoms) crash. Vorn UFOs (minus bosses) instantly die. Ground enemies get launched up. Wither effect and dread damage are applied. 1 minute cooldown. Dread shadows know how to counter this move."
 - music (6.9): "give all the new music tracks smooth end transitions and also smooth transitions between phases"
+- "Pls ensure the follower 'pokedex' is added to the follower checklist. Wait until you've added the other 2 followers (Fractured Light and Galax-Wee (baby galaxy)) to update it with all the new followers." (the baby galaxy's NAME IS GALAX-WEE)
+- "dread shadows and elite vorn should scare off or insta-faint any follower that isn't tier 3" (done in 6.9: Duel.cow)

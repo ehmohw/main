@@ -53,7 +53,7 @@ def rig():
     B('beam', (-1.6, 5.4, -15.8), (1.6, 9.4, -14.2), 'tr', rot=('x', 22.5, (0, 7, -15)))
     for s in (-1, 1):
         a, b = pair(s, 6.0, 7.6); B('beam', (a, 6.8, -9.6), (b, 12.0, -6.2), 'bl'); a, b = pair(s, 7.2, 8.0); B('beam', (a, 9.4, -8.8), (b, 11.4, -6.8), 'dk')
-        for i in range(4): x = s * (.4 + i * 1.65); h = (1.5, 2.3, 1.6, 2.6)[i]; B('beam', (x - .5, 9.0, -14.6 + (i == 3) * .6), (x + .5, 9.0 + h, -13.6 + (i == 3) * .6), 'tooth')
+        for i in range(4): x = s * (.56 + i * 1.6); h = (1.5, 2.3, 1.6, 2.6)[i]; B('beam', (x - .5, 9.0, -14.6 + (i == 3) * .6), (x + .5, 9.0 + h, -13.6 + (i == 3) * .6), 'tooth')
         for i in range(3): z = -11.9 + i * 1.7; a, b = pair(s, 5.3, 6.1); B('beam', (a, 9.0, z - .5), (b, 10.4 + (i == 0) * .5, z + .5), 'tooth')
     # ================ the legs: two struts and a ram between them; then piers
     for p, q, sx, sz in (('legfr', 'shinfr', 1, -1), ('legfl', 'shinfl', -1, -1), ('legbr', 'shinbr', 1, 1), ('legbl', 'shinbl', -1, 1)):

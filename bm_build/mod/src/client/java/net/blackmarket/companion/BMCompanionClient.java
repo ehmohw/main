@@ -89,7 +89,7 @@ public class BMCompanionClient implements ClientModInitializer {
 		hold = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.hold", InputConstants.UNKNOWN.getValue(), CAT));
 		regroup = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.regroup", InputConstants.UNKNOWN.getValue(), CAT));
 		auto = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.autoguns", InputConstants.KEY_N, CAT));      // (6.5: his turrets by themselves)
-		axShield = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.axshield", InputConstants.KEY_G, CAT)); axSpin = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.axspin", InputConstants.KEY_H, CAT));      // (6.9: what he learns from the Vorn, and from the Dread)
+		axShield = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.axshield", InputConstants.KEY_J, CAT)); axSpin = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.axspin", InputConstants.KEY_H, CAT));      // (6.9: what he learns from the Vorn, and from the Dread)
 		drill = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.drill", InputConstants.KEY_B, CAT));      // (6.4: Axiom's drill, on and off)
 		rally = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.rally", InputConstants.UNKNOWN.getValue(), CAT));
 		hud = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.crewhud", InputConstants.UNKNOWN.getValue(), CAT));

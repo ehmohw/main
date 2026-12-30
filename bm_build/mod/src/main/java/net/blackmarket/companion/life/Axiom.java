@@ -125,7 +125,7 @@ public final class Axiom {
 			if ("shadow_essence".equals(bm) || "vorn_dna".equals(bm)) {
 				String c = bm.equals("vorn_dna") ? "vorn" : "dread"; Kept k = of(p); if (k.coats == null) k.coats = new LinkedHashSet<>(); if (k.coats.contains(c)) { p.sendOverlayMessage(Component.literal("Axiom has learned all he can from that.").withColor(0x8AD4F8)); return InteractionResult.SUCCESS; }
 				held.consume(1, p); k.coats.add(c); k.paint = c; dirty = true; save(); int col = c.equals("vorn") ? 0x5CFF70 : 0xD01838; Life.at(f, "playsound minecraft:block.beacon.power_select neutral @a[distance=..20] ~ ~ ~ 1 " + (c.equals("vorn") ? "1.5" : "0.6")); Life.particles(f, c.equals("vorn") ? "minecraft:electric_spark" : "minecraft:squid_ink", 40);
-				p.sendSystemMessage(Component.literal(c.equals("vorn") ? "Axiom took the Vorn DNA apart. " : "Axiom ate the Shadow Essence. ").withColor(col).append(Component.literal(c.equals("vorn") ? "New skin: Vorn. New ability: the Vorn Forcefield (G while riding)." : "New skin: Dread. New ability: the Dread Spin (H while riding).").withColor(0xC8C8C8)));
+				p.sendSystemMessage(Component.literal(c.equals("vorn") ? "Axiom took the Vorn DNA apart. " : "Axiom ate the Shadow Essence. ").withColor(col).append(Component.literal(c.equals("vorn") ? "New skin: Vorn. New ability: the Vorn Forcefield (J while riding)." : "New skin: Dread. New ability: the Dread Spin (H while riding).").withColor(0xC8C8C8)));
 				if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, c.equals("vorn") ? "THEIR SHIELD: UNDERSTOOD. IMPROVED. IT IS BLUE NOW." : "IT TASTES OF THE DARK. IT TRIED TO FRIGHTEN ME FROM THE INSIDE.", Chatter.Kind.ANSWER); return InteractionResult.SUCCESS;
 			}
 			if (bm != null || held.isEmpty()) return InteractionResult.PASS;
@@ -135,7 +135,7 @@ public final class Axiom {
 		});
 	}
 	static boolean knows(ServerPlayer p, String c) { Kept k = of(p); return k.coats != null && k.coats.contains(c); }
-	/** (Ui: G, H) */
+	/** (Ui: J, H) */
 	public static void plusKey(ServerPlayer p, boolean shield) {
 		if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) { p.sendOverlayMessage(Component.literal(shield ? "Ride Axiom to raise the forcefield." : "Ride Axiom to use the Dread Spin.").withColor(0x8AD4F8)); return; }
 		if (!knows(p, shield ? "vorn" : "dread")) { p.sendOverlayMessage(Component.literal(shield ? "Give Axiom Vorn DNA to teach him the forcefield." : "Give Axiom Shadow Essence to teach him the Dread Spin.").withColor(0x8AD4F8)); return; } if (shield) AxiomPlus.shield(p, f, true); else AxiomPlus.spin(p, f, true);
@@ -224,7 +224,7 @@ public final class Axiom {
 		f.setOrderedToSit(false); f.setInSittingPose(false); if (Life.STATES.get(f) instanceof Life.S st) { st.moveTo = null; if (st.lying != 0) return; }
 		Mounts.mark(f, Mounts.ROOF, true); if (!p.startRiding(f, true, true)) return;
 		Life.at(f, "playsound minecraft:block.iron_door.open neutral @a[distance=..16] ~ ~ ~ 0.7 0.7");
-		p.sendOverlayMessage(Component.literal("Riding Axiom. Right-click: rockets (hold: turrets). N: auto turrets. B: his tools. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire" + (knows(p, "vorn") ? ", G for the forcefield" : "") + (knows(p, "dread") ? ", H for the Dread Spin" : "") + ". Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
+		p.sendOverlayMessage(Component.literal("Riding Axiom. Right-click: rockets (hold: turrets). N: auto turrets. B: his tools. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire" + (knows(p, "vorn") ? ", J for the forcefield" : "") + (knows(p, "dread") ? ", H for the Dread Spin" : "") + ". Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
 	}
 	/** how high the water over (or just under) him comes; -1000: there's none */
 	private static double sea(ServerLevel lv, TamableAnimal f) {
@@ -517,7 +517,7 @@ public final class Axiom {
 			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean mega = Grip.mega(st.f);
 			for (var d : b.parts) {
 				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = m.getPath(); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_")) continue; String b0 = p.replaceFirst("^qx_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
-				String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
+				if (!coat.equals("_rust")) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
 			}
 		}
 	}
