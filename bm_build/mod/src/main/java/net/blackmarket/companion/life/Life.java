@@ -107,7 +107,7 @@ public final class Life {
 	 *  animation let go, the bonds saved. */
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
-		Heirlooms.stopping(); Museum.stopping(); Smudge.stopping(); Axiom.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
+		Heirlooms.stopping(); Museum.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
 		Seat.stopping();   // [skirts]
 		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping();
 		Arms.save();
@@ -166,7 +166,7 @@ public final class Life {
 		GearCombos.init();
 		Barefoot.init();   // [feet]
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); Zoomies.run(); Outside.run(); Museum.run(sv); Heirlooms.tick(sv); Smudge.run(); Axiom.run(); Buddies.run(); Baking.saved(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); Zoomies.run(); Outside.run(); Museum.run(sv); Steve.run(); Heirlooms.tick(sv); Smudge.run(); Axiom.run(); Buddies.run(); Baking.saved(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Town::load);
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); Quiet.tick(sv); Brew.tick(sv); Match.tick(sv); Newcomers.tick(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) Zoomies.tick(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); Dreams.tick(); Pranks.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });

@@ -27,8 +27,9 @@ def row(s, pre):
     if t: return t.get(pre) or t.get('_') or t['em']
     q = F2.PAL.get(s, {}); r = q.get(WHO[pre]) or q.get('_') or q.get('emma')
     if not r: return ('#6a4a30', '#a87a50', '#f0d8a0', '#ffffff', '#e8c04a', 'star')
-    up, low, c, li, tr = r[:5]; dark = lambda h: '#%02x%02x%02x' % tuple(int(int(h[i:i + 2], 16) * .55) for i in (1, 3, 5)); lum = lambda h: sum(int(h[i:i + 2], 16) for i in (1, 3, 5))
-    strap = up if lum(up) > 170 else low if lum(low) > 170 else tr; return (dark(tr if lum(tr) > lum(low) else low), strap, c, li, tr, r[5] if len(r) > 5 and r[5] in F.PIC else 'star')
+    up, low, c, li, tr = r[:5]; lum = lambda h: sum(int(h[i:i + 2], 16) for i in (1, 3, 5)); by = lambda h, k: '#%02x%02x%02x' % tuple(min(255, int(int(h[i:i + 2], 16) * k + (8 if k > 1 else 0))) for i in (1, 3, 5))
+    # (5.8, the owner: "ensure the open-toed shoes they wear match their outfit. I noticed this happened with the bloodmoon outfits". The strap's the outfit's own cloth, a bit lighter if it's a dark one; the sole its other color, darker. It used to take the trim if both were dark: tan, with crimson)
+    return (by(low, .55) if lum(low) > 330 else low, by(up, 1.45) if lum(up) < 260 else up, c, li, tr, r[5] if len(r) > 5 and r[5] in F.PIC else 'star')
 
 
 def charm(col, light, metal, pic):
@@ -59,10 +60,53 @@ def box(a, b, t):
     return {'from': [round(v, 3) for v in a], 'to': [round(v, 3) for v in b], 'faces': {f: {'uv': [0, 0, 16, 16] if t == '#oc' else [2, 2, 2 + min(12, 4 * (b[0] - a[0])), 2 + min(12, 4 * (b[1] - a[1] if f not in ('up', 'down') else b[2] - a[2]))], 'texture': t} for f in ('north', 'south', 'east', 'west', 'up', 'down')}}
 
 
+def tinted(src, col, k=1.0):
+    """its own texture, in another color: the grain, stitches and scuffs stay"""
+    im = Image.open(src).convert('RGBA'); px = [q for q in im.getdata() if q[3] > 8]; mean = max(24, sum(sum(q[:3]) for q in px) / 3 / max(1, len(px))); c = F.rgb(col)
+    im.putdata([q if q[3] <= 8 else tuple(max(0, min(255, int(v * k * (.35 + .65 * (sum(q[:3]) / 3) / mean)))) for v in c) + (q[3],) for q in im.getdata()]); return im
+
+
+# whose shoes: {a texture of them: which of the outfit's colors it takes: 1 the cloth's, 0 the dark one, 4 the metal, 2 the bright one}
+CLOSED = {'em': {'em2_shoe': 1, 'em2_belt': 4}, 'ce': {'ce_shoe': 0, 'ce_boot': 1, 'ce_mitt': 2}, 'av': {'av_shoe': 1, 'av_navy_dk': 0}, 'pq': {'pq_flat': 1, 'pq_under': 0}}
+
+
+def closed(A, s, pre, r, memo):
+    """5.8, the owner: "Did you add closed-toe shoes for all the new outfits?" Their own pair, in the outfit's colors, with its picture on the toe (and fleece round the top of a cold one): bm:fit_<s>_<leg>, and by itself, fit_<s>_shoe_<leg>"""
+    n = 0; key = f'{s}_{pre}'; T = A + 'textures/block/'
+    for t, w in CLOSED.get(pre, {}).items():
+        if os.path.exists(T + t + '.png'): tinted(T + t + '.png', r[w], 1.0 if w != 0 else 1.1).save(T + f'fsc_{key}_{t}.png')
+    for sd in 'rl':
+        for kind in ('', 'shoe_', 'shoeonly_'):
+            it = A + f'items/{kind}{pre}_leg{sd}.json'; out = A + f'items/fit_{s}_{kind}{pre}_leg{sd}.json'
+            if not os.path.exists(it) or not kind and os.path.exists(out) and 'fsc_' not in open(out).read(): continue
+            t = open(it).read()
+            def made(m):
+                src = m[1]; f = A + f'models/item/{src}.json'
+                if not os.path.exists(f): return m[0]
+                d = json.load(open(f)); tx = d.get('textures', {}); to = f'fsc_{key}_{src}'.replace('elf/', ''); own = {}
+                for k, v in tx.items():
+                    b = re.sub(r'(_e|_g)$', '', v.split('/')[-1]); c = next((q for q in CLOSED[pre] if b == q), None)
+                    if c: own[k] = c
+                if not own: return m[0]
+                if to in memo: return f'"bm:item/{to}"'
+                memo[to] = 1; d = copy.deepcopy(d); d['textures'].update({k: f'bm:block/fsc_{key}_{c}' for k, c in own.items()}); shoe = {'#' + k for k, c in own.items() if CLOSED[pre][c] in (0, 1) and not c.endswith(('_dk', '_under'))}
+                mine = [e for e in d['elements'] if 'rotation' not in e and any(q['texture'] in shoe for q in e['faces'].values()) and e['to'][0] - e['from'][0] > 1.2]
+                if mine:
+                    low = min(e['from'][1] for e in mine); toe = max((e for e in mine if e['from'][1] < low + 1.6), key=lambda e: (-round(e['from'][2], 1), e['to'][1])); a, b = toe['from'], toe['to']; cx = (a[0] + b[0]) / 2; k = (b[0] - a[0]) / 2.3
+                    over = max([e['from'][2] for e in mine if e is not toe and e['to'][1] > b[1] + .2 and e['from'][2] > a[2] + .1] and [min(e['from'][2] for e in mine if e is not toe and e['to'][1] > b[1] + .2 and e['from'][2] > a[2] + .1)] or [b[2]]); z = a[2] + .08; w = min(1.05 * k, max(.5, over - z))
+                    d['textures']['oc'] = f'bm:block/fso_{key}_c'; d['elements'].append(box((cx - w / 2, b[1] - .04, z), (cx + w / 2, b[1] + .12, z + w), '#oc'))
+                    if s in FLEECE:
+                        top = max(mine, key=lambda e: e['to'][1]); a, b = top['from'], top['to']; d['textures']['of'] = 'bm:block/fso_fleece'; d['elements'].append(box((a[0] - .16, b[1] - .5, a[2] - .16), (b[0] + .16, b[1] + .1, b[2] + .16), '#of'))
+                json.dump(d, open(A + f'models/item/{to}.json', 'w'), separators=(',', ':')); return f'"bm:item/{to}"'
+            q = re.sub(r'"bm:item/((?:elf/)?[a-z0-9_]+)"', made, t)
+            if q != t: open(out, 'w').write(q); n += 1
+    return n
+
+
 def apply(root):
     A = root + '/assets/bm/'; T = A + 'textures/block/'; n = 0
-    for f in glob.glob(A + 'models/item/fso_*.json') + glob.glob(A + 'items/fit_*_sandal*_*.json') + glob.glob(A + 'items/fit_*_lace*_*.json') + glob.glob(A + 'items/fit_*_flip*_*.json'):
-        if re.match(r'(fso_|fit_(?!g4|ha)[a-z0-9]+_(sandal|lace|flip)(off)?_)', os.path.basename(f)): os.remove(f)
+    for f in glob.glob(A + 'models/item/fso_*.json') + [q for q in glob.glob(A + 'models/item/fsc_*.json')] + [q for q in glob.glob(A + 'items/fit_*_leg[rl].json') if re.match(r'fit_[a-z0-9]{2}_(shoe_|shoeonly_)?(em|ce|av|pq)_leg', os.path.basename(q)) and 'fsc_' in open(q).read()] + glob.glob(A + 'items/fit_*_sandal*_*.json') + glob.glob(A + 'items/fit_*_lace*_*.json') + glob.glob(A + 'items/fit_*_flip*_*.json'):
+        if re.match(r'(fso_|fsc_|fit_[a-z0-9]{2}_(?:shoe_|shoeonly_)?(?:em|ce|av|pq)_leg|fit_(?!g4|ha)[a-z0-9]+_(sandal|lace|flip)(off)?_)', os.path.basename(f)): os.remove(f)
     have = sorted({(m[1], m[2]) for f in glob.glob(A + 'items/fit_*_body*.json') if (m := re.fullmatch(r'fit_([a-z0-9]{2})_(?:casual_|relax_)?(em|ce|av|pq|al)_body.*\.json', os.path.basename(f)))} | ({('re', 'pq')} if os.path.exists(A + 'items/pq_body_r.json') else set()))
     memo = {}
     for s, pre in have:
@@ -71,6 +115,7 @@ def apply(root):
         SA._leather(r[0], 71, True).save(T + f'fso_{key}_0.png'); SA._leather(r[1], 72, True).save(T + f'fso_{key}_1.png'); SA._leather(r[2], 74, True).save(T + f'fso_{key}_2.png'); charm(*r[2:6]).save(T + f'fso_{key}_c.png')
         if s in FLEECE: fleece('#f4f0ec').save(T + 'fso_fleece.png')
         if s in IRON or s in HEEL: SA._leather(r[4], 73, False).save(T + f'fso_{key}_m.png')
+        if s != 're': n += closed(A, s, pre, r, memo)
         for kind in ('sandal', 'lace', 'flip', 'sandaloff', 'laceoff', 'flipoff'):
             for sd in 'rl':
                 it = A + f'items/{kind}_{pre}_leg{sd}.json'

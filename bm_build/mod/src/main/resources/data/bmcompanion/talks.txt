@@ -1096,3 +1096,78 @@ emerson: Nobody move. I want to look at it.
 aristo: You there! ...I mean. Pistachio. Good morning. Sit down, would you? I'll pour.
 pistachio: Sir, I... YOU'LL pour?
 aristo: I've been practicing on a plant.
+@any allie+emma
+emma: Can I be a superhero too?
+allie: You need a NAME! And a WEAKNESS!
+emma: Mine's cookies! Is that the name or the weakness?
+allie: ...It's BOTH! You're GOOD at this!
+@any allie+celi
+allie: Citizen! Were you in DANGER?
+celi: I was tying my boot.
+allie: I got here just in TIME!
+@any allie+celi
+celi: How do you walk around like that? No boots?
+allie: With my TOES! They're doing their BEST!
+celi: ...Huh.
+@any allie+leo
+allie: I'll take the high ground! You take the low ground!
+leo: This is a field.
+allie: Then we take the MIDDLE!
+@any allie+ava
+ava: Your colors are a joy, dear. Every toe a different one?
+allie: That one's a mistake! I dropped the bottle! It's my FAVORITE!
+@any allie+pearlq
+pearlq: That cape's got a good snap to it! Ever flown it off a mast?
+allie: Can we do that NOW?
+@any allie+ashur
+ashur: No boots today? Finally, somebody with sense.
+allie: BARE FEET BUDDIES! ...Yours are on FIRE!
+ashur: They're warm.
+@any allie+vexis
+allie: Are you a VILLAIN? You've got villain EYES!
+vexis: I was. I resigned.
+allie: THAT'S the best origin story I ever HEARD!
+@any allie+aristo
+aristo: Madam, you've a footprint on your cape.
+allie: It's mine! It's always MINE!
+@any allie+capshun
+allie: Can you draw me WINNING?
+capshun: (he draws. He turns the page round: she's winning, upside down)
+@any allie+axiom
+axiom: YOUR DEFENSE IS POOR. YOUR HEART IS EXCELLENT.
+allie: Team-up! TEAM-UP! He said YES! His eyes said yes!
+@any steve+emma
+emma: Do you ever talk in BIG words?
+steve: cobblestone
+emma: That's a GOOD one!
+@any steve+leo
+leo: Good shield work.
+steve: thx
+leo: Early watch?
+steve: yep
+@any steve+dennis
+dennis: That's a bonny wee tunnel. Did ye dig it straight doon?
+steve: never
+dennis: Good lad.
+@any steve+celi
+celi: You don't talk much.
+steve: no
+celi: I like you.
+@any steve+cecil
+cecil: But HOW do you carry sixty-four blocks of STONE?
+steve: in my pocket
+cecil: That's not an ANSWER! That's WIZARDRY!
+@any steve+gameboy
+gameboy: "YOU ARE MADE OF SO MANY POLYGONS!"
+steve: only a few
+gameboy: "SHOW-OFF!"
+@any steve+bender
+steve: good dog
+bender: (he sits. Steve gives him a bone. He sits harder)
+@any steve+allie
+allie: Citizen Steve! Report!
+steve: found iron
+allie: EXCELLENT WORK! What's it guilty of?
+@any steve+neighbor
+neighbor: You hum the same three notes, dear fellow. They're rather good.
+steve: it's the soundtrack

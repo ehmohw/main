@@ -28,7 +28,7 @@ public final class Speech {
 
 	/** 3.5r: Whole-word proper-name matchers so followers never speak about another follower as if they're present when they aren't out! */
 	private static final Map<String, Pattern> FOLLOWER_REFS = Map.ofEntries(
-		Map.entry("emma", Pattern.compile("\\bEmma\\b")), Map.entry("emerson", Pattern.compile("\\bEmerson\\b")), Map.entry("axel", Pattern.compile("\\bAxel\\b")), Map.entry("aristo", Pattern.compile("\\bAristocratus\\b|\\bAris\\b")), Map.entry("axiom", Pattern.compile("\\bAxiom\\b")), Map.entry("gameboy", Pattern.compile("\\bGameBoy\\b")),
+		Map.entry("emma", Pattern.compile("\\bEmma\\b")), Map.entry("emerson", Pattern.compile("\\bEmerson\\b")), Map.entry("axel", Pattern.compile("\\bAxel\\b")), Map.entry("aristo", Pattern.compile("\\bAristocratus\\b|\\bAris\\b")), Map.entry("allie", Pattern.compile("\\bAllie\\b")), Map.entry("steve", Pattern.compile("\\bSteve\\b")), Map.entry("axiom", Pattern.compile("\\bAxiom\\b")), Map.entry("gameboy", Pattern.compile("\\bGameBoy\\b")),
 		Map.entry("leo", Pattern.compile("\\bLeo\\b")),
 		Map.entry("cecil", Pattern.compile("\\bCecil\\b")),
 		Map.entry("celi", Pattern.compile("\\bCeli\\b")),
@@ -104,7 +104,7 @@ public final class Speech {
 	/** host says text, in its turn (Chatter); false if it isn't the moment */
 	public static boolean say(Entity host, Roster.F r, String text, ServerPlayer owner, Chatter.Kind kind) {
 		if (text == null || host.level().getServer() == null) return false;
-		return Chatter.offer(new Chatter.Line(host, r.key, r.name, r.col, r, text, owner, true, kind, Chatter.patience(kind)));
+		return Chatter.offer(new Chatter.Line(host, r.key, r.key.equals("steve") && owner != null ? Steve.known(owner.getStringUUID()) : r.name, r.col, r, text, owner, true, kind, Chatter.patience(kind)));
 	}
 
 	/** a follower with no life of its own yet (not on the roster) says text */

@@ -45,3 +45,9 @@
 +patch chaos | patch: Good night! | chaos: (nothing. Then, a long while after, a very small jingle)
 +patch gem | patch: Is that a picture of me asleep? | gem: (it nods, and draws in the spoon) | patch: You got the SPOON!
 -emerson pearlq | pearlq: SCOOT OVER! | emerson: Pearl, it's a bunk. | pearlq: That's what they said about the LIFEBOAT!
++allie emma | allie: Hero sleepover! | emma: Do we sleep in our CAPES? | allie: We sleep in our FUZZY SOCKS!
++allie celi | celi: One of your socks is on my pillow. | allie: It's GUARDING you! | celi: It's got a hole in it. | allie: That's so it can SEE!
++allie steve | allie: Good night, citizen! | steve: gn | allie: I'll keep watch! ...(snore) | steve: gn
++steve leo | steve: gn | leo: Night. | steve: gn
+-steve kw | kw: You do not fear the dark, little square one. | steve: torches | kw: ...How dull.
+~allie ava | ava: Is that glitter in the bed, dear? | allie: It's EVIDENCE! | ava: Of what? | allie: ...Glitter!

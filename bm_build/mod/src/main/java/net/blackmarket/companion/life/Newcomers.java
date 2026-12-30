@@ -42,6 +42,7 @@ final class Newcomers {
 		if (Life.now % 200 >= 20) return;
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			if (p.isSpectator()) continue;
+			hero(s, p);
 			List<Rooms.Live> home = new ArrayList<>(); String me = p.getStringUUID(); for (Rooms.Live l : Rooms.LIVE.values()) if (l.r.owner.equals(me) && l.scan != null && !l.scan.stands.isEmpty()) home.add(l);
 			for (Rooms.Live l : home) if (l.r.key.equals("patch") && l.host != null) mend(s, p, l);
 			if (home.isEmpty()) continue;
@@ -53,6 +54,15 @@ final class Newcomers {
 				DUE.put(k, Life.now + 12000); come(s, p, at, w);
 			}
 		}
+	}
+	/** 5.8: Allie Avenger. The owner: "She is recruited once you've set up your first outdoor venue area (she's there to help protect the citizens!)": half a minute after, while you're there, she lands on it */
+	private static void hero(MinecraftServer s, ServerPlayer p) {
+		if (p.entityTags().contains("bm.zxmet")) return; BlockPos v = Townsfolk.openAir(p); String k = p.getStringUUID() + "allie"; if (v == null) { DUE.remove(k); return; }
+		int due = DUE.computeIfAbsent(k, x -> Life.now + 400); if (Life.now < due) return; DUE.put(k, Life.now + 12000); ServerLevel lv = p.level(); BlockPos b = null;
+		for (int i = 0; i < 60 && b == null; i++) { BlockPos q = v.offset(Rooms.rnd(9) - 4, 0, Rooms.rnd(9) - 4); for (int y = 2; y >= -3; y--) { BlockPos u = q.above(y); if (lv.getBlockState(u).getCollisionShape(lv, u).isEmpty() && lv.getBlockState(u.above()).getCollisionShape(lv, u.above()).isEmpty() && lv.getBlockState(u.below()).isFaceSturdy(lv, u.below(), net.minecraft.core.Direction.UP) && lv.getBlockState(u).getFluidState().isEmpty()) { b = u; break; } } }
+		if (b == null) b = p.blockPosition(); String at = "execute in " + lv.dimension().identifier() + " positioned " + (b.getX() + 0.5) + " " + b.getY() + " " + (b.getZ() + 0.5) + " run ";
+		for (String c : List.of("function bm:p310/enc/place", "particle minecraft:heart ~ ~1 ~ 0.6 0.6 0.6 0 10", "particle minecraft:firework ~ ~0.6 ~ 0.3 0.3 0.3 0.2 40", "playsound minecraft:entity.firework_rocket.large_blast neutral @a[distance=..40] ~ ~ ~ 1 1.2")) s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), at + c);
+		p.sendSystemMessage(Component.literal("Something pink has just landed in the middle of your venue. It bounced. Twice. It's getting up.").withColor(0xE8D8B0).withStyle(x -> x.withItalic(true)));
 	}
 	private static Rooms.Live of(List<Rooms.Live> home, String key) { for (Rooms.Live l : home) if (l.r.key.equals(key)) return l; return null; }
 	private static double far(Rooms.Live a, Rooms.Live b) { return !a.r.dim.equals(b.r.dim) ? 1e9 : Math.sqrt(Math.pow(a.r.x - b.r.x, 2) + Math.pow(a.r.z - b.r.z, 2) + Math.pow(a.r.y - b.r.y, 2)); }

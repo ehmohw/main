@@ -23,6 +23,30 @@ def box(a, b, t):
     return {'from': [round(v, 3) for v in a], 'to': [round(v, 3) for v in b], 'faces': {f: {'uv': [0, 0, round(u, 2), round(v, 2)], 'texture': '#' + t} for f, (u, v) in uv.items()}}
 
 
+
+def steve(A, T):
+    """5.8: Steve's (sv), and every skin of his that has legs as wide as a player's: a skin's shoe is painted on, so whatever he puts on goes over the foot, as boots would; and his own, by itself, is a gray one"""
+    n = 0; cloth(T + 'mshoe_loafer_sv.png', '#4a4a52', 11, sole='#1a1a1e'); cloth(T + 'mshoe_slipper_sv.png', '#3a9a9a', 12, True)
+    for f in sorted(glob.glob(A + 'models/item/sv_leg[rl]*.json')):
+        name = os.path.basename(f)[:-5]; d = json.load(open(f)); els = d['elements']; e0 = max(els, key=lambda e: e['to'][1] - e['from'][1]); (x0, y0, z0), (x1, y1, z1) = e0['from'], e0['to']
+        if x1 - x0 < 3.4 or not os.path.exists(A + f'items/{name}.json'): continue
+        tx = {**d.get('textures', {}), **{f'msock_{k}': f'bm:block/msock_{k}' for k in SOCKS}, 'mshoe_loafer': 'bm:block/mshoe_loafer_sv', 'mshoe_slipper': 'bm:block/mshoe_slipper_sv', 'mshoe_rain': 'bm:block/mshoe_rain', 'mshoe_snow': 'bm:block/mshoe_snow'}; cx = (x0 + x1) / 2
+        over = lambda t, h, g=.12, toe=.7: [box((x0 - g, y0 - g, z0 - g), (x1 + g, y0 + h, z1 + g), t)] + ([box((x0 - g + .05, y0 - g, z0 - g - toe), (x1 + g - .05, y0 + min(h, 1.7), z0 - g + .1), t)] if toe else [])
+        def out(nm, e, alone=False):
+            if alone:
+                e = copy.deepcopy(e); lo = min(q['from'][1] for q in e); k = .8
+                for q in e:
+                    for p in ('from', 'to'): q[p] = [round(8 + (q[p][0] - cx) * k, 3), round(8 + (q[p][1] - lo) * k, 3), round(8 + (q[p][2] - 8) * k, 3)]
+            json.dump({'textures': tx, 'elements': e, 'display': {'gui': {'rotation': [30, 225, 0], 'scale': [.9, .9, .9]}, 'ground': {'scale': [.5, .5, .5]}, 'fixed': {'scale': [1, 1, 1]}}}, open(A + f'models/item/{nm}_{name}.json', 'w')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{nm}_{name}'}}, open(A + f'items/{nm}_{name}.json', 'w'))
+        for k in SOCKS: out(f'msock_{k}', copy.deepcopy(els) + over(f'msock_{k}', 3.6, .14, 0))
+        out('sock', copy.deepcopy(els) + over('msock_white', 3.6, .14, 0)); out('shoe', copy.deepcopy(els)); out('shoeonly', over('mshoe_loafer', 2.2, .02, 0), True)
+        for k, h in (('loafer', 2.3), ('slipper', 1.9), ('rain', 5.0), ('snow', 4.4)):
+            s = over('mshoe_' + k, h, .3 if k == 'snow' else .2); s += [box((x0 - .5, y0 + h - .6, z0 - .5), (x1 + .5, y0 + h + .3, z1 + .5), 'msock_white')] if k == 'snow' else []
+            out(k, copy.deepcopy(els) + s); out(k + 'off', s, True)
+        n += 1
+    return n
+
+
 def apply(root):
     A = root + '/assets/bm/'; T = A + 'textures/block/'; n = 0
     for k, c in SOCKS.items():
@@ -55,6 +79,7 @@ def apply(root):
                 s = foot('mshoe_' + k, h, g); s += [box((cx - hw - g - .05, h - .7, 8 - hw - g + .2), (cx + hw + g + .05, h + .25, 8 + hw + g - .1), 'msock_white')] if k == 'snow' else []
                 out(k, base + s); out(k + 'off', s, True)
             n += 1
+    n += steve(A, T)
     print(f'5.6: shoes and socks for the new men - {n} legs'); return n
 
 

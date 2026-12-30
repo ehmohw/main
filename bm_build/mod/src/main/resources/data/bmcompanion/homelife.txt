@@ -1039,7 +1039,7 @@ hd.tree: I'll do the STAR! It's my whole THING! (crash) The star's UP! The tree'
 hd.gift: {other}! From your friendly neighborhood ME! | Special delivery, {other}! I tripped, so it's pre-SHAKEN!
 hd.ta: {other}! It's PERFECT! It's got a heart on it! Did you... for ME? (sniff) Heroes don't cry! They SPARKLE! | I'm going to wear it into BATTLE, {other}! What is it?
 hd.you: Merry Christmas, Citizen Number One! That's you! You've always been Number One! | I wrapped it in the funnies! From my OWN comic! Issue one's sold out! I gave away both!
-hd.boo: BOO! It is I! Not Allie! Somebody ELSE entirely! | Do you know who I am? Good! It's WORKING!
+hd.boo: BOO! I'm {costume}! NOT Allie! Somebody ELSE entirely! | Do you know who I am? {costume}! Good! It's WORKING!
 hd.trick: TRICK or TREAT, {other}! Or JUSTICE! You can pick all three! | {other}! I'm in DISGUISE! It's a disguise over my DISGUISE!
 hd.treat: A MONSTER! At my DOOR! ...It's {other}! With a BAG! Fill the BAG! | So SCARY, {other}! I nearly did my kick! Take two!
 hd.year: HAPPY NEW YEAR! I resolve to use the DOOR! | 3! 2! 1! CONFETTI PUNCH! ...That's a lot of confetti!
@@ -1066,7 +1066,7 @@ hd.tree: spruce. obviously spruce | put lanterns on it
 hd.gift: for you {other}. its in a shulker | {other} i made you a thing. dont unstack it
 hd.ta: {other} ty. fr. thats so nice | oh wow. ok im putting it in the good chest
 hd.you: merry christmas. its not much. its the best i had tho | here. i fished it up. took 4 hours. didnt mind
-hd.boo: boo
+hd.boo: boo. i'm {costume} | (he's {costume}. He's standing exactly as he always does)
 hd.trick: trick or treat {other} | {other} got any gapples
 hd.treat: sick costume {other}. take a stack | oh no a monster. (he hands it a cookie)
 hd.year: new world. same seed | happy new year. gg everyone

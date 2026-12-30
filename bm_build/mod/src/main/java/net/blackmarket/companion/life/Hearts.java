@@ -746,7 +746,7 @@ public final class Hearts {
 	private static final Map<Integer, String> MENUS = Map.ofEntries(Map.entry(2209, "dennis"), Map.entry(2229, "pistachio"), Map.entry(2289, "omega"), Map.entry(2431, "gdoodle"), Map.entry(2449, "ashur"), Map.entry(2509, "chef"), Map.entry(2549, "neighbor"),
 		Map.entry(2589, "ava"), Map.entry(2609, "pearlq"), Map.entry(2629, "bloo"), Map.entry(2789, "bender"), Map.entry(2829, "bones"), Map.entry(2869, "capshun"), Map.entry(2929, "kettle"), Map.entry(4309, "henry"), Map.entry(4359, "nia"), Map.entry(4409, "gem"),
 		Map.entry(4859, "lightbringer"), Map.entry(4959, "sovereign"), Map.entry(5259, "keeper"), Map.entry(5709, "glitch"), Map.entry(7309, "emma"), Map.entry(8609, "apo"), Map.entry(8629, "tul"), Map.entry(9149, "fishy"), Map.entry(9702, "demo"),
-		Map.entry(5420, "emerson"), Map.entry(7230, "axel"), Map.entry(7260, "gameboy"), Map.entry(5580, "aristo"), Map.entry(7290, "axiom"), Map.entry(7130, "patch"));
+		Map.entry(5420, "emerson"), Map.entry(7230, "axel"), Map.entry(7260, "gameboy"), Map.entry(5580, "aristo"), Map.entry(7290, "axiom"), Map.entry(7130, "patch"), Map.entry(3950, "allie"), Map.entry(3980, "steve"));
 	private static final List<String> BY_TITLE = List.of("celi", "leo", "cecil", "kw");         // (theirs are their wardrobes: by the name over it)
 
 	/** (openDialog) a follower's own menu gets the button */

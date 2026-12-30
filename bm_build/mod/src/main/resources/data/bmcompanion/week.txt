@@ -234,7 +234,7 @@ wk.gift: The official TEAM SCHEDULE! Monday's Justice! Tuesday's Tacos! | I put 
 wk.on: It's {what}! LEAGUE, ASSEMBLE! | {what}! I've been in costume since DAWN!
 sp.say: I've got a mask ON! My secret identity's SAFE! It smells like CUCUMBER! | Do my nails match my BOOTS? Do my toes match my NAILS?
 mr.in: {other}! What HAPPENED here?! Was there a STRUGGLE? ...It's always like this? RESPECT! | Never fear, {other}! CLEANING POWERS! (crash) ...That was already broken!
-mr.ow: They left! Was it the banana peel? I use that for TRAINING!
+mr.ow: They left! Was it the banana peel? I use that for TRAINING! | Come BACK! It's not MESS! It's a CRIME SCENE!
 @steve
 wk.gift: made a schedule. its a map in a frame | server events. pinned
 wk.on: {what} today. everyones going | its {what}. already sorted my inventory for it

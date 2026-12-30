@@ -215,8 +215,10 @@ public final class Outfits {
 		List<String> easy = casuals(st, owner);
 		if (sea(key) && (s.equals("sp") || s.equals("su")))          // (4.4e: these always go with open toes, and "her regular shoes [are] the most common option": so her own clothes are, too)
 			return cal ? d < 68 ? "" : s : d < 55 ? "" : d < 85 ? s : easy.isEmpty() ? "" : easy.get(d % easy.size());
-		if (cal) return d < 25 ? "" : s;
-		if (!s.isEmpty()) return d < 72 ? s : d < 84 && !easy.isEmpty() && !s.equals("wi") ? easy.contains("cs") && s.equals("au") ? "cs" : easy.get(0) : d < 84 ? s : "";
+		// (5.8, the owner: "Emma is staying in her regular outfit now? She changed into the Autumn one then switched back": the day had turned, and one day in six was her own clothes. In the fall and the cold it's always something for it, and it stays on till you've left)
+		String on = WORN.getOrDefault(st.f, ""); if (!s.isEmpty() && (on.equals(s) || on.equals("cs") && easy.contains("cs"))) return on;
+		if (cal && s.isEmpty()) return "";
+		if (!s.isEmpty()) return d < 80 || easy.isEmpty() || s.equals("wi") ? s : easy.contains("cs") && s.equals("au") ? "cs" : s;
 		List<String> any = new ArrayList<>(has); any.remove("ho"); any.remove("wi"); any.addAll(easy); any.addAll(easy);
 		return d < 70 || any.isEmpty() ? "" : any.get(d % any.size());                              // (nowhere in particular: her own, mostly)
 	}

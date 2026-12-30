@@ -254,6 +254,8 @@ final class Idle {
 
 	private static String bedSleepLine(Roster.F r) {
 		return switch (r.key) {
+			case "allie" -> "Hero nap! In the BOOTS! ...Okay, no boots!";
+			case "steve" -> "setting spawn";
 			case "emerson" -> "Only for a minute. Wake me if anyone calls.";
 			case "axel" -> "Dibs! Oh, it's bouncy! Oh, I'm asleep.";
 			case "gameboy" -> "SAVE POINT FOUND! ZZZ...";
@@ -293,6 +295,8 @@ final class Idle {
 
 	private static String groundNightNapLine(Roster.F r) {
 		return switch (r.key) {
+			case "allie" -> "The whole ground's my bed! It's got a ROOT in it!";
+			case "steve" -> "no bed. ok";
 			case "emerson" -> "The deck was harder. Good night, all.";
 			case "axel" -> "I've made a pile! Everybody in the pile!";
 			case "gameboy" -> "SLEEP MODE. WAKE ON: YOU.";
@@ -351,6 +355,8 @@ final class Idle {
 
 	private static String cushionSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "allie" -> "PLOOF! It's a cloud that gave UP!";
+			case "steve" -> "soft block";
 			case "emerson" -> "Now, that's kind on old knees.";
 			case "axel" -> "It's a leaf pile that doesn't ESCAPE!";
 			case "gameboy" -> "COMFY TILE! +5!";
@@ -395,6 +401,8 @@ final class Idle {
 
 	private static String slabSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "allie" -> "A hero's perch! It's very LOW!";
+			case "steve" -> "half block";
 			case "emerson" -> "Good stone. It's still warm from the sun.";
 			case "axel" -> "Sit! Sit! I'll swing my legs!";
 			case "gameboy" -> "SITTING ON A HALF BLOCK. ADVANCED TECHNIQUE.";
@@ -439,6 +447,8 @@ final class Idle {
 
 	private static String groundSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "allie" -> "Team meeting! On the FLOOR!";
+			case "steve" -> "(he sits. His legs go straight out)";
 			case "emerson" -> "I'll join you. Mind the cloak.";
 			case "axel" -> "Grass break! Best kind of break!";
 			case "gameboy" -> "PAUSED TOGETHER!";

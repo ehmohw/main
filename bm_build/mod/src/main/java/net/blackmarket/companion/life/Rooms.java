@@ -1286,7 +1286,7 @@ public final class Rooms {
 		Map.entry("gdoodle", Set.of("Tribute", "Lesser Feather")),
 		Map.entry("gem", Set.of(". . .")),
 		Map.entry("keeper", Set.of("The Red That Runs")),
-		Map.entry("vexis", Set.of("Cookie, Second Kind")), Map.entry("emerson", Set.of("Bent Quill")), Map.entry("axel", Set.of("Emergency Snack", "From a Really Good Goose")), Map.entry("gameboy", Set.of("Battery Crumbs", "A Spare A")), Map.entry("aristo", Set.of("A Button", "The Last of the '09")), Map.entry("axiom", Set.of("Oil, Emergency", "Off-cut")), Map.entry("patch", Set.of("Not Broken Yet", "A Good Corner")));
+		Map.entry("vexis", Set.of("Cookie, Second Kind")), Map.entry("emerson", Set.of("Bent Quill")), Map.entry("axel", Set.of("Emergency Snack", "From a Really Good Goose")), Map.entry("gameboy", Set.of("Battery Crumbs", "A Spare A")), Map.entry("aristo", Set.of("A Button", "The Last of the '09")), Map.entry("axiom", Set.of("Oil, Emergency", "Off-cut")), Map.entry("patch", Set.of("Not Broken Yet", "A Good Corner")), Map.entry("allie", Set.of("Mystery Goo", "Aerodynamics")), Map.entry("steve", Set.of("Still No Flint", "Extra Stick")));
 	/** one of its own out of that chest (its mark's on it: never anything of yours, nor what it's left there for you): which slot it was in, or -1. It finds itself another in a week */
 	private static int throwOut(ServerLevel lv, Live l, BlockPos b, Container c) {
 		List<Thing> all = THINGS.get(l.r.key); Set<String> junk = JUNK.getOrDefault(l.r.key, Set.of());
@@ -2162,7 +2162,7 @@ public final class Rooms {
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
-		if (Dresser.action(p, c) || Front.action(p, c) || Axiom.action(p, c) || Heirlooms.action(p, c) || net.blackmarket.venues.VenueMenu.action(p, c)) return true;
+		if (Dresser.action(p, c) || Front.action(p, c) || Axiom.action(p, c) || Steve.action(p, c) || Heirlooms.action(p, c) || net.blackmarket.venues.VenueMenu.action(p, c)) return true;
 		if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE && c != FOOT_LOCK_CODE) return false;   // [feet] was: if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);

@@ -107,6 +107,10 @@ public final class Keep {
 				u.size(), sa.size(), bl.size(), wh.size(), bk.size(), ul.size());
 	}
 
+	/** 5.8: is the follower with this tag on their Rat Pack? */
+	public static boolean on(net.minecraft.server.level.ServerPlayer p, String tag) {
+		var sb = p.level().getServer().getScoreboard(); for (Slot x : wheel) if (x.tag.equals(tag)) { var o = sb.getObjective(x.obj); var i = o == null ? null : sb.getPlayerScoreInfo(p, o); return i != null && i.value() >= 1; } return false;
+	}
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(Keep::load);
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));

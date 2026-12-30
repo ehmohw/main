@@ -86,7 +86,7 @@ public class BMCompanion implements ModInitializer {
 			ctx.getSource().sendSuccess(() -> Component.literal("Black Market Companion v" + PackInstaller.version() + ", " + net.blackmarket.companion.body.Store.size() + " functions."
 				+ (found.isEmpty() ? " No datapack: it's all in the mod." : " An old datapack is still in this world and goes over the mod's: " + String.join(", ", found) + ". Take it out and restart.")), false);
 			return 1;
-		}).then(hums()).then(athome()).then(prank()).then(town())
+		}).then(hums()).then(steve()).then(athome()).then(prank()).then(town())
 		.then(Commands.literal("aim").executes(ctx -> {
 			// (3.2l: the hard boss's part under your crosshair, and what a blow there counts for - its weak points)
 			var p = ctx.getSource().getPlayerOrException();
@@ -160,6 +160,11 @@ public class BMCompanion implements ModInitializer {
 				})))));
 	}
 
+	/** (5.8: Steve's name, from the page that asks for it: the game's own kind of string, that can be sent) */
+	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> steve() {
+		return Commands.literal("steve").then(Commands.literal("name").executes(c -> { if (c.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer p) net.blackmarket.companion.life.Steve.rename(p, ""); return 1; })
+			.then(Commands.argument("name", net.minecraft.commands.arguments.StringArgument.greedyString()).executes(c -> { if (c.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer p) net.blackmarket.companion.life.Steve.rename(p, net.minecraft.commands.arguments.StringArgument.getString(c, "name")); return 1; })));
+	}
 	/** (each tune its own word: a string argument is refused here, and with it the whole world's loading) */
 	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> hums() {
 		var h = Commands.literal("hum").executes(ctx -> hum(ctx.getSource(), ""));

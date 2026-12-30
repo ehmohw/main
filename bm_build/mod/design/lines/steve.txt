@@ -223,7 +223,7 @@ hd.tree: spruce. obviously spruce | put lanterns on it
 hd.gift: for you {other}. its in a shulker | {other} i made you a thing. dont unstack it
 hd.ta: {other} ty. fr. thats so nice | oh wow. ok im putting it in the good chest
 hd.you: merry christmas. its not much. its the best i had tho | here. i fished it up. took 4 hours. didnt mind
-hd.boo: boo
+hd.boo: boo. i'm {costume} | (he's {costume}. He's standing exactly as he always does)
 hd.trick: trick or treat {other} | {other} got any gapples
 hd.treat: sick costume {other}. take a stack | oh no a monster. (he hands it a cookie)
 hd.year: new world. same seed | happy new year. gg everyone

@@ -281,6 +281,8 @@ public final class Heirlooms {
 			case "gameboy" -> tell(p, today(p, k) ? "It's saved you once today." : "Carry it: once a day, it saves you from dying.");
 			case "aristo" -> { if (today(p, k)) { tell(p, "You've shown it to everybody once today."); return; } spend(p, k); p.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 12000, 0, true, false, true)); sound(p, "item.book.page_turn", 1, 0.9); sound(p, "block.bell.use", 0.7, 1.2); }
 			case "axiom" -> { int n = 0; for (ItemEntity e : lv.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(20))) { e.setNoPickUpDelay(); e.teleportTo(p.getX(), p.getY() + 0.3, p.getZ()); n++; } if (n == 0) { tell(p, "Nothing on the ground near you."); return; } sound(p, "block.beacon.power_select", 0.8, 1.6); Life.at(p, "particle minecraft:electric_spark ~ ~0.8 ~ 0.7 0.5 0.7 0.1 30"); rest(p, k, 30); }
+			case "allie" -> { if (kept(p)) return; p.setDeltaMovement(p.getDeltaMovement().x, 1.9, p.getDeltaMovement().z); p.syncVelocity = true; p.fallDistance = 0; SOFT.put(p.getUUID(), Life.now + 260); p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 240, 0, true, false, true)); sound(p, "entity.firework_rocket.launch", 1, 1.2); Life.at(p, "particle minecraft:heart ~ ~0.4 ~ 0.4 0.2 0.4 0 6"); Life.at(p, "particle minecraft:firework ~ ~ ~ 0.2 0.1 0.2 0.1 30"); rest(p, k, 260); }
+			case "steve" -> { p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 1400, 0, true, false, true)); sound(p, "item.flintandsteel.use", 0.8, 1); rest(p, k, 1200); }
 			case "patch" -> { var cl = ContainerLevelAccess.create(lv, p.blockPosition()); if (sneak) p.openMenu(new SimpleMenuProvider((id, inv, q) -> new net.minecraft.world.inventory.GrindstoneMenu(id, inv, cl) { @Override public boolean stillValid(Player z) { return true; } }, Component.translatable("container.grindstone_title"))); else p.openMenu(new SimpleMenuProvider((id, inv, q) -> new net.minecraft.world.inventory.CraftingMenu(id, inv, cl) { @Override public boolean stillValid(Player z) { return true; } }, Component.translatable("container.crafting"))); sound(p, "block.barrel.open", 0.6, 1.5); }
 			case "vexis" -> { p.openMenu(new SimpleMenuProvider((id, inv, q) -> ChestMenu.threeRows(id, inv, p.getEnderChestInventory()), Component.translatable("container.enderchest"))); sound(p, "block.ender_chest.open", 0.5, 1.1); }
 			case "bloo" -> { if (kept(p)) return; Vec3 l = p.getLookAngle(); p.setDeltaMovement(l.x * 0.5, 0.95, l.z * 0.5); p.syncVelocity = true; p.fallDistance = 0; SOFT.put(p.getUUID(), Life.now + 100); sound(p, "entity.slime.jump", 1, 0.8); Life.at(p, "particle minecraft:item_slime ~ ~ ~ 0.4 0.1 0.4 0 12"); rest(p, k, 50); }
@@ -410,6 +412,7 @@ public final class Heirlooms {
 		if (!sec) return;
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			UUID u = p.getUUID(); if (p.isSpectator()) continue;
+			if (Bond100.has(p, "steve")) p.addEffect(new MobEffectInstance(MobEffects.HASTE, 60, 0, true, false, true));
 			var w = WAS.computeIfAbsent(u, x -> new ArrayDeque<>()); if (p.isPassenger() || p.isDeadOrDying()) w.clear(); else { w.addLast(p.position()); while (w.size() > 4) w.pollFirst(); }
 			if (p.onGround() && !p.isPassenger()) FIRM.put(u, GlobalPos.of(p.level().dimension(), p.blockPosition()));
 			// (Apophiss's scale)

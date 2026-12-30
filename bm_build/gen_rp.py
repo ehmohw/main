@@ -1061,6 +1061,7 @@ if __name__ == '__main__':
     import fits2_art; fits2_art.apply(OUTROOT + '/BlackMarket_RP')   # special nights, places, robes for Cecil (after both of those)
     import open_art; open_art.apply(OUTROOT + '/BlackMarket_RP')     # open toes to go with each outfit (after shoes_art, fits2_art)
     import cards_art; cards_art.apply(OUTROOT + '/BlackMarket_RP')   # a hand of cards for game night
+    import steve_art; steve_art.armor(OUTROOT + '/BlackMarket_RP')     # (5.8: the armor he can be given, on him)
     import men_shoes_art; men_shoes_art.apply(OUTROOT + '/BlackMarket_RP')     # (5.6: Emerson's, Axel's and Aristocratus's)
     import gemini43; gemini43.apply(OUTROOT + '/BlackMarket_RP')     # 4.4: what was only ever drawn into the jar (4.0 - 4.3o)
     import item_tidy; item_tidy.apply(OUTROOT + '/BlackMarket_RP')

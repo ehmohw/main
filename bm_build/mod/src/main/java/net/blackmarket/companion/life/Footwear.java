@@ -162,6 +162,7 @@ public final class Footwear {
 		String k = hs != null ? (!hs.isEmpty() && Seat.has(hs + "_" + leg) ? hs : "") : kind(who, key, leg);
 		if (k.equals("sandal") || k.equals("lace") || k.equals("flip")) { String fit = Outfits.worn(who, key), g = leg; if (!fit.isEmpty()) for (int i = 0; i < 3; i++) { if (Seat.has("fit_" + fit + "_" + k + "off_" + g)) return "fit_" + fit + "_" + k + "off_" + g; int u = g.lastIndexOf('_'); if (u < 3) break; g = g.substring(0, u); } }
 		if (!k.isEmpty() && Seat.has(k + "off_" + leg)) return k + "off_" + leg;
+		{ String fit = Outfits.worn(who, key), g = leg; if (!fit.isEmpty()) for (int i = 0; i < 3; i++) { String q = "fit_" + fit + (indoors ? "_shoeonly_" : "_shoe_") + g; if (k.isEmpty() && Seat.has(q)) return q; int u = g.lastIndexOf('_'); if (u < 3) break; g = g.substring(0, u); } }      // (5.8: the outfit's own)
 		if (indoors && Seat.has("shoeonly_" + leg)) return "shoeonly_" + leg;
 		if (Seat.has("shoe_" + leg)) return "shoe_" + leg;
 		if (Seat.has("shoeonly_" + leg)) return "shoeonly_" + leg;

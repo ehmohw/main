@@ -229,7 +229,7 @@ hd.tree: I'll do the STAR! It's my whole THING! (crash) The star's UP! The tree'
 hd.gift: {other}! From your friendly neighborhood ME! | Special delivery, {other}! I tripped, so it's pre-SHAKEN!
 hd.ta: {other}! It's PERFECT! It's got a heart on it! Did you... for ME? (sniff) Heroes don't cry! They SPARKLE! | I'm going to wear it into BATTLE, {other}! What is it?
 hd.you: Merry Christmas, Citizen Number One! That's you! You've always been Number One! | I wrapped it in the funnies! From my OWN comic! Issue one's sold out! I gave away both!
-hd.boo: BOO! It is I! Not Allie! Somebody ELSE entirely! | Do you know who I am? Good! It's WORKING!
+hd.boo: BOO! I'm {costume}! NOT Allie! Somebody ELSE entirely! | Do you know who I am? {costume}! Good! It's WORKING!
 hd.trick: TRICK or TREAT, {other}! Or JUSTICE! You can pick all three! | {other}! I'm in DISGUISE! It's a disguise over my DISGUISE!
 hd.treat: A MONSTER! At my DOOR! ...It's {other}! With a BAG! Fill the BAG! | So SCARY, {other}! I nearly did my kick! Take two!
 hd.year: HAPPY NEW YEAR! I resolve to use the DOOR! | 3! 2! 1! CONFETTI PUNCH! ...That's a lot of confetti!
@@ -380,7 +380,7 @@ r.steal: A THIEF! In HQ! ...It's YOU?! My own CITIZEN?! | My {item}! It's eviden
 r.back: REDEMPTION ARC! | {item}'s back! I knew you were good! I always read ahead!
 [screen]
 gl.on: My secret identity! Now NOBODY will know it's me! ...How'd you know it's me? | Whoa! There's a STEP there! There's ALWAYS been a step there!
-gl.sun: Undercover! (she's walked into a pole) So far undercover that I can't SEE!
+gl.sun: Undercover! (she's walked into a pole) So far undercover that I can't SEE! | These glasses make everything look like NIGHT! I'm a creature of the NIGHT!
 [sightsee]
 g.up: Suit UPGRADE! There should be a MONTAGE! | Look at you GLEAM! You're the cover! You're the special foil COVER! | That's battle-ready! Can I knock on it? BONG!
 g.down: Is that the prequel armor? | You look a bit... stabbable. Stand by me!
@@ -440,7 +440,7 @@ wk.gift: The official TEAM SCHEDULE! Monday's Justice! Tuesday's Tacos! | I put 
 wk.on: It's {what}! LEAGUE, ASSEMBLE! | {what}! I've been in costume since DAWN!
 sp.say: I've got a mask ON! My secret identity's SAFE! It smells like CUCUMBER! | Do my nails match my BOOTS? Do my toes match my NAILS?
 mr.in: {other}! What HAPPENED here?! Was there a STRUGGLE? ...It's always like this? RESPECT! | Never fear, {other}! CLEANING POWERS! (crash) ...That was already broken!
-mr.ow: They left! Was it the banana peel? I use that for TRAINING!
+mr.ow: They left! Was it the banana peel? I use that for TRAINING! | Come BACK! It's not MESS! It's a CRIME SCENE!
 [zoomies]
 zo.run: SUPER SPEEEEEED! | I'M A PINK BLUR! WHERE ARE THE BRAKES?!
 zo.bed: UP, UP, AND... (boing) ...UP! AND... (boing) | IT'S LIKE FLYING, BUT WITH A BED IN IT!
