@@ -36,8 +36,8 @@ GRIPS = {'rest': GRIP_REST, 'grip': GRIP_HOLD}
 SKIN, SKIN_DK, SKIN_LT = '#d0905e', '#a8704a', '#e6aa78'
 HAIR = ('#a8dccc', '#bce6d8', '#cdeee4', '#dcf6ee', '#ecfcf6')
 BEARD, BEARD_DK, BEARD_LT = '#3a2856', '#261a3c', '#4e3870'
-HOOD, HOOD_DK, HOOD_LT = '#2c4620', '#1c3014', '#3c5a2a'
-PLATE, PLATE_DK, PLATE_LT = '#3c413e', '#272b29', '#5a615c'
+HOOD, HOOD_DK, HOOD_LT = '#3a5128', '#263a1a', '#4e6a38'
+PLATE, PLATE_DK, PLATE_LT = '#4c5550', '#2e3634', '#7a8880'
 SHIRT = '#1c201e'
 GOLD, GOLD_DK = '#f0cf4a', '#c49a28'
 STEEL, TEAL, BLADE_LT = '#97a3ab', '#78c2ae', '#d6eef0'
@@ -58,13 +58,13 @@ def _sheen(base, seed, var=0.02, streak=(14, 17), k_edge=0.12):
 
 
 def _chest():
-    """the breastplate's front (12 x 10 texels used): dark plate, a jagged cut down the middle showing the black shirt, a pale rim"""
-    P = hexc
-    im = _sheen(PLATE, 301); d = ImageDraw.Draw(im)
-    cut = [(3, 0), (9, 0), (8, 3), (10, 4), (7, 6), (8, 9), (6, 7), (4, 9), (5, 6), (2, 4), (4, 3)]
-    d.polygon(cut, fill=P(SHIRT))
-    d.line(cut + [cut[0]], fill=P(PLATE_LT))
-    for x, y in ((1, 1), (11, 1), (0, 6), (12, 6)): d.point((x, y), fill=P(PLATE_LT))
+    """the breastplate's front (32 x 36 texels: 8 x 9 units): dark plate; a violet stone set high, small cuts about it like rays; a zigzag seam under the breast; and the crack, down from it to the belt (6.2: from the owner's own drawing of him)"""
+    P = hexc; im = _sheen(PLATE, 301, var=0.015); d = ImageDraw.Draw(im); K, L = P('#121614'), P(PLATE_LT)
+    d.polygon([(16, 4), (18, 8), (16, 12), (14, 8)], fill=P('#3a1c68')); d.polygon([(16, 5), (17, 8), (16, 10), (15, 8)], fill=P('#8a4ad0')); d.point((16, 6), fill=P('#e0c8ff'))
+    for a, b, c, e in ((10, 7, 12, 8), (20, 8, 22, 7), (11, 11, 13, 10), (19, 10, 21, 11), (16, 14, 16, 16)): d.line((a, b, c, e), fill=K)
+    seam = [(0, 20), (6, 18), (11, 20), (14, 24), (16, 19), (18, 23), (20, 18), (24, 21), (28, 19), (32, 20)]
+    d.line(seam, fill=K, width=1); d.line([(x, y + 1) for x, y in seam], fill=L)
+    d.polygon([(17, 20), (20, 21), (18, 25), (21, 29), (22, 36), (19, 36), (18, 31), (15, 26)], fill=K); d.line([(20, 21), (19, 25), (22, 29), (23, 36)], fill=L)
     return im
 
 
@@ -102,8 +102,8 @@ def face(expr=None):
     P = hexc
     im = Image.new('RGBA', (64, 64), P(SKIN)); d = ImageDraw.Draw(im); rnd = random.Random(97)
     for x in range(32):                                                                      # the fringe: spikes of mint
-        h = 6 + (3 if x % 5 in (1, 2) else 0) + (rnd.random() < 0.4)
-        if x < 3 or x > 28: h += 3
+        h = 5 + (1 if 8 <= x <= 15 else 0) + (1 if x in (3, 11, 12, 20, 27) else 0); rnd.random()          # (6.2: an even edge, one point to each lock)
+        if x < 2 or x > 29: h += 5
         for y in range(h): im.putpixel((x, y), P(HAIR[min(4, (x + y) % 5)]))
     LID = '#1a1018'
     IRIS, IRIS_LT, IRIS_DK, PUPIL = '#8a5ac0', '#c8a8f2', '#4c2a80', '#1c0a2c'
@@ -228,9 +228,9 @@ def textures():
     T['dm_rim'] = _cloth(PLATE_LT, 298, var=0.01)
     T['dm_shirt'] = _cloth(SHIRT, 299, var=0.03)
     T['dm_belt'] = _cloth('#121614', 300, var=0.03)
-    T['dm_buckle'] = _sheen('#56605a', 302)
-    T['dm_pants'] = _sheen('#3a3f3b', 303, var=0.03, streak=(30, 33), k_edge=0.0)
-    T['dm_boot'] = _cloth('#2e3c22', 304, var=0.04)
+    T['dm_buckle'] = _sheen('#76857d', 302)
+    T['dm_pants'] = _sheen('#59665f', 303, var=0.03, streak=(30, 33), k_edge=0.0)
+    T['dm_boot'] = _cloth('#3f5228', 304, var=0.04)
     T['dm_cuff'] = _cloth('#191d17', 305, var=0.03)
     T['dm_glove'] = _cloth('#1c201e', 306, var=0.04)
     T['dm_gem'] = _emblem()
@@ -254,24 +254,18 @@ def models():
 
     # ---- legs: thick thighs tapering to the calf, a guard over the knee, green boots with a flared black cuff, a blunt toe
     def leg_lower(x0, x1, cx):
-        """the calf and boot of a straight leg (heights from the ground)"""
-        return [((x0 + 0.15, 4.6, -1.95), (x1 - 0.15, 9.0, 1.95), 'dm_pants'),
-                ((x0 + 0.5, 6.0, 1.9), (x1 - 0.5, 8.4, 2.25), 'dm_pants'),                  # (the calf, standing out behind)
-                ((x0 - 0.4, 3.6, -2.45), (x1 + 0.4, 5.0, 2.45), 'dm_cuff'),                 # the cuff, flared
-                ((x0 - 0.15, 0.9, -2.15), (x1 + 0.15, 3.8, 2.15), 'dm_boot'),
-                ((x0 - 0.25, 0.3, -3.6), (x1 + 0.25, 1.7, 2.35), 'dm_boot'),                # the foot
-                ((cx - 1.4, 0.3, -4.6), (cx + 1.4, 1.4, -3.2), 'dm_boot'),                 # the toe, and its blunt tip
-                ((cx - 0.7, 0.3, -5.3), (cx + 0.7, 1.0, -4.5), 'dm_boot'),
-                ((x0 - 0.25, 0.0, -4.7), (x1 + 0.25, 0.35, 2.4), 'dm_cuff'),               # the sole
-                ((x0 - 0.25, 0.3, 1.7), (x1 + 0.25, 1.2, 2.4), 'dm_cuff')]                 # the heel
+        """the calf and boot of a straight leg (heights from the ground): trim to the ankle, a rolled cuff, a big soft boot with a zigzag top and an upturned toe"""
+        return [((x0 + 0.35, 4.8, -1.75), (x1 - 0.35, 9.0, 1.75), 'dm_pants'), ((x0 + 0.65, 6.4, 1.6), (x1 - 0.65, 8.6, 2.0), 'dm_pants'),
+                ((x0 - 0.1, 4.2, -2.2), (x1 + 0.1, 5.5, 2.2), 'dm_cuff'), ((x0 - 0.25, 4.6, -2.35), (x1 + 0.25, 5.2, 2.35), 'dm_plate_dk'),         # (the cuff, rolled over)
+                ((x0 + 0.1, 3.4, -1.95), (x1 - 0.1, 4.3, 1.95), 'dm_cuff'), ((x0 - 0.05, 2.0, -2.15), (x1 + 0.05, 3.5, 2.1), 'dm_boot'),
+                ((cx - 1.9, 3.3, -2.12), (cx - 0.7, 4.1, -1.7), 'dm_boot'), ((cx + 0.7, 3.3, -2.12), (cx + 1.9, 4.1, -1.7), 'dm_boot'),               # (its points)
+                ((x0 - 0.25, 0.6, -3.6), (x1 + 0.25, 2.2, 2.3), 'dm_boot'), ((x0 - 0.1, 0.6, -5.2), (x1 + 0.1, 2.0, -3.4), 'dm_boot'), ((x0 + 0.35, 1.0, -5.9), (x1 - 0.35, 2.5, -5.0), 'dm_boot'),
+                ((x0 - 0.35, 0.0, -5.5), (x1 + 0.35, 0.7, 2.5), 'dm_cuff')]
     def thigh(x0, x1):
-        return [((x0, 8.8, -2.2), (x1, 14.5, 2.2), 'dm_pants'),
-                ((x0 - 0.15, 11.6, -2.4), (x1 + 0.15, 14.5, 2.4), 'dm_pants'),                # (the heavy top of the thigh)
-                ((x0 - 0.2, 8.0, -2.45), (x1 + 0.2, 9.9, -1.4), 'dm_plate_dk'),             # the knee guard
-                ((x0 + 0.4, 9.7, -2.5), (x1 - 0.4, 10.4, -1.9), 'dm_plate')]
+        return [((x0 + 0.1, 8.8, -2.0), (x1 - 0.1, 14.5, 2.0), 'dm_pants'), ((x0, 11.8, -2.15), (x1, 14.5, 2.15), 'dm_pants')]
     def leg(sx):
         pv = PIVOT['legr' if sx > 0 else 'legl']
-        x0, x1 = (0.3, 4.8) if sx > 0 else (-4.8, -0.3)
+        x0, x1 = (0.45, 4.45) if sx > 0 else (-4.45, -0.45)
         return [_el(fr, to, t, pv) for fr, to, t in thigh(x0, x1) + leg_lower(x0, x1, (x0 + x1) / 2)]
     part('dm_legr', leg(1)); part('dm_legl', leg(-1))
 
@@ -279,12 +273,12 @@ def models():
     #      leg swung forward 90 degrees stands its shin straight down, and a leg straight down kneels on the shin
     def bent(sx):
         pv = PIVOT['legr' if sx > 0 else 'legl']
-        x0, x1 = (0.3, 4.8) if sx > 0 else (-4.8, -0.3)
+        x0, x1 = (0.45, 4.45) if sx > 0 else (-4.45, -0.45)
         k = KNEE
         # a straight-leg box (height y0..y1, depth z0..z1) folded back about the knee: it lies at height k + z, depth k - y behind
         lay = lambda fr, to, t: _el((fr[0], k + fr[2], k - to[1]), (to[0], k + to[2], k - fr[1]), t, pv)
         return [_el(fr, to, t, pv) for fr, to, t in thigh(x0, x1)] + \
-               [_el((x0 - 0.05, k - 2.1, -2.1), (x1 + 0.05, k + 0.4, 2.1), 'dm_pants', pv)] + \
+               [_el((x0 + 0.05, k - 1.9, -1.95), (x1 - 0.05, k + 0.4, 1.95), 'dm_pants', pv)] + \
                [lay(fr, (to[0], min(to[1], k), to[2]), t) for fr, to, t in leg_lower(x0, x1, (x0 + x1) / 2)]
     part('dm_legr_bent', bent(1)); part('dm_legl_bent', bent(-1))
 
@@ -292,43 +286,29 @@ def models():
     #      black shirt, a heavy belt with a pouch, ragged tassets, the mantle stepped round his shoulders, a high collar, the gem
     pv = PIVOT['body']
     B = lambda fr, to, t, rot=None, uv=None: _el(fr, to, t, pv, rot, uv)
-    body = [B((-4.3, 14.4, -2.6), (4.3, 17.8, 2.6), 'dm_shirt'),
-            B((-4.8, 17.6, -2.85), (4.8, 21.0, 2.85), 'dm_plate'),
-            B((-5.9, 20.8, -3.2), (5.9, 25.2, 3.1), 'dm_plate'),
-            B((-1.6, 17.8, -3.1), (1.6, 20.9, -2.8), 'dm_plate_dk'),                            # the belly plate, ridged
-            B((-1.65, 19.3, -3.15), (1.65, 19.5, -2.85), 'dm_rim'),
-            B((-5.3, 21.2, -3.5), (-0.25, 24.8, -3.15), 'dm_plate'), B((0.25, 21.2, -3.5), (5.3, 24.8, -3.15), 'dm_plate'),   # pectoral plates
-            B((-4.4, 20.4, -3.75), (4.4, 24.6, -3.48), 'dm_chest', uv={'north': [0, 0, 12.4, 10]}),
-            B((-5.95, 20.7, -3.3), (5.95, 21.1, 3.2), 'dm_rim'),
-            B((-5.6, 21.6, 3.05), (5.6, 25.0, 3.35), 'dm_plate_dk'),                              # the broad back
-            B((-4.6, 13.6, -2.85), (4.6, 15.0, 2.85), 'dm_belt'),
-            B((-1.1, 13.4, -3.15), (1.3, 15.2, -2.8), 'dm_buckle'),
-            B((2.4, 12.4, -3.0), (4.2, 14.4, -2.2), 'dm_belt'), B((2.6, 13.8, -3.08), (4.0, 14.3, -2.95), 'dm_buckle'),   # a pouch at his hip
-            B((-4.4, 9.4, -2.95), (-0.5, 13.8, -2.5), 'dm_plate_dk'), B((-4.0, 8.6, -2.9), (-2.4, 9.6, -2.55), 'dm_plate_dk'),   # tassets, ragged
-            B((0.5, 9.8, -2.95), (4.4, 13.8, -2.5), 'dm_plate_dk'), B((2.6, 9.0, -2.9), (4.2, 10.0, -2.55), 'dm_plate_dk'),
-            B((-4.6, 10.2, -2.3), (-4.15, 13.8, 2.3), 'dm_plate_dk'), B((4.15, 10.6, -2.3), (4.6, 13.8, 2.3), 'dm_plate_dk'),
-            B((-4.4, 10.4, 2.35), (4.4, 13.8, 2.85), 'dm_plate_dk'),
-            B((-6.3, 23.2, -3.55), (6.3, 25.6, 3.5), 'dm_hood'),                                  # the mantle, stepped round
-            B((-5.4, 25.4, -3.2), (5.4, 26.6, 3.3), 'dm_hood'),
-            B((-5.9, 21.6, -3.75), (-3.0, 23.4, -3.4), 'dm_hood'), B((3.0, 21.6, -3.75), (5.9, 23.4, -3.4), 'dm_hood'),   # its front edges
-            B((-5.0, 20.8, -3.7), (-3.6, 21.8, -3.45), 'dm_hood_dk'), B((3.6, 20.8, -3.7), (5.0, 21.8, -3.45), 'dm_hood_dk'),
-            B((-3.4, 25.8, -3.0), (3.4, 28.0, 3.1), 'dm_hood'),                                   # the high collar
-            B((-0.75, 23.6, -3.9), (0.75, 25.2, -3.6), 'dm_gold'),                                # the clasp, and its gem
-            B((-0.5, 23.85, -4.0), (0.5, 24.95, -3.85), 'dm_gem', uv={'north': [0, 0, 4, 4]})]
+    body = [B((-3.9, 14.4, -2.3), (3.9, 18.0, 2.3), 'dm_plate'), B((-4.2, 17.8, -2.45), (4.2, 20.6, 2.45), 'dm_plate'), B((-5.0, 20.4, -2.8), (5.0, 25.4, 2.75), 'dm_plate'),                # (waist, ribs, chest: a man, not a wardrobe)
+            B((-4.0, 15.6, -3.02), (4.0, 24.6, -2.72), 'dm_chest', uv={'north': [0, 0, 8, 9]}), B((-5.05, 20.1, -2.9), (5.05, 20.6, 2.85), 'dm_plate_dk'), B((-4.6, 21.0, 2.7), (4.6, 24.8, 3.0), 'dm_plate_dk'),
+            B((-4.5, 13.4, -2.8), (4.5, 15.6, 2.8), 'dm_belt'), B((-4.6, 14.9, -2.9), (4.6, 15.3, 2.9), 'dm_plate_dk'), B((-1.9, 13.2, -3.2), (0.1, 15.7, -2.7), 'dm_buckle'), B((-1.5, 13.7, -3.3), (-0.3, 15.2, -3.1), 'dm_rim'), B((-3.4, 13.1, -3.1), (-2.2, 15.6, -2.6), 'dm_belt'),
+            # his hips: a long guard to each side, split, and torn into points at the end
+            *[b for m in (1, -1) for b in (lambda q: [q(1.4, 9.2, -2.95, 4.9, 13.8, -2.35, 'dm_plate_dk'), q(4.4, 8.4, -2.6, 5.15, 13.8, 2.6, 'dm_plate_dk'), q(3.0, 8.0, -3.05, 3.35, 13.4, -2.85, 'dm_belt'), q(1.6, 7.8, -2.9, 2.4, 9.4, -2.4, 'dm_plate_dk'), q(3.8, 7.2, -2.9, 5.1, 9.2, -2.4, 'dm_plate_dk'),
+                                                    q(4.45, 7.0, -1.8, 5.1, 8.6, -0.4, 'dm_plate_dk'), q(4.45, 7.4, 0.7, 5.1, 8.6, 2.2, 'dm_plate_dk'), q(4.7, 12.6, -2.75, 5.5, 14.4, -1.2, 'dm_plate')])(lambda x0, y0, z0, x1, y1, z1, t: B((min(m * x0, m * x1), y0, z0), (max(m * x0, m * x1), y1, z1), t))],
+            B((-4.4, 9.6, 2.3), (4.4, 13.8, 2.75), 'dm_plate_dk'),
+            # the mantle: long over his right shoulder, down past the elbow; short and folded back on his left, where the scythe goes; a black stud; a high collar with two points
+            B((-5.6, 24.2, -3.2), (5.6, 26.0, 3.3), 'dm_hood'), B((-4.6, 25.8, -2.8), (4.6, 27.0, 3.1), 'dm_hood'), B((-3.3, 26.6, -2.7), (3.3, 28.0, 3.0), 'dm_hood_dk'),
+            B((0.9, 21.4, -3.45), (5.4, 25.0, -2.95), 'dm_hood'), B((2.6, 19.6, -3.4), (5.5, 21.6, -2.95), 'dm_hood'), B((4.2, 18.0, -3.35), (5.6, 19.8, -2.95), 'dm_hood_dk'),
+            B((-5.4, 23.0, -3.45), (-2.2, 25.0, -2.95), 'dm_hood'), B((-5.5, 22.2, -3.4), (-4.0, 23.2, -2.95), 'dm_hood_dk'), B((0.75, 21.2, -3.5), (1.15, 25.2, -3.0), 'dm_hood_dk', ('z', -12, (0.9, 25, -3))),
+            B((-2.6, 26.4, -3.3), (-1.5, 28.6, -2.5), 'dm_hood', ('z', 14, (-2, 26.4, -3))), B((1.5, 26.4, -3.3), (2.6, 27.8, -2.5), 'dm_hood', ('z', -14, (2, 26.4, -3))),
+            B((-0.5, 24.7, -3.65), (0.4, 25.6, -3.3), 'dm_belt')]
     part('dm_body', body)
 
     # ---- the cloak: from the back of his neck nearly to his heels, wider at the hem, folded at the sides, the hem torn in strips
     pv = PIVOT['cape']
     C = lambda fr, to, t='dm_cape', uv=None: _el(fr, to, t, pv, None, uv)
-    rnd = random.Random(97)
-    strips = []
-    for i in range(7):
-        x = -6.6 + i * 1.9
-        strips.append(C((x, 2.6 + rnd.random() * 2.4, 2.75), (x + 1.98, 6.2, 3.25), uv={f: [0, 12, 2, 16] for f in ('north', 'south')}))
-    cape = [C((-6.0, 14.0, 2.6), (6.0, 25.6, 3.2), uv={f: [0, 0, 10, 8] for f in ('north', 'south')}),
-            C((-6.6, 6.0, 2.7), (6.6, 14.2, 3.3), uv={f: [0, 8, 11.6, 12] for f in ('north', 'south')}),
-            C((-6.6, 13.0, 1.2), (-6.0, 25.2, 3.0), 'dm_hood_dk'), C((6.0, 13.0, 1.2), (6.6, 25.2, 3.0), 'dm_hood_dk'),
-            C((-7.0, 5.8, 1.8), (-6.5, 13.4, 3.1), 'dm_hood_dk'), C((6.5, 5.8, 1.8), (7.0, 13.4, 3.1), 'dm_hood_dk')] + strips
+    N, F = lambda a, b, c, e: {f: [a, b, c, e] for f in ('north', 'south')}, 'dm_hood_dk'
+    # (6.2) in four long panels, each hung a little farther out than the last, so that it opens as it falls; swept to a long point on his right, a shorter one on his left; dark inside
+    cape = [C((-5.4, 18.6, 2.6), (5.4, 25.8, 3.2), uv=N(0, 0, 10, 5)), C((-6.4, 11.6, 2.9), (6.4, 19.0, 3.5), uv=N(0, 5, 11, 9)), C((-7.4, 5.4, 3.2), (7.4, 12.0, 3.8), uv=N(0, 9, 12, 13)), C((-5.2, 18.8, 2.45), (5.2, 25.4, 2.65), F), C((-6.2, 11.8, 2.75), (6.2, 18.8, 2.95), F), C((-7.2, 5.6, 3.05), (7.2, 11.8, 3.25), F),
+            C((3.6, 3.0, 3.35), (7.6, 5.6, 3.95), uv=N(0, 12, 3, 16)), C((5.6, 1.7, 3.4), (7.8, 3.2, 4.0), uv=N(3, 13, 5, 16)), C((0.4, 3.4, 3.3), (3.8, 5.8, 3.9), uv=N(5, 13, 8, 16)), C((-3.4, 4.2, 3.3), (0.6, 5.8, 3.9), uv=N(8, 13, 11, 16)), C((-7.6, 2.8, 3.35), (-3.2, 5.6, 3.95), uv=N(2, 12, 6, 16)), C((-7.8, 1.6, 3.4), (-5.8, 3.0, 4.0), uv=N(7, 13, 9, 16)),
+            *[C((min(m * a, m * b), y0, z0), (max(m * a, m * b), y1, z1), t) for m in (1, -1) for a, b, y0, y1, z0, z1, t in ((5.2, 5.9, 18.4, 25.4, 0.6, 3.1, 'dm_hood'), (6.2, 6.9, 11.4, 18.8, 1.0, 3.4, 'dm_hood'), (7.2, 7.9, 5.2, 11.8, 1.4, 3.7, 'dm_hood'), (7.4, 8.1, 2.8, 5.6, 2.2, 3.9, F))]]
     for e in cape:                                             # (4.4, the owner: it cut through his back as he walked: it hangs clear of the plate now)
         for k in ('from', 'to'): e[k][2] = round(e[k][2] + 0.95, 3)
     part('dm_cape', cape)
@@ -337,16 +317,16 @@ def models():
     #      tufts at the temples, the beard in layers standing proud of the jaw, a nose - and the eyes' glowing layer
     pv = PIVOT['head']; hd = lambda fr, to, t='dm_hood', rot=None: _el(fr, to, t, pv, rot)
     head = [_el((-4.0, 27.0, -4.0), (4.0, 35.0, 4.0), 'dm_skin', pv, uv={'north': [0, 0, 8, 8]}),
-            hd((-4.7, 34.2, -4.5), (4.7, 35.8, 4.7)), hd((-3.9, 35.6, -3.8), (3.9, 36.6, 4.2)),            # the crown, rounded in steps
-            hd((-4.75, 27.2, -3.9), (-4.1, 34.6, 4.7)), hd((4.1, 27.2, -3.9), (4.75, 34.6, 4.7)),         # its sides
-            hd((-4.7, 26.4, 4.0), (4.7, 35.0, 4.85)),                                                     # the back
-            hd((-4.8, 33.4, -4.75), (4.8, 34.6, -4.0), 'dm_hood_dk'),                                     # the rim round his face
-            hd((-4.85, 26.8, -4.55), (-3.85, 34.0, -3.9), 'dm_hood_dk'), hd((3.85, 26.8, -4.55), (4.85, 34.0, -3.9), 'dm_hood_dk'),
-            hd((-2.2, 34.8, 3.4), (2.2, 37.0, 6.6), rot=('x', -22.5, (0, 35.8, 4.2))),                   # the peak, falling back...
-            hd((-1.3, 32.6, 5.8), (1.3, 35.2, 7.8), 'dm_hood_dk', ('x', -45, (0, 34.4, 6.2))),          # ...and curling
-            hd((-0.8, 31.0, 6.4), (0.8, 32.8, 7.6), 'dm_hood_dk'),
+            hd((-4.8, 34.2, -4.7), (4.8, 35.9, 4.8)), hd((-4.1, 35.7, -4.2), (4.1, 37.0, 4.5)), hd((-2.9, 36.8, -3.2), (2.9, 37.8, 3.8)),            # (the crown, higher, rounded in steps)
+            hd((-4.95, 27.0, -4.0), (-4.1, 34.6, 4.8)), hd((4.1, 27.0, -4.0), (4.95, 34.6, 4.8)), hd((-4.8, 26.2, 4.0), (4.8, 35.2, 5.1)),
+            hd((-5.0, 34.2, -5.0), (5.0, 35.2, -4.1), 'dm_hood_dk'), hd((-0.8, 33.8, -5.1), (0.6, 34.4, -4.2), 'dm_hood_dk'), hd((-4.2, 34.8, -5.0), (3.4, 35.8, -4.4)),       # (the rim, down in a point between his brows)
+            hd((-5.2, 26.4, -4.6), (-4.35, 34.2, -3.9), 'dm_hood_dk'), hd((4.35, 26.4, -4.6), (5.2, 34.2, -3.9), 'dm_hood_dk'), hd((-4.4, 25.8, -4.4), (-2.6, 27.0, -3.4)), hd((2.6, 25.8, -4.4), (4.4, 27.0, -3.4)),
+            hd((-5.6, 34.6, -1.6), (-4.6, 35.8, 0.6), rot=('z', 22.5, (-4.8, 34.8, 0))), hd((4.6, 34.6, 0.8), (5.6, 35.8, 2.8), rot=('z', -22.5, (4.8, 34.8, 0))),                                       # (torn edges)
+            hd((-2.6, 34.4, 3.8), (2.6, 37.4, 7.0), rot=('x', -22.5, (0, 35.8, 4.2))), hd((-1.9, 30.6, 6.2), (1.9, 35.0, 8.4)), hd((-1.4, 27.2, 6.8), (1.4, 30.9, 8.6), 'dm_hood_dk'),             # (the tail, down behind him...)
+            hd((-1.0, 25.6, 7.4), (1.0, 27.5, 9.6)), hd((-0.7, 25.9, 9.3), (0.7, 27.9, 10.6), 'dm_hood_dk'),                                                                                          # (...and its curl)
             _el((-4.05, 30.0, -4.1), (-3.5, 33.8, -1.8), 'dm_hair', pv), _el((3.5, 30.0, -4.1), (4.05, 33.8, -1.8), 'dm_hair', pv),
-            _el((-3.4, 33.4, -4.35), (-2.2, 34.2, -4.05), 'dm_hair', pv), _el((1.6, 33.5, -4.35), (2.9, 34.3, -4.05), 'dm_hair', pv),
+            # (6.2, the owner: "adjust Democratus's hair sticking from under his hood a bit, so it isn't quite as messy": three clean locks, swept one way)
+            _el((-3.6, 33.1, -4.3), (-1.5, 34.3, -4.05), 'dm_hair', pv), _el((-1.6, 32.7, -4.36), (0.6, 34.3, -4.05), 'dm_hair', pv), _el((0.5, 33.1, -4.3), (3.6, 34.3, -4.05), 'dm_hair', pv),
             _el((-0.45, 29.7, -4.25), (0.45, 31.5, -4.0), 'dm_skin', pv),                                 # the nose
             _el((-3.9, 26.8, -4.3), (3.9, 29.4, -4.0), 'dm_beard', pv),                                   # the beard, in layers
             _el((-3.2, 26.0, -4.25), (3.2, 27.0, -3.8), 'dm_beard', pv),
@@ -362,22 +342,14 @@ def models():
     head[0]['faces']['north']['texture'] = '#dm_face'
     part('dm_head', head)
 
-    # ---- arms: a domed pauldron, the dark sleeve, a thick bare arm (the biceps standing out), black gloves with a flared cuff
+    # ---- arms (6.2): no plate on them: the mantle's edge over a short dark sleeve, a strong bare arm, black gloves with a pale band at the wrist. (His right has the long side of the mantle over it)
     def upper(sx):
-        nm = 'armr' if sx > 0 else 'arml'; pv = PIVOT[nm]; cx = pv[0] + 0.2 * sx
-        return pv, cx, [_el((cx - 2.9, 22.6, -2.9), (cx + 2.9, 25.6, 2.9), 'dm_plate', pv),               # the pauldron: a big domed plate...
-                        _el((cx - 2.3, 25.4, -2.3), (cx + 2.3, 26.5, 2.3), 'dm_plate', pv),
-                        _el((cx - 2.95, 22.4, -2.95), (cx + 2.95, 22.9, 2.95), 'dm_rim', pv),
-                        _el((cx - 2.75 + 0.6 * sx, 21.4, -2.75), (cx + 2.75 + 0.6 * sx, 22.6, 2.75), 'dm_plate_dk', pv),   # ...over a second, lower
-                        _el((cx - 2.3, 20.4, -2.3), (cx + 2.3, 22.4, 2.3), 'dm_shirt', pv),               # the sleeve
-                        _el((cx - 2.25, 17.2, -2.25), (cx + 2.25, 20.6, 2.25), 'dm_skin', pv),            # the upper arm
-                        _el((cx - 1.7, 17.8, -2.55), (cx + 1.7, 20.3, -2.2), 'dm_skin', pv),              # the biceps
-                        _el((cx - 1.6, 17.6, 2.2), (cx + 1.6, 20.0, 2.45), 'dm_skin', pv)]                # the triceps
-    hand = lambda cx: [((cx - 2.05, 13.6, -2.05), (cx + 2.05, 17.4, 2.05), 'dm_skin'),                        # the forearm
-                       ((cx - 2.45, 12.4, -2.45), (cx + 2.45, 14.4, 2.45), 'dm_plate'),                       # the gauntlet's cuff, flared
-                       ((cx - 2.55, 13.9, -2.55), (cx + 2.55, 14.4, 2.55), 'dm_rim'),
-                       ((cx - 2.1, 10.2, -2.1), (cx + 2.1, 12.6, 2.1), 'dm_glove'),
-                       ((cx - 2.0, 9.2, -2.1), (cx + 2.0, 10.4, 0.4), 'dm_glove')]                            # the fingers
+        nm = 'armr' if sx > 0 else 'arml'; pv = PIVOT[nm]; cx = pv[0] - 0.35 * sx; q = lambda a, b, t: _el((cx + min(sx * a[0], sx * b[0]), a[1], a[2]), (cx + max(sx * a[0], sx * b[0]), b[1], b[2]), t, pv)
+        out = [q((-1.9, 21.4, -2.05), (1.9, 25.0, 2.05), 'dm_shirt'), q((-1.75, 17.2, -1.85), (1.75, 21.6, 1.85), 'dm_skin'), q((-1.3, 18.2, -2.1), (1.3, 20.8, -1.8), 'dm_skin'), q((-1.95, 21.2, -2.12), (1.95, 21.6, 2.12), 'dm_belt'),
+               q((-2.2, 24.4, -2.6), (2.0, 26.0, 2.6), 'dm_hood'), q((-2.2, 23.0, -2.7), (2.35, 24.6, 2.7), 'dm_hood')]
+        return pv, cx, out + ([q((0.6, 19.6, -2.75), (2.5, 23.2, 2.75), 'dm_hood'), q((1.2, 17.4, -2.5), (2.6, 19.8, 2.6), 'dm_hood_dk'), q((-1.8, 21.6, -2.8), (0.8, 23.2, -2.3), 'dm_hood')] if sx > 0 else [q((0.9, 21.8, -2.6), (2.4, 23.2, 2.6), 'dm_hood_dk')])
+    hand = lambda cx: [((cx - 1.65, 13.4, -1.7), (cx + 1.65, 17.4, 1.7), 'dm_skin'), ((cx - 1.95, 12.6, -2.0), (cx + 1.95, 13.8, 2.0), 'dm_buckle'), ((cx - 2.0, 13.4, -2.05), (cx + 2.0, 13.8, 2.05), 'dm_rim'),
+                       ((cx - 1.75, 10.4, -1.85), (cx + 1.75, 12.8, 1.85), 'dm_glove'), ((cx - 1.7, 9.2, -1.9), (cx + 1.7, 10.6, 0.5), 'dm_glove'), ((cx - 0.5, 10.2, -2.3), (cx + 0.7, 11.8, -1.6), 'dm_glove')]
     def arm(sx):
         pv, cx, out = upper(sx)
         return out + [_el(fr, to, t, pv) for fr, to, t in hand(cx)]
@@ -389,7 +361,7 @@ def models():
         pv, cx, out = upper(sx); ey = ELBOW
         fold = lambda fr, to, t: _el(fr, to, t, pv, ('x', -45, (cx, ey, 0)))
         up = lambda y0, y1: (2 * ey - y1, 2 * ey - y0)
-        return out + [_el((cx - 1.8, ey - 0.4, -1.8), (cx + 1.8, ey + 0.6, 1.8), 'dm_skin', pv)] + \
+        return out + [_el((cx - 1.7, ey - 0.4, -1.75), (cx + 1.7, ey + 0.6, 1.75), 'dm_skin', pv)] + \
             [fold((fr[0], up(fr[1], to[1])[0], fr[2]), (to[0], up(fr[1], to[1])[1], to[2]), t) for fr, to, t in hand(cx)]
     part('dm_arml_rest', rest(-1)); part('dm_armr_rest', rest(1))
 
@@ -397,14 +369,14 @@ def models():
     def knee(sx):
         pv, cx, out = upper(sx); ey = ELBOW
         bend = lambda fr, to, t: _el(fr, to, t, pv, ('x', 45, (cx, ey, 0)))
-        return out + [_el((cx - 2.1, ey - 0.5, -2.1), (cx + 2.1, ey + 0.5, 2.1), 'dm_skin', pv)] + [bend(fr, to, t) for fr, to, t in hand(cx)]
+        return out + [_el((cx - 1.75, ey - 0.5, -1.8), (cx + 1.75, ey + 0.5, 1.8), 'dm_skin', pv)] + [bend(fr, to, t) for fr, to, t in hand(cx)]
     part('dm_armr_knee', knee(1))
 
     # ---- (2.67b) the gripping arm: the forearm bent forward and up at the elbow - kneeling, his left fist high on the planted shaft
     def grip(sx):
         pv, cx, out = upper(sx); ey = ELBOW
         bend = lambda fr, to, t: _el(fr, to, t, pv, ('x', GRIP_BEND, (cx, ey, 0)))
-        return out + [_el((cx - 2.1, ey - 0.6, -2.1), (cx + 2.1, ey + 0.6, 2.1), 'dm_skin', pv)] + [bend(fr, to, t) for fr, to, t in hand(cx)]
+        return out + [_el((cx - 1.75, ey - 0.6, -1.8), (cx + 1.75, ey + 0.6, 1.8), 'dm_skin', pv)] + [bend(fr, to, t) for fr, to, t in hand(cx)]
     part('dm_arml_grip', grip(-1))
 
     # ---- the scythe (its joint is the grip, the shaft along +y): the black shaft with its wraps, the gold band, the blade sweeping
@@ -415,7 +387,7 @@ def models():
         # each segment starts where the last one ended; directions step down 22.5 degrees at a time (the most a model element
         # can turn), so it curves out from the socket, down, and back in toward the shaft: (direction, length, thickness)
         out, (px, py) = [], (0.3, 20.4)
-        for k, (ang, ln, th) in enumerate(((0, 5.2, 3.4), (-22.5, 4.8, 3.0), (-45, 4.8, 2.6), (-67.5, 5.0, 2.2), (-90, 4.6, 1.7), (-112.5, 3.4, 1.1))):
+        for k, (ang, ln, th) in enumerate(((0, 5.2, 4.4), (-22.5, 4.8, 4.0), (-45, 4.8, 3.5), (-67.5, 5.0, 2.9), (-90, 4.8, 2.1), (-112.5, 3.6, 1.2))):
             a = math.radians(ang)
             if ang >= -45:                                         # (a box long in x, turned by ang; its lower face the edge)
                 fr, to, rot = (px - 0.3, py - th / 2, -0.2), (px + ln, py + th / 2, 0.2), ang
@@ -437,7 +409,7 @@ def models():
               sc((-0.7, 13.6, -0.7), (0.7, 15.6, 0.7), 'dm_gold'), sc((-0.75, 14.2, -0.75), (0.75, 15.0, 0.75), 'dm_gold_dk'),   # the band
               sc((-0.8, 19.4, -0.8), (0.8, 21.4, 0.8), 'dm_shaft'),                                       # the socket
               *blade_chain(),
-              sc((-3.0, 19.8, -0.24), (0.6, 22.2, 0.24), 'dm_blade', ('z', -22.5, (0.4, 21.0, 0))),         # the heel, past the shaft
+              sc((-3.4, 18.6, -0.24), (0.2, 21.4, 0.24), 'dm_blade'), sc((-5.4, 17.6, -0.22), (-3.2, 22.6, 0.22), 'dm_blade'), sc((-6.6, 16.4, -0.2), (-5.2, 23.6, 0.2), 'dm_blade', ('z', 8, (-5.6, 20, 0))), sc((-7.1, 16.6, -0.25), (-6.5, 23.4, 0.25), 'dm_blade_lt', ('z', 8, (-5.6, 20, 0))),      # (6.2: the axe behind it)
               sc((-0.9, 21.2, -0.9), (0.9, 22.4, 0.9), 'dm_gold'),                                        # the claws...
               sc((-1.9, 21.6, -0.3), (-0.8, 24.2, 0.3), 'dm_gold', ('z', 22.5, (-1.2, 21.8, 0))),
               sc((0.8, 21.6, -0.3), (1.9, 24.2, 0.3), 'dm_gold', ('z', -22.5, (1.2, 21.8, 0))),

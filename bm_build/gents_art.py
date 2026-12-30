@@ -150,6 +150,12 @@ def build(pre, scale, c, dress, looks, shiny, opt=('fxa', 'fxb')):
         for p, m in (('legr', 1), ('legl', -1)): x = lx * m; h = lw / 2; B(p, (x - h, 4.6, -h), (x + h, 12.6, h), 'pants', shift=False); B(p, (x - h * 1.05, .5, -h * 1.05), (x + h * 1.05, c.get('booty', 5.2), h * 1.05), 'boot', shift=False); B(p, (x - h, 0, -h - 1.1), (x + h, 1.4, h), 'boot')
     B('body', (-ww - .25, 11.6, -sd * .95), (ww + .25, 13.0, sd * .95), 'belt'); B('body', (-.9, 11.5, -sd - .3), (.9, 13.1, -sd * .9), 'trim')
     dress(R, B)
+    if c.get('headk'):                                                   # (6.2: a smaller head, about his neck: every bit of it that's above it)
+        k = c['headk']; f = lambda v: [round(8 + (x - 8) * k, 4) for x in v]
+        for e in R._els['head']:
+            e['from'], e['to'] = f(e['from']), f(e['to'])
+            if 'rotation' in e: e['rotation'] = dict(e['rotation'], origin=f(e['rotation']['origin']))
+        h = R.PIVOT['head']; R._pts['head'] = [tuple(h[i] + (v[i] - h[i]) * k for i in range(3)) for v in R._pts['head']]
     poses(R, c)
     return R
 
@@ -398,9 +404,10 @@ def _ar_stance(P, limb, T, math):
          'happy': P(_face='happy', arml=limb(-1, 150, 10), forel=limb(-1, 14), glass=T(-164), armr=limb(1, 26, 6), forer=limb(1, 90, 0, 40), _hide=no, head=T(-10, 0, 4), cape=T(6)), 'jump': P(lift=1.2, **g, _hide=no, legr=limb(1, 26), legl=limb(-1, -10), cape=T(-10))}
     for i in range(4): a = math.sin(math.pi * i / 2 + math.pi / 4) * 1.35; d[f'walk_{i}'] = P(lift=.2 * (i % 2), body=T(-3, a * 4, 0), head=T(-5), legr=limb(1, 24 * a), legl=limb(-1, -24 * a), arml=limb(-1, 10 * a + 26, 10), forel=limb(-1, 96, 0, 24), glass=T(-120 - 10 * a), armr=limb(1, -26, 12), forer=limb(1, 46, 0, 60), _hide=no, cape=T(10 + 6 * (i % 2)))
     return d
-AR = dict(shape=dict(sw=3.8, sd=2.0, ww=2.7, aw=2.5, lw=2.6, lx=1.5), stance=_ar_stance, legs=True, pivots={'cape': (0, 12.4, 1.4), 'hip': (-3.6, 12.6, -2.2), 'glass': (-4.35, 13.4, -.6)}, parents={'hip': 'body', 'glass': 'forel'}, brows=1, by=9, ey=14, lid=2, nose='long', cheek=True, marks=((29, 25), (30, 25)), mark='#5a3428', eyes=dict(tall=7, w=13, iw=5), seed=3, skin='#f2ceb4', skin_dk='#d8a68a', iris=('#3a2a7a', '#6a5ad0', '#b8b0f0', '#1a1438'), brow='#8a6434', hair=('#8a6230', '#c09450', '#ecd08a'), smile='sly', eye=5, wine='#8a1030', **{'raise': True},
+# (6.2, the owner: "You can't really tell Democratus and Aristocratus are brothers.. Furthermore... Aristocratus's head is huge compared to his body": the same brown skin, mint-white hair, black brows and violet eyes; and a head that's his size)
+AR = dict(headk=.78, shape=dict(sw=4.1, sd=2.1, ww=2.7, aw=2.5, lw=2.6, lx=1.5), stance=_ar_stance, legs=True, pivots={'cape': (0, 12.4, 1.4), 'hip': (-3.6, 12.6, -2.2), 'glass': (-4.35, 13.4, -.6)}, parents={'hip': 'body', 'glass': 'forel'}, brows=1, by=9, ey=14, lid=2, nose='long', cheek=True, marks=((29, 25), (30, 25)), mark='#5a3428', eyes=dict(tall=7, w=13, iw=5), seed=3, skin='#d49868', skin_dk='#ac7450', iris=('#4c2a80', '#8a5ac0', '#c8a8f2', '#1c0a2c'), brow='#14100e', hair=('#93c4b6', '#cdeee4', '#f0fcf8'), smile='sly', eye=5, wine='#8a1030', **{'raise': True},
           fringe=lambda x: 4 - 2.4 * math.sin(math.pi * x / 36), shirt='#faf4ea', coat='#34409a', coat2='#4a2478', trim='#e8b840', pants='#ece8f4', boot='#1c1a2e', belt='#3a1c60', cape='#3a1c62', cape2='#8a9ae8', glove='#f0ecf8', gem='#7a4ae8', gem2='#e0d8ff', sash='#b49af0', fx='#e8b840', fx2='#fff4c8', more=_ar_more)
 ARISTO = build('hr_', 1.0, AR, _aristo, {
     '_navy': dict(coat='#6a2a8e', coat2='#3e1658', cape='#1c2c68', cape2='#6a8ae0', belt='#3e1658', sash='#8ab0f4', gem='#4a8aff', gem2='#e0f0ff'),
     '_vine': dict(coat='#2e5a3c', coat2='#1c3a28', cape='#1c3a28', belt='#1c3a28', sash='#8a3a6a', gem='#8a3ad0', gem2='#f0d8ff', trim='#d8c070')},
-    dict(coat='#1a1a24', coat2='#0e0e16', cape='#0e0e16', cape2='#ff5a8a', trim='#ff8ab0', belt='#0e0e16', pants='#2a2a38', shirt='#ffe4ee', glove='#ffe4ee', sash='#ff5a8a', gem='#ff3a7a', gem2='#ffffff', hair=('#7a7a8c', '#c8c8d8', '#ffffff'), brow='#7a7a8c', fx='#ff7aa8', fx2='#ffffff'))
+    dict(coat='#1a1a24', coat2='#0e0e16', cape='#0e0e16', cape2='#ff5a8a', trim='#ff8ab0', belt='#0e0e16', pants='#2a2a38', shirt='#ffe4ee', glove='#ffe4ee', sash='#ff5a8a', gem='#ff3a7a', gem2='#ffffff', hair=('#c88aa0', '#f4c0d2', '#fff0f6'), brow='#2a1420', fx='#ff7aa8', fx2='#ffffff'))

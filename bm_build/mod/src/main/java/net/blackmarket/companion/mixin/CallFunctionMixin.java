@@ -34,6 +34,12 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			ci.cancel();
 			return;
 		}
+		// (6.2: the menu on Steve's Block, and on Axiom's key, is the front page too: the pack's had none of what's theirs alone)
+		if ((fn.equals("p311/menu") || fn.equals("p308/menu") || fn.equals("p306/menu")) && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q && net.blackmarket.companion.life.Front.instead(q, fn.equals("p311/menu") ? "steve" : fn.equals("p306/menu") ? "gameboy" : "axiom")) {
+			if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }
+			ci.cancel();
+			return;
+		}
 		if (fn.equals("fm/mark") && c.getEntity() instanceof net.minecraft.world.entity.LivingEntity hit && hit.level() instanceof net.minecraft.server.level.ServerLevel lv) {          // (3.7e: an innocent you hit)
 			for (var q : lv.players()) if (q.entityTags().contains("bm.fmme") && net.blackmarket.companion.life.Temper.sparedMark(hit, q)) { ci.cancel(); return; }
 		}

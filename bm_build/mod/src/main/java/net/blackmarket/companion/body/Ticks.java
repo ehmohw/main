@@ -182,6 +182,8 @@ public final class Ticks {
 	static MinecraftServer srv;
 	static CommandSourceStack base;
 	static boolean packAll;
+	/** (the clock's own functions are being run: Life.quietGear) */
+	public static boolean running;
 
 	static void tick(MinecraftServer s) {
 		if (groups.isEmpty() || Glue.flag(s, "#noticks")) return;
@@ -191,8 +193,8 @@ public final class Ticks {
 		int t = s.getTickCount();
 		for (Group g : groups) {
 			if (Math.floorMod(t - g.phase, g.every) != 0) continue;
-			try { run(g.prog, null, base); }
-			catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the clock's {} failed", g.n, ex); }
+			running = true; try { run(g.prog, null, base); }
+			catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the clock's {} failed", g.n, ex); } finally { running = false; }
 		}
 	}
 

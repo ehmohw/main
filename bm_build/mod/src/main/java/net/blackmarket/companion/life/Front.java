@@ -36,6 +36,8 @@ public final class Front {
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) { if (l.r.owner.equals(p.getUUID().toString()) && Rooms.idOf(l.r) instanceof String i) Rooms.page(p, i, l.r); return; }      // (at home: its room's page is that)
 		if (f.getOwner() == p && Crew.info(f) instanceof Crew.Info i) page(p, i);
 	}
+	/** (CallFunctionMixin: what's in its own item's menu) true: it's out, and this is its page */
+	public static boolean instead(ServerPlayer p, String key) { for (Life.S s : Life.crew(p)) if (s.r.key.equals(key) && Crew.info(s.f) instanceof Crew.Info i) { page(p, i); return true; } return false; }
 	static void page(ServerPlayer p, Crew.Info i) {
 		WHO.put(p.getUUID(), i.key()); List<ActionButton> a = new ArrayList<>(); String name = i.key().equals("steve") ? Steve.known(p.getStringUUID()) : i.name();
 		if (Hearts.has(i.key())) a.add(b("Talk", 0xFF9AC8, "See how " + name + " feels, your bond, and what " + name + " would like to do.", 1));
@@ -45,6 +47,7 @@ public final class Front {
 		if (Heirlooms.lost(p, i.key())) a.add(b("Replace lost heirloom", 0xFFE066, "Ask " + name + " for another heirloom. Works once per day.", 6));
 		if (i.key().equals("axiom")) a.add(Axiom.front());
 		if (i.key().equals("steve")) a.add(Steve.front());
+		if (i.key().equals("gameboy")) a.add(Pocket.front());
 		a.add(b("Send home", 0xD0A8A8, "Send " + name + " home.", 5));
 		p.openDialog(Holder.direct(new MultiActionDialog(new CommonDialogData(Component.literal(name).withColor(i.color()), Optional.empty(), true, false, DialogAction.CLOSE, List.of(new PlainMessage(Component.literal(line(p, i.key())).withColor(0xD8D8D8), 300)), List.of()), a,
 			Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));

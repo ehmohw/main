@@ -91,7 +91,7 @@ public final class Life {
 		boolean wasRaining, wasLow, sleeping, jukebox, cold, wasFishing;
 		String lastPlace = "";
 		final java.util.Set<Integer> seen = new java.util.HashSet<>();
-		boolean fetch = true; int chatter = 1, pron = 0;    // (the player's own settings: fetching on, chatter 0 quiet / 1 some / 2 lots)
+		boolean fetch = true, gear = true; int chatter = 1, pron = 0;    // (the player's own settings: fetching on, chatter 0 quiet / 1 some / 2 lots)
 		final Map<String, Integer> sceneAt = new HashMap<>();
 		long day = -1;
 		Vec3 spot; int spotSince;                  // (3.5v: about where you've been a while)
@@ -107,7 +107,7 @@ public final class Life {
 	 *  animation let go, the bonds saved. */
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
-		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
+		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Pocket.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
 		Seat.stopping();   // [skirts]
 		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping();
 		Arms.save();
@@ -166,7 +166,7 @@ public final class Life {
 		GearCombos.init();
 		Barefoot.init();   // [feet]
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); try { Duo.run(); Zoomies.run(); Outside.run(); Museum.run(sv); Steve.run(); Heirlooms.tick(sv); Smudge.run(); Axiom.run(); Buddies.run(); Baking.saved(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); Pocket.run(); try { Duo.run(); Zoomies.run(); Outside.run(); Museum.run(sv); Steve.run(); Heirlooms.tick(sv); Smudge.run(); Axiom.run(); Buddies.run(); Baking.saved(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Town::load);
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); Quiet.tick(sv); Brew.tick(sv); Match.tick(sv); Newcomers.tick(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) Zoomies.tick(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); Dreams.tick(); Pranks.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
@@ -830,7 +830,14 @@ public final class Life {
 		P pp = player(p);
 		pp.fetch = t.getIntOr("fetch", 1) != 0;
 		pp.chatter = Math.max(0, Math.min(2, t.getIntOr("chatter", 1)));
-		pp.pron = Math.max(0, Math.min(2, t.getIntOr("pron", 0)));
+		pp.pron = Math.max(0, Math.min(2, t.getIntOr("pron", 0))); pp.gear = t.getIntOr("gear", 1) != 0;
+	}
+
+	/** 6.2 (PlaySoundHushMixin), the owner: "add a new setting for the player to disable custom sounds from their armor": what the pack's clock plays on somebody's account, while they've something of the pack's on, and they've asked it not to */
+	public static boolean quietGear(net.minecraft.world.entity.Entity e) {
+		if (!(e instanceof ServerPlayer p) || !net.blackmarket.companion.body.Ticks.running || player(p).gear) return false;
+		for (var s : new net.minecraft.world.entity.EquipmentSlot[] { net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET }) if (ChaosGem.bmId(p.getItemBySlot(s)) != null) return true;
+		return false;
 	}
 
 	/** the emote ring: you wave, cheer, dance, sit or call - they answer */

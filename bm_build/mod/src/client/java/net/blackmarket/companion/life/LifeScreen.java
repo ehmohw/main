@@ -35,6 +35,8 @@ public class LifeScreen extends Screen {
 			"They bring you what drops out of your reach (never what you throw away).");
 		row(cx, y += 24, () -> "Their movement: " + on(LifeSettings.motion), () -> LifeSettings.motion = !LifeSettings.motion,
 			"Looking at things, tails and capes that swing, breathing, gestures. Off: the pack's poses only.");
+		row(cx, y += 24, () -> "Armor sounds: " + on(LifeSettings.gear), () -> LifeSettings.gear = !LifeSettings.gear,
+			"The heartbeats, chimes and hums that Black Market armor makes while you wear it. Off: your armor's quiet. Its powers still work.");
 		Button more = Button.builder(Component.literal("Automatic changes..."), b -> { var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "trigger"); t.putString("cmd", "/trigger bm.act set 100367"); net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new net.blackmarket.companion.net.BmPayload.ToServer(t)); }).bounds(cx - 100, y += 24, 200, 20).build();
 		more.setTooltip(Tooltip.create(Component.literal("Choose which clothes and held items your followers may change on their own."))); addRenderableWidget(more);
 		addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose()).bounds(cx - 100, y + 32, 200, 20).build());

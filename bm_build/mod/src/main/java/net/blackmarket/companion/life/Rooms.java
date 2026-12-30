@@ -2133,6 +2133,7 @@ public final class Rooms {
 		if (home) a.add(Hearts.btn(Component.literal("Bring to frame").withColor(0xFFE08A), "Moves " + i.name() + " here. Useful if they're stuck or visiting someone.", CODE + 2, 200));
 		if (home) a.add(Hearts.btn(Component.literal("Decorations").withColor(0xFFE08A), "Choose holiday decorations for this room.", CODE + 10, 200));
 		// (4.4b, the owner: "move forward with Menu clean ups": what they wear is all in the one place now, and the switches are behind "Room options")
+		if (r.key.equals("steve")) a.add(Steve.front()); if (r.key.equals("axiom")) a.add(Axiom.front()); if (r.key.equals("gameboy")) a.add(Pocket.front());          // (6.2, the owner: "There is no \"Steve's Setup\" button in his menu")
 		if (l.h != null) a.add(Hearts.btn(Component.literal("Wardrobe").withColor(0xFF9AC8), "Outfits, colors, shoes, accessories and pajamas.", Dresser.CODE, 200));
 		if (l.h != null) a.add(Hearts.btn(Component.literal(sign ? "Room options (Do Not Disturb is on)" : "Room options").withColor(sign ? 0xFFE3B0 : 0xD8D0B0), "Main room, Do Not Disturb, and what " + i.name() + " may use.", Dresser.OPTIONS, 200));
 		if (FROM_DIR.contains(p.getUUID())) a.add(Hearts.btn(Component.literal("← Room Directory").withColor(0xFFE08A), "Go back to the Room Directory.", RoomManager.CODE, 200));
@@ -2162,7 +2163,7 @@ public final class Rooms {
 
 	/** a button of the page: true if it was one */
 	public static boolean action(ServerPlayer p, int c) {
-		if (Dresser.action(p, c) || Front.action(p, c) || Axiom.action(p, c) || Steve.action(p, c) || Heirlooms.action(p, c) || net.blackmarket.venues.VenueMenu.action(p, c)) return true;
+		if (Dresser.action(p, c) || Front.action(p, c) || Axiom.action(p, c) || Steve.action(p, c) || Pocket.action(p, c) || Heirlooms.action(p, c) || net.blackmarket.venues.VenueMenu.action(p, c)) return true;
 		if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE && c != FOOT_LOCK_CODE) return false;   // [feet] was: if ((c < CODE || c > CODE + 29) && c != CODE + 50 && c != SWAP_CODE) return false;
 		String id = PAGE.get(p.getUUID());
 		Room r = id == null ? null : data.rooms.get(id);

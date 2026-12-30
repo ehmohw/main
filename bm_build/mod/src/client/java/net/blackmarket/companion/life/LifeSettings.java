@@ -31,7 +31,7 @@ public final class LifeSettings {
 	}
 
 	public static Where where = Where.BUBBLES;
-	public static boolean blips = true, fetch = true, motion = true;
+	public static boolean blips = true, fetch = true, motion = true, gear = true;
 	public static int chatter = 1, pron = 0;                    // (pron: they, he, she - 3.7i)
 	private static boolean read;
 
@@ -54,6 +54,7 @@ public final class LifeSettings {
 		try { where = Where.valueOf(p.getProperty("life.where", where.name()).trim().toUpperCase(java.util.Locale.ROOT)); } catch (IllegalArgumentException ignored) {}
 		blips = !"off".equalsIgnoreCase(p.getProperty("life.blips", "on").trim());
 		fetch = !"off".equalsIgnoreCase(p.getProperty("life.fetch", "on").trim());
+		gear = !"off".equalsIgnoreCase(p.getProperty("life.gear", "on").trim());
 		motion = !"off".equalsIgnoreCase(p.getProperty("life.motion", "on").trim());
 		try { chatter = Math.max(0, Math.min(2, Integer.parseInt(p.getProperty("life.chatter", "1").trim()))); } catch (Exception e) { chatter = 1; }
 		pron = switch (p.getProperty("life.pron", "they").trim().toLowerCase(java.util.Locale.ROOT)) { case "he" -> 1; case "she" -> 2; default -> 0; };
@@ -65,6 +66,7 @@ public final class LifeSettings {
 			p.setProperty("life.where", where.name().toLowerCase(java.util.Locale.ROOT)); p.remove("life.bubbles"); p.remove("life.chat");
 			p.setProperty("life.blips", blips ? "on" : "off");
 			p.setProperty("life.fetch", fetch ? "on" : "off");
+			p.setProperty("life.gear", gear ? "on" : "off");
 			p.setProperty("life.motion", motion ? "on" : "off");
 			p.setProperty("life.chatter", Integer.toString(chatter));
 			p.setProperty("life.pron", pron == 1 ? "he" : pron == 2 ? "she" : "they");
@@ -84,7 +86,7 @@ public final class LifeSettings {
 		t.putString("op", "life_opt");
 		t.putInt("fetch", fetch ? 1 : 0);
 		t.putInt("chatter", chatter);
-		t.putInt("pron", pron);
+		t.putInt("pron", pron); t.putInt("gear", gear ? 1 : 0);
 		ClientPlayNetworking.send(new BmPayload.ToServer(t));
 	}
 

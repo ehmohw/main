@@ -1060,6 +1060,7 @@ if __name__ == '__main__':
     import emma_casual_art; emma_casual_art.apply(OUTROOT + '/BlackMarket_RP')   # her flower top and her sweater, over again
     import fits2_art; fits2_art.apply(OUTROOT + '/BlackMarket_RP')   # special nights, places, robes for Cecil (after both of those)
     import open_art; open_art.apply(OUTROOT + '/BlackMarket_RP')     # open toes to go with each outfit (after shoes_art, fits2_art)
+    import shells_art; shells_art.apply(OUTROOT + '/BlackMarket_RP')     # the Gameboy's other shells, and what it launches
     import jet_art; jet_art.apply(OUTROOT + '/BlackMarket_RP')       # Axiom's boosters (after its own models)
     import cards_art; cards_art.apply(OUTROOT + '/BlackMarket_RP')   # a hand of cards for game night
     import steve_art; steve_art.armor(OUTROOT + '/BlackMarket_RP')     # (5.8: the armor he can be given, on him)
