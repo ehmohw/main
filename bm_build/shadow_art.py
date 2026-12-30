@@ -21,7 +21,16 @@ def tex():
             put(c, x, y, mix('#ff2a3a', '#3a0410', (y / 31) ** .7)); put(e, x, y, '#ffffff' if 12 < x < 19 and 12 < y < 19 else '#ff1e30')
     q = {}
     for k, a, b in (('ax_y', '#ffd23c', '#c8962a'), ('ax_b', '#4a92e0', '#1a4a8a'), ('ax_k', '#3a424e', '#1a1e26'), ('ax_g', '#ffffff', '#5ae0ff')): q[k] = g(); [put(q[k], x, y, mix(a, b, (y / 31) * .7 + (.2 if x % 11 == 0 else 0))) for x in range(32) for y in range(32)]
-    return {'dsh_void': v, 'dsh_seam': s, 'dsh_fire': c, 'dsh_eye': e, **q}
+    k = Image.new('RGBA', (16, 16)); rr = random.Random(12)                  # (its skin: dark pixels and nothing else, and you can just see through it)
+    for x in range(16):
+        for y in range(16): k.putpixel((x, y), tuple(hexc(('#07040b', '#0b0710', '#100a16', '#160e1c')[rr.choice((0, 0, 0, 1, 1, 2, 3))])[:3]) + (222,))
+    t = g()                                                                  # (teeth: old, and wet at the root)
+    for x in range(32):
+        for y in range(32): put(t, x, y, mix(mix('#c9b48e', '#7a5a48', (.5 + .5 * math.sin(x * .8 + y * .13)) * .6), '#7a1020', max(0, (y - 20) / 24)))
+    t = Image.new('RGBA', (16, 16)); rr = random.Random(31)       # (teeth: in pixels, like everything else)
+    for x in range(16):
+        for y in range(16): t.putpixel((x, y), tuple(hexc(('#b8ac94', '#a89a82', '#978872', '#c6bba4')[rr.choice((0, 0, 1, 1, 2, 3))])[:3]) + (255,))
+    return {'dsh_tooth': t, 'dsh_skin': k, 'dsh_void': v, 'dsh_seam': s, 'dsh_fire': c, 'dsh_eye': e, **q}
 
 
 F6 = ('north', 'south', 'east', 'west', 'up', 'down')
@@ -52,13 +61,59 @@ def models():
     for i in range(11): z = -4 + i * 2.4; w = (.5, 1.4, 2.5, 3.6, 4.5, 4.9, 4.4, 3.5, 2.4, 1.3, .5)[i]; m += [box((8 - w + (i % 2) * .5, 7.9, z - 1.3), (8 + w - (i % 3) * .4, 8.1, z + 1.3), V), box((8 - w - .5, 7.85, z - 1.2), (8 - w + .3, 8.2, z + 1.2), S, None, 15), box((8 + w - .3, 7.85, z - 1.2), (8 + w + .5, 8.2, z + 1.2), S, None, 15)]
     M['dsh_rift'] = m
     # ---- the owner: "the shadow follower should actually look like a drippy, creepy shadowy version of a follower": what runs off it (hung from (8, 8, 8)), and what it's standing in
-    M['dsh_drip'] = [box((8 - w, a, 8 - w), (8 + w, b, 8 + w), V, ('y', q, (8, 8, 8))) for w, a, b in ((1.3, 6.4, 8.6), (.85, 3.4, 7), (.5, -.6, 4), (.3, -3, 0), (.75, -5.2, -2.6)) for q in (0, 45)] + [box((7.65, -4.6, 7.0), (8.35, -3.4, 7.4), S, None, 12)]
-    m = []; rr = random.Random(9)
-    for i in range(14): a = math.tau * i / 14; w = 6.2 + rr.uniform(-1.8, 2.6); m.append(box((8 - 1.7, 7.9 - i * .006, 8 - w), (8 + 1.7, 8.1 + i * .008, 8 + .5), V, ('y', round((math.degrees(a) + 180) % 360 - 180, 1), (8, 8, 8))))
-    M['dsh_pool'] = m + [box((8 + x - .7, 8.05, 8 + z - .5), (8 + x + .7, 8.2, 8 + z + .5), S, ('y', x * 9, (8 + x, 8, 8 + z)), 10) for x, z in ((3.2, 1.4), (-2.6, 3.1), (-1.2, -3.8))]
+    M['dsh_drip'] = [box((8 - w, a, 8 - w), (8 + w, b, 8 + w), V) for w, a, b in ((1.3, 5.6, 8.6), (.8, 1.4, 5.6), (.4, -2.8, 1.4), (.8, -5.4, -2.8))] + [box((7.6, -4.6, 7.0), (8.4, -3.8, 7.3), S, None, 9)]
+    M['dsh_pool'] = [box((8 + x0, 7.9 + i * .02, 8 + z0), (8 + x1, 8.12 + i * .02, 8 + z1), V) for i, (x0, z0, x1, z1) in enumerate(((-6, -3, 6, 3), (-3, -7, 4, 6), (-7, 0, -3, 5), (2, -5, 7, -1), (4, 1, 8, 4), (-5, -6, -2, -3)))] + [box((8 + x, 8.05, 8 + z), (9 + x, 8.26, 9 + z), S, None, 9) for x, z in ((3, 1), (-4, 3), (-1, -5))]
     # ---- Axiom's torpedo: his own yellow and blue, a glow at the tail (its nose at -z)
     M['axiom_torpedo'] = [box((8 - w, 8 - w, a), (8 + w, 8 + w, b), t, ('z', q, (8, 8, 8)), l) for w, a, b, t, l in ((1.0, -3, 0, 'y', 0), (1.7, -.6, 13, 'b', 0), (1.8, 2, 4, 'y', 0), (1.3, 13, 17, 'k', 0), (.8, 17, 18.5, 'g', 14)) for q in (0, 45)] + [box((8 - 3.4, 7.75, 12.5), (8 + 3.4, 8.25, 16.5), 'y', ('z', q, (8, 8, 8))) for q in (0, 90)]
     return M
+
+
+def skins(rp, here):
+    """the owner: "you can see the textures of the shadow followers beneath the thick black. those should be pretty much gone. at least, the face textures should be. and they should be faintly translucent": every part of everybody (the Dex's list of them), the same shape in one dark skin: `dsk_<part>`. What's flat - a face, a buckle, a print - isn't there"""
+    M = f'{rp}/assets/bm/models/item'; f = here + '/mod/gen/assets/bmcompanion/dex.json'; who = set()
+    if os.path.exists(f): who = {p['m'][3:] for d in json.load(open(f)) for p in d['p'] if p.get('m', '').startswith('bm:')}
+    who |= {n[:-5] for n in os.listdir(M) if __import__('re').fullmatch(r'(qx|qm|vv|ew|ee|qj)_[a-z]+[0-9]?\.json', n)}; out = {}
+    for w in sorted(who):
+        if not os.path.exists(f'{M}/{w}.json') or w.startswith('dsh_'): continue
+        m = json.load(open(f'{M}/{w}.json')); els = []
+        for e in m.get('elements', []):
+            z = sorted(abs(e['to'][i] - e['from'][i]) for i in range(3))
+            if (z[0] < .06 or len(e.get('faces', {})) < 2) and z[1] < 4: continue                                    # (a whole face that's a flat panel stays, or there's a hole there)
+            q = {k: v for k, v in e.items() if k in ('from', 'to', 'rotation')}; q['faces'] = {k: {'texture': '#k', 'uv': [0, 0, 16, 16]} for k in e['faces']}; els.append(q)
+        if els: out['dsk_' + w] = {'textures': {'k': 'bm:block/dsh_skin', 'particle': 'bm:block/dsh_skin'}, 'elements': els, **({'display': m['display']} if 'display' in m else {})}
+    return out
+
+
+# ---- its belly. The owner: "some of them should have goopy stomachs open up to reveal jagged teeth"; and after trying a good deal more than that: "Let's go back to the simple 2 red eyes. And just give a rare attack where they can open their belly mouth, but it's normally hidden"; "Keep the esthetic more Minecraftian and blocky"
+NOT_BELLY = ('count', 'eggbert', 'batty', 'cursor', 'speech', 'frog', 'spawner', 'mimic', 'inkblot')                  # (their faces are where it'd be)
+MORE_EYES = {'rx_atomic_head': [8, 10.5, 2.1, 7.4], 'st_head': [8, 14.65, 4.06, 3.4]}
+_f = lambda v: max(-16, min(32, round(v, 3)))
+def _b(a, b, t, rot=None, light=0): return box(tuple(_f(min(p, q)) for p, q in zip(a, b)), tuple(_f(max(p, q)) for p, q in zip(a, b)), t, rot and (rot[0], rot[1], tuple(_f(v) for v in rot[2])), light)
+def gut(p, st):
+    """its belly, coming open down the middle: st 1 (a crack) to 3 (a square mouth full of teeth). p: [x, y, front z, half as wide as it may go, half as high]"""
+    x, y, z, W, H = p; op = (0, .34, .7, 1)[st]; d = max(.5, W * .16); m = []; rows = ((-1, -.72, .42), (-.72, -.4, .78), (-.4, .4, 1), (.4, .72, .78), (.72, 1, .42))
+    for a, b, c in rows: w = W * op * c; m += [_b((x - w - W * .12, y + a * H, z - d * .5), (x + w + W * .12, y + b * H, z + .3), 'v'), _b((x - w * .5, y + a * H + (.1 * H if a == -1 else 0), z - d * .58), (x + w * .5, y + b * H - (.1 * H if b == 1 else 0), z - d * .45), 'c', None, 5)]
+    for i in range(5):
+        ty = y + (i - 2) * H * .36; w = W * op * (.78 if abs(i - 2) == 2 else 1); hh = H * .13
+        for sg in (-1, 1): L = w * (.62 if (i + (sg > 0)) % 2 else .42); e = x + sg * (w + W * .06); m += [_b((e, ty - hh, z - d * 1.3), (e - sg * L * .4, ty + hh, z - d * .5), 't', None, 4), _b((e - sg * L * .4, ty - hh * .66, z - d * 1.3), (e - sg * L * .75, ty + hh * .66, z - d * .5), 't', None, 4), _b((e - sg * L * .75, ty - hh * .33, z - d * 1.3), (e - sg * L, ty + hh * .33, z - d * .5), 't', None, 4)]
+    if st == 2: m += [_b((x - W * op, y + q * H - W * .05, z - d * 1.7), (x + W * op, y + q * H + W * .05, z - d * 1.4), 'v') for q in (-.2, .46)]                                                                    # (goo, before it's let go)
+    for q, L in ((-.5, .5), (.05, .8), (.55, .36)): m += [_b((x + q * W - W * .08, y - H - L * H * .5, z - d), (x + q * W + W * .08, y - H * .7, z - d * .4), 'v'), _b((x + q * W - W * .13, y - H - L * H * .5 - W * .2, z - d * 1.1), (x + q * W + W * .13, y - H - L * H * .5, z - d * .3), 'v')]
+    return m
+def bellies(rp, here):
+    """where a mouth goes on each of their bodies, off the model: as far forward as its middle comes"""
+    M = f'{rp}/assets/bm/models/item'; f = here + '/mod/gen/assets/bmcompanion/dex.json'; out = {}
+    if not os.path.exists(f): return out
+    for d in json.load(open(f)) + [{'k': '', 'p': [{'m': 'bm:' + b}]} for b in ('ee_body', 'ew_body', 'qx_body', 'cg_body_e', 'cg_body_w')]:
+        if d['k'] in NOT_BELLY: continue
+        for q in d['p']:
+            k = q.get('m', '')[3:]
+            if not __import__('re').search(r'_body(_|$)', k) or not os.path.exists(f'{M}/{k}.json'): continue
+            es = json.load(open(f'{M}/{k}.json')).get('elements', []); es = [e for e in es if not (e.get('rotation') or {}).get('angle')] or es
+            if not es: continue
+            big = sorted(es, key=lambda e: -(e['to'][0] - e['from'][0]) * (e['to'][1] - e['from'][1]))[:4]; x0, x1 = min(e['from'][0] for e in big), max(e['to'][0] for e in big); y0, y1 = min(e['from'][1] for e in big), max(e['to'][1] for e in big); cx = (big[0]['from'][0] + big[0]['to'][0]) / 2; w = (big[0]['to'][0] - big[0]['from'][0]); h = y1 - y0; cy = y0 + h * .46; H = h * .36
+            z = min(e['from'][2] for e in es if e['from'][0] < cx - w * .12 and e['to'][0] > cx + w * .12 and e['from'][1] < cy + H * .4 and e['to'][1] > cy - H * .4) if any(e['from'][0] < cx - w * .12 and e['to'][0] > cx + w * .12 and e['from'][1] < cy + H * .4 and e['to'][1] > cy - H * .4 for e in es) else big[0]['from'][2]
+            out[k] = [round(v, 2) for v in (cx, cy, z, min(w * .36, H * .95), H)]; break
+    return out
 
 
 def eyes(p):
@@ -120,14 +175,18 @@ def apply(rp, assets):
     """rp: the resource pack; assets: the mod's own (its sounds)"""
     T = f'{rp}/assets/bm/textures/block'; M = f'{rp}/assets/bm/models/item'; I = f'{rp}/assets/bm/items'; n = 0; jd = lambda o, f: json.dump(o, open(f, 'w'), separators=(',', ':'))
     for k, im in tex().items(): im.save(f'{T}/{k}.png')
-    tx = {'v': 'bm:block/dsh_void', 's': 'bm:block/dsh_seam', 'c': 'bm:block/dsh_fire', 'e': 'bm:block/dsh_eye', 'y': 'bm:block/ax_y', 'b': 'bm:block/ax_b', 'k': 'bm:block/ax_k', 'g': 'bm:block/ax_g', 'particle': 'bm:block/dsh_void'}; ms = models()
+    tx = {'v': 'bm:block/dsh_void', 's': 'bm:block/dsh_seam', 'c': 'bm:block/dsh_fire', 'e': 'bm:block/dsh_eye', 'y': 'bm:block/ax_y', 'b': 'bm:block/ax_b', 'k': 'bm:block/ax_k', 'g': 'bm:block/ax_g', 't': 'bm:block/dsh_tooth', 'particle': 'bm:block/dsh_void'}; ms = models()
     here = os.path.dirname(os.path.abspath(__file__)); ms.update({'dsh_eyes_' + k: eyes(v) for k, v in json.load(open(here + '/mod/src/main/resources/data/bmcompanion/eyes.json')).items()})
+    for h, v in MORE_EYES.items(): ms['dsh_eyes_' + h] = eyes(v)
+    for b, v in bellies(rp, here).items(): ms.update({f'dsh_gut{i}_{b}': gut(v, i) for i in (1, 2, 3)})
     for k, els in ms.items(): use = {f['texture'][1:] for e in els for f in e['faces'].values()}; jd({'textures': {a: b for a, b in tx.items() if a in use or a == 'particle'}, 'elements': els}, f'{M}/{k}.json'); jd({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, f'{I}/{k}.json'); n += 1
+    for k, m in skins(rp, here).items(): jd(m, f'{M}/{k}.json'); jd({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, f'{I}/{k}.json'); n += 1
     os.makedirs(f'{rp}/assets/bm/textures/item', exist_ok=True)
     for k, rows in (('shadow_essence', ESS), ('shadow_tether', TET)):
         im = Image.new('RGBA', (16, 16)); [put(im, 2 + x, 2 + y, COL[ch]) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch != '.']; im.save(f'{rp}/assets/bm/textures/item/{k}.png'); jd({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'bm:item/{k}'}}, f'{M}/{k}.json'); jd({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, f'{I}/{k}.json'); n += 1
     D = f'{assets}/sounds/shadow'; os.makedirs(D, exist_ok=True); os.makedirs(f'{assets}/sounds/axiom', exist_ok=True); names = []
     for k, x in sounds().items():
+        if os.path.exists(f'{assets}/sounds/{k if "/" in k else "shadow/" + k}.ogg'): names.append(k if '/' in k else 'shadow/' + k); continue                    # (made already: take the file away to have it made again)
         x = np.tanh(x / (np.abs(x).max() + 1e-9) * 1.5) * .86; f = int(SR * .03); x[-f:] *= np.linspace(1, 0, f); q0 = k if '/' in k else 'shadow/' + k; names.append(q0); w = f'{assets}/sounds/{q0}.wav'
         with wave.open(w, 'wb') as q: q.setnchannels(1); q.setsampwidth(2); q.setframerate(SR); q.writeframes((x * 32000).astype('<i2').tobytes())
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-c:a', 'libvorbis', '-q:a', '3', f'{assets}/sounds/{q0}.ogg'], check=True); os.remove(w); n += 1
