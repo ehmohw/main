@@ -293,7 +293,7 @@ def make(w):
     fxs = m['b']; at = lambda k: ([l.replace('~ ~1 ~', '~ ~1 ~') for l in fxs[k][3] if not l.startswith('LINE')] or [px('minecraft:crit')])
     P226.ASSAULT[w] = dict(pfx=pfx, s_obj=f'bm.{s["q"]}s', anim=f'{pfx}/anim', busy=f'bm.{s["q"]}x', end=34, dash=dict(reach=2.2 if w == 'axiom' else 1.6, speed=.9, lift=0), free=True,
                            hits={1: (4, at('melee') + [px('minecraft:crit', 1, .4, .4, .3, 10)], 'minecraft:' + fxs['melee'][4][1], 1.1), 2: (4, at('crowd')[:1] + [px('minecraft:crit', 1, .5, .5, .3, 14), 'effect give @s minecraft:slowness 2 2 true'], 'minecraft:' + fxs['crowd'][4][1], 1.0), 3: (6, at('charged')[:1] + [px('minecraft:crit', 1, .5, .6, .4, 24)], 'minecraft:' + fxs['charged'][4][1], .9)},
-                           tl={1: ['P run_1', 'S ' + s['pierce'][6] + ' 1 0.9'], 3: ['DASH'], 9: ['P ' + P['melee'][0]], 12: ['P ' + P['melee'][1], 'H1'], 17: ['P ' + P['crowd'][0]], 20: ['P ' + P['crowd'][1], 'H2'], 24: ['P ' + P['charged'][0]], 28: ['P ' + P['charged'][1], 'H3'], 32: ['P idle_a']})
+                           tl={1: ['P walk_1' if w == 'axiom' else 'P run_1', 'S ' + s['pierce'][6] + ' 1 0.9'], 3: ['DASH'], 9: ['P ' + P['melee'][0]], 12: ['P ' + P['melee'][1], 'H1'], 17: ['P ' + P['crowd'][0]], 20: ['P ' + P['crowd'][1], 'H2'], 24: ['P ' + P['charged'][0]], 28: ['P ' + P['charged'][1], 'H3'], 32: ['P idle_a']})
     P226.NAMES[w] = (s['pierce'][0], s['pierce'][1])
 
     def _abilities(G, X):

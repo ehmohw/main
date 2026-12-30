@@ -39,7 +39,8 @@ B_FOL, B_BOSS, B_DUN, B_PLC, B_CUR, B_PS = 5663, 5664, 5665, 5666, 5667, 5668
 PS = 5670                                                    # (Your settings: its menu; its rows 5671-5679)
 PS_ROWS = {'mus': 5671, 'mkt': 5672, 'shp': 5673, 'chat': 5674, 'shk': 5675, 'keep': 5676, 'np': 5677, 'back': 5679}
 B_NPBACK, B_MORE = 5680, 5681                                # ("« Your settings" on the Particle Toggler; the crew's "Not signed yet")
-FS0, FSN = 6100, 11                                          # (a follower's settings block: 6100 + 11 i .. +10)
+FS0, FSN, FSM, FS1 = 6100, 11, 72, 800                       # (a follower's settings block: 6100 + 11 i .. +10; and from the 73rd on, 800 + 11 (i - 72): 6900's somebody else's)
+FSB = lambda i: FS0 + FSN * i if i < FSM else FS1 + FSN * (i - FSM)
 FS_W = 200                                                   # (3.0p: a settings row's width - two columns)
 S_BACK, S_KEEP, S_WD, S_PX = 0, 2, 3, 4                      # (its slots: back (and the menu), keep up, wardrobe, proxies 4..10)
 S_PART = 1                                                   # (3.2n: their particles on / off - yours, for this follower: tag bm.fnp_<w>; phase292 quiets them)
@@ -352,7 +353,7 @@ def generate(G):
     froms = []
     for w in WS:
         i = widx[w]
-        B = FS0 + FSN * i
+        B = FSB(i)
         nm, pr, col, host, tag, try_, home = WHO[w]
         pi = ORDER.index(w)
         rows = []                                              # (slot, button snbt, handler lines)
@@ -468,8 +469,9 @@ def generate(G):
         keep = [l for l in F[name] if 'bm:p28/stale' in l]
         m0 = next(iter(MAIN.get(w, {})), None)
         F[name][:] = keep + ['dialog clear @s', 'scoreboard players set @s bm.gvhc 0'] + ([f'scoreboard players set @s bm.fsb {m0}'] if m0 is not None else ['scoreboard players set @s bm.fsb 0']) + [f'function bm:p260/fs/open/{w}']
-    assert FS0 + FSN * len(WS) <= 6900, 'the followers\' settings blocks ran into the Particle Toggler (6900)'
-    F['p28/act'].append(f'execute if score #act bm.pay matches {FS0}..{FS0 + FSN * len(WS) - 1} run return run function bm:p260/fs/act')
+    assert FSB(len(WS)) < 1000 or len(WS) <= FSM, 'the followers\' settings blocks ran past 999'
+    F['p28/act'].append(f'execute if score #act bm.pay matches {FS0}..{FS0 + FSN * min(FSM, len(WS)) - 1} run return run function bm:p260/fs/act')
+    if len(WS) > FSM: F['p28/act'].append(f'execute if score #act bm.pay matches {FS1}..{FSB(len(WS)) - 1} run return run function bm:p260/fs/act')
     fn('p260/fs/act', fs_act)
     fn('p260/fs/from', froms + ['function bm:p28/stale'])
     act.append(f'execute if score #act bm.pay matches {B_SET} run return run function bm:p260/fs/from')
@@ -495,7 +497,7 @@ def generate(G):
         fn(f'p99/wdst/{w}', [l for n, l in enumerate(L[:-1]) if n != k and l not in shows])
         F[f'p99/menu/{w}'] = [L[k], f'function bm:p99/wdst/{w}'] + shows + [L[-1]]
     # (the chatter switch, pressed on a settings page, brings that page back - as on every menu it's on)
-    F['p123/chat'] += [f'execute if score @s bm.menu matches {FS0 + FSN * widx[w]} run return run function bm:p260/fs/open/{w}' for w in WS] + \
+    F['p123/chat'] += [f'execute if score @s bm.menu matches {FSB(widx[w])} run return run function bm:p260/fs/open/{w}' for w in WS] + \
         [f'execute if score @s bm.menu matches {PS} run return run function bm:p260/ps/show']
     # (keep up, switched off the wheel: only the wheel comes back)
     for k in ('p179/k/toggle', 'p179/k/off'):
