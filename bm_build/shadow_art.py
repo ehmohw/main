@@ -30,18 +30,21 @@ def tex():
     t = Image.new('RGBA', (16, 16)); rr = random.Random(31)       # (teeth: in pixels, like everything else)
     for x in range(16):
         for y in range(16): t.putpixel((x, y), tuple(hexc(('#b8ac94', '#a89a82', '#978872', '#c6bba4')[rr.choice((0, 0, 1, 1, 2, 3))])[:3]) + (255,))
-    pu = {k_: Image.new('RGBA', (16, 16)) for k_ in ('dsh_pseam', 'dsh_peye', 'dsh_pblush', 'dsh_psmile', 'dsh_pvoid', 'dsh_phalo')}; rr = random.Random(77)                          # (7.5: purified)
+    pu = {k_: Image.new('RGBA', (16, 16)) for k_ in ('dsh_pseam', 'dsh_peye', 'dsh_pblush', 'dsh_psmile', 'dsh_pvoid', 'dsh_phalo', 'dsh_pblush_y')}; rr = random.Random(77)                          # (7.5: purified)
     for x in range(16):
         for y in range(16):
-            d = abs(x - 7.5) / 7.5; pu['dsh_pseam'].putpixel((x, y), tuple(hexc(mix('#bfe6ff', '#3a94ee', min(1, d * 1.3)))[:3]) + (255,)); pu['dsh_phalo'].putpixel((x, y), tuple(hexc(mix('#fffbe8', '#ffe9ae', (x % 4) / 3))[:3]) + (118,)); pu['dsh_peye'].putpixel((x, y), (255, 255, 255, 255)); pu['dsh_pblush'].putpixel((x, y), (255, 196, 208, 255)); pu['dsh_psmile'].putpixel((x, y), (222, 176, 190, 255)); pu['dsh_pvoid'].putpixel((x, y), tuple(hexc(mix('#fff6e2', '#dcecff', rr.random()))[:3]) + (225,))
-    cream = lambda x, y: (lambda a, b: mix(mix('#fefcf8', '#fff0c4', max(0, min(1, (a - .45) * 2.2))), '#d4e7fc', max(0, min(1, (b - .45) * 2.2))))(math.sin((x + 6 * math.sin(y * math.tau / 32)) * math.tau / 32 + y * math.tau / 32), math.sin((x + 6 * math.sin(y * math.tau / 32 + .9)) * math.tau / 32 + y * math.tau / 32 + 3.3)); base = [[cream(x, y) for x in range(32)] for y in range(32)]; stars = [(rr.randrange(32), rr.randrange(32), rr.randrange(8)) for _ in range(26)]; sk = Image.new('RGBA', (32, 256))       # (its skin. The owner: "pastel white with creamy swirls of yellow and blue, still slightly translucent"; and small things in it that catch the light, one after another)
-    for fr in range(8):
+            d = abs(x - 7.5) / 7.5; pu['dsh_pseam'].putpixel((x, y), tuple(hexc(mix('#bfe6ff', '#3a94ee', min(1, d * 1.3)))[:3]) + (255,)); pu['dsh_phalo'].putpixel((x, y), tuple(hexc(mix('#fffbe8', '#ffe9ae', (x % 4) / 3))[:3]) + (150,)); pu['dsh_pblush_y'].putpixel((x, y), (255, 226, 140, 255)); pu['dsh_peye'].putpixel((x, y), (255, 255, 255, 255)); pu['dsh_pblush'].putpixel((x, y), (255, 196, 208, 255)); 0; pu['dsh_pvoid'].putpixel((x, y), tuple(hexc(mix('#fff6e2', '#dcecff', rr.random()))[:3]) + (225,))
+    # (its skin. The owner: "pastel white with creamy swirls of yellow and blue, still slightly translucent"; "The texture should be animated": they go round, slowly, and come back to where they were; and small things in it catch the light, one after another)
+    NF = 24; TA = math.tau; cl = lambda v: max(0, min(1, v)); stars = [(rr.randrange(32), rr.randrange(32), rr.randrange(NF)) for _ in range(26)]; sk = Image.new('RGBA', (32, 32 * NF))
+    for fr in range(NF):
+        p = TA * fr / NF; sw = lambda x, y, o: math.sin((x + 6 * math.sin(y * TA / 32 + o + p)) * TA / 32 + y * TA / 32 + o * 3.6 - p)
         for y in range(32):
-            for x in range(32): sk.putpixel((x, fr * 32 + y), tuple(hexc(base[y][x])[:3]) + (214,))
+            for x in range(32): sk.putpixel((x, fr * 32 + y), tuple(hexc(mix(mix('#fefcf8', '#fff0c4', cl((sw(x, y, 0) - .45) * 2.2)), '#d4e7fc', cl((sw(x, y, .9) - .45) * 2.2)))[:3]) + (214,))
         for x, y, ph in stars:
-            on = min((fr - ph) % 8, (ph - fr) % 8)
+            on = min((fr - ph) % NF, (ph - fr) % NF)
             if on < 3: sk.putpixel((x, fr * 32 + y), tuple(hexc(('#ffffff', '#fffdf4', '#f4fbff')[on])[:3]) + (240,))
     pu['dsh_pure'] = sk
+    sm = Image.new('RGBA', (16, 16 * 9)); [sm.putpixel((x, fr * 16 + y), (222, 176, 190, round(255 * (1 - fr / 8)))) for fr in range(9) for y in range(16) for x in range(16)]; pu['dsh_psmile'] = sm           # ("Sometimes the smile fades as the creaminess washes over it")
     ho = {}                                                                 # (light: the heart of it, and two veils round that)
     for hk, a, b, al in (('dsh_holy', '#ffffff', '#fff2c0', 255), ('dsh_holy1', '#fff6d0', '#ffe08a', 120), ('dsh_holy2', '#ffe9a8', '#ffd060', 52)):
         ho[hk] = Image.new('RGBA', (16, 16)); [ho[hk].putpixel((x, y), tuple(hexc(mix(a, b, .5 + .5 * math.sin(x * 1.7 + (y % 4) * .3)))[:3]) + (al,)) for x in range(16) for y in range(16)]
@@ -181,14 +184,20 @@ def eyes(p):
 
 # (the owner: "Remove the smile on any follower that doesn't have the ability to smile (so pets, robots, etc)": those with a mouth to do it with)
 SMILES = ('av', 'casual_av', 'as', 'au', 'ce', 'cec2', 'cf', 'cg', 'dm', 'dw', 'ee', 'ek', 'em', 'emkw', 'hr', 'kb', 'kt', 'lb', 'le', 'relax_le', 'mz', 'nb', 'pq', 'pt', 'sv', 'tu', 'vv', 'al')
-def happy(p, smile=True):
+def happy(p, smile=True, els=()):
     """7.5: purified. The owner: "a light blush on its cheeks, and an ever so faint smile", and, once the eyes had been turned over: "Don't let the eyes change orientation, actually. It looks angry now. But a smile with the same rotation makes it look repentant": its own two eyes, just as they slope, blue; a blush under each; and a smile that's hardly there"""
     x, y, z, w = p[:4]; m = []; k = w / 4.5; f = lambda v: max(-16, min(32, round(v, 3))); B = lambda a, b, t, rot=None, light=0: m.append(box((f(a[0]), f(a[1]), f(a[2])), (f(b[0]), f(b[1]), f(b[2])), t, rot, light))
+    def on(x0, x1, y0, y1):                              # (the owner: "Can u have the blush and mouth sit flatly on the face instead of poking out": where its face is, just there)
+        c = [e['from'][2] for e in els if not (e.get('rotation') or {}).get('angle') and e['from'][0] < x1 - .02 and e['to'][0] > x0 + .02 and e['from'][1] < y1 - .02 and e['to'][1] > y0 + .02]
+        return min(c) if c else z - .06 * k
+    def flat(x0, x1, y0, y1, t):
+        n = 3 if x1 - x0 > .6 * k else 1
+        for i in range(n): a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n; q = on(a, b, y0, y1); m.append(dict(box((f(a), f(y0), f(q - .035)), (f(b), f(y1), f(q - .02)), t, None, 15), faces={'north': {'texture': '#' + t, 'uv': [0, 0, 16, 16]}}))
     for s in (-1, 1):
         cx = x + s * w * .5; o = ('z', -s * 20, (f(cx), f(y), f(z)))
         B((cx - 1.0 * k, y - .46 * k, z - .75 * k), (cx + 1.0 * k, y + .46 * k, z - .3 * k), 'ps', o, 15); B((cx - .42 * k, y - .26 * k, z - .85 * k), (cx + .42 * k, y + .26 * k, z - .4 * k), 'pe', o, 15)
-        B((cx - .75 * k + s * .35 * k, y - 1.62 * k, z - .5 * k), (cx + .75 * k + s * .35 * k, y - 1.0 * k, z - .2 * k), 'pb', None, 7)
-    for a, b, h in () if not smile else ((-.95, -.55, -1.72), (-.6, .6, -1.95), (.55, .95, -1.72)): B((x + a * k, y + h * k, z - .5 * k), (x + b * k, y + (h + .24) * k, z - .22 * k), 'pm', None, 9)
+        flat(cx - .75 * k + s * .3 * k, cx + .75 * k + s * .3 * k, y - 1.62 * k, y - 1.0 * k, 'pb')
+    for a, b, h in () if not smile else ((-.95, -.55, -1.71), (-.55, .55, -1.95), (.55, .95, -1.71)): flat(x + a * k, x + b * k, y + h * k, y + (h + .24) * k, 'pm')
     return m
 
 
@@ -244,6 +253,13 @@ def sounds():
     up = lambda fs, n, d: sum(np.pad(at(env(bell(f, 2.6), .002, .8), i * d), (0, max(0, int(SR * n) - len(at(snd(2.6), i * d)))))[:int(SR * n)] for i, f in enumerate(fs))
     A['holy'] = hall(mixd(env(choir(4.6, (146.8, 220, 293.7, 370, 440), 70, .08), .5, 2.4) * 1.1, up((293.7, 370, 440, 587.3, 740, 880, 1174.7), 4.6, .09) * .30, env(tone(4.6, 73.4), .03, 1.6) * .9, env(low(noise(4.6, 71), 500) * 3, .01, .35) * .8, env(band(noise(4.6, 72), 5000, 14000), .4, 1.2) * .18), 3.0, .45)
     A['parry'] = hall(mixd(env(bell(880, 1.3), .001, .35), env(bell(1318.5, 1.3), .001, .3) * .7, env(tone(1.3, 90, 40), .001, .15) * .8, env(band(noise(1.3, 68), 3000, 12000), .001, .04) * .8), 1.0, .3)
+    # 7.5: purified. (The owner: "the purified shiny has calming, nice sound effects (when summoned and departed too)"): a harp and a music box, in D, and nothing low in any of it
+    box_ = lambda f, n: env(tone(n, f), .003, n * .34) + env(tone(n, f * 2), .002, n * .2) * .42 + env(tone(n, f * 3.0), .001, n * .09) * .16 + env(tone(n, f * 5.02), .001, n * .04) * .06
+    harp = lambda fs, n, d, g=None: sum(np.pad(at(box_(f, 1.9) * (g[i] if g else 1), i * d), (0, max(0, int(SR * n) - len(at(snd(1.9), i * d)))))[:int(SR * n)] for i, f in enumerate(fs)); soft = lambda n, fs, a, d, seed: env(choir(n, fs, seed, .05), a, d)
+    A['pure_come'] = hall(mixd(harp((293.7, 370, 440, 587.3, 740, 880, 1174.7, 1480), 4.2, .17) * .55, soft(4.2, (293.7, 370, 440), .9, 2.2, 80) * .5, at(harp((1760, 2349.3), 2.2, .12) * .2, 1.6)), 3.2, .5)
+    A['pure_go'] = hall(mixd(harp((1174.7, 880, 740, 587.3, 440, 587.3), 4.2, .27) * .5, soft(4.2, (220, 293.7, 370), .5, 2.0, 81) * .45, at(harp((1174.7, 1480, 1760, 2349.3), 2.4, .1) * .16, 1.75)), 3.4, .52)
+    A['pure_hum'] = hall(mixd(harp((587.3, 880), 1.9, .16) * .5, soft(1.9, (293.7, 440), .3, .8, 82) * .35), 2.0, .5); A['pure_draw'] = hall(harp((880, 1174.7, 1480), 1.9, .07) * .45, 1.4, .45); A['pure_star'] = hall(harp((1760, 2217.5, 2637), 1.9, .035) * .4, 1.3, .45)
+    A['pure_hold'] = hall(mixd(soft(3.4, (220, 293.7, 370, 440), .6, 1.7, 83) * .8, harp((440, 587.3, 740, 880), 3.4, .22) * .4), 2.6, .5); A['pure_rest'] = hall(mixd(harp((740, 587.3, 440, 293.7), 3.4, .42) * .5, soft(3.4, (146.8, 220, 293.7), .4, 1.6, 84) * .4), 3.0, .55)
     # Axiom's: the outboard (a big four stroke, a third of a second of it), the screw under water, a ping, a tube emptied
     t = np.arange(int(SR * .42)) / SR; put4 = sum(np.sin(2 * np.pi * 46 * k * t + k * k * .7) / k ** .75 for k in range(1, 16)); A['axiom/motor'] = np.tanh((put4 * (1 + .35 * np.sin(2 * np.pi * 23 * t)) + band(noise(.42, 31), 200, 1600) * .8) * .5) * np.minimum(1, np.minimum(t / .04, (t[-1] - t) / .05))
     A['axiom/screw'] = low(band(noise(.45, 32), 60, 700) * (1 + .7 * np.sin(2 * np.pi * 15 * np.arange(int(SR * .45)) / SR)) * 2 + tone(.45, 88) * .6, 900) * np.minimum(1, np.minimum(np.arange(int(SR * .45)) / SR / .06, (.45 - np.arange(int(SR * .45)) / SR) / .06))
@@ -259,9 +275,12 @@ def pure(rp, here):
     for k in ('drip', 'pool', 'lance'): jd({'parent': f'bm:item/dsh_{k}', 'textures': {'v': 'bm:block/dsh_pvoid', 's': 'bm:block/dsh_pseam', 'particle': 'bm:block/dsh_pvoid'}}, f'{M}/dsp__{k}.json'); item('dsp__' + k); n += 1
     # ("perhaps also add a faint halo above its head": a square ring of light, the corners off it, that you can see through)
     o_, i_ = 7, 5.4; H = [box((8 - 4.4, 7.7, 8 + a), (8 + 4.4, 8.3, 8 + b), 'h', None, 15) for a, b in ((-o_, -i_), (i_, o_))] + [box((8 + a, 7.7, 8 - 4.4), (8 + b, 8.3, 8 + 4.4), 'h', None, 15) for a, b in ((-o_, -i_), (i_, o_))] + [box((8 + sx * 5.2 - .95, 7.7, 8 + sz * 5.2 - .95), (8 + sx * 5.2 + .95, 8.3, 8 + sz * 5.2 + .95), 'h', None, 15) for sx in (-1, 1) for sz in (-1, 1)]
-    jd({'textures': {'h': 'bm:block/dsh_phalo', 'particle': 'bm:block/dsh_phalo'}, 'elements': H}, f'{M}/dsp__halo.json'); item('dsp__halo'); n += 1
+    [e_.update(shade=False) for e_ in H]; jd({'textures': {'h': 'bm:block/dsh_phalo', 'particle': 'bm:block/dsh_phalo'}, 'elements': H}, f'{M}/dsp__halo.json'); item('dsp__halo'); n += 1
+    # ("No gaping stomach teeth in purified shiny form. Nor tentacles. Replaced with nice versions": a star, that it throws; and the light it comes and goes in)
+    ST = [box((8 - w, 8 - h_, 8 - d_), (8 + w, 8 + h_, 8 + d_), t, ('z', q, (8, 8, 8)), 15) for w, h_, d_, t, q in ((1.1, 7, 1.0, 'y', 0), (7, 1.1, 1.0, 'y', 0), (2.3, 4, 1.4, 'w', 0), (4, 2.3, 1.4, 'w', 0), (.8, 4.2, .8, 'b', 45), (4.2, .8, .8, 'b', 45))]; jd({'textures': {'y': 'bm:block/dsh_pblush_y', 'w': 'bm:block/dsh_peye', 'b': 'bm:block/dsh_pvoid', 'particle': 'bm:block/dsh_peye'}, 'elements': ST}, f'{M}/dsp__star.json'); item('dsp__star')
+    jd({'parent': 'bm:item/dsh_beam', 'textures': {k: 'bm:block/dsh_phalo' for k in ('h', 'i', 'j', 'particle')}}, f'{M}/dsp__beam.json'); item('dsp__beam'); n += 2
     ev = {**json.load(open(here + '/mod/src/main/resources/data/bmcompanion/eyes.json')), **MORE_EYES}; tx = {'ps': 'bm:block/dsh_pseam', 'pe': 'bm:block/dsh_peye', 'pb': 'bm:block/dsh_pblush', 'pm': 'bm:block/dsh_psmile', 'particle': 'bm:block/dsh_pseam'}
-    for h, v in ev.items(): jd({'textures': tx, 'elements': happy(v, __import__('re').sub(r'_(head|eyes).*', '', h) in SMILES)}, f'{M}/dsp_eyes_{h}.json'); item('dsp_eyes_' + h); n += 1
+    for h, v in ev.items(): jd({'textures': tx, 'elements': happy(v, __import__('re').sub(r'_(head|eyes).*', '', h) in SMILES, json.load(open(f'{M}/dsk_{h}.json')).get('elements', []) if os.path.exists(f'{M}/dsk_{h}.json') else ())}, f'{M}/dsp_eyes_{h}.json'); item('dsp_eyes_' + h); n += 1
     return n
 
 
@@ -270,7 +289,7 @@ def apply(rp, assets):
     T = f'{rp}/assets/bm/textures/block'; M = f'{rp}/assets/bm/models/item'; I = f'{rp}/assets/bm/items'; n = 0; jd = lambda o, f: json.dump(o, open(f, 'w'), separators=(',', ':'))
     for k, im in tex().items():
         im.save(f'{T}/{k}.png')
-        if im.height > im.width: jd({'animation': {'frametime': 2 if k != 'dsh_pure' else 5}}, f'{T}/{k}.png.mcmeta')
+        if im.height > im.width: jd({'animation': {'frametime': 6, 'interpolate': True} if k == 'dsh_pure' else {'interpolate': True, 'frames': [{'index': 0, 'time': 420}] + [{'index': i, 'time': 4} for i in range(1, 8)] + [{'index': 8, 'time': 90}] + [{'index': i, 'time': 4} for i in range(7, 0, -1)]} if k == 'dsh_psmile' else {'frametime': 2}}, f'{T}/{k}.png.mcmeta')
     tx = {'v': 'bm:block/dsh_void', 's': 'bm:block/dsh_seam', 'c': 'bm:block/dsh_fire', 'e': 'bm:block/dsh_eye', 'y': 'bm:block/ax_y', 'b': 'bm:block/ax_b', 'k': 'bm:block/ax_k', 'g': 'bm:block/ax_g', 't': 'bm:block/dsh_tooth', 'f': 'bm:block/dsh_blaze', 'h': 'bm:block/dsh_holy', 'i': 'bm:block/dsh_holy1', 'j': 'bm:block/dsh_holy2', 'particle': 'bm:block/dsh_void'}; ms = models()
     here = os.path.dirname(os.path.abspath(__file__)); ms.update({'dsh_eyes_' + k: eyes(v) for k, v in json.load(open(here + '/mod/src/main/resources/data/bmcompanion/eyes.json')).items()})
     for h, v in MORE_EYES.items(): ms['dsh_eyes_' + h] = eyes(v)

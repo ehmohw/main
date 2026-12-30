@@ -375,7 +375,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		if (k >= 114) { for (Display d : new Display[] { x.beam, x.halo, x.cross, x.rift }) if (d != null) d.discard(); x.host.setPermanentlyInvulnerable(false); fell(lv, x); }
 	}
 	private static void bright(Display d) { ((DisplayAccess) d).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); }
-	private static void column(Display d, float wide, float high, int ticks) { if (d == null || d.isRemoved()) return; DisplayAccess a = (DisplayAccess) d; a.bm$setTransformation(new Transformation(new org.joml.Vector3f(0, high * 8, 0), NO, new org.joml.Vector3f(wide, high * 16, wide), NO)); a.bm$setInterpolation(ticks); a.bm$setInterpolationDelay(0); }
+	static void column(Display d, float wide, float high, int ticks) { if (d == null || d.isRemoved()) return; DisplayAccess a = (DisplayAccess) d; a.bm$setTransformation(new Transformation(new org.joml.Vector3f(0, high * 8, 0), NO, new org.joml.Vector3f(wide, high * 16, wide), NO)); a.bm$setInterpolation(ticks); a.bm$setInterpolationDelay(0); }
 	/** all of what you see of it */
 	private static void body(Sh x, boolean keep) { for (Display d : x.parts.values()) d.discard(); x.parts.clear(); if (x.pup != null) x.pup.gone(); if (x.eyes != null) x.eyes.discard(); x.drip.gone(); x.belly.gone(); if (x.limbs != null) { x.limbs.gone(); x.limbs = null; } }
 

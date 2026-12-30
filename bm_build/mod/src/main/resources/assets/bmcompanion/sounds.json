@@ -337,5 +337,40 @@
     "stream": true
    }
   ]
+ },
+ "shadow.pure_come": {
+  "sounds": [
+   "bmcompanion:shadow/pure_come"
+  ]
+ },
+ "shadow.pure_go": {
+  "sounds": [
+   "bmcompanion:shadow/pure_go"
+  ]
+ },
+ "shadow.pure_hum": {
+  "sounds": [
+   "bmcompanion:shadow/pure_hum"
+  ]
+ },
+ "shadow.pure_draw": {
+  "sounds": [
+   "bmcompanion:shadow/pure_draw"
+  ]
+ },
+ "shadow.pure_star": {
+  "sounds": [
+   "bmcompanion:shadow/pure_star"
+  ]
+ },
+ "shadow.pure_hold": {
+  "sounds": [
+   "bmcompanion:shadow/pure_hold"
+  ]
+ },
+ "shadow.pure_rest": {
+  "sounds": [
+   "bmcompanion:shadow/pure_rest"
+  ]
  }
 }
