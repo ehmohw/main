@@ -79,6 +79,8 @@ final class Duel {
 		if (p.level() instanceof ServerLevel lv) for (net.minecraft.world.entity.Mob m : lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(24, 12, 24), m -> m.isAlive() && net.blackmarket.companion.gear.Kit.hostile(m) && !Foes.spared(m, p))) { LivingEntity t = m.getTarget(); if (t == p || t != null && net.blackmarket.companion.Followers.isPackFollower(t) || m.distanceTo(p) < 12 && m.hasLineOfSight(p)) { ok = false; break; } }
 		if (Shadows.at((ServerLevel) p.level(), p.blockPosition(), 32) || Elites.at((ServerLevel) p.level(), p.blockPosition(), 32)) ok = false; SAFE.put(p.getUUID(), new int[] { Life.now, ok ? 1 : 0 }); return ok;
 	}
+	/** what it brought goes with it, if it wasn't beaten: they aren't left standing about, or saved with the world */
+	static void away(List<? extends net.minecraft.world.entity.Mob> crew) { for (var m : crew) if (m.isAlive() && !m.isRemoved() && m.level() instanceof ServerLevel lv) { lv.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, m.getX(), m.getY() + m.getBbHeight() * .5, m.getZ(), 14, .3, .5, .3, .02); if (m.getVehicle() instanceof net.minecraft.world.entity.Mob v && v.entityTags().contains("bm.mount")) v.discard(); m.discard(); } }
 	/** what's kept till then */
 	private static final java.util.Set<String> JOY = java.util.Set.of("cheer", "jacks", "star", "tumble", "hop", "laugh", "wave", "hug", "wag", "playbow");
 	static boolean joy(String g) { return JOY.contains(g) || g.startsWith("dance"); }
