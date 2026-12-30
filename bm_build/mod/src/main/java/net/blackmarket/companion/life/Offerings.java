@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 7.0: WHAT THE TWO GEMS MAKE OF THINGS. The owner: "Giving dread shadow to the Gem of Chaos results in a new conceptual follower - Fractured Light." "Giving one to the Gem of Creativity, with the Lightbringer present, result in Baby Galaxy" (and then, of the Elite Vorn, "pivot so they drop vorn DNA, which is what will actually be used for the baby galaxy follower").
+ * 7.0: WHAT THE TWO GEMS MAKE OF THINGS. The owner: "Giving dread shadow to the Gem of Chaos results in a new conceptual follower - Fractured Light." (And then: "Lightbringer must be present for the Gem of Chaos to create fractured light.") "Giving one to the Gem of Creativity, with the Lightbringer present, result in Baby Galaxy" (and then, of the Elite Vorn, "pivot so they drop vorn DNA, which is what will actually be used for the baby galaxy follower").
  * A right-click with it in your hand; a few seconds of what comes of it; and there it is, by the Gem, to be right-clicked, as anybody met is (its enc/place).
  */
 final class Offerings {
@@ -30,7 +30,7 @@ final class Offerings {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !(p.level() instanceof ServerLevel lv)) return InteractionResult.PASS; ItemStack held = p.getMainHandItem(); String id = ChaosGem.bmId(held); boolean dark = "shadow_essence".equals(id); if (!dark && !"vorn_dna".equals(id)) return InteractionResult.PASS;
 			if (p.level().getServer().getFunctions().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", dark ? "p313/enc/place" : "p314/enc/place")).isEmpty()) return InteractionResult.PASS; TamableAnimal f = GemSongs.resolveTarget(lv, target); if (f == null) return InteractionResult.PASS; String k = GemSongs.keyOf(f); if (!k.equals(dark ? "chaos" : "gem")) return InteractionResult.PASS; if (Life.now < BUSY.getOrDefault(p.getUUID(), 0)) return InteractionResult.SUCCESS;
 			if (p.entityTags().contains(dark ? "bm.wzmet" : "bm.wymet")) { p.sendOverlayMessage(Component.literal(dark ? "The Gem of Chaos turns away from it. It's done that once." : "The Gem of Creativity shakes its head. One baby's enough.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; }
-			if (!dark && !light(p, lv)) { p.sendOverlayMessage(Component.literal("The Gem of Creativity won't touch it without the Lightbringer there.").withColor(0xE8D8B0)); Life.gesture(f, "shake", 20, p.getId()); return InteractionResult.SUCCESS; }
+			if (!light(p, lv)) { p.sendOverlayMessage(Component.literal(dark ? "The Gem of Chaos won't take it without the Lightbringer there." : "The Gem of Creativity won't touch it without the Lightbringer there.").withColor(0xE8D8B0)); Life.gesture(f, "shake", 20, p.getId()); return InteractionResult.SUCCESS; }
 			held.consume(1, p); BUSY.put(p.getUUID(), Life.now + 200); if (dark) chaos(p, lv, f); else gem(p, lv, f); return InteractionResult.SUCCESS;
 		});
 	}
@@ -40,10 +40,10 @@ final class Offerings {
 	private static void come(ServerPlayer p, ServerLevel lv, Vec3 at, int n) { p.level().getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withSuppressedOutput().withPermission(net.minecraft.server.permissions.LevelBasedPermissionSet.GAMEMASTER), String.format(java.util.Locale.ROOT, "execute in %s positioned %.2f %.2f %.2f run function bm:p%d/enc/place", lv.dimension().identifier(), at.x, at.y, at.z, n)); }
 	/** it can't leave it whole. It takes it to pieces, and there's something in it */
 	private static void chaos(ServerPlayer p, ServerLevel lv, TamableAnimal f) {
-		Vec3 c = f.position().add(0, 2.6, 0), at = beside(lv, f.position(), p); say(p, "The Gem of Chaos takes the shadow, and looks at it, and starts to pull.", 0xC084FC); Life.at(f, "playsound minecraft:block.respawn_anchor.charge neutral @a[distance=..32] ~ ~ ~ 1 0.6");
+		Vec3 c = f.position().add(0, 2.6, 0), at = beside(lv, f.position(), p); say(p, "The Gem of Chaos looks at the Lightbringer. The Lightbringer holds up a hand, and it's bright. The Gem starts to pull.", 0xC084FC); Life.at(f, "playsound minecraft:block.respawn_anchor.charge neutral @a[distance=..32] ~ ~ ~ 1 0.6");
 		for (int i = 0; i < 60; i++) { int k = i; Duo.later(i, () -> { double r = 1.6 - k * .02; for (int j = 0; j < 4; j++) { double a = k * .35 + j * Math.PI / 2; lv.sendParticles(new DustParticleOptions(k > 36 && j % 2 == 0 ? Radiance.HUES[k % 7] : 0x0A0410, 1.7f), c.x + Math.cos(a) * r, c.y + Math.sin(k * .2 + j) * .5, c.z + Math.sin(a) * r, 2, .05, .05, .05, 0); } lv.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y, c.z, k < 40 ? 2 : 0, .1, .1, .1, .01); if (k % 12 == 0) Shadows.run(lv, c, "playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..32] ~ ~ ~ 1 " + (.6 + k * .02)); }); }
 		Duo.later(60, () -> { Shadows.run(lv, c, "playsound minecraft:block.glass.break neutral @a[distance=..40] ~ ~ ~ 1.4 0.6"); Shadows.run(lv, c, "playsound minecraft:block.beacon.activate neutral @a[distance=..40] ~ ~ ~ 1.2 1.6"); lv.sendParticles(ParticleTypes.END_ROD, c.x, c.y, c.z, 120, .2, .2, .2, .35); for (int h = 0; h < 7; h++) { double a = h * Math.PI * 2 / 7; for (int j = 0; j < 26; j++) lv.sendParticles(new DustParticleOptions(Radiance.HUES[h], 1.6f), c.x + Math.cos(a) * j * .22, c.y + j * .03, c.z + Math.sin(a) * j * .22, 1, 0, 0, 0, 0); } });
-		Duo.later(84, () -> { come(p, lv, at, 313); say(p, "There was light in it. There always had been. It's broken now, and it's looking at you.", 0xDCE8FF); });
+		Duo.later(84, () -> { come(p, lv, at, 313); say(p, "The shadow comes to pieces, and the light goes in. It's broken, and it's beautiful, and it's looking at you.", 0xDCE8FF); });
 	}
 	/** it draws round it, until it's something else */
 	private static void gem(ServerPlayer p, ServerLevel lv, TamableAnimal f) {
