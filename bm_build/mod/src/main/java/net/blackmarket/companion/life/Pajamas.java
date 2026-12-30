@@ -97,7 +97,7 @@ public final class Pajamas {
 	static void stopping() { Outfits.stopping(); BARE.clear(); HAND.clear(); for (Props.Prop p : DOWN.values()) p.discard(); DOWN.clear(); YOURS.clear(); ON.clear(); TURN.clear(); UP.clear(); ROSE.clear(); for (Props.Prop p : LEGS.values()) p.discard(); LEGS.clear(); }
 
 	public static boolean on(Entity f) { return f instanceof TamableAnimal t && ON.getOrDefault(t, false); }
-	static boolean has(String key) { return Seat.has("acc_pajamas_" + key); }
+	static boolean has(String key) { return !key.equals("kettle") && Seat.has("acc_pajamas_" + key); }
 	static boolean yours(String owner, String key) { return YOURS.containsKey(owner + "|" + key) || Rooms.keeps(owner, key, "pj_on"); }
 
 	/** (/bmcompanion town pajamas) everybody of yours, out or at home: on, or off again */

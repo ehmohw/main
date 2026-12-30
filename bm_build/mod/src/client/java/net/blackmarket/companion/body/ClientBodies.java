@@ -105,6 +105,8 @@ public final class ClientBodies {
 	public static boolean host(Entity e) { return BY_HOST.containsKey(e.getId()) || HIDE.contains(e.getId()); }
 
 	/** the first body along from->to: what it counts as, and where; null when none is met */
+	/** (6.4b: Stomp.pick) what a click on this host's body counts as: its click box, if it's there */
+	public static Entity target(ClientLevel level, Entity host) { Ref r = BY_HOST.get(host.getId()); if (r != null) for (int id : r.targets) if (level.getEntity(id) instanceof Entity e && !e.isRemoved()) return e; return host; }
 	public static EntityHitResult pick(ClientLevel level, Entity viewer, Vec3 from, Vec3 to, float pt) {
 		double best = -1; Ref bestRef = null;
 		for (Ref r : BY_HOST.values()) {

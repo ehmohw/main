@@ -42,6 +42,8 @@ final class Touch {
 		// trident in flight - lands on it (the pack's own selectors skip it; this catches the blows that don't go through one)
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, src, amt) -> {
 			if (Axiom.cradled(victim, src)) return false;
+			if (src.getEntity() instanceof ServerPlayer || src.getEntity() instanceof TamableAnimal) Hunters.hurt(victim);
+			if (src.getEntity() instanceof ServerPlayer sp && src.getDirectEntity() == sp) Shadows.holy(victim, sp);
 			// (3.7q, the owner: "I can hit followers in their rooms by punching them, please change that so they cant be hurt": whoever's at home, by nobody and nothing)
 			if (victim.entityTags().contains(Rooms.PET) && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
 			if (!victim.entityTags().contains("bm.named")) return true;
@@ -187,7 +189,8 @@ final class Touch {
 		st.lookId = p.getId(); st.lookUntil = Life.now + 60;
 		// (3.5j: don't bend a sitting follower's body with "lean"/"wag" — keeps seated poses 100% clean)
 		if (!still(st)) {
-			Life.gesture(st.f, st.r.animal() ? "wag" : "lean", 40, p.getId());
+			if (st.r.key.equals("axiom")) { Life.gesture(st.f, "ax_pet", 60, p.getId()); Life.at(st.f, "playsound minecraft:block.beacon.ambient neutral @a[distance=..16] ~ ~ ~ 0.9 1.7"); Life.at(st.f, "playsound minecraft:block.piston.contract neutral @a[distance=..16] ~ ~ ~ 0.5 0.6"); }
+			else Life.gesture(st.f, st.r.animal() ? "wag" : "lean", 40, p.getId());
 		}
 		Life.face(st.f, st.r, "blush", 50);
 		Life.particles(st.f, "minecraft:heart", 2);
@@ -364,9 +367,15 @@ final class Touch {
 		Life.particles(st.f, precious ? "minecraft:heart" : "minecraft:happy_villager", precious ? 7 : 5);
 		if (precious) Life.particles(st.f, "minecraft:end_rod", 6);
 		Life.at(st.f, "playsound minecraft:block.amethyst_block.chime player @a[distance=..14] ~ ~ ~ 0.85 " + (precious ? "1.45" : "1.15"));
-		Life.sayText(st, precious
-			? "(the Gem absorbs the " + itemName + " with a dazzling prismatic chime: :D <3)"
-			: "(the Gem crunches the " + itemName + " into bright sparkles: :))", Chatter.Kind.ANSWER);
+		String up = itemName.toUpperCase(java.util.Locale.ROOT);                                 // (6.4b: it was the Gem's line, whoever was eating)
+		Life.sayText(st, switch (st.r.key) {
+			case "axiom" -> precious ? "(CRUNCH) " + up + ". THIS IS THE GOOD STUFF. THANK YOU." : "(CRUNCH) " + up + ": ACCEPTED. TEETH: HAPPY.";
+			case "gameboy" -> precious ? up + "! POWER-UP! POWER-UP!" : "ATE " + up + "! +1 ENERGY!";
+			case "patch" -> precious ? itemName + "?! That's going right in the MIDDLE of me!" : itemName + "! That fits HERE! ...No, HERE!";
+			case "chaos" -> precious ? "(the " + itemName + " is gone. The Gem of Chaos hums, very low)" : "(it takes the " + itemName + " apart, one corner at a time)";
+			case "gem" -> precious ? "(the Gem absorbs the " + itemName + " with a dazzling prismatic chime: :D <3)" : "(the Gem crunches the " + itemName + " into bright sparkles: :))";
+			default -> precious ? "(the " + itemName + " goes in with a chime, and it glows)" : "(it crunches the " + itemName + ", and looks pleased)";
+		}, Chatter.Kind.ANSWER);
 		Speech.note(p, st.f, Component.literal("+" + xp + " bond")
 			.withStyle(s -> s.withColor(precious ? 0xFFE066 : 0x80FF40).withBold(precious)));
 		Memory.gain(st, xp);

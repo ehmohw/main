@@ -88,7 +88,12 @@ def apply(rp):
     for x in range(64):
         for y in range(64): c = cols[min(8, x * 9 // 64)]; put(im, x, y, mix(c, '#ffffff', .55 if (x * 9 // 64 * 7 - x + y // 5) % 5 == 0 else .12) if y % 9 else mix(c, '#ffffff', .7))
     im.save(f'{T}/qx_nine.png')
-    for k, (a, b, c) in {'tooth': ('#f4ecd8', '#ffffff', '#b8a888'), 'war': ('#e83a2a', '#ff8a6a', '#8a1410')}.items():
+    # (6.4b, the owner: "make his teeth in mega form look more like metal and less like bones": ground steel, blue-black at the root, bright down to the edge)
+    im = Image.new('RGBA', (32, 32)); ramp = ('#2a303a', '#3e4654', '#5a6474', '#76828f', '#929eac', '#aab6c4', '#c6d2de', '#eef6ff')
+    for x in range(32):
+        for y in range(32): v = min(7, y * 8 // 32); put(im, x, y, mix(ramp[v], '#ffffff', .75) if x % 16 in (4, 5) else mix(ramp[v], '#0a0e14', .45) if x % 16 in (0, 15) else mix(ramp[v], '#ffffff', .12) if (x + y) % 7 == 0 else ramp[v])
+    im.save(f'{T}/qx_tooth.png')
+    for k, (a, b, c) in {'war': ('#e83a2a', '#ff8a6a', '#8a1410')}.items():
         im = Image.new('RGBA', (32, 32))
         for x in range(32):
             for y in range(32): put(im, x, y, b if (x + y * 3) % 11 == 0 else c if y > 27 or x % 16 == 0 else mix(a, c, (y / 31) * .35))

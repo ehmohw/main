@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class RideHandsMixin {
 	@Shadow public ServerPlayer player;
 	@Inject(method = "handlePunch", at = @At("TAIL"))
-	private void bmcompanion$punch(ServerboundPunchPacket q, CallbackInfo ci) { if (player.isPassenger()) Axiom.hand(player, false); else net.blackmarket.companion.life.Mounts.punched(player); }
+	private void bmcompanion$punch(ServerboundPunchPacket q, CallbackInfo ci) { net.blackmarket.companion.life.Hunters.punched(player); if (player.isPassenger()) Axiom.hand(player, false); else net.blackmarket.companion.life.Mounts.punched(player); }
 	@Inject(method = "handlePlayerAction", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket;getAction()Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;"), cancellable = true)
 	private void bmcompanion$swap(ServerboundPlayerActionPacket q, CallbackInfo ci) { if (q.getAction() == ServerboundPlayerActionPacket.Action.SWAP_ITEM_WITH_OFFHAND && Axiom.hand(player, true)) ci.cancel(); }
 }

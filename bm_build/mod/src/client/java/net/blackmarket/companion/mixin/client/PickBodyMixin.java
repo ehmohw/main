@@ -29,6 +29,7 @@ public class PickBodyMixin {
 		double range = self.entityInteractionRange();
 		Vec3 to = eye.add(camera.getViewVector(pt).scale(range));
 		EntityHitResult body = ClientBodies.pick(level, camera, eye, to, pt);
+		EntityHitResult big = net.blackmarket.companion.life.Stomp.pick(level, camera, eye, camera.getViewVector(pt), range); if (big != null && (body == null || eye.distanceToSqr(big.getLocation()) < eye.distanceToSqr(body.getLocation()))) body = big;
 		double gotD = got == null || got.getType() == HitResult.Type.MISS || plain ? Double.MAX_VALUE : eye.distanceToSqr(got.getLocation());
 		if (DEBUG && level.getGameTime() % 20 == 0)
 			org.slf4j.LoggerFactory.getLogger("bmcompanion").info("pick: game {} plain {} body {}", got == null ? null : got.getType() + (got instanceof EntityHitResult e2 ? " " + e2.getEntity() : ""),

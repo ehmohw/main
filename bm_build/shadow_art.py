@@ -1,0 +1,138 @@
+"""6.5: THE DREAD SHADOWS' things (life/Shadows). A shadow's body is whoever it copied, unlit; these are what it fights with, and what it leaves:
+  dsh_lance     a spear of black glass, red down the split in it          dsh_moon    a crescent, thrown edge on
+  dsh_sun       the black sun: a ball of nothing, a red corona round it   dsh_claw    a hand up out of the floor, six blocks of it
+  dsh_rift      the split it comes out of                                  dsh_eyes_<head>  two red eyes, slanted, where that head's own are (eyes.json), lit
+  shadow_essence  what's left of it: a drop of dark with an eye in it     shadow_tether  your own, wound on a spindle
+And its sounds, made here, note by note (assets/bmcompanion/sounds/shadow/*.ogg; sounds.json): nobody else's."""
+import json, math, os, random, subprocess, sys, wave
+import numpy as np      # (the sounds; the pack's art needs none of it)
+from PIL import Image
+from fol5_kit import hexc, mix, put
+
+SR = 32000
+
+
+def tex():
+    g = lambda: Image.new('RGBA', (32, 32)); r = random.Random(4); v = g(); s = g(); c = g(); e = g()
+    for x in range(32):
+        for y in range(32):
+            k = (math.sin(x * .7 + y * .23) + math.sin(y * .41 - x * .19)) * .5; put(v, x, y, mix('#07050a', '#2a1226', max(0, k)) if (x * 3 + y) % 17 else '#4a1a34')      # (black glass)
+            d = abs(x - 15.5) / 15.5; put(s, x, y, mix('#ffd0c0', '#ff1a34', min(1, d * 1.6)) if d < .7 else '#8a0a1e')                                                       # (what's lit in it)
+            put(c, x, y, mix('#ff2a3a', '#3a0410', (y / 31) ** .7)); put(e, x, y, '#ffffff' if 12 < x < 19 and 12 < y < 19 else '#ff1e30')
+    q = {}
+    for k, a, b in (('ax_y', '#ffd23c', '#c8962a'), ('ax_b', '#4a92e0', '#1a4a8a'), ('ax_k', '#3a424e', '#1a1e26'), ('ax_g', '#ffffff', '#5ae0ff')): q[k] = g(); [put(q[k], x, y, mix(a, b, (y / 31) * .7 + (.2 if x % 11 == 0 else 0))) for x in range(32) for y in range(32)]
+    return {'dsh_void': v, 'dsh_seam': s, 'dsh_fire': c, 'dsh_eye': e, **q}
+
+
+F6 = ('north', 'south', 'east', 'west', 'up', 'down')
+def box(a, b, t, rot=None, light=0):
+    e = {'from': [round(v, 3) for v in a], 'to': [round(v, 3) for v in b], 'faces': {f: {'texture': '#' + t, 'uv': [0, 0, 16, 16]} for f in F6}}
+    if rot: e['rotation'] = {'axis': rot[0], 'angle': rot[1], 'origin': list(rot[2])}
+    if light: e['light_emission'] = light; e['shade'] = False
+    return e
+
+
+def models():
+    M = {}; V, S, C, E = 'v', 's', 'c', 'e'; m = []                         # every one of them's middle is (8, 8, 8); a lance points down -z
+    for i, (z0, z1, w) in enumerate(((-15, -8, .35), (-8.5, 0, .8), (-.5, 14, 1.15), (13, 22, .8), (21, 30, .4))): m += [box((8 - w, 8 - w, 8 - 8 + z0 + 8), (8 + w, 8 + w, z1 + 8), V, ('z', q, (8, 8, 8))) for q in (0, 45)]
+    m += [box((7.8, 8 - 1.5, -4), (8.2, 8 + 1.5, 24), S, light=15)] + [box((8 - k, 8 - .3, 2 + i * 4), (8 + k, 8 + .3, 4 + i * 4), V, ('y', s * 40, (8, 8, 4 + i * 4))) for i, k in enumerate((4.4, 3.6, 2.6)) for s in (-1, 1)]
+    M['dsh_lance'] = [dict(q, **{'from': [min(32, max(-16, v)) for v in q['from']], 'to': [min(32, max(-16, v)) for v in q['to']]}) for q in m]
+    m = []
+    for i in range(15):                                                      # the moon: an arc, thick in the middle, a red edge outside it
+        a = math.radians(-105 + 210 * i / 14); w = 2.6 * math.cos((i - 7) / 8.4 * math.pi / 2) + .3; x, z = 8 + 11 * math.sin(a), 12 - 11 * math.cos(a); an = -math.degrees(a); an = (an + 90) % 180 - 90
+        m.append(box((x - 1.9, 7.6, z - w), (x + 1.9, 8.4, z + w), V, ('y', round(an, 2), (x, 8, z)))); xx, zz = 8 + (11 + w * .8) * math.sin(a), 12 - (11 + w * .8) * math.cos(a); m.append(box((xx - 2.1, 7.75, zz - .4), (xx + 2.1, 8.25, zz + .4), S, ('y', round(an, 2), (xx, 8, zz)), 15))
+    M['dsh_moon'] = m
+    m = [box((8 - a, 8 - b, 8 - c), (8 + a, 8 + b, 8 + c), V) for a, b, c in ((6, 4.6, 4.6), (4.6, 6, 4.6), (4.6, 4.6, 6), (5.4, 5.4, 3.4), (3.4, 5.4, 5.4), (5.4, 3.4, 5.4))]
+    for i in range(16): a = math.tau * i / 16; k = 1.0 if i % 2 else 2.4; x, y = 8 + 7.6 * math.cos(a), 8 + 7.6 * math.sin(a); an = (math.degrees(a) + 90) % 180 - 90; m.append(box((x - 1.2 - k * .5, y - .5, 7.6), (x + 1.2 + k * .5, y + .5, 8.4), C if i % 2 else S, ('z', round(an, 2), (x, y, 8)), 15))
+    M['dsh_sun'] = m
+    m = [box((5.6, 0, 6.2), (10.4, 7, 9.8), V), box((5.0, 6.4, 5.8), (11.0, 11.6, 10.2), V), box((6.6, 2, 5.7), (9.4, 10.6, 6.3), S, None, 13)]
+    for i, (x, l, t) in enumerate(((4.6, 6.5, 22), (6.9, 8.6, 6), (9.1, 8.6, -6), (11.4, 6.5, -22))): m += [box((x - .9, 11, 7.0), (x + .9, 11 + l, 8.8), V, ('z', t, (x, 11, 8))), box((x - .6, 11 + l - .4, 4.2), (x + .6, 11 + l + .8, 8.4), V, ('z', t, (x, 11, 8))), box((x - .3, 11 + l + .1, 2.2), (x + .3, 11 + l + .6, 4.6), S, ('z', t, (x, 11, 8)), 15)]
+    m += [box((11.0, 6.6, 6.8), (15.4, 8.6, 8.8), V, ('z', 30, (11, 7.6, 8))), box((14.6, 6.9, 4.0), (15.8, 8.2, 8.0), V, ('z', 30, (11, 7.6, 8)))]; M['dsh_claw'] = m
+    m = []
+    for i in range(11): z = -4 + i * 2.4; w = (.5, 1.4, 2.5, 3.6, 4.5, 4.9, 4.4, 3.5, 2.4, 1.3, .5)[i]; m += [box((8 - w + (i % 2) * .5, 7.9, z - 1.3), (8 + w - (i % 3) * .4, 8.1, z + 1.3), V), box((8 - w - .5, 7.85, z - 1.2), (8 - w + .3, 8.2, z + 1.2), S, None, 15), box((8 + w - .3, 7.85, z - 1.2), (8 + w + .5, 8.2, z + 1.2), S, None, 15)]
+    M['dsh_rift'] = m
+    # ---- the owner: "the shadow follower should actually look like a drippy, creepy shadowy version of a follower": what runs off it (hung from (8, 8, 8)), and what it's standing in
+    M['dsh_drip'] = [box((8 - w, a, 8 - w), (8 + w, b, 8 + w), V, ('y', q, (8, 8, 8))) for w, a, b in ((1.3, 6.4, 8.6), (.85, 3.4, 7), (.5, -.6, 4), (.3, -3, 0), (.75, -5.2, -2.6)) for q in (0, 45)] + [box((7.65, -4.6, 7.0), (8.35, -3.4, 7.4), S, None, 12)]
+    m = []; rr = random.Random(9)
+    for i in range(14): a = math.tau * i / 14; w = 6.2 + rr.uniform(-1.8, 2.6); m.append(box((8 - 1.7, 7.9 - i * .006, 8 - w), (8 + 1.7, 8.1 + i * .008, 8 + .5), V, ('y', round((math.degrees(a) + 180) % 360 - 180, 1), (8, 8, 8))))
+    M['dsh_pool'] = m + [box((8 + x - .7, 8.05, 8 + z - .5), (8 + x + .7, 8.2, 8 + z + .5), S, ('y', x * 9, (8 + x, 8, 8 + z)), 10) for x, z in ((3.2, 1.4), (-2.6, 3.1), (-1.2, -3.8))]
+    # ---- Axiom's torpedo: his own yellow and blue, a glow at the tail (its nose at -z)
+    M['axiom_torpedo'] = [box((8 - w, 8 - w, a), (8 + w, 8 + w, b), t, ('z', q, (8, 8, 8)), l) for w, a, b, t, l in ((1.0, -3, 0, 'y', 0), (1.7, -.6, 13, 'b', 0), (1.8, 2, 4, 'y', 0), (1.3, 13, 17, 'k', 0), (.8, 17, 18.5, 'g', 14)) for q in (0, 45)] + [box((8 - 3.4, 7.75, 12.5), (8 + 3.4, 8.25, 16.5), 'y', ('z', q, (8, 8, 8))) for q in (0, 90)]
+    return M
+
+
+def eyes(p):
+    """two slanted slits, and what's lit round each: [middle x, y, front z, how far apart (the glasses' lenses), tilt]"""
+    x, y, z, w = p[:4]; m = []; k = w / 4.5; f = lambda v: max(-16, min(32, v))
+    for s in (-1, 1): cx = x + s * w * .5; m += [box((f(cx - 1.05 * k), f(y - .42 * k), f(z - .75 * k)), (f(cx + 1.05 * k), f(y + .42 * k), f(z - .3 * k)), 's', ('z', -s * 20, (cx, y, z)), 15), box((f(cx - .4 * k), f(y - .24 * k), f(z - .85 * k)), (f(cx + .4 * k), f(y + .24 * k), f(z - .4 * k)), 'e', ('z', -s * 20, (cx, y, z)), 15)]
+    return m
+
+
+ESS = ['.....a......', '....aba.....', '....aba.....', '...abcba....', '..abccdba...', '..abcddcba..', '.abcrrrrcba.', '.abrrwwrrba.', '.abcrrrrcba.', '..abcddcba..', '...abbbba...', '....aaaa....']
+TET = ['...gggggg...', '..gyyyyyyg..', '...gggggg...', '....abba....', '...abccba...', '..abcrrcba..', '..abrwwrba..', '...abccba...', '....abba....', '...gggggg...', '..gyyyyyyg..', '...gggggg...']
+COL = {'a': '#0a060e', 'b': '#2a1230', 'c': '#4a2050', 'd': '#7a3a6a', 'r': '#e01a34', 'w': '#ffd8d0', 'g': '#5a4a5e', 'y': '#a890ac'}
+
+
+# ================================================================================================ its voice
+def snd(n): return np.zeros(int(SR * n))
+def env(x, a, d): n = len(x); t = np.arange(n) / SR; return x * np.minimum(1, t / max(a, 1e-4)) * np.exp(-np.maximum(0, t - a) / d)
+def noise(n, seed): return np.random.default_rng(seed).standard_normal(int(SR * n))
+def low(x, c):
+    f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(np.fft.rfft(x) / (1 + (f / c) ** 4), len(x))
+def band(x, lo, hi): f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(np.fft.rfft(x) * ((f > lo) & (f < hi)), len(x))
+def tone(n, f0, f1=None, wob=0, rate=5, shape=1.0): t = np.arange(int(SR * n)) / SR; f = f0 * (np.exp(np.log((f1 or f0) / f0) * (t / n) ** shape)) * (1 + wob * np.sin(2 * np.pi * rate * t)); return np.sin(2 * np.pi * np.cumsum(f) / SR)
+def choir(n, notes, seed, breath=.12):
+    """voices, a lot of them, none quite in tune: an 'ah' made of a buzz with three of a throat's own notes brought out"""
+    r = np.random.default_rng(seed); out = snd(n); t = np.arange(int(SR * n)) / SR
+    for f in notes:
+        for _ in range(5): g = f * (1 + r.normal(0, .006)); ph = 2 * np.pi * np.cumsum(g * (1 + .005 * np.sin(2 * np.pi * r.uniform(4, 6) * t + r.uniform(0, 6)))) / SR; out += 2 * ((ph / (2 * np.pi)) % 1) - 1
+    out = band(out, 300, 700) * 1.5 + band(out, 900, 1300) * .8 + band(out, 2300, 2700) * .25 + low(out, 260) * .5; return out / np.abs(out).max() + breath * band(noise(n, seed + 9), 800, 3000) / 3
+def hall(x, n=1.2, k=.35, seed=1): ir = noise(n, seed) * np.exp(-np.arange(int(SR * n)) / SR / (n * .28)); ir = low(ir, 3800); m = len(x) + len(ir) - 1; w = np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(ir, m), m); w /= np.abs(w).max() + 1e-9; y = np.zeros(m); y[:len(x)] = x * (1 - k); return y + w * k
+def rev(x): return x[::-1].copy()
+def mixd(*a): n = max(len(x) for x in a); o = np.zeros(n); [o.__setitem__(slice(0, len(x)), o[:len(x)] + x) for x in a]; return o
+def at(x, s): return np.concatenate([snd(s), x])
+
+
+def sounds():
+    A = {}; bell = lambda f, n: sum(env(tone(n, f * k), .002, n * d) * g for k, d, g in ((1, .45, 1), (2.01, .3, .5), (2.76, .22, .45), (5.4, .1, .25), (.5, .5, .6)))
+    A['rise'] = hall(mixd(env(low(noise(3.2, 2), 150) * 3, 1.6, 1.0), choir(3.2, (73.4, 77.8, 110), 3) * np.linspace(0, 1, int(SR * 3.2)) ** 1.6 * .8, at(rev(env(bell(196, 1.6), .002, .6)) * .5, 1.5)), 1.8, .4)
+    A['whisper'] = hall(sum(at(env(band(noise(.32, 20 + i), 1800 + 300 * (i % 3), 5200), .08, .1), .12 * i + .05 * (i % 2)) if False else np.pad(at(env(band(noise(.32, 20 + i), 1800 + 300 * (i % 3), 5200), .08, .1), .14 * i), (0, int(SR * 2) - len(at(env(band(noise(.32, 20 + i), 1800 + 300 * (i % 3), 5200), .08, .1), .14 * i)))) for i in range(10)), 1.4, .5)
+    A['lance'] = hall(mixd(env(tone(.5, 1900, 240, shape=.5) * .5, .004, .12), env(band(noise(.5, 5), 1500, 7000), .004, .07) * .5, env(tone(.5, 95, 40), .003, .16)), .6, .25)
+    A['draw'] = hall(rev(env(mixd(bell(311, 1.1), bell(329.6, 1.1) * .8), .002, .5)) * .8, .7, .3)
+    A['moon'] = hall(mixd(env(band(noise(.9, 6), 300, 2600) * (1 + .8 * np.sin(2 * np.pi * 9 * np.arange(int(SR * .9)) / SR)), .12, .26), env(tone(.9, 330, 150, .02, 7) * .5, .06, .3), env(bell(987, .9), .002, .2) * .22), .9, .3)
+    A['claw'] = hall(mixd(env(low(noise(.8, 7), 260) * 3.4, .01, .2), env(tone(.8, 70, 34), .004, .3), sum(np.pad(at(env(band(noise(.09, 40 + i), 900, 4200), .002, .02), .05 + i * .045), (0, 9000)) [:int(SR * .8)] if False else np.pad(at(env(band(noise(.09, 40 + i), 900, 4200), .002, .02), .05 + i * .045), (0, int(SR * .8) - len(at(env(band(noise(.09, 40 + i), 900, 4200), .002, .02), .05 + i * .045)))) for i in range(6)) * .5), .8, .25)
+    A['sun'] = hall(mixd(choir(3.0, (55, 58.3, 82.4, 116.5), 8) * np.linspace(.1, 1, int(SR * 3)) ** 2, env(tone(3.0, 36, 74, .01, 11), 2.6, 1) * .8, band(noise(3.0, 9), 2000, 7000) * np.linspace(0, .4, int(SR * 3)) ** 2), 1.0, .3)
+    A['burst'] = hall(mixd(env(low(noise(1.8, 10), 420) * 4, .003, .4), env(tone(1.8, 120, 26, shape=.4) * 1.4, .003, .6), env(choir(1.8, (146.8, 155.6, 220, 233), 11), .01, .5) * .8, env(band(noise(1.8, 12), 2500, 9000), .002, .1) * .5), 2.0, .4)
+    A['mirror'] = hall(mixd(sum(np.pad(at(env(bell(f, .7), .002, .2), i * .07), (0, int(SR * 1.2) - len(at(env(bell(f, .7), .002, .2), i * .07)))) for i, f in enumerate((1244.5, 1174.7, 932.3, 880, 698.5, 622.3))) * .5, rev(env(band(noise(1.2, 13), 3000, 9000), .002, .3)) * .35), 1.2, .45)
+    A['scream'] = hall(mixd(env(choir(1.7, (415, 440, 466, 622), 14, .4), .05, .6), env(tone(1.7, 1250, 420, .05, 13) * .35, .05, .5), env(low(noise(1.7, 15), 500) * 2, .02, .4)), 1.5, .4)
+    A['hit'] = hall(mixd(env(tone(.4, 160, 48), .002, .12) * 1.2, env(band(noise(.4, 16), 700, 3600), .002, .05), env(rev(tone(.4, 700, 220)) * .25, .02, .1)), .5, .2)
+    A['die'] = hall(mixd(env(choir(2.8, (220, 207.6, 146.8, 73.4), 17) * np.linspace(1, .2, int(SR * 2.8)), .02, 1.0), env(tone(2.8, 240, 30, .03, 6), .01, 1.0) * .7, at(env(bell(146.8, 2.0), .002, .8) * .6, .7)), 2.4, .5)
+    A['heart'] = low(mixd(env(tone(.9, 62, 38), .006, .09) * 1.2, at(env(tone(.6, 56, 34), .006, .1), .26)), 400)
+    A['bind'] = hall(mixd(sum(np.pad(at(env(bell(f, 1.6), .002, .5), i * .16), (0, int(SR * 2.8) - len(at(env(bell(f, 1.6), .002, .5), i * .16)))) for i, f in enumerate((146.8, 174.6, 220, 293.7))) * .6, env(choir(2.8, (73.4, 110, 146.8), 18), .8, 1.0) * .6), 2.0, .45)
+    # Axiom's: the outboard (a big four stroke, a third of a second of it), the screw under water, a ping, a tube emptied
+    t = np.arange(int(SR * .42)) / SR; put4 = sum(np.sin(2 * np.pi * 46 * k * t + k * k * .7) / k ** .75 for k in range(1, 16)); A['axiom/motor'] = np.tanh((put4 * (1 + .35 * np.sin(2 * np.pi * 23 * t)) + band(noise(.42, 31), 200, 1600) * .8) * .5) * np.minimum(1, np.minimum(t / .04, (t[-1] - t) / .05))
+    A['axiom/screw'] = low(band(noise(.45, 32), 60, 700) * (1 + .7 * np.sin(2 * np.pi * 15 * np.arange(int(SR * .45)) / SR)) * 2 + tone(.45, 88) * .6, 900) * np.minimum(1, np.minimum(np.arange(int(SR * .45)) / SR / .06, (.45 - np.arange(int(SR * .45)) / SR) / .06))
+    A['axiom/sonar'] = hall(env(tone(1.0, 1480, 1440), .004, .22), 2.0, .55); A['axiom/torpedo'] = hall(mixd(env(low(noise(1.1, 33), 500) * 3, .01, .16), env(band(noise(1.1, 34), 500, 2600), .08, .35) * .6, env(tone(1.1, 120, 60), .01, .3)), .8, .3)
+    return A
+
+
+def apply(rp, assets):
+    """rp: the resource pack; assets: the mod's own (its sounds)"""
+    T = f'{rp}/assets/bm/textures/block'; M = f'{rp}/assets/bm/models/item'; I = f'{rp}/assets/bm/items'; n = 0; jd = lambda o, f: json.dump(o, open(f, 'w'), separators=(',', ':'))
+    for k, im in tex().items(): im.save(f'{T}/{k}.png')
+    tx = {'v': 'bm:block/dsh_void', 's': 'bm:block/dsh_seam', 'c': 'bm:block/dsh_fire', 'e': 'bm:block/dsh_eye', 'y': 'bm:block/ax_y', 'b': 'bm:block/ax_b', 'k': 'bm:block/ax_k', 'g': 'bm:block/ax_g', 'particle': 'bm:block/dsh_void'}; ms = models()
+    here = os.path.dirname(os.path.abspath(__file__)); ms.update({'dsh_eyes_' + k: eyes(v) for k, v in json.load(open(here + '/mod/src/main/resources/data/bmcompanion/eyes.json')).items()})
+    for k, els in ms.items(): use = {f['texture'][1:] for e in els for f in e['faces'].values()}; jd({'textures': {a: b for a, b in tx.items() if a in use or a == 'particle'}, 'elements': els}, f'{M}/{k}.json'); jd({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, f'{I}/{k}.json'); n += 1
+    os.makedirs(f'{rp}/assets/bm/textures/item', exist_ok=True)
+    for k, rows in (('shadow_essence', ESS), ('shadow_tether', TET)):
+        im = Image.new('RGBA', (16, 16)); [put(im, 2 + x, 2 + y, COL[ch]) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch != '.']; im.save(f'{rp}/assets/bm/textures/item/{k}.png'); jd({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'bm:item/{k}'}}, f'{M}/{k}.json'); jd({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, f'{I}/{k}.json'); n += 1
+    D = f'{assets}/sounds/shadow'; os.makedirs(D, exist_ok=True); os.makedirs(f'{assets}/sounds/axiom', exist_ok=True); names = []
+    for k, x in sounds().items():
+        x = np.tanh(x / (np.abs(x).max() + 1e-9) * 1.5) * .86; f = int(SR * .03); x[-f:] *= np.linspace(1, 0, f); q0 = k if '/' in k else 'shadow/' + k; names.append(q0); w = f'{assets}/sounds/{q0}.wav'
+        with wave.open(w, 'wb') as q: q.setnchannels(1); q.setsampwidth(2); q.setframerate(SR); q.writeframes((x * 32000).astype('<i2').tobytes())
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-c:a', 'libvorbis', '-q:a', '3', f'{assets}/sounds/{q0}.ogg'], check=True); os.remove(w); n += 1
+    print('shadow_art:', n)
+    f = f'{assets}/sounds.json'; j = json.load(open(f)) if os.path.exists(f) else {}; j.update({q.replace('/', '.'): {'sounds': [f'bmcompanion:{q}']} for q in names}); json.dump(j, open(f, 'w'), indent=1); return names
+
+
+if __name__ == '__main__': print(apply(sys.argv[1], sys.argv[2]))

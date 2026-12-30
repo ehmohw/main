@@ -29,7 +29,7 @@ final class Unwell {
 	/** (Life, every tick) */
 	static void tick() {
 		for (Life.S st : List.copyOf(Life.STATES.values())) {
-			TamableAnimal f = st.f;
+			TamableAnimal f = st.f; if (RoomDays.NO_LUNGS.contains(st.r.key)) continue;
 			if (f == null || f.isRemoved() || !(f.level() instanceof ServerLevel lv)) { At a = ALL.remove(st); if (a != null && a.bubble != null) a.bubble.discard(); continue; }
 			At a = ALL.computeIfAbsent(st, x -> new At());
 			if (a.bubble != null) blow(st, a);

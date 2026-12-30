@@ -289,7 +289,9 @@ final class RoomDays {
 	}
 
 	// ================================================================ mornings, nights, rain, and a cold
-	static boolean sick(Live l, ServerLevel lv) { return l.h != null && l.h.sickDay == Rooms.day(lv); }
+	/** 6.4b, the owner, of Axiom: "he a robit. no sickness for him". Nor for anybody else with nothing in them to catch it: no colds, sneezes, coughs, yawns or snores */
+	static final java.util.Set<String> NO_LUNGS = java.util.Set.of("axiom", "gameboy", "glitch", "gem", "chaos");
+	static boolean sick(Live l, ServerLevel lv) { return l.h != null && !NO_LUNGS.contains(l.r.key) && l.h.sickDay == Rooms.day(lv); }
 
 	/** (RoomLife.live, each second) */
 	static boolean live(ServerLevel lv, Live l, Life.S st, ServerPlayer near, boolean close) {

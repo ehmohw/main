@@ -45,6 +45,10 @@ public abstract class FollowOwnerGoalMixin {
 		navigation.setSpeedModifier(speedModifier * k);
 	}
 
+	/** 6.4b, the owner, of Mega Axiom: "he constantly walks into me": he doesn't shuffle up for every step you take */
+	@Inject(method = "canUse", at = @At("RETURN"), cancellable = true)
+	private void bmcompanion$berth(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) { if (cir.getReturnValue() && tamable.getOwner() != null && net.blackmarket.companion.life.Grip.mega(tamable) && tamable.distanceTo(tamable.getOwner()) < 9.5) cir.setReturnValue(false); }
+
 	/** 4.4: a big one stops where its body isn't round you */
 	@Inject(method = "canContinueToUse", at = @At("RETURN"), cancellable = true)
 	private void bmcompanion$room(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {

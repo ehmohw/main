@@ -20,7 +20,7 @@ import net.minecraft.resources.Identifier;
  *  pack's menus drawn by the mod (menu/BmDialogScreen) - a key in Controls › Black Market switches back to the game's own. */
 public class BMCompanionClient implements ClientModInitializer {
 	static final KeyMapping.Category CAT = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bmcompanion", "keys"));
-	static KeyMapping menus, pack, recall, wheel, partnersKey, hud, hudMove, attack, hold, regroup, rally, drill;
+	static KeyMapping menus, pack, recall, wheel, partnersKey, hud, hudMove, attack, hold, regroup, rally, drill, auto;
 
 	/** an order's own key: to the server (Attack: what you're looking at) */
 	static void order(net.minecraft.client.Minecraft mc, KeyMapping k, String c) {
@@ -54,6 +54,17 @@ public class BMCompanionClient implements ClientModInitializer {
 		return hit == null ? null : hit.getEntity();
 	}
 
+	private static boolean firing;
+	/** 6.5, the owner: "Right click should let me shoot mega axiom's rocket launchers. And holding right click should unleash the turrets!!!": on his back, with nothing in hand that has a use of its own, the right button's his */
+	public static boolean guns(net.minecraft.client.Minecraft mc) {
+		if (mc.player == null || !(mc.player.getVehicle() instanceof net.minecraft.world.entity.TamableAnimal f) || !f.isInvisible() || !net.blackmarket.companion.life.Mounts.roof(f)) return false; var it = mc.player.getMainHandItem(); if (it.isEmpty()) return true;
+		var cd = it.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA); return it.getUseAnimation() == net.minecraft.world.item.ItemUseAnimation.NONE && !(it.getItem() instanceof net.minecraft.world.item.BlockItem) && (cd == null || !cd.copyTag().contains("bm") || it.has(net.minecraft.core.component.DataComponents.WEAPON) || it.has(net.minecraft.core.component.DataComponents.TOOL)) && !it.has(net.minecraft.core.component.DataComponents.FOOD) && !it.is(net.minecraft.world.item.Items.FIREWORK_ROCKET);
+	}
+	private static void fire(net.minecraft.client.Minecraft mc) {
+		boolean on = mc.gui.screen() == null && mc.options.keyUse.isDown() && guns(mc); if (on == firing || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) return; firing = on;
+		var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "cmd"); t.putString("c", on ? "fire_on" : "fire_off"); ClientPlayNetworking.send(new BmPayload.ToServer(t));
+	}
+
 	private static boolean keysChecked;
 
 	/** the Partner Wheel's key as the player has it bound (V unless they changed it) */
@@ -77,6 +88,7 @@ public class BMCompanionClient implements ClientModInitializer {
 		attack = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.attack", InputConstants.UNKNOWN.getValue(), CAT));
 		hold = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.hold", InputConstants.UNKNOWN.getValue(), CAT));
 		regroup = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.regroup", InputConstants.UNKNOWN.getValue(), CAT));
+		auto = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.autoguns", InputConstants.KEY_N, CAT));      // (6.5: his turrets by themselves)
 		drill = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.drill", InputConstants.KEY_B, CAT));      // (6.4: Axiom's drill, on and off)
 		rally = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.rally", InputConstants.UNKNOWN.getValue(), CAT));
 		hud = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.crewhud", InputConstants.UNKNOWN.getValue(), CAT));
@@ -175,7 +187,7 @@ public class BMCompanionClient implements ClientModInitializer {
 				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "pw_open");
 				ClientPlayNetworking.send(new BmPayload.ToServer(t));
 			}
-			order(mc, attack, "attack"); order(mc, hold, "hold"); order(mc, regroup, "regroup"); order(mc, rally, "special"); order(mc, drill, "drill");
+			order(mc, attack, "attack"); order(mc, hold, "hold"); order(mc, regroup, "regroup"); order(mc, rally, "special"); order(mc, drill, "drill"); order(mc, auto, "autoguns"); fire(mc);
 			while (hud.consumeClick()) {
 				net.blackmarket.companion.menu.CrewHud.toggle();
 				if (mc.player != null) mc.player.sendOverlayMessage(Component.literal(net.blackmarket.companion.menu.CrewHud.shown() ? "Crew HUD: on" : "Crew HUD: off  (Your Settings › Crew HUD… turns it back on, too)"));

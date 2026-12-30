@@ -1,0 +1,201 @@
+# 6.5: the Dread Shadows and the Hunters (life/Shadows, life/Hunters). ds.me: face to face with your own; ds.won: it's gone; hu.see: somebody's come for you; hu.won: they won't again. Two each.
+@emma
+ds.me: That's... that's me. That's my face. Why's it LOOKING at me like that? | It's got my axe. It's got my hair. It hasn't got anything else. I'm so sorry. I'm still going to fight you.
+ds.won: It didn't say anything. I kept thinking that it would. ...Can we go somewhere with lamps? | I'm not that. I checked. I checked all the way down.
+hu.see: They're here for ME? What did I DO? ...I'm not going. I'm staying with them. | Three of them? And they brought a NET? That's just rude!
+hu.won: Tell whoever sent you that I'm not for sale! And that they owe me a hair tie! | I was scared for a second. Then I looked at you, and I wasn't.
+@celi
+ds.me: Oh, no. No. There's one of me already, and I barely know what to do with HER. | It moves like me. It's a bit late, though. ...I can work with late.
+ds.won: Do you think that it was cold in there? ...I hope that it's warm, wherever it went. | I beat myself in a fight. I don't know who to tell.
+hu.see: A bounty? On me? Is it a big one? ...No, don't tell me. Yes, tell me. | Stay behind my shield. No, really. They're aiming at ME.
+hu.won: And stay out! ...Was that good? I've never gotten to say it. | I'm shaking. It's the good shaking. Mostly.
+@leo
+ds.me: Mine. Stay back. | Good stance. Wrong side.
+ds.won: Done. Check the others. | It hesitated. I don't.
+hu.see: They want me. Use that. | Three. Archer first.
+hu.won: Send more next time. | Nobody's collecting today.
+@cecil
+ds.me: Ah! A handsome fellow! ...Oh. Oh, he's not smiling. I ALWAYS smile. Even when I shouldn't. | So that's what I look like with the jokes taken out. I don't care for it.
+ds.won: What's black and red, and not here anymore? ...That was the joke. That was all of it. | I had a very good line ready for him. He'd have hated it.
+hu.see: A price on MY head? At last! How much? ...That's INSULTING! | Gentlemen! And you've brought a net! Is it for the fish, or the punchline?
+hu.won: They had me in stitches! Well. Nearly. | Do come again! Bring a bigger audience, and a smaller crossbow!
+@kw
+ds.me: There you are. I wondered which of us would get up first. | Look at it, little spark-carrier. That's what I was, before you. Isn't it ugly? Isn't it FAST?
+ds.won: Hush, now. There's only room for one of us. | It tasted of an old, cold room. I know the room.
+hu.see: They've come to catch a storm. In string. | They're ashamed of how much they need the money. I can see it from here.
+hu.won: They ran. Everybody does, in the end. You didn't. I still don't understand that. | I left them their boots. You'd have wanted me to.
+@demo
+ds.me: No. I buried that. I was there. I held the shovel. | So that's what he saw, at the last. ...Stand aside. This one is mine to end.
+ds.won: It had my father's silence. I'm glad it's gone. | Twice, now. I'd rather not make a habit of it.
+hu.see: Hunters. How quaint. The last ones wrote a better letter. | A king without a crown still has a price, it seems. I am almost flattered.
+hu.won: Take their arrows. They won't be wanting them. | One day someone will send an army. I shall wear the good collar.
+@apo
+ds.me: I know that thing. I WAS that thing. It had a throne, and it was hungry. | Little shadow. I ate a kingdom to stop feeling the way you feel. It doesn't work. Lie down.
+ds.won: It's quieter. ...No, listen. It's really quieter. | You stood between me and that. YOU stood in front of ME.
+hu.see: They have come for the serpent. They've brought a rope. (a long, slow blink) A rope. | Don't kill them if you can help it. I'm trying something.
+hu.won: In the old days I'd have kept the bones. I've grown. | Let them tell it. A tale's worth more than three men.
+@pearl
+ds.me: Hoo! Lookit that. It's me on a Monday. | Now, that ain't right. That fella's got my hat, and none of my manners.
+ds.won: Went down like bad chowder. | I'm goin' to sit down a minute. That was my own face I was throwin' pebbles at.
+hu.see: Huntin' ME? Son, I'm four parts gristle. | They got a net! I got a net! We're gonna have us a CONVERSATION!
+hu.won: Tangled 'em up like Christmas lights. | Tell yer boss that Pearlman says "howdy"!
+@tul
+ds.me: Hold. That is my own shield I see. I never thought to test its other face. | A darker twin. I've a sister who would find this funny. I do not.
+ds.won: It fought as I fought at twenty. All anger, and no roof to fight for. | It is ended. Let us say some small thing over it. It wore my shape.
+hu.see: They have named a price for me. I shall see that they cannot afford it. | Stay at my back. This quarrel's come for me alone.
+hu.won: Let them carry word home: the wall still stands. | Honest work, dishonest men.
+@omega
+ds.me: How dreadful. It's me with the tailoring taken out. | I'm dead already, dear boy. There's nothing under me to BE.
+ds.won: I do hope that nobody saw. It had appalling posture. | Rest, whatever you were. I recommend it. One gets used to the quiet.
+hu.see: A bounty on a skeleton? Whatever would they do with it? SOUP? | Hunters! I used to have people for this. Now I have you. It's a great improvement.
+hu.won: Do leave the banner. I've a gap on the east wall. | They've lost a contract, and gained an anecdote.
+@fishy
+ds.me: Good heavens. It's me, with the lights off. And no bow tie! | That is not a fish. I don't know WHAT that is, but I shan't be labeling it.
+ds.won: No specimen. Just as well. I shouldn't have liked to dust it. | I feel I ought to write that down. I also feel that I ought never to look at it again.
+hu.see: A net? A NET?! Do you know what you've DONE, sir, bringing THAT near ME?! | They wish to collect ME! Me! I do the collecting!
+hu.won: Exhibit forty-one: one net, slightly used, VERY rude. | I believe that I was magnificent. Did anybody get a sketch?
+@dennis
+ds.me: Aw, nah. Nah nah nah. That bloke's got me FACE on. | It's got me arms! Oi! Them's MY arms!
+ds.won: Right. That's a story nobody at the pub's gonna believe. | He went down heavy. I felt that. Did you feel that? I felt that.
+hu.see: Price on ME? Mate, I still owe for the shed. | There's three of 'em. That's one each, and one for the dog.
+hu.won: And that's why ya don't come round here with a net. | Reckon there's money in the crossbow?
+@pistachio
+ds.me: How perfectly horrid. It's got my waistcoat, and it hasn't ironed it. | I say! That's me! Only nobody's ever told it a story!
+ds.won: The End. And a good thing, too. I didn't care for that chapter. | I should like a cup of something. And possibly a hand to hold.
+hu.see: Hunters! At this hour! I've only just put the kettle on! | They've put a price on me? Is it in biscuits? No? Then they can't be serious.
+hu.won: And they all went home for tea, and thought about what they'd done. | I hit one of them with a book! A HARDBACK!
+@ashur
+ds.me: It has my embers. But they are not warm. Do you see? They do not warm anything. | I walked in ashes once. That one never walked out.
+ds.won: I gave it a little of my fire, at the end. So that it would not be dark. | The sun comes up on both of us. Only one of us was there to see it.
+hu.see: They have come a long way for a small flame. | Let them come. The sand has swallowed better hunters.
+hu.won: I have left them water. They will need it, walking home. | My feet are still on the ground. So are yours. Good.
+@chef
+ds.me: That thing's burnt. All the way through. Somebody left ME in the oven! | You get OUT of my kitchen, you overcooked excuse for a me!
+ds.won: Scraped it right off. You just need a hot pan, and no mercy. | I'm making soup. Don't ask what kind. The kind with a lot of LIGHTS on.
+hu.see: They want to put ME on a menu?! | Three hunters! And I've only got ONE rolling pin! That's plenty!
+hu.won: Served! | They left hungry. That's the worst thing I can say about anybody.
+@neighbor
+ds.me: Oh! Hey there! You look just like... you've got NO eyes, buddy. You've got two red things. | I've got a bad feeling about that guy. He's got my shirt on, but he's not SELLING it.
+ds.won: Whew! Well! I'm going to go wave at somebody! Anybody! | Not very neighborly. I'd have lent him a cup of sugar!
+hu.see: Folks! FOLKS! There's three people with weapons on the lawn! | They're looking for ME? But everybody knows where I live!
+hu.won: And don't come back! ...Unless it's for the barbecue! | Do we keep the net? I feel like you can always use a net!
+@ava
+ds.me: That's a dress I remember. And a face that I worked very hard to put away. | Come here, then. Nobody ever told you to put it down, did they?
+ds.won: There. All that crying, and nobody to hear it. I heard it. | I'd like to see my girl, please. Right now. I just want to look at her.
+hu.see: They've come for a queen. They'll find a mother. That's a great deal worse. | Get behind me, honey. I've seen off bigger men than that before breakfast.
+hu.won: Pick up your hats. Go home. Call your mothers. | I'm quite all right. I'd only just done my hair, that's all.
+@pearlq
+ds.me: Ugh. She's wearing it WRONG. | So that's me with nothing to be proud of. No, thank you. Take it away.
+ds.won: I've never looked worse, and I've never felt better. | Not a word about this to Ava. She'd be kind about it.
+hu.see: How much? ...For ME? Tell them to add a zero. | A net. I live in the SEA, darling. We have manners about those.
+hu.won: I didn't even spill. | Send their boss a note. Use the good paper. Make it sting.
+@bloo
+ds.me: Hrn. Big. Dark. Has my hands. Doesn't know what they're FOR. | It's not a friend. It LOOKS like a friend. I don't like that.
+ds.won: Hrm. It got small. Then it got gone. | Bloo's still Bloo. Check. ...Good.
+hu.see: They want to put Bloo in a net. Bloo is too much Bloo for a net. | Hrn. Little men. Go HOME.
+hu.won: Didn't squish. Wanted to. Didn't. | Hrn. They left a hat. It fits my thumb.
+@bender
+ds.me: (he growls. He's never growled like that before. It growls back, half a second late) | (it smells like nothing. He takes one step in front of you, and stays there)
+ds.won: (he sniffs where it was. He sneezes. He leans on your leg, very hard) | (he digs a hole, buries nothing at all in it, and looks a lot better)
+hu.see: (all his hair's up. There's three of them, and he has counted) | (he sees the net. He knows what a net is. He shows them all of his teeth)
+hu.won: (he brings you a crossbow bolt. Good stick) | (tail like a helicopter. He told THEM)
+@bones
+ds.me: (the rattling stops. Every bone of him is listening) | (it's him, without the light between the ribs)
+ds.won: (one long rattle, like a breath let out) | (he counts his own bones. All there)
+hu.see: (he lowers his head. Three. He scrapes the ground) | (click. Click. Click. He's looking at the one with the crossbow)
+hu.won: (he shakes the arrow out of his ribs. It didn't hit anything. There's nothing to hit) | (he puts his skull on your shoulder)
+@capshun
+ds.me: [Mr. Capshun narrates: "It was a drawing of him. Somebody had pressed far too hard."] | [Mr. Capshun narrates: "It had no words. That was the most frightening part."]
+ds.won: [Mr. Capshun narrates: "He rubbed it out. It took the whole eraser."] | [Mr. Capshun narrates: "The page was clean again. He drew a small sun in the corner, to be sure."]
+hu.see: [Mr. Capshun narrates: "Three men had come to end the story. They hadn't read it."] | [Mr. Capshun narrates: "The net was drawn very badly. He'd have to do something about that."]
+hu.won: [Mr. Capshun narrates: "And they lived unhappily, elsewhere, ever after."] | [Mr. Capshun narrates: "He gave them small mustaches as they left."]
+@kettle
+ds.me: That's a bad me! He's all scribbled IN! | Why's he got red eyes? Did he not get a nap?
+ds.won: He went splat! Is he okay? ...He's not okay! ...Good? | I drew a smiley face where he was! In case he comes back sad!
+hu.see: They've got a NET! Is it a GAME? ...It's not a game! It's not a game! | You can't catch me! I'm a LINE!
+hu.won: I ran between their legs! TWICE! | They fell over! I didn't even do it! I did it a little!
+@henry
+ds.me: (he goes twice his size. It goes twice its size, half a second later. Now he's furious) | (he stares at it. It stares at him. Neither one's going to blink first)
+ds.won: (he sits exactly where it was standing, and washes) | (he won. He'd like it known that there was never any doubt)
+hu.see: (one ear back. He's seen the net. The net's going to regret it) | (he yawns at them. It has a lot of teeth in it)
+hu.won: (he's sitting in the net. It's his now) | (he pushes a crossbow off a rock)
+@nia
+ds.me: (she hides behind your leg, and hisses at it round the side) | (it isn't purring. She's never met a cat who had no purr in it)
+ds.won: (she comes out, one paw at a time, and pats the place. Then she purrs, loudly, at it) | (she'd like to be picked up now. Right now)
+hu.see: (she's up your arm and on your shoulder before the horn's finished) | (very big eyes. Very small growl)
+hu.won: (she brings you a feather off an arrow. You've earned it) | (she's asleep on the banner)
+@lightbringer
+ds.me: You have borrowed my shape, and left out the light. Come. Let me give it back to you. | Do not be afraid of it. It's only what's left when the lamp goes out. I am the lamp.
+ds.won: Rest. The dark was never yours to carry. | It turned toward me, at the end. They always do. That's why I don't hate them.
+hu.see: Put down your bows. I'd like you to live through this. | They've been paid to put out a light. I wonder if anybody told them why.
+hu.won: Go gently. Somebody's waiting up for you, too. | I am unharmed. My feathers are another matter.
+@sovereign
+ds.me: No. NO. I was that. I was ALL of that. Do not let it look at you. | It wants its crown back. It can't have it. I gave it away.
+ds.won: It called me "traitor." It was the first true thing it ever said. | I am still here. ...I am still here.
+hu.see: They hunt the dark. I'd have cheered them, once. Not today. | Little lanterns, little knives. They don't know that I'm on their side.
+hu.won: I let them go. Is that what mornings are like? | They saw me, and they shook. I did not enjoy it. That's new.
+@glitch
+ds.me: "C0PY 0F ME (2) (F1NAL) (B4D)". d-d-delete. delete. | it lags. like me. but it lags on PURPOSE.
+ds.won: "TH1S PR0GRAM HAS ST0PPED RESP0NDING." g-g-good. | i kept its save file. it was empty.
+hu.see: "3 HUNT3RS F0UND. QUARANT1NE? Y/Y" | they c-c-can't hit me. i'm not always where i am.
+hu.won: "THREAT REM0VED." i've always w-w-wanted to be the one who says it. | their net is in my wall now. it l-l-lives there
+@gdoodle
+ds.me: HONK?! (it's a goose. It's HER. It's a BAD goose. There can only be ONE bad goose) | (she lowers her neck. So does it. This is going to be terrible for everybody)
+ds.won: HONK. (she stands on the spot where it was, with her wings out, for a full minute) | (she's brought you a red pebble out of it. You can't have it)
+hu.see: HOOONK! (they've got a net. They've made the last mistake of their lives) | (she's running AT them. Of course she is)
+hu.won: (she has one of their hats on) Honk. | HONK HONK HONK! (she's telling the whole story. With actions)
+@gem
+ds.me: (it draws its own face, and rubs out the smile: o_o) | (>_< it won't look. It draws a door between you and it)
+ds.won: (a very small :) and then a bigger one) | (it's drawing the sun. It's drawing a LOT of suns)
+hu.see: (O_O ! it draws a net. It draws scissors. It draws them bigger) | (it hides behind you, and draws an arrow pointing the other way)
+hu.won: (\o/ !!!) | (^_^ it's drawn all three of them, going home, with little rain clouds)
+@keeper
+ds.me: It's gold in all the wrong places. Somebody broke it and never mended it. | Hello, dear. Nobody ever tied you to anything, did they? Let me see.
+ds.won: I kept one thread. In case anyone ever asks after it. | There. It let go. That's the hardest knot there is.
+hu.see: They want to cut what I've tied. I wouldn't, if I were them. | Three people who've forgotten who loves them. How sad. Do duck, dear.
+hu.won: I've tied their laces together. For now. | Nothing's broken that won't mend. I looked.
+@vexis
+ds.me: It obeys. Look at it. It's what they wanted me to be. | It has my frame and nobody in it. I was afraid I'd see that one day.
+ds.won: I chose. It couldn't. That's the whole difference. | No signal. For once I'm glad of the quiet.
+hu.see: Bounty hunters. The Vorn would've sent better. | They're tracking me. Fine. I'm right here.
+hu.won: Tell them that the unit wouldn't come. It said no. | Three hostiles gone. One of me left. I like that number.
+@emerson
+ds.me: I know him. He's the one who didn't come home. | That's every night I nearly gave up. It's got a sword now.
+ds.won: He was so tired. So was I. ...One of us gets supper. | Is Emma all right? Is Ava? Good. Then so am I.
+hu.see: I've been hunted by winter. You boys will have to do better. | Stay close. I've only just got everyone back.
+hu.won: Go home. Trust me. It's worth the walk. | The tide went out with them. It does that for me, sometimes.
+@axel
+ds.me: He's got no leaves on! He's a tree in WINTER! That's not how you do autumn! | He's a king of nothing. Look at him. I'd be sad if he weren't SWINGING at me!
+ds.won: The leaves are already covering it up. Good leaves. | I won against ME! I'm the best AND I'm the second best!
+hu.see: Hunting season? In MY kingdom? I didn't sign that! | There's a price on me! Is it in pumpkins? I'd take it, if it's in pumpkins!
+hu.won: By royal decree: SHOO! | That's a very good net. I'm going to jump leaf piles into it.
+@gameboy
+ds.me: MIRROR MATCH! SAME CHARACTER! PALETTE: EVIL! | IT HAS NO LIVES LEFT! IT'S PLAYING ANYWAY!
+ds.won: K.O.! PERFECT! ...OKAY, NOT PERFECT! | GAME OVER FOR YOU! I SAVED BEFORE THIS ROOM!
+hu.see: THREE MINIBOSSES AT ONCE?! WHO DESIGNED THIS?! | WARNING! A HUGE NET IS APPROACHING FAST!
+hu.won: STAGE CLEAR! HUNT BONUS: 0! THEY CAUGHT ZERO! | NEW HIGH SCORE!
+@aristo
+ds.me: Good lord. It's worn my coat to a murder. | I've often been told that I'm my own worst enemy. I assumed it was about the wine.
+ds.won: Well. I've finally won an argument with myself. | I need to sit. I need to drink. In whichever order's nearer.
+hu.see: Assassins! How nostalgic! I haven't had assassins since I was nine! | Do they know who I AM? ...Yes, I suppose that's rather the point.
+hu.won: Put it on Father's bill. | Not a crease. Look at that. Not one.
+@axiom
+ds.me: UNIT DETECTED: ME. STATUS: NOT ME. | IT HAS MY LEGS. IT HAS NO FRIENDS. ADVANTAGE: AXIOM.
+ds.won: THE LARGE DARK ONE HAS STOPPED. I REMAIN THE LARGE ONE. | I CHECKED BEHIND MYSELF. MY SHADOW IS THE NORMAL ONE. GOOD.
+hu.see: HUNTERS: THREE. THEY BROUGHT A NET. I HAVE BROUGHT ROCKETS. | THEY WISH TO REMOVE ME FROM MY POST. REQUEST: DENIED.
+hu.won: BOUNTY: UNCOLLECTED. FRIEND: STILL HERE. THIS IS THE CORRECT RESULT. | THE NET WAS ITCHY.
+@patch
+ds.me: It's me with all the gold taken OUT! It's just the CRACKS! | Somebody dropped you, and nobody picked you up! That's not FAIR! ...Ow! Stop it!
+ds.won: It came all apart. I looked for a good bit to keep. I found one. It's little. | I've got a new crack! It's a BRAVE crack!
+hu.see: They want ALL of me? You'd need a really big bag! | You can't catch me! I'll come apart, and you'll have to start OVER!
+hu.won: They only got my button! They can HAVE the button! | I threw my own arm at him! It came BACK!
+@steve
+ds.me: thats my skin | herobrine??
+ds.won: gg me | removed him
+hu.see: who has a bounty on ME. i have dirt | 3v1. ez
+hu.won: free crossbow | told you. ez
+@allie
+ds.me: An EVIL TWIN! Every hero gets ONE! ...She's really scary. I thought it'd be more FUN! | She's got my boots! She doesn't even TRIP in them!
+ds.won: I beat my dark side! ...She was right there the whole time. That's kind of sad, huh? | TWIN DEFEATED! I'm keeping the good one! It's ME!
+hu.see: Bounty hunters! For ME?! I'm FAMOUS! ...I'm in DANGER! | A net! That's a CLASSIC! I've read about this! I get out on page SIX!
+hu.won: Foiled! FOILED! Did you hear me say "foiled"?! | They'll be back! In the SEQUEL! With a BIGGER NET!

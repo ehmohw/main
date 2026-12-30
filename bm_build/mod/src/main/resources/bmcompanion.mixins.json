@@ -35,7 +35,7 @@
 		"ItemDisplayAccess",
 		"BlockDisplayAccess",
 		"ProjectileBodyMixin",
-		"ReachBodyMixin",
+		"ReachBodyMixin", "GreatReachMixin",
 		"FitStructureMixin",
 		"BossHurtMixin",
 		"MaxHealthMixin",

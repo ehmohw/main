@@ -61,6 +61,7 @@ public final class March {
 	private static final Map<TamableAnimal, double[]> WIDE = new java.util.WeakHashMap<>();
 	/** how far its body reaches from its middle, sideways (blocks): off its model as it stands, wings and all but the last of them; looked at again every two seconds */
 	public static double wide(TamableAnimal f) {
+		if (Grip.mega(f)) return 2.9;                                                     // (6.4b: it's the client that draws him that size; here he measured as he was before, and stood on you)
 		double[] w = WIDE.get(f);
 		if (w != null && Life.now - w[1] < 40 && Life.now >= w[1]) return w[0];
 		var b = net.blackmarket.companion.body.Bodies.of(f);
@@ -74,7 +75,7 @@ public final class March {
 		return r;
 	}
 	/** how near it comes to you: its own reach, and a step */
-	public static double near(TamableAnimal f) { return Math.max(1.9, wide(f) + 1.3); }
+	public static double near(TamableAnimal f) { return Grip.mega(f) ? 5.2 : Math.max(1.9, wide(f) + 1.3); }
 
 	/** who walks where: (to the right, ahead) of you, the way you're going. Nobody shares a place: each has its own reach, and what's left between them is for walking in. The biggest are at the back */
 	private static void plan(ServerPlayer p, Way w) {

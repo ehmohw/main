@@ -31,6 +31,8 @@ public final class Switches {
 		ALL.put("darkauctions", new S("Dark Auctions", "The weekly Dark Auction", "#sw_auction", null, null));
 		ALL.put("eruptions", new S("Eruptions", "The Nether's eruptions (rare, and a minute long)", "#sw_erupt", "#eru", "bm:p200/eru/end"));
 		ALL.put("voidstorms", new S("Void Storms", "The End's storms, when gravity heaves (rare, and a minute long)", "#sw_storm", "#vst", "bm:p200/vst/end"));
+		ALL.put("dreadshadows", new S("Dread Shadows", "Dread Shadows, in hard mode: dark copies of your strongest followers", "#sw_shadow", null, null));
+		ALL.put("hunters", new S("Hunters", "Hunters, in hard mode: they come for followers with all three honors", "#sw_hunt", null, null));
 		ALL.put("hardmode", new S("Hard Mode", "Hard mode, whoever has beaten the Hollow King", "#hard", null, null));
 	}
 
