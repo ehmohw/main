@@ -37,6 +37,13 @@ public final class SitPose {
 		ASHUR = new Rig(0.95f / 16, 1.8f, 13.2f, 13.2f, 5.6f, 25.5f, 5.6f, 19.5f, 5.6f, 13.0f, true, 1.6f, 3.2f, 0, 0, 0, false),
 		LIGHTBRINGER = new Rig(1.0f / 16, 1.8f, 13.5f, 13.5f, 5.0f, 25.0f, 5.0f, 19.0f, 5.0f, 13.0f, true, 1.5f, 3.0f, 7, 0, 0, true);
 
+	/** 5.8: and those since (fol6.py's; Allie Avenger first of all, whose shoes are off more than they're on) */
+	public static final Rig ALLIE = new Rig(0.9f / 16, 1.75f, 12, 12.6f, 4.06f, 22.8f, 4.06f, 18.2f, 4.06f, 13.6f, true, 6.2f, 3.8f, 0, 0, 0, false),
+		EMERSON = new Rig(1.04f / 16, 2.4f, 12, 12.6f, 7.36f, 22.8f, 7.36f, 18.2f, 7.36f, 13.0f, true, 2.4f, 3.8f, 0, 0, 0, false),
+		AXEL = new Rig(0.98f / 16, 1.8f, 12, 12.6f, 4.8f, 22.8f, 4.8f, 18.2f, 4.8f, 13.4f, true, 2.4f, 3.6f, 0, 0, 0, false),
+		ARISTO = new Rig(1.0f / 16, 1.5f, 12, 12.6f, 4.35f, 22.8f, 4.35f, 18.2f, 4.35f, 13.4f, true, 2.2f, 3.0f, 0, 0, 0, false),
+		STEVE = new Rig(0.9375f / 16, 2.0f, 12, 12, 5.0f, 22, 5.0f, 17, 5.0f, 12.6f, false, 2.2f, 4.2f, 0, 0, 0, false);
+
 	/** who can, by the body */
 	public static Rig of(String key, boolean gown) {
 		return switch (key) {
@@ -53,6 +60,11 @@ public final class SitPose {
 			case "tul" -> TUL;
 			case "capshun" -> CAPSHUN;
 			case "ashur" -> ASHUR;
+			case "allie" -> ALLIE;
+			case "emerson" -> EMERSON;
+			case "axel" -> AXEL;
+			case "aristo" -> ARISTO;
+			case "steve" -> STEVE;
 			case "lightbringer" -> LIGHTBRINGER;
 			default -> null;
 		};

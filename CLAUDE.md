@@ -503,6 +503,10 @@ host by `Bodies.kin` (a shared tag stem, NPC with NPC), so a new display that is
   - `cabinet_data.py` - Fishy's wings, ten of them (`NEWER`: the four without a power). A new one goes on the END. `mod/cabinet_json.py` gives them to the mod.
   - `open_art.py` (gen_rp, after `fits2_art`) - sandals, lace-ups and flip-flops for every outfit of every woman's: `fit_<s>_<sandal|lace|flip>_<leg>`; `Footwear.fitToes` picks (a different day, a different pair). `FootSpa.far` - shoes off in the Nether and the End.
   - Axiom is about three blocks tall now (`fol6.BIG`), with a companion size (`bm.xjcs`).
+- 5.8: **Allie Avenger** (`allie_art.py`, phase310; met by whoever sets up an open-air venue: `Newcomers.hero`) and **Steve** (`steve_art.py`, phase311, `life/Steve`: "Where's Steve?" in chat; his bag, armor, skins, fishing, mining; `bmcompanion_steve.json`). Both are rows in `fol6.py`. Their lines, and the six before them: `mod/design/lines/<who>.txt`, put in with `merge.py <who>`
+  (never edit theirs in `data/bmcompanion`, or the next merge takes it back out). A new woman's feet: `shoes_art` (SHOES, HIP, PAIRS, LEGS and the lists with 'al' in them), `Barefoot.FEMALE_SHOES`, `Footwear.LEG_OF`, a Rig in `SitPose` (men too: the rack asks for one).
+  - `open_art.closed` - each outfit's own closed shoes, theirs recolored (`fit_<s>_<leg>`): what's on a foot always goes with the outfit (the owner). `RoomShoes.SETS` / `toes` - polish by the toe: in shoes.txt a color that's a set is `name #first #-n`, 9 any five.
+  - `Footwear.OWN`, `SORT` - whose socks are whose. In the fall and the cold an outfit stays on till you've left (`Outfits.pick`). Celi can be talked into open toes (`FootSpa.talkedRound`).
 - `HeistSize` (3.5w, `body/`) - every size toggle held at companion size in the vault; a new size toggle goes in its `SIZES`.
 - `ChaosBoss` - the Gem of Chaos's fight: every blow is shown before it lands. `#cxfight bm.bm` 1 keeps Stalkers away.
 - **Buttons are the mod's (the owner's rule).** A press goes as the mod's packet to `Ui.press`, which runs the compiled router at once: no
