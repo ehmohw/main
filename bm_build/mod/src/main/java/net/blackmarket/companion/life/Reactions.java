@@ -297,11 +297,12 @@ final class Reactions {
 
 	static boolean fedToday(ServerPlayer p, Life.S st) { return Bonds.of(p.getUUID(), st.r.key).lastFedDay == p.level().getDefaultClockTime() / 24000L; }
 
+	static boolean heirloom(ItemStack it) { String k = Bond100.keyOf(it); return k != null && !k.isEmpty(); }
 	/** 3.5o Feature #3: Snack / Picnic Reactions when the player eats food */
 	private static void tickSnack(ServerPlayer p, Life.P pp, List<Life.S> crew, boolean fight) {
 		if (fight || crew.isEmpty() || !p.isUsingItem()) return;
 		ItemStack use = p.getUseItem();
-		if (use.isEmpty() || !use.has(DataComponents.FOOD)) return;
+		if (use.isEmpty() || !use.has(DataComponents.FOOD) || heirloom(use)) return;                    // (7.0, the owner: "Followers can ask for my endless carrot as a meal. But they shouldn't since I can't feed it to them")
 		for (Life.S st : crew) if (st.f.distanceTo(p) <= 10) { st.lookId = p.getId(); st.lookUntil = Life.now + 35; }
 		if (Life.now - pp.lastSnackSay < 2400) return;
 		pp.lastSnackSay = Life.now;

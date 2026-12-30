@@ -702,6 +702,7 @@ public final class Hearts {
 	}
 
 	static boolean has(String key) { return ALL.containsKey(key); }
+	static List<String> own(String key, String what) { var h = ALL.get(key); return h == null ? null : h.lines.get(what); }
 	/** (Front) in a line */
 	static String feeling(Life.S st) { int m = memo(st) == null ? 0 : memo(st).mood; return st.r.name + (m <= -60 ? " is having a hard time." : m <= -30 ? " is a bit low." : m >= 75 ? " is on top of the world." : m >= 45 ? " is in high spirits." : m >= 15 ? " is content." : " is all right."); }
 	static void page(ServerPlayer p, String key) {
@@ -829,7 +830,7 @@ public final class Hearts {
 			case "water" -> w.what.equals("boat") ? p.getVehicle() instanceof net.minecraft.world.entity.vehicle.boat.AbstractBoat : p.isInWater();
 			case "music" -> !playing(level, at, 12).isEmpty() || !Travelling.playing(p).isEmpty();
 			case "camp" -> { for (BlockPos b : BlockPos.betweenClosed(at.offset(-5, -2, -5), at.offset(5, 2, 5))) { var s = level.getBlockState(b); if (s.getBlock() instanceof CampfireBlock && s.getValue(CampfireBlock.LIT)) yield true; } yield false; }
-			case "bring" -> { String id = BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).getPath(); yield !p.getMainHandItem().isEmpty() && (id.equals(w.what) || id.endsWith("_" + w.what)); }
+			case "bring" -> { String id = BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).getPath(); yield !p.getMainHandItem().isEmpty() && !Reactions.heirloom(p.getMainHandItem()) && (id.equals(w.what) || id.endsWith("_" + w.what)); }
 			default -> false;
 		};
 	}

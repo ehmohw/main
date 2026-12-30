@@ -78,6 +78,7 @@ public final class Chatter {
 	static boolean muttering;
 	static boolean offer(Line l) {
 		if (l.text == null || l.text.isBlank() || !l.host.isAlive()) return false;
+		{ String own = Own.fix(l.key, l.text); if (own == null) return false; if (own != l.text) l = new Line(l.host, l.key, l.name, l.col, l.r, own, l.to, l.everyone, l.kind, l.until); }
 		if (Trance.mute(l.host)) return false;                                                    // (3.6k: under the watch, it's only nonsense)
 		String fit = Silent.fix(l.key, Kin.fix(l.key, Pron.fill(l.to == null ? l.text : l.text.replace("{you}", l.to.getGameProfile().name()), l.to == null ? 0 : Life.player(l.to).pron)));           // (3.7i: he, she or they, as you've said)
                                                  // (3.6h: no words from those who haven't any)
