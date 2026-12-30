@@ -163,3 +163,13 @@ wear leather_chestplate#9a5ce0: Coat of Other Coats ~ Seven sleeves. It picked i
 wear leather_helmet#c8a060: A Bucket Lid ~ It's a hat now.
 show brick: Family Portrait ~ It's a brick.
 show flint: Sharp Friend ~ Don't hug it.
+@allie
+wear leather_chestplate#fbd8fb: Hero Suit, Mark One ~ It had a zipper. It had a zipper for NINE minutes.
+wear leather_helmet#e07ae0: Practice Helmet ~ It's all dents.
+show gold_nugget: Medal of Valor ~ "Free inside!"
+show paper: The Handbook ~ Page one: "Don't panic." Page two is blank.
+@steve
+wear iron_helmet: First Iron ~ Of course he kept it.
+wear leather_chestplate#00a8a8: The Shirt ~ It's the shirt.
+show wheat_seeds: Punched Grass ~ Day one.
+show stick: The Wrong Recipe ~ He was going for a sword.

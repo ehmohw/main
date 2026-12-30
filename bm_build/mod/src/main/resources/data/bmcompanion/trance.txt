@@ -190,3 +190,9 @@ w.see: {other} IS UNRESPONSIVE. GUARDING {them} UNTIL {they} RETURN. | {other}: 
 @patch
 w.off: My eye's a BUTTON! It doesn't work on BUTTONS! | Swing... swing... ooh! Can I have the CHAIN?
 w.see: {other}'s stopped! Is there a KEY? Do you wind {them} UP? | {other}'s gone all "nobody in the pot." Should I tap {them}?
+@allie
+w.off: Mind control?! On ME?! There's nothing IN there to control! HA! ...Wait. | My will is IRON! ...What was I doing?
+w.see: {other}'s been MIND-CONTROLLED! Snap out of it! ...{They're} smiling. {They} look so rested. ...One more minute? | The Swinging Watch got {other}! I'll carry {them}! ...I'll SIT with {them}!
+@steve
+w.off: lag spike | was i afk
+w.see: {other} timed out | {other} is afk. someone put a wall round {them}

@@ -65,6 +65,7 @@ public final class PolishMenu {
 		a.add(Hearts.btn(Component.literal("Finishes").withColor(0xFFE8A0), "French tips, subtle glow, or glitter topcoat.", CODE + 3, 200));
 		a.add(Hearts.btn(Component.literal("Patterns").withColor(0xC8A8FF), "Gradient, rainbow, metallic, stripes, spirals, zigzag, floral, heart, and more.", CODE + 4, 200));
 		a.add(Hearts.btn(Component.literal("Accent toes").withColor(0x8CE8FF), "Choose which toes get the accent color.", CODE + 5, 200));
+		a.add(Hearts.btn(Component.literal("Every toe its own color").withColor(0xFF8AC8), "Rainbow and other sets of five, or pick a color for each toe.", CODE + 7, 200));
 		a.add(Hearts.btn(Component.literal("Jewelry").withColor(0xFFE078), "Anklets, toe rings, and chime bells.", CODE + 6, 200));
 		String status = "Customize " + name + "'s polish and jewelry. Changes: " + (locked ? "Locked" : "Automatic") + ".";
 		var common = new CommonDialogData(Component.literal(name + "'s Polish & Jewelry").withColor(l.info().color()),
@@ -141,6 +142,26 @@ public final class PolishMenu {
 		p.openDialog(Holder.direct(new MultiActionDialog(common, a, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
 
+	// ---------------------------------------------------------------- 5.8: a toe at a time
+	private static Rooms.Live mine(ServerPlayer p, String id) { return Rooms.liveOrVirtual(id) instanceof Rooms.Live l && l.r.owner.equals(p.getUUID().toString()) ? l : null; }
+	private static String colorName(int c) { for (int i = 1; i < COLOR_RGB.length; i++) if (COLOR_RGB[i] == c) return COLOR_NAMES[i]; return "Mixed"; }
+	private static void each(ServerPlayer p, String id) {
+		Rooms.Live l = mine(p, id); if (l == null) return; String owner = l.r.owner, key = l.r.key, name = l.info().name(); int base = RoomShoes.polish(owner, key); List<Integer> t = RoomShoes.toeColors(owner, key, base);
+		var g = new net.blackmarket.companion.ui.Page(name + "'s Toes", l.info().color()).text("Click a toe to choose its color, or click a set to use all five colors at once.");
+		g.button("Back", 0xFFD098, "Go back to polish and jewelry.", q -> { Rooms.Live m = mine(q, id); if (m != null) hub(q, m); });
+		for (int i = 0; i < 5; i++) { int toe = i, c = t.isEmpty() ? 0 : t.get(i); g.button(TOE_NAMES[i] + ": " + (c == 0 ? "Natural" : colorName(c)), c == 0 ? 0xD8D8D8 : c, "Click to choose its color.", q -> pick(q, id, toe)); }
+		for (int i = 0; i < RoomShoes.SETS.length; i++) { int[] s = RoomShoes.SETS[i]; g.button(RoomShoes.SET_NAMES[i], s[1], "Click to paint all five toes with this set.", q -> set(q, id, s)); }
+		g.button("Surprise me", 0xFFFFFF, "Click for five colors at random.", q -> set(q, id, RoomShoes.anyFive())); g.show(p, 2);
+	}
+	private static void pick(ServerPlayer p, String id, int toe) {
+		Rooms.Live l = mine(p, id); if (l == null) return;
+		var g = new net.blackmarket.companion.ui.Page(TOE_NAMES[toe], l.info().color()); g.button("Back", 0xFFD098, "Go back to all five toes.", q -> each(q, id));
+		for (int i = 1; i < COLOR_NAMES.length; i++) { int c = COLOR_RGB[i]; g.button(COLOR_NAMES[i], c == 0x1D1D21 ? 0x6A6A74 : c, "Click to use this color.", q -> {
+			Rooms.Live m = mine(q, id); if (m == null) return; int base = RoomShoes.polish(m.r.owner, m.r.key); List<Integer> t = RoomShoes.toeColors(m.r.owner, m.r.key, base); int[] n = new int[5]; for (int k = 0; k < 5; k++) n[k] = k == toe || t.isEmpty() ? c : t.get(k); set(q, id, n); }); }
+		g.show(p, 3);
+	}
+	private static void set(ServerPlayer p, String id, int[] five) { Rooms.Live l = mine(p, id); if (l == null) return; if (canApply(p, l)) { RoomShoes.setToes(l.r.owner, l.r.key, five); applyPolish(l, five[0]); } each(p, id); }
+
 	private static final Map<String, Integer> COOLDOWN = new ConcurrentHashMap<>();
 	private static boolean canApply(ServerPlayer p, Rooms.Live l) {
 		String id = l.r.owner + "|" + l.r.key;
@@ -166,6 +187,7 @@ public final class PolishMenu {
 		String owner = l.r.owner, key = l.r.key;
 		if (n == 0) { hub(p, l); return true; }
 		if (n == 1) { RoomShoes.setPolishLocked(owner, key, !RoomShoes.polishLocked(owner, key)); hub(p, l); return true; }
+		if (n == 7) { each(p, l.id); return true; }
 		if (n >= 2 && n <= 6) { subPage(p, l, n); return true; }
 		if (n >= 20 && n < 20 + COLOR_NAMES.length) {
 			if (!canApply(p, l)) { subPage(p, l, 2); return true; }

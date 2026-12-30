@@ -58,7 +58,7 @@ public final class Barefoot {
 		final int[] len = new int[2]; boolean trim;                                      // (how long its nails have grown; and that it's shears in its hand, and not a brush)
 	}
 	private static final Map<TamableAnimal, Pair> PAIRS = new java.util.LinkedHashMap<>();
-	private static final java.util.Set<String> FEMALE_SHOES = java.util.Set.of("emma", "celi", "ava", "pearlq", "ashur");
+	private static final java.util.Set<String> FEMALE_SHOES = java.util.Set.of("emma", "celi", "ava", "pearlq", "ashur", "allie");
 	private static final java.util.Set<String> MALE_SHOES = java.util.Set.of("leo", "demo", "dennis", "chef", "neighbor", "tul", "capshun", "emerson", "axel", "aristo");
 	/** 4.2b: Dynamic Lightbringer form (scoreboard bm.lhform: 0 = female, 1 = male, per player). */
 	static int lightbringerForm(String owner) {
@@ -151,7 +151,7 @@ public final class Barefoot {
 			.executes(x -> {
 				String owner = x.getSource().getEntity() instanceof ServerPlayer sp ? sp.getUUID().toString() : "";
 				if (owner.isEmpty()) return 0;
-				for (String k : List.of("emma", "ava", "celi", "pearlq", "keeper", "ashur")) {
+				for (String k : List.of("emma", "ava", "celi", "pearlq", "keeper", "ashur", "allie")) {
 					String id = owner + "|" + k;
 					RoomShoes.data.open.add(id);
 					RoomShoes.data.stirrup.add(id);

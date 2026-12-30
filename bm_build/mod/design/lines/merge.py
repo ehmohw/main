@@ -1,5 +1,5 @@
 import re,os,sys
-S='/tmp/claude-0/s/548808040143/scratchpad/lines/'; D='/home/user/main/bm_build/mod/src/main/resources/data/bmcompanion/'
+S=os.path.dirname(os.path.abspath(__file__))+'/'; D='/home/user/main/bm_build/mod/src/main/resources/data/bmcompanion/'
 who=sys.argv[1:] ; N=0
 def keys(sec): return [l.split(':')[0] for l in sec.split('\n') if ':' in l and not l.startswith('#')]
 def sect(t,w):

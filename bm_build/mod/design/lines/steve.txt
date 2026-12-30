@@ -296,6 +296,7 @@ ot.sick: got the wither. a small one | brb sick
 [paint]
 bk.thanks: oh ty {other}. thats like +6 | {other} youre the best. full bar
 [pastimes]
+og.marsh: cooked. +2 hunger | (he eats it off the stick. He eats the stick)
 og.constellations: thats a creeper. thats also a creeper | if you connect those its a pickaxe
 og.fireflies: particles. but theyre alive | not taking one. ok looking at one
 og.dig: finally something im good at | (he's 30 blocks down) found iron

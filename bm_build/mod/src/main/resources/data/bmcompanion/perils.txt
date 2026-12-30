@@ -381,3 +381,23 @@ d.drown: Get OUT of there! You'll go all SOFT! | You're bubbling! UP! Go UP!
 d.fire: You're getting FIRED! Not like a POT! | Hot hot hot! Pat it! With my HAND! TAKE my hand!
 d.cactus: It gave you bits of it! They're the POKEY bits! | Can I have those, after?
 d.lava: NO! Nothing comes back from THAT! NOTHING! OUT! | Lava doesn't leave BITS! Don't you EVER!
+@allie
+k.1: Was that a VILLAIN laugh? That was the FLOOR? | Oops. That squeak was me. Sorry, floor.
+k.2: Two warnings! I read the handbook! After two you stop doing the THING! | Boots off. I'm carrying the boots.
+k.3: One more and it's a boss fight, and I don't have a plan, and I ALWAYS say I have a plan. | Heroes know when to GO. We're GOING.
+k.4: I'LL HOLD IT OFF! GO! ...NO! WAIT! COME WITH ME! WE'LL BOTH GO! | RUN! That's not a retreat! It's a RESCUE! I'm rescuing US!
+d.fall: That was MY move! It HURTS, doesn't it?! | Knees bent! KNEES bent! I'd show you, but I've never done it right!
+d.drown: SWIM, citizen! UP! Toward the SHINY! | I'm coming in! I can't swim! I'M COMING IN ANYWAY!
+d.fire: STOP! DROP! I always forget the last one! ROLL! | You're a HUMAN TORCH! That name's TAKEN!
+d.cactus: The Prickler! We meet AGAIN! | I hugged one once. I thought that it was waving.
+d.lava: NO! NO NO NO! GRAB MY HAND! GRAB IT! | Don't you EVER... I'm not fast enough for lava. Please don't make me find out.
+@steve
+k.1: who stepped. WHO STEPPED | ok freeze
+k.2: thats 2 | wool. put wool down
+k.3: one more and we lose everything. go home | leave the loot. LEAVE THE LOOT
+k.4: WARDEN. RUN. DROP STUFF AND RUN | dont pearl. ok PEARL
+d.fall: water bucket next time | mlg practice?
+d.drown: door. DOOR. put a door down. it makes air | UP
+d.fire: bucket bucket bucket | jump in here
+d.cactus: classic | cactus. it eats items too btw
+d.lava: SWIM UP. dont panic. im putting water down | thats how i lost my first diamonds. are you ok

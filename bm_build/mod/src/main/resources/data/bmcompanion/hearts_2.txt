@@ -685,3 +685,95 @@ wish: village:people ~ Look for broken things ~ Can we go where people are? Peop
 wish: camp:fire ~ Sit by a fire ~ I want to see what I look like with a fire behind me! ~ Make it big! Then stand THERE! ~ I'm on the GROUND! I'm on the TREES! I'm all the COLORS! ~ I thought I was the thing in the middle. But look how far I GO.
 k: copper_ingot ~ The Best Bit ~ regen:low ~ this is the best bit of me i looked at all of them. it goes where you crack and then it isnt a crack its a SHINY. love patch ~ You've got a bit of ME in your POCKET! I can FEEL it!
 home: chest anvil decorated_pot loom ~ spin ~ wax_on ~ (it's trying on different legs) | This is my house! That's my house's drawer! I LIVE in the drawer!
+
+@allie
+hi: Never FEAR! Allie's... (trip) ...HERE! | You CALLED! I heard it in my HEART! And also with my ears! | Citizen! What's the emergency? Is it LUNCH?
+am: Up with the SUN! Down the STAIRS! Fast! On my FACE!
+night: The night is dark, and so am... no. I'm pink. The night's dark.
+rain: I look SO dramatic in this! Is my hair doing a thing?
+snow: I'm going to do a heroic SLIDE! (she does. She's a long way off, now)
+hot: Heroes don't sweat! They GLISTEN! I'm glistening into my BOOTS!
+ocean: I'll guard the beach! From SHARKS! And from kids who forgot sunscreen!
+cave: A LAIR! Is it a lair? ...It's a cave! It's a lair with POTENTIAL!
+nether: It's a volcano on the INSIDE! Every villain's dream home!
+end: It's SPACE! I'm a hero in SPACE! ...It's very empty. Who do I save?
+cherry: It's PINK! The whole PLACE is pink! I'm camouflaged! Can you SEE me?
+village: CITIZENS! Fear not! ...They weren't. They weren't fearing. They're just having lunch.
+p.market: This is where the bad guys go shopping! And ME, apparently! | That man's got a cape for sale! No. No, Allie. Capes get caught in DOORS.
+p.ship: I'm ON their SHIP! I'm the brave one who sneaks ABOARD! (clang) That was a bucket! I'm wearing a bucket! | All of them the same. I bet nobody ever asked one what their favorite color is.
+p.grave: Heroes. All of them. To somebody. (she takes her bow off, for a moment) | I'll be quiet. I can be quiet. Watch.
+p.old: Ruins! With CLUES! ...That's a rock! That's ALSO a rock! | I bet that somebody saved this place, once. For a while.
+p.dungeon: Prisoners?! Anybody need RESCUING?! ...Just bones! Sorry I'm late, bones! | It's got a secret passage! I fell into it!
+p.dread: My brooch won't glow in here. That's... that's okay. I'll be the glow. | No jokes. Stay with me. Nobody gets left.
+p.deep: (whispering) never fear. Allie's here. (even quieter) please don't let anything hear.
+p.nether: Hot floor! HOT FLOOR! These boots are DRY CLEAN ONLY! | I'd save the pigs, but they keep THROWING things!
+p.ruin: I'm too late for this one. I hate too late.
+p.odd: CLUE! It's a clue! It's... I don't know what to! | What a weird thing! I want to be its friend!
+m.elite: That one's got a TITLE! He's a named villain! | A lieutenant! There's always a lieutenant!
+m.champ: The CHAMPION! Finally! Somebody who'll appreciate my ENTRANCE!
+m.blood: They've all gone red in the face! And in the everywhere else!
+r.place: Remember {place}? I fell off it! That was a GREAT day! | I put {place} in the handbook! Under "Legendary Team-Ups"!
+r.boss: You took down {boss}! I narrated the whole THING! Out loud! While it was happening! | {boss} went down, and I did the pose, and YOU did the pose! We BOTH posed!
+r.close: I almost didn't get to you, that time. I practiced for a week. I'm faster now. I'll be faster.
+r.storm: That STORM! I shook my fist at it! It shook its fist BACK!
+low: What if I'm just a girl in big boots? ...Don't answer that. ...No, answer it. | I didn't save anybody today. I know that's good. It doesn't feel good.
+high: I'm UNSTOPPABLE! (trip) I'm EASILY PAUSED! But UNSTOPPABLE! | Somebody drew me! On a WALL! With a CAPE! I don't even mind the CAPE!
+fr: {other}! Want to be my sidekick? Or I'll be yours! I look good at an ANGLE! | {other}, what's your origin story? Mine's a barn! | {other}! High five! ...Low five? ...I missed twice! I'll get there!
+re: Aww! My heart! (she points at her brooch) It's this one! | Teamwork! | You're my favorite page!
+food: cookie ; cake pumpkin_pie sweet_berries apple honey_bottle bread ; spider_eye rotten_flesh dried_kelp
+hint: My hero senses are tingling! They're saying... "cookie"! | A hero runs on three things! Truth! Justice! And something with CHOCOLATE CHIPS!
+picky: But {other}! There are HUNGRY citizens! It's ME! I'm the hungry citizen!
+yuck: {other}! Poison?! Is it POISON?! ...It's just gross? You ate it on PURPOSE?
+disc: That's my BATTLE MUSIC! Cue the MONTAGE!
+biome: plains meadow cherry flower
+wish: village:people ~ Patrol a village ~ Can we go on PATROL? A real one? With people in it? ~ Any village! I'll walk on the ROOFS! ...I'll walk by the houses. ~ A little kid just asked for my AUTOGRAPH! I spelled it WRONG! ~ She said when she grows up she's going to be ME. I've got to sit down.
+wish: high: ~ Stand somewhere high ~ I need a rooftop! For BROODING! I've never brooded! ~ Higher! Where the wind gets your BOW! ~ I'm brooding! ...I'm waving. I can see people. I'm waving at them. ~ I'm no good at brooding! Everything's too PRETTY!
+wish: bring:cookie ~ Bring her a cookie ~ Even heroes get... could I have a cookie? It's been a LONG day of justice. ~ Any cookie! Even a broken one! ESPECIALLY a broken one! ~ HALF for you! That's what a partner's FOR! ~ Best team-up EVER.
+k: heart_of_the_sea ~ The Spare Brooch ~ regen:low ~ Dear Citizen. This is my backup heart. It's plastic. I've never needed it, because you're always there. So it should be YOURS. If you're ever in trouble, hold it up and yell. I'll fall over something and be right there. Love, Allie (A.) ~ Is it glowing? It doesn't glow! But is it GLOWING?
+home: door bell banner chest ~ cheer ~ wax_on ~ (she's practicing her landing. There's a cushion where she lands. There's a dent next to the cushion) | Headquarters secure! I checked under the bed! I got stuck!
+
+@steve
+hi: yo | (he crouches three times. It means hello) | whats the plan
+am: gm. whole day ahead
+night: we need a bed or a hole
+rain: thunder? good for a trident
+snow: leather boots so i dont sink
+hot: no trees. how do people live here
+ocean: boat? ive got a boat. ive got 5 boats
+cave: torches on the left. TORCHES ON THE LEFT
+nether: gold boots on. dont hit the pigs
+end: (he's put a pumpkin on his head) hi
+cherry: im taking a sapling
+village: free beds
+p.market: is this a server shop | 64 of WHAT for how much
+p.ship: technic pack | wheres their crafting table
+p.grave: someone lost their stuff here | f
+p.old: nice blockwork. im stealing this idea | jungle temple energy
+p.dungeon: SPAWNER. dont break it. xp farm | two chests. calling it
+p.dread: my f3 is broken in here | i dont like that theres no ambient occlusion
+p.deep: (crouching)
+p.nether: ok who has blocks. we need SO many blocks | dont. use. a. bed
+p.ruin: could rebuild this. got like 6 stacks of cobble | mossy ones are worth more
+p.odd: how was that generated | screenshot that
+m.elite: that ones got a name tag | full armor zombie. hate those
+m.champ: thats a boss bar mob
+m.blood: difficulty: hard
+r.place: remember {place}? still got the coords | i left a chest at {place}. its got dirt in
+r.boss: {boss}. gg. best fight | you had like 2 hearts vs {boss} and you just KEPT GOING
+r.close: you almost lost everything that time. i had a chest ready
+r.storm: that storm charged a creeper. A CREEPER
+low: (he's just standing on a block, looking out) | nobody was on today. felt long
+high: found diamonds. 8 vein. EIGHT | today was so good. nothing exploded
+fr: {other} want half my iron | {other} your base is sick | {other} wanna go mining later. no reason
+re: ty | gg | :)
+food: golden_apple ; cooked_beef bread baked_potato apple carrot cake ; rotten_flesh spider_eye pufferfish
+hint: could go for a gapple ngl | hungry. half a drumstick
+picky: its food {other}. it fills the bar
+yuck: {other} that gives you HUNGER
+disc: (he's stopped mining. He never stops mining) this one's my favorite
+biome: plains forest taiga
+wish: warm:sun ~ Watch a sunset ~ can we just watch it go down. from the roof. im usually underground ~ any roof. or a pillar. i can pillar ~ square sun. still good ~ i always thought night meant monsters. its also just this
+wish: cave: ~ Go down a cave ~ want to find a really big cave. like. a BIG one ~ down. listen for the bats ~ ok turn your torch off. no turn it off. look at the glow berries ~ been under here my whole life basically. nobody ever came WITH me
+wish: bring:bread ~ Bring him bread ~ could i have some bread. ive got steak. i want bread ~ just bread. 3 wheat ~ first thing i ever ate here. before i knew anything ~ ok im set. lets go do literally anything
+k: oak_log ~ The First Log ~ haste ~ this is the first block i ever broke. took ages. i did it with my hand. i was gonna make planks and then i just didnt. you have it. dont make planks. - steve ~ you still have the log. you didnt make planks
+home: chest barrel furnace crafting ~ sit ~ none ~ (he's moving things from one chest to another. It's sorted. He's sorting it again) | dont mind me. inventory day

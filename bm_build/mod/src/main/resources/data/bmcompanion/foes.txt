@@ -305,3 +305,19 @@ f.creeper: Get back! It's going to go to bits, and it doesn't come BACK! | It's 
 f.alien: They're made of parts, and nobody ever told them GOOD JOB! | Bonk it! It's got a shiny knee!
 f.lucky: That one RATTLES! It's got good stuff in it! | Break it! Break it! It's like a present!
 f.prime: Big moo! Big DINNER! | Can I have the horns, after?
+@allie
+f.warden: Retreat's not running away! It's running SMART! Run SMART! | Okay, big guy. Just... walking by. Heroically. On tiptoe.
+f.creaking: Find its HEART! That's what I always say! I didn't mean it so LITERALLY before!
+f.enderman: Sorry, sir! Carry on with your dirt! ...I LOOKED! I'm SORRY!
+f.creeper: Back, Hisser! BACK! ...I meant ME! I'll go back!
+f.alien: By the power of ME! Go HOME! | I'll save you AND your weird little spaceship!
+f.lucky: That one's sparkly! It's a SHINY villain! | It's got loot in it! It's a PIÑATA of justice!
+f.prime: Sorry, Mr. Cow! It's for the good of the BARBECUE!
+@steve
+f.warden: why. WHY | ill distract it. no i wont
+f.creaking: hitting it does nothing. heart. tree | look at it
+f.enderman: need pearls anyway | 2 high roof. he cant fit
+f.creeper: back up back up back up | aw man
+f.alien: shield up | they drop anything good?
+f.lucky: OH that ones got LOOT | dibs. not dibs. share
+f.prime: looting 3 where are you | cooked beef for a week

@@ -325,3 +325,25 @@ dn.you: You can come in! You can help me find the round one! | The sign's for pe
 sc.teeth: I haven't got teeth, so I'm brushing my SPOON! | Scrub scrub! That one's glass! Squeaky!
 sc.clean: Wash EACH bit! Then put them BACK! ...What was the order? | I'm clean! I've got a TILE in me! I thought it was DIRT!
 bl.toss: Bye, {item}. Somebody'll find you. That's how it WORKS. | I'm throwing out {item}! ...I'm throwing it out over THERE, where I can still see it.
+@allie
+zo.run: SUPER SPEEEEEED! | I'M A PINK BLUR! WHERE ARE THE BRAKES?!
+zo.bed: UP, UP, AND... (boing) ...UP! AND... (boing) | IT'S LIKE FLYING, BUT WITH A BED IN IT!
+zo.puff: Power... low... cookie... levels... critical... | I ran into every wall. All four. They're FINE.
+zo.see: {other} has SUPER SPEED! Since WHEN?! | GO, {other}! ...Should I be chasing them? Is this a CHASE?
+dn.on: The hero is OUT. (I'm in. I'm drawing. I need to get the boots RIGHT.) | Secret identity day! It's called a "nap"!
+dn.you: YOU can always come in! You've got the secret KNOCK! There isn't one! That's how I KNOW it's you!
+sc.teeth: Fighting PLAQUE! The tiniest villain! | (she's posing at the mirror, with foam) Behold! The RABID AVENGER!
+sc.clean: SPLASH! Clean hero, clean CONSCIENCE! | There's glitter in my ears. I don't OWN glitter.
+sc.hair: Left bun! Right bun! ...They're not even! ...Left bun! | Bow's ON! Suit's UP! Buns are GO!
+sh.cream: Hero feet work HARD! They hit the ground a LOT!
+sc.lotion: Ooh! It smells like VICTORY! And coconut!
+bl.toss: Farewell, {item}! You served the CITY! | I'm retiring the {item}! There should be a STATUE! ...There shouldn't! It's a wrapper!
+@steve
+zo.run: SPRINT JUMPING | (he's bunny-hopping round the room, and he won't stop)
+zo.puff: out of hunger bar | k im done
+zo.see: {other} got speed 3 | tick rate went up on {other}
+dn.on: sorting. itll be a while | brb. actually. later
+dn.you: nah youre good. come in | signs for other people
+sc.teeth: (he has no idea how this works. He's doing it) | bone meal?
+sc.clean: 3 levels of water | dirt. of course its dirt
+bl.toss: lava bin. bye {item} | {item} despawns in 5 minutes. (he's still looking at it)

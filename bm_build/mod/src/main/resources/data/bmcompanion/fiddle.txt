@@ -457,3 +457,27 @@ fd.golem: Hi! You're metal bits! I'm OTHER bits! | He put my finger in a chest! 
 fd.statue: He stopped. Can we have a turn at starting him? | I gave him a button. For when he gets up.
 fd.egg: Don't crack! I mean DO! I mean, when you're READY! | There's a somebody in there, and they've got to break something to come out! I'm so PROUD of them!
 fd.press: CLICK! Did something break? No? CLICK! | It goes in! And it comes OUT! It fixes ITSELF!
+@allie
+fd.bell: The ALARM! To the... oh, it's DINNER! That's ALSO urgent! | DING! I'm on the case!
+fd.clock: It's hero o'clock! It's ALWAYS hero o'clock! | Tick tock, evil! TICK. TOCK.
+fd.cake: Citizen Cake! You're safe with me! ...Are you, though? | I'm going to guard it! With my MOUTH shut!
+fd.pot: I've rescued this pot from being LONELY! | A sidekick for the windowsill!
+fd.water: Drink up, little sprout! Grow big and fight CRIME!
+fd.ghast: {name}! Hold ON! I'll get WATER! (she's gone. There's a crash. She's back, with a teaspoon) | You're so brave, {name}. You look like a raisin, and you're SO brave.
+fd.note: That's my theme! Dun dun DUNNN! It's three notes! I can only reach three!
+fd.golem: A tiny robot citizen! Carry on, sir! | He saluted me! He was holding a carrot! It COUNTS!
+fd.statue: Oh no. He's been turned to STONE! ...Copper! The Copper Villain got him!
+fd.egg: There's a baby in there! PROTECT THE EGG! I'll keep it warm! With my HAIR!
+fd.press: What does THIS button do?! ...It's the first rule! NEVER ask that! I ask it every TIME!
+@steve
+fd.bell: raid? no? ok | villagers love this
+fd.clock: useful underground | ooh its nearly night
+fd.cake: 7 bites. i could | (he looks at it for exactly as long as it takes to eat a cake)
+fd.pot: decoration | flower pot. 3 brick. worth
+fd.water: water bucket. most important item in the game | grow
+fd.ghast: hes so dry. put him in water. i have a bucket. i ALWAYS have a bucket | hang on {name}
+fd.note: (he plays one note. He tunes it. He plays it again) | could make a door out of this
+fd.golem: sorting system!! alive one!! | good lil guy
+fd.statue: needs an axe. scrape him | f
+fd.egg: dont click it. it teleports | (he's clicked it. It's gone) mb
+fd.press: (he presses it) | whats this hooked up to

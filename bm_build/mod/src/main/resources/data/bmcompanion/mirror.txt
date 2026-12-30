@@ -305,3 +305,19 @@ t.two: There's two of {other}! Did you break in HALF? Did it WORK? | A spare {ot
 o.new: I'm {outfit} now! All my bits had a MEETING! | {outfit}! Which bit's new? I can't tell! ALL of it!
 o.again: {outfit}! I found it in the drawer! With my foot! | This one still jingles right!
 o.off: I'm all my old bits again! Hello, spoon! | Ahh! That's my own dents!
+@allie
+t.meet: An IMPOSTOR! ...An impostor with GREAT boots! | Is this a multiverse thing? It's a MULTIVERSE thing! CROSSOVER ISSUE!
+t.re: You fell in the same way I DO! | Which barn? ...The RED one? ME TOO!
+t.frame: That's ME! I'm a COLLECTIBLE! | Aw! Look at her little POSE! She's trying SO hard!
+t.two: Two {other}s! One's the EVIL one! ...You're both being really nice! This is HARD!
+o.new: New SUIT! {outfit}! Is it machine washable?! | {outfit}! SPIN! (crash) ...It spins GREAT!
+o.again: Back in {outfit}! The FANS asked for it!
+o.off: The classic! Pink never goes out of... whoop! Laces!
+@steve
+t.meet: (they both crouch, very fast, for some time) | oh hey steve
+t.re: hey steve | (he drops him a flower. He's dropped a flower back)
+t.frame: thats me. in an item frame | hes so small
+t.two: two {other}s. duplication glitch | dont tell anyone. theyll patch it
+o.new: {outfit}. this has like 0 armor points | new skin. feels weird. nice weird
+o.again: {outfit} again. classic | this ones comfy
+o.off: the shirt. you cant beat the shirt | default. best

@@ -265,3 +265,17 @@ amethyst_shard: First Bit of Me ~ "The spiky one dropped it on purpose."
 iron_nugget: Spare Tooth ~ It hasn't got teeth.
 paper: How to Make a Patch ~ "Step 1: oops."
 glass_bottle: Not Broken Yet ~ It's being very patient with it.
+@allie
+paper: Hero License ~ "Issued by: Allie. Approved by: Allie."
+pink_dye: Boot Polish ~ It's nail polish. It works on boots.
+gold_nugget: First Medal ~ It's from a cereal box. She's never been prouder.
+feather: Aerodynamics ~ She's studied it. It didn't help.
+string: Spare Cape ~ It's a cape for a mouse. There's a mouse.
+glass_bottle: Mystery Goo ~ "EVIDENCE!" It's jam.
+@steve
+paper: To Do ~ "get iron. get more iron. get wood"
+stick: Extra Stick ~ He's got 41 extra sticks.
+flint: Still No Flint ~ This is the flint. He's keeping it forever.
+wheat_seeds: Seeds ~ He punched some grass once. It's a memory.
+wooden_hoe: Do Not Use ~ "it's a joke but also i love it"
+glass_bottle: Water ~ Infinite. He knows a trick.

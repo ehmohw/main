@@ -14,7 +14,7 @@ sh.walkend: Okay, okay. Shoes. I've stepped on a thing. | That's enough adventur
 sh.nether: Everything's so WARM! It's like walking on toast! | Don't tell anybody I did this. The floor is FIRE here. Not this bit! This bit's fine!
 sh.end: End stone is so SMOOTH! And a little bit tickly! | No shoes in outer space! I'm the first ever! Probably!
 sh.farend: Okay! Boots! The ground made a noise at me! | Shoes back on! That's going in my journal!
-sh.cold: I'm curious how long I can tolerate it! For SCIENCE! | Snow! No shoes! Somebody count!
+sh.snow: I'm curious how long I can tolerate it! For SCIENCE! | Snow! No shoes! Somebody count!
 sh.coldmid: I can't feel the little ones. Is that... is that a RESULT? | Still fine! (hop) Totally FINE! (hop hop)
 sh.coldend: NOPE! Nope nope nope! Socks! TWO socks! On EACH! | New record! Never again! ...Till next time!
 sh.dare: Celi! I bet you can't go barefoot in that! I bet you a COOKIE!
@@ -52,7 +52,7 @@ sh.long: They're getting long! I'm going to see how far they GO! | They click on
 sh.trim: Snip, snip! One of them went behind the bed. We're never getting that one back. | All even! I checked them with a RULER!
 sh.bare: All gone! Now I can pick a new one! | I got bored of it. That's allowed. It's toenails.
 sh.colors: bubblegum pink #ff6fb5 | sky blue #58b7f5 | sunshine yellow #ffd23c | storybook purple #9a5be0
-sh.bold: electric blue #1f6fff | neon coral #ff5a5f | cotton-candy pink #ffb8e0 | sunshine and sky #ffd23c #58b7f5 | grape soda #8a3ee0 | mint sherbet #a8f0d0 | glitter-gum pink and purple #ff6fb5 #9a5be0
+sh.bold: electric blue #1f6fff | neon coral #ff5a5f | cotton-candy pink #ffb8e0 | sunshine and sky #ffd23c #58b7f5 | grape soda #8a3ee0 | mint sherbet #a8f0d0 | glitter-gum pink and purple #ff6fb5 #9a5be0 | rainbow #e8362e #-1 | candy shop #ff8ac8 #-3 | a different color on every toe #ff8ac0 #-9
 sh.show: Look look LOOK! I did something BRAVE! Is it too much? It's not too much, right?! | New colors! I'm trying a whole new ME! Tell me it's good, I'm gonna wiggle them till you do! | I picked two and couldn't choose, so I did both! Aren't they the BEST?
 sh.own: I got myself something shiny! It's a little gold! It jingles when I walk, listen! LISTEN! | Gold, all by myself! With my own money! Well, mostly. I'm a person with ANKLETS now!
 sh.guest: I took them off at the door! That's MANNERS! I've got SOME! | My shoes are visiting your shoes! Do you think they talk?
@@ -91,7 +91,7 @@ sh.walkend: Right. Boots. That's as soft as I get. | Fun's over. Boots.
 sh.nether: Netherrack's warm. Huh. Kind of like it. If you tell Leo, I'll deny it. | Everyone says don't. So.
 sh.end: This is moon rock, near enough. I'm walking on it properly. | Feels like home. The good part of home.
 sh.farend: Boots back on. I'm not losing a toe to a joke. | Right. Fun's over, this place bites.
-sh.cold: Lunar Elf. Snow. Bare feet. I want to know who quits first. | I've never actually tried it. Huh. Hold these.
+sh.snow: Lunar Elf. Snow. Bare feet. I want to know who quits first. | I've never actually tried it. Huh. Hold these.
 sh.coldmid: It's fine. It's cold. It's FINE. | Can't feel them. That's called winning.
 sh.coldend: Boots. Now. Nobody talk to me. | Okay. The snow won. Barely.
 sh.dared: You think I can't? Watch me. | Easiest cookie I ever earned.
@@ -129,7 +129,7 @@ sh.long: What? They're fine. They're traction. | Good grip on ice. That's my sto
 sh.trim: Done. Boots fit again. | Snip. Nobody sweep yet, I lost one.
 sh.bare: Took it off. It chipped. Everything chips if you kick enough things. | Back to plain. I was over it.
 sh.colors: midnight blue #2b3a9e | frost silver #cfe6f2 | black #23232c | northern-lights green #3fd6a0
-sh.bold: ice-storm white #f4fbff | deep violet #5a2fbf | aurora green and blue #3fd6a0 #2f7fe0 | blood red #b3121f | gunmetal #4a5260 | midnight and silver #2b3a9e #cfe6f2
+sh.bold: ice-storm white #f4fbff | deep violet #5a2fbf | aurora green and blue #3fd6a0 #2f7fe0 | blood red #b3121f | gunmetal #4a5260 | midnight and silver #2b3a9e #cfe6f2 | sunset #ffd24a #-4 | comic book #18c8f0 #-6
 sh.show: ...New color. Look, if you're going to. Don't make it weird. | Yeah, I changed it. It looks good. You can say it looks good. | Two colors. I was bored. Say something nice and I'll let you stand there.
 sh.own: I got myself a thing. Gold. Around the ankle. Don't make a face. | It's an anklet. I bought it. It's mine. Yes, it's nice. Yes, I know.
 sh.guest: Boots by the door. I'm a guest, not an animal. | Off they come. If anybody hides them, I'll know. I'll START with you.
@@ -167,7 +167,7 @@ sh.walkend: There. That was lovely. Now I'll be sensible again. | I think I've f
 sh.nether: It's warm as a hearthstone. I know, I know. Just this stretch. | My tutors never covered this. I'd like to report that it's rather pleasant.
 sh.end: It's cool, and quiet, and like walking on chalk. I'll carry them a while. | How many can say they've done this? I'd like to be one of them.
 sh.farend: There. Sensible shoes for a place that isn't. | That's enough daring for one dimension. Shoes, please.
-sh.cold: I'm curious how long I can tolerate it. Don't tell Emma that she gets it from me. | It looks so soft. I only want to see.
+sh.snow: I'm curious how long I can tolerate it. Don't tell Emma that she gets it from me. | It looks so soft. I only want to see.
 sh.coldmid: Oh! Oh, that's bracing. No, no. A little further. | I've stopped being able to count to ten on them.
 sh.coldend: That's quite enough. I'd like my stockings, and a fire, and not to be teased. | I lasted longer than my mother would have liked!
 sh.puddle: I never got to do this as a girl. Somebody always had an umbrella. | Oh, it's cold! Again!
@@ -205,7 +205,7 @@ sh.long: Oh, look at that. They've grown, and I hadn't even noticed. | I kind of
 sh.trim: There. Neat as a pin. | Thank you for the shears, sweetie. You think of everything.
 sh.bare: I've taken it off. It was lovely, and now I'd like to look forward to the next. | Plain again. That's nice, too.
 sh.colors: rose #dd6480 | mother-of-pearl #f3e4ea | lavender #b79be6 | sea-glass #7fd0c4
-sh.bold: coral #ff6f61 | lemon ice #fff2a8 | rose and pearl #dd6480 #f7eef2 | palest mint #bff0dc | lavender and gold #c9b1f0 #e9c25a | tide blue #2f9fe0
+sh.bold: coral #ff6f61 | lemon ice #fff2a8 | rose and pearl #dd6480 #f7eef2 | palest mint #bff0dc | lavender and gold #c9b1f0 #e9c25a | tide blue #2f9fe0 | spring garden #f8b8d8 #-7 | autumn leaves #b8321e #-8 | mermaid #2ad0c8 #-5
 sh.show: Come and see! I've never been so daring in my life. Is it too much? Don't answer that. | I tried something new, honey. A queen's allowed a new idea now and then. | Well? I couldn't decide, so I didn't. I think I like it better that way.
 sh.own: I bought myself something, sweetie. It's only a little gold. I can't think when I last did that.
 sh.guest: I've left my slippers at the door, sweetie. I'd hate to tread the tide through your house. | There, now I'm really visiting.
@@ -268,7 +268,7 @@ sh.long: They're getting long. Practically claws. I love it. | One more week and
 sh.trim: Snip, snip. Back in fighting shape. | Trimmed! Watch out for the shrapnel.
 sh.bare: All off. Clean slate! | Back to plain. It won't last, I get bored.
 sh.colors: ember orange #ff7a1f | lava red #d8301c | molten gold #f2b632 | charcoal #35302f
-sh.bold: blue flame #2f9bff | hot magenta #ff2f8a | two-alarm fire #ff3b1a #ffc72e | ash and ember #3a3534 #ff8a2a
+sh.bold: blue flame #2f9bff | hot magenta #ff2f8a | two-alarm fire #ff3b1a #ffc72e | ash and ember #3a3534 #ff8a2a | sunset #ffd24a #-4 | autumn leaves #b8321e #-8
 sh.show: Check these out! They match the fireballs! | New color! Go on, tell me that's not the hottest thing in the room.
 sh.own: Bought myself some gold! It looks better with a fire under it. | Real gold, my own coin. Hah! Look at it shine!
 sh.guest: Oh, shoes off? Way ahead of you. | House rules? I like this house already.
@@ -306,7 +306,7 @@ sh.walkend: All right, they've had their shore leave. Back in the boots! | I fou
 sh.nether: Warmer than any sand back home! Give me a minute with my shoes off. | A pirate walks on hot decks, honey. This is only a bigger one.
 sh.end: No tide, no shells, and still a kind of beach. Off they come. | I want to say I've stood barefoot at the end of the world.
 sh.farend: Boots on, before the ground gets ideas. | That'll make a good story. Let's keep it a short one.
-sh.cold: Barefoot on the ice! I did this on a bet in the northern straits! I LOST! Let's go again! | How long can I stand it? Only one way to find out, hon!
+sh.snow: Barefoot on the ice! I did this on a bet in the northern straits! I LOST! Let's go again! | How long can I stand it? Only one way to find out, hon!
 sh.coldmid: HA! That's COLD! That's a cold cold! Keep walkin'! | I'd be cussin' right now. I'm being so good.
 sh.coldend: SON of a... barnacle crate! Boots! BOOTS! | All right! I'm beat! Somebody rub some life into those!
 sh.dare: Hey, Celi! Moon-girl! Bet you a coin you won't walk that snow with your boots off!
@@ -344,7 +344,7 @@ sh.long: Ha! They're coming in NICELY! | I could climb the RIGGING with these!
 sh.trim: Trimmed the sails! All ten of 'em! | Duck! That one went over the BOW!
 sh.bare: Scrubbed the decks! Clean toes! Fresh start! | It's off. I got it on the CAT. Don't ask which cat.
 sh.colors: pirate red #d0202e | doubloon gold #e9b52e | sea green #1fa58c | royal purple #7a35c8
-sh.bold: signal-flare orange #ff7a1f | electric teal #18e0d0 | port and starboard #e0303a #2fbf5a | cotton candy #ffb3da | black and gold #1c1c24 #f0b93a | lightning yellow #ffe81f
+sh.bold: signal-flare orange #ff7a1f | electric teal #18e0d0 | port and starboard #e0303a #2fbf5a | cotton candy #ffb3da | black and gold #1c1c24 #f0b93a | lightning yellow #ffe81f | mermaid #2ad0c8 #-5 | rainbow #e8362e #-1 | sunset #ffd24a #-4
 sh.show: LOOK at that! That's a PAINT JOB! You could see that from the LIGHTHOUSE! | New colors, hon! I'm flying them like FLAGS! | Go on, tell me that isn't the best-looking thing in this harbor!
 sh.own: Treat from ME to ME! Real gold! Bought and PAID for! ...Mostly paid for!
 sh.guest: Shoes off, permission to come aboard! | I've docked them by yours! Mind the left one, she BITES!
@@ -394,7 +394,7 @@ sh.long: They've grown a little. Things do, dear, when you let them. | I could c
 sh.trim: Snip. I only ever cut what's ready to go. | Good shears, these. I've put them back just where you had them.
 sh.bare: I've unpicked it. I'll start another in the morning. | Back to plain thread. It shows up the next color so nicely.
 sh.colors: heart-thread pink #ff8ad8 | spun gold #e8b648 | twilight violet #9a7be0 | sea-glass green #6fd0a8
-sh.bold: morning peach #ffc9a3 | first-frost blue #cfe4ff | two threads, pink and mint #ffa6d6 #9fe8cc | firefly yellow #fff07a | violet and silver #8a5cf0 #dfe4ee | wild raspberry #e0186c
+sh.bold: morning peach #ffc9a3 | first-frost blue #cfe4ff | two threads, pink and mint #ffa6d6 #9fe8cc | firefly yellow #fff07a | violet and silver #8a5cf0 #dfe4ee | wild raspberry #e0186c | spring garden #f8b8d8 #-7 | rainbow #e8362e #-1
 sh.show: Come and look, dear. I was trying out a pattern. I do like a pattern. | I had two colors left over, and they'd always wanted to meet. | It's a bit bright for me. I find I don't mind being a bit bright.
 sh.own: I spun these myself, dear: gold, and a little patience. I've made so many for other people.
 sh.towel: Oh, somebody's weaving! It's good, tight work. I'd be proud of it. | I'll sit here, dear. It'd be rude not to, with all those threads holding hands.
@@ -435,3 +435,79 @@ sh.coldtoes: Oh, {other}, dear, your toes are brisk! | Brr—{other}, let's warm
 sh.warm: A warm spot on the floor. Just like a sunbeam. | Cozy underfoot, dear.
 sh.sore: Oh, what a relief to let my feet rest at home. | A long walk deserves a quiet sit and a gentle rub.
 sh.stub: Oh! Ow—I do believe I found the corner with my toe! | A tiny bandage will mend it in no time.
+@allie
+sh.comfy: Celi! It's like a HUG! For FEET! Try it! That's an ORDER! It's a request! | So comfy! My toes have got their FREEDOM! Come on, Celi, free YOURS!
+sh.walk: Boots off! A hero has to FEEL the city! Mostly it's grass! | Barefoot patrol! Stealth mode! ...(squeak) ...What squeaked?! That was my FOOT!
+sh.walkend: Boots on! Duty calls! It called my toe a STICK! | Back in the boots! They missed me! I can TELL!
+sh.nether: The floor's WARM! It's like a big scary heated TILE! | No boots! Hot rock! I'm a STUNT hero!
+sh.end: Barefoot in SPACE! Nobody's done it! Write it DOWN! | It's all chalky! I'm leaving hero prints on another WORLD!
+sh.farend: Boots! BOOTS! Something looked at my toes! | Okay! Safety first! Second! It was second!
+sh.snow: Toes versus WINTER! Round ONE! | A hero never feels the... EEEE! ...cold!
+sh.coldmid: I'm fine! I'm FINE! I can't feel which ones are mine! | My toes have formed a UNION! They're on STRIKE!
+sh.coldend: WINTER WINS! Socks! ALL the socks! | I need the FUZZY ones! Medical EMERGENCY!
+sh.dare: Celi! Super dare! No boots! One minute! For JUSTICE!
+sh.dared: I ACCEPT! Hold my boots! They're HEAVY! | Dared? A hero can't say NO! It's in the RULES!
+sh.puddle: CANNONBALL! ...It's an inch deep! OW! | Splash attack! It's super EFFECTIVE!
+sh.lush: It's so SQUISHY! It's a whole floor of PILLOW! | Moss! The hero of FLOORS!
+sh.spring: A secret hot tub! This is my new HEADQUARTERS! | Ooooh. My toes have retired. They've got a little HOUSE here.
+sh.wsock: Wet socks! My ONLY weakness! That, and stairs! | (squelch) (squelch) They can hear me COMING!
+sh.ssock: There's a BEACH in my sock! It came in through the HOLE! | Sand! It's EVERYWHERE! It's between ALL of them!
+sh.tmoss: It's like walking on a FROG! A nice one! | Soft! Softest! SOFTESTEST!
+sh.thot: HOT! Hot hot hot! Super SPEED! | This sand is a VILLAIN!
+sh.cold: COLD FLOOR! It's an ice TRAP! | EEP! Who refrigerated the HOUSE?!
+sh.tcold: Brrr! Who put a freeze ray in the FLOOR?! | Cold toes! Tiny heroes, being BRAVE!
+sh.tcarp: Carpet! Watch me skid! ...I didn't skid! I'm STUCK in it! It's LOVELY! | I'm going to lie on it with just my FEET!
+sh.shoes: My boots! You carried BOTH?! Are YOU a superhero?! | There they are! I looked EVERYWHERE! I didn't look at my FEET!
+sh.puton: These ones? They're PERFECT! Which one's left? Don't TELL me! | A costume change! Spin! ...(crash) ...TA-DA!
+sh.clean: Sparkling! I can see my FACE in it! My face has got a SMUDGE! | Clean boots! Ready for DIRT!
+sh.new: I got NEW ones! My old ones are UNDERCOVER! | New pair! They've got even BIGGER toes!
+sh.old: You're BACK! I'd held a CEREMONY! | The originals! These have fought CRIME! And a SPRINKLER!
+sh.chase: STOP, sock thief! ...He's not STOPPING! | That's EVIDENCE! And it's my FAVORITE! It's only got two holes!
+sh.won: GOT it! Case CLOSED! Case SOGGY! | Victory! It's got NINE holes now! It's got more hole than SOCK!
+sh.open: LEATHER! I can have hero SANDALS! With STARS! | Flip-flops! They make a noise! They're like applause for WALKING!
+sh.sock: {socks}! They've got a hole for every ADVENTURE! | {socks}! Feel them! Feel my FOOT! ...You don't have to!
+sh.bye: Be FREE, socks! | Socks off! It's the toes' time to SHINE!
+sh.dirty: These have got a SMELL! It's got a CAPE! | I've worn them for LUCK! The luck's gone a bit CRUNCHY!
+sh.ta: My hero socks! You SAVED them! You're getting a BADGE! | You picked them up? With no GLOVES? That's REAL courage!
+sh.sniff: *sniff* ...I've lost my POWERS. | *sniff* WHOA! I just saw my own ORIGIN STORY!
+sh.off: Boots off! Even heroes get a BEACH day! | Toes! ASSEMBLE!
+sh.sun: I'm charging. I'm solar. (snore) | The city's safe. The sand's warm. Allie's a pancake.
+sh.on: Boots on! ...There's a CRAB in it! Hi! ...He's in CHARGE of it now! | Back to work! Squeak, squeak, sand, sand!
+sh.steal: Unhand that BOOT! Unpaw it! | He's got my boot! He's got my SECRET COMPARTMENT! It's a cookie!
+sh.back: Got it! It's all dribble! It's HERO dribble! | Boot recovered! Dog forgiven! I love him!
+sh.rack: Boots on standby! In case of EMERGENCY! | Two boots, one shelf! That's called a HEADQUARTERS!
+sh.nails: {color}! It's like ten tiny CAPES! | Look! {color}! I did it MYSELF! I did some of the FLOOR, too!
+sh.long: They've gone LONG! I've got CLAWS! I'm a VIGILANTE! | Tick, tick, tick! I'm a very small HORSE!
+sh.trim: Snip! ...Where'd it go? It's at LARGE! | All trimmed! They've got matching HAIRCUTS!
+sh.bare: Secret identity toes! Nobody'd KNOW! | All plain! For about FIVE minutes!
+sh.colors: rainbow #e8362e #-1 | superhero #e8262e #-2 | candy shop #ff8ac8 #-3 | comic book #18c8f0 #-6 | sunset #ffd24a #-4 | mermaid #2ad0c8 #-5 | a different color on every toe #ff8ac0 #-9 | hot pink #ff3aa8
+sh.bold: a different color on every toe #ffe23a #-9 | rainbow #e8362e #-1 | pink and yellow #ff6ab0 #ffe23a
+sh.show: BEHOLD! Five toes! FIVE colors! The other five are the SAME five! | Look DOWN! No, at MY feet! Aren't they a PARADE?!
+sh.own: I bought myself a gold thingy! For my ANKLE! It jingles! I'll never sneak AGAIN! | Hero jewelry! It's got NO powers! It's just PRETTY!
+sh.guest: Boots off at the door! Heroes have MANNERS! | I left them by yours! They're having a TEAM-UP!
+sh.towel: I claim this towel for JUSTICE! | It's a landing pad! (flop)
+sh.shade: A tiny roof! For a tiny HEADQUARTERS! | I've got SHADE! My feet stuck out! They're getting a TAN!
+sh.likes: pink | yellow | light_blue
+sh.wade: Back, sea! BACK! ...It's not listening! It's TICKLING! | I'm walking on water! Under it! Same THING!
+sh.tracks: Muddy footprints! A CLUE! They lead to... ME! | It was a villain! With MY feet!
+sh.wipe: Wipe, wipe! Destroying the EVIDENCE! | Clean soles, clean SOUL!
+sh.soak: Ahhh. The hero is SOUP. | My toes are having a pool PARTY!
+sh.soak_hot: Hot! Lovely! I've gone PINK! I MATCH! | I'm steaming! Like a DUMPLING!
+sh.soak_scent: It smells like a GARDEN won the LOTTERY! | Flowers! In my FOOT water! I'm so FANCY!
+sh.towel_dry: Dry! Fluffy! Ready for DANGER! | Pat, pat! That one TICKLES!
+sh.pier: Fish! Hello, FISH! Behold my TOES! | I'm guarding the pier! From SITTING!
+sh.firewarm: Toasty toes! Like ten little MARSHMALLOWS! | Warm! Warm! ...A bit TOO warm! ...Warm!
+sh.pedi: You're next! Which color? ALL of them? CORRECT! | Hold still! I'm an ARTIST! ...That's your ankle!
+sh.dye: {color}! YES! Put it on ALL of them! Put it on the TABLE! | {color}?! How did you KNOW?!
+sh.finish: They SPARKLE! They can see me from the MOON! | I'm going to kick a villain and he'll say "Ooh, NICE!"
+sh.jewel: For ME?! It's going to jingle in every STAKEOUT! | Shiny! My ankle's been PROMOTED!
+sh.soft: Oh, it's SOFT! I live here! I've MOVED! | Whoever invented this floor gets a MEDAL!
+sh.slime: BOING! I can FLY! ...Briefly! | It's got my FOOT! It's a FRIENDLY villain!
+sh.honey: STUCK! It's a TRAP! It's a DELICIOUS trap! | My foot's a DESSERT!
+sh.pebble: AMBUSH! ...It was a pebble! | Ow! A tiny villain! He's got no FACE!
+sh.slide: WHEEEE! ...(crash) ...The wall is FINE! | Sock SLIDE! The holes make it FASTER!
+sh.lotion: Ooh! Squeaky! My heels have been SAVED! | That's lovely! You've got a superpower, and it's FEET!
+sh.coldtoes: YIPE! {other}! Your feet are SUPERVILLAINS! | {other}, take a fuzzy sock! Take TWO! I've got a drawer!
+sh.warm: Heated floor! Whose GENIUS is this?! | I'm never leaving this square! It's MY square!
+sh.sore: Nine rescues! Eight of them were ME! My feet HURT! | Saving the day is a lot of STANDING!
+sh.stub: MY TOE! It was so BRAVE! | The table came out of NOWHERE! It's been there a YEAR!

@@ -268,3 +268,17 @@ s: You can break again! ...Don't, though! | Back on the floor! The floor's NICE!
 g: You came apart, and I can't find ANY of the bits! | Nobody sweep! NOBODY SWEEP! They might be on the FLOOR!
 b: You're all THERE! I was looking under the RUG! | I only had one button of you! And it was MINE!
 m: You went to no-bits, that time. I didn't know that people could go to no-bits.
+@allie
+c: You can make THINGS out of NOTHING?! That's a top-tier power! I can make TOAST! | Are you a god now? Can I still call you citizen?
+f: YOU CAN FLY?! You could ALWAYS fly?! TEACH me! TEACH ME! | It's NOT a bird! It's NOT a plane! It's YOU! That's my LINE!
+s: Powers down! It's okay! You were a hero BEFORE!
+g: They've been KIDNAPPED! In front of my EYES! I had ONE JOB! | Citizen?! CITIZEN?! I'll find you! I'll look EVERYWHERE! STARTING WITH UP!
+b: You're BACK! I was writing the ransom note! ...I mean READING! I was going to READ one! | (she's hugging you very hard, and pretending that it's a wrestling move)
+m: Last time you turned invisible, I patrolled for nine hours. I found four cats. They weren't you.
+@steve
+c: creative?? lucky | could i have ONE block
+f: theyre flying. are they cheating | take fall damage like the rest of us
+s: survival again. good. its better | wb to hunger
+g: where did they go. did they DISCONNECT | HELLO? anyone on? HELLO
+b: oh. oh thank goodness. i mean. hey. wb | dont do that
+m: you vanished on me before. i kept your stuff in a chest. just in case

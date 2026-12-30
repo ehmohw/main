@@ -723,3 +723,41 @@ s.bastion: It's all fallen in, and there's GOLD in the cracks! THEY KNOW! | They
 s.endcity: Purple! Somebody's got the spiky one's FAVORITE! | The little boxes OPEN! And they've got a face! Hi, box!
 s.outpost: There's somebody in a BOX, and they're not allowed OUT! OPEN it! | Those people don't share. Look at their eyebrows.
 s.wreck: It broke in HALF! Where's the other half? Does it KNOW? | There's a map with a rip in it! X marks the RIP!
+@allie
+g.up: Suit UPGRADE! There should be a MONTAGE! | Look at you GLEAM! You're the cover! You're the special foil COVER! | That's battle-ready! Can I knock on it? BONG!
+g.down: Is that the prequel armor? | You look a bit... stabbable. Stand by me!
+g.first: You've got a SUIT! Every hero remembers their first! Mine was a pillowcase! | YES! Origin story COMPLETE!
+g.same: A new costume! Same hero! That's called a REDESIGN! | Oh, that's a variant COVER!
+g.bare: Secret identity time! | Off duty! I'll keep my boots on! In case!
+g.cold: Your ARMOR! We're in a DANGER zone! I can tell! There's danger! | Heroes can go without a cape! NOT without a CHESTPLATE!
+s.pyramid: Curse of the PHARAOH! Issue Nine! Don't step on... I've stepped on it! It's fine! It was a rug!
+s.jungle: Vines! I can SWING! (snap) ...I can sit!
+s.monument: An underwater LAIR! With LASER FISH! Who's their DECORATOR?
+s.mansion: This is where the villain has DINNER! One chair at a very long TABLE!
+s.stronghold: It's got a LIBRARY! Evil people love a library!
+s.city: Something happened here, and nobody came. I'd have come. I'd have fallen down the stairs, but I'd have COME.
+s.trial: The OBSTACLE COURSE! I've been training my whole life for... ow! It's STARTED!
+s.fortress: The Bridge of DOOM! Who calls it that? ME! Just now!
+s.bastion: Piggy bandits! With GOLD! Hands UP! Hooves! HOOVES up!
+s.endcity: Floating TOWERS! I've got to land on ONE of them! It's a hero's DREAM! Don't let me miss!
+s.outpost: PRISONERS! At LAST! I mean... that's terrible! I mean, I'M COMING! | That's a bad guy flag! It's got a frowny face! That's how you KNOW!
+s.wreck: I'm too late, aren't I? ...I'll salute, then.
+@steve
+g.up: oh nice upgrade | prot 4? | keep the old set as backup
+g.down: whered the good armor go | thats like half the points
+g.first: armor! finally. you were gonna get one shot | now a shield | iron helmet first always
+g.same: new trim? | clean | same stats but drip
+g.bare: base clothes | no armor. trust | (he takes his helmet off too)
+g.cold: armor ARMOR put it on | theres a skeleton like right there | you have 0 armor and im stressed
+s.pyramid: dig from the side. DONT step on the plate | tnt under that. free tnt
+s.jungle: 2 chests. one behind the levers | bamboo
+s.monument: milk. doors. patience | sponge room?
+s.mansion: bring beds. for the raid. to blow up. no wait | totems
+s.stronghold: portal room. need 12 eyes. we have 9 | library first
+s.city: swift sneak pls | nobody run
+s.trial: ominous bottle? | wind charges
+s.fortress: blaze rods. need 7 | wither skeletons. shield
+s.bastion: gold boots. trade. dont open the chest. DONT open the chest
+s.endcity: ELYTRA. its on the ship. GO | shulkers. levitation. careful
+s.outpost: allays in the cage?? let them out | bad omen incoming
+s.wreck: buried treasure map!! | under the back. theres a chest

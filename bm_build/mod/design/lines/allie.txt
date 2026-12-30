@@ -303,6 +303,8 @@ ot.sick: I was brought down by my archenemy. Puddles. (sneeze) | Tell the city..
 og.easel: It's ME! Saving a CITY! The city's a square! | I need more RED! For the ACTION LINES!
 bk.thanks: {other}! A tribute from a grateful CITIZEN! It's still WARM! | {other} saved me a slice! YOU'RE the hero!
 [pastimes]
+og.marsh: It's on FIRE! Perfect! That's how I LIKE it! | Mine fell in! It was a HERO!
+og.skip: Skip! Skip! ...Plop! That one was RESTING!
 og.constellations: That's Big Hero! That's Little Hero! That's the Dog Who Helped! | You just connect the dots, and it's an A! They're ALL A's!
 og.fireflies: Tiny heroes! With tiny SIGNALS! | They all light up when they need a friend. That's SMART.
 og.kite: I'm flying! No! IT'S flying! I'm RUNNING! I'm in a BUSH! | If I hold on tight enough, d'you think...? (she's an inch off the ground. For one second)
@@ -452,6 +454,82 @@ sc.hair: Left bun! Right bun! ...They're not even! ...Left bun! | Bow's ON! Suit
 sh.cream: Hero feet work HARD! They hit the ground a LOT!
 sc.lotion: Ooh! It smells like VICTORY! And coconut!
 bl.toss: Farewell, {item}! You served the CITY! | I'm retiring the {item}! There should be a STATUE! ...There shouldn't! It's a wrapper!
+[shoes]
+sh.comfy: Celi! It's like a HUG! For FEET! Try it! That's an ORDER! It's a request! | So comfy! My toes have got their FREEDOM! Come on, Celi, free YOURS!
+sh.walk: Boots off! A hero has to FEEL the city! Mostly it's grass! | Barefoot patrol! Stealth mode! ...(squeak) ...What squeaked?! That was my FOOT!
+sh.walkend: Boots on! Duty calls! It called my toe a STICK! | Back in the boots! They missed me! I can TELL!
+sh.nether: The floor's WARM! It's like a big scary heated TILE! | No boots! Hot rock! I'm a STUNT hero!
+sh.end: Barefoot in SPACE! Nobody's done it! Write it DOWN! | It's all chalky! I'm leaving hero prints on another WORLD!
+sh.farend: Boots! BOOTS! Something looked at my toes! | Okay! Safety first! Second! It was second!
+sh.snow: Toes versus WINTER! Round ONE! | A hero never feels the... EEEE! ...cold!
+sh.coldmid: I'm fine! I'm FINE! I can't feel which ones are mine! | My toes have formed a UNION! They're on STRIKE!
+sh.coldend: WINTER WINS! Socks! ALL the socks! | I need the FUZZY ones! Medical EMERGENCY!
+sh.dare: Celi! Super dare! No boots! One minute! For JUSTICE!
+sh.dared: I ACCEPT! Hold my boots! They're HEAVY! | Dared? A hero can't say NO! It's in the RULES!
+sh.puddle: CANNONBALL! ...It's an inch deep! OW! | Splash attack! It's super EFFECTIVE!
+sh.lush: It's so SQUISHY! It's a whole floor of PILLOW! | Moss! The hero of FLOORS!
+sh.spring: A secret hot tub! This is my new HEADQUARTERS! | Ooooh. My toes have retired. They've got a little HOUSE here.
+sh.wsock: Wet socks! My ONLY weakness! That, and stairs! | (squelch) (squelch) They can hear me COMING!
+sh.ssock: There's a BEACH in my sock! It came in through the HOLE! | Sand! It's EVERYWHERE! It's between ALL of them!
+sh.tmoss: It's like walking on a FROG! A nice one! | Soft! Softest! SOFTESTEST!
+sh.thot: HOT! Hot hot hot! Super SPEED! | This sand is a VILLAIN!
+sh.cold: COLD FLOOR! It's an ice TRAP! | EEP! Who refrigerated the HOUSE?!
+sh.tcold: Brrr! Who put a freeze ray in the FLOOR?! | Cold toes! Tiny heroes, being BRAVE!
+sh.tcarp: Carpet! Watch me skid! ...I didn't skid! I'm STUCK in it! It's LOVELY! | I'm going to lie on it with just my FEET!
+sh.shoes: My boots! You carried BOTH?! Are YOU a superhero?! | There they are! I looked EVERYWHERE! I didn't look at my FEET!
+sh.puton: These ones? They're PERFECT! Which one's left? Don't TELL me! | A costume change! Spin! ...(crash) ...TA-DA!
+sh.clean: Sparkling! I can see my FACE in it! My face has got a SMUDGE! | Clean boots! Ready for DIRT!
+sh.new: I got NEW ones! My old ones are UNDERCOVER! | New pair! They've got even BIGGER toes!
+sh.old: You're BACK! I'd held a CEREMONY! | The originals! These have fought CRIME! And a SPRINKLER!
+sh.chase: STOP, sock thief! ...He's not STOPPING! | That's EVIDENCE! And it's my FAVORITE! It's only got two holes!
+sh.won: GOT it! Case CLOSED! Case SOGGY! | Victory! It's got NINE holes now! It's got more hole than SOCK!
+sh.open: LEATHER! I can have hero SANDALS! With STARS! | Flip-flops! They make a noise! They're like applause for WALKING!
+sh.sock: {socks}! They've got a hole for every ADVENTURE! | {socks}! Feel them! Feel my FOOT! ...You don't have to!
+sh.bye: Be FREE, socks! | Socks off! It's the toes' time to SHINE!
+sh.dirty: These have got a SMELL! It's got a CAPE! | I've worn them for LUCK! The luck's gone a bit CRUNCHY!
+sh.ta: My hero socks! You SAVED them! You're getting a BADGE! | You picked them up? With no GLOVES? That's REAL courage!
+sh.sniff: *sniff* ...I've lost my POWERS. | *sniff* WHOA! I just saw my own ORIGIN STORY!
+sh.off: Boots off! Even heroes get a BEACH day! | Toes! ASSEMBLE!
+sh.sun: I'm charging. I'm solar. (snore) | The city's safe. The sand's warm. Allie's a pancake.
+sh.on: Boots on! ...There's a CRAB in it! Hi! ...He's in CHARGE of it now! | Back to work! Squeak, squeak, sand, sand!
+sh.steal: Unhand that BOOT! Unpaw it! | He's got my boot! He's got my SECRET COMPARTMENT! It's a cookie!
+sh.back: Got it! It's all dribble! It's HERO dribble! | Boot recovered! Dog forgiven! I love him!
+sh.rack: Boots on standby! In case of EMERGENCY! | Two boots, one shelf! That's called a HEADQUARTERS!
+sh.nails: {color}! It's like ten tiny CAPES! | Look! {color}! I did it MYSELF! I did some of the FLOOR, too!
+sh.long: They've gone LONG! I've got CLAWS! I'm a VIGILANTE! | Tick, tick, tick! I'm a very small HORSE!
+sh.trim: Snip! ...Where'd it go? It's at LARGE! | All trimmed! They've got matching HAIRCUTS!
+sh.bare: Secret identity toes! Nobody'd KNOW! | All plain! For about FIVE minutes!
+sh.colors: rainbow #e8362e #-1 | superhero #e8262e #-2 | candy shop #ff8ac8 #-3 | comic book #18c8f0 #-6 | sunset #ffd24a #-4 | mermaid #2ad0c8 #-5 | a different color on every toe #ff8ac0 #-9 | hot pink #ff3aa8
+sh.bold: a different color on every toe #ffe23a #-9 | rainbow #e8362e #-1 | pink and yellow #ff6ab0 #ffe23a
+sh.show: BEHOLD! Five toes! FIVE colors! The other five are the SAME five! | Look DOWN! No, at MY feet! Aren't they a PARADE?!
+sh.own: I bought myself a gold thingy! For my ANKLE! It jingles! I'll never sneak AGAIN! | Hero jewelry! It's got NO powers! It's just PRETTY!
+sh.guest: Boots off at the door! Heroes have MANNERS! | I left them by yours! They're having a TEAM-UP!
+sh.towel: I claim this towel for JUSTICE! | It's a landing pad! (flop)
+sh.shade: A tiny roof! For a tiny HEADQUARTERS! | I've got SHADE! My feet stuck out! They're getting a TAN!
+sh.likes: pink | yellow | light_blue
+sh.wade: Back, sea! BACK! ...It's not listening! It's TICKLING! | I'm walking on water! Under it! Same THING!
+sh.tracks: Muddy footprints! A CLUE! They lead to... ME! | It was a villain! With MY feet!
+sh.wipe: Wipe, wipe! Destroying the EVIDENCE! | Clean soles, clean SOUL!
+sh.soak: Ahhh. The hero is SOUP. | My toes are having a pool PARTY!
+sh.soak_hot: Hot! Lovely! I've gone PINK! I MATCH! | I'm steaming! Like a DUMPLING!
+sh.soak_scent: It smells like a GARDEN won the LOTTERY! | Flowers! In my FOOT water! I'm so FANCY!
+sh.towel_dry: Dry! Fluffy! Ready for DANGER! | Pat, pat! That one TICKLES!
+sh.pier: Fish! Hello, FISH! Behold my TOES! | I'm guarding the pier! From SITTING!
+sh.firewarm: Toasty toes! Like ten little MARSHMALLOWS! | Warm! Warm! ...A bit TOO warm! ...Warm!
+sh.pedi: You're next! Which color? ALL of them? CORRECT! | Hold still! I'm an ARTIST! ...That's your ankle!
+sh.dye: {color}! YES! Put it on ALL of them! Put it on the TABLE! | {color}?! How did you KNOW?!
+sh.finish: They SPARKLE! They can see me from the MOON! | I'm going to kick a villain and he'll say "Ooh, NICE!"
+sh.jewel: For ME?! It's going to jingle in every STAKEOUT! | Shiny! My ankle's been PROMOTED!
+sh.soft: Oh, it's SOFT! I live here! I've MOVED! | Whoever invented this floor gets a MEDAL!
+sh.slime: BOING! I can FLY! ...Briefly! | It's got my FOOT! It's a FRIENDLY villain!
+sh.honey: STUCK! It's a TRAP! It's a DELICIOUS trap! | My foot's a DESSERT!
+sh.pebble: AMBUSH! ...It was a pebble! | Ow! A tiny villain! He's got no FACE!
+sh.slide: WHEEEE! ...(crash) ...The wall is FINE! | Sock SLIDE! The holes make it FASTER!
+sh.lotion: Ooh! Squeaky! My heels have been SAVED! | That's lovely! You've got a superpower, and it's FEET!
+sh.coldtoes: YIPE! {other}! Your feet are SUPERVILLAINS! | {other}, take a fuzzy sock! Take TWO! I've got a drawer!
+sh.warm: Heated floor! Whose GENIUS is this?! | I'm never leaving this square! It's MY square!
+sh.sore: Nine rescues! Eight of them were ME! My feet HURT! | Saving the day is a lot of STANDING!
+sh.stub: MY TOE! It was so BRAVE! | The table came out of NOWHERE! It's been there a YEAR!
 [rows]
 tastes: hate | hate | castle | bell pink_wool banner cake jukebox painting | pink_dye paper cookie feather string pink_tulip
 treats: cookie*6 pink_dye*4 paper*6 apple*4 | golden_apple*1 firework_rocket*8 bm:token*1

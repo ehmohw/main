@@ -238,3 +238,7 @@ fx.see: {other}. Turn. Slowly. ...I'm furious that I didn't think of it. | Who d
 fx.see: {other} HAS CHANGED THEIR PLATING. IT SUITS THEM. | NEW EXTERIOR ON {other}. NEARLY CHALLENGED THEM AT THE DOOR.
 @patch
 fx.see: {other}! You swapped ALL your bits! | {other}, you look brand new! Don't worry, it wears off!
+@allie
+fx.see: {other}! New COSTUME! Do you have a new NAME, too?! | {other}! That's a LOOK! That's a splash PAGE!
+@steve
+fx.see: nice skin {other} | {other} where do you get skins

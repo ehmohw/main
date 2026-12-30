@@ -412,6 +412,7 @@ final class FootSpa {
 	private static int odds(String key, String why) {
 		if (key.equals("celi")) return why.equals("rain") ? 5 : why.equals("spring") || why.equals("lush") ? 18 : 11;            // ("Don't completely restrict her")
 		if (key.equals("ashur") || key.equals("keeper")) return 0;                                                               // (barefoot already; and hers are for home and the beach)
+		if (key.equals("allie")) return why.equals("rain") ? 70 : 85;                                                              // (5.8, the owner: "Allie actually really likes being barefoot")
 		return Outfits.sea(key) ? why.equals("rain") ? 45 : 65 : why.equals("rain") ? 20 : 32;
 	}
 	private static String far(ServerLevel lv) { return lv.dimension() == net.minecraft.world.level.Level.NETHER ? "nether" : lv.dimension() == net.minecraft.world.level.Level.END ? "end" : ""; }
@@ -443,18 +444,18 @@ final class FootSpa {
 		String far = far(lv);                                             // (5.7, the owner: "There should also be barefoot moments in these dimensions")
 		if (!far.isEmpty()) {
 			String fid = who + "|" + key + "|" + far; boolean test = Boolean.getBoolean("bmcompanion.roam"); if (Life.now < THOUGHT.getOrDefault(fid, -1) && !test || !f.onGround() || hotUnder(lv.getBlockState(f.getOnPos())) || key.equals("ashur") || key.equals("keeper")) return false;
-			THOUGHT.put(fid, Life.now + 3600 + Rooms.rnd(3600)); if (Rooms.rnd(100) >= (test ? 100 : key.equals("celi") ? 6 : key.equals("allie") ? 18 : 12)) return false;
+			THOUGHT.put(fid, Life.now + 3600 + Rooms.rnd(3600)); if (Rooms.rnd(100) >= (test ? 100 : key.equals("celi") ? 6 : key.equals("allie") ? 28 : 12)) return false;
 			THOUGHT.put(fid, Life.now + 16000 + Rooms.rnd(8000)); WHIMS.put(f, new Whim(far, "__bare", f.blockPosition().immutable())); COOL.remove(f); roamSay(st, "sh." + far); return true;
 		}
 		if (lv.dimension() != net.minecraft.world.level.Level.OVERWORLD || lv.isThundering() || lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, f.blockPosition().above()) < 9) return false;
 		float temp = Outfits.high(lv, f.blockPosition()) ? 0 : lv.getBiome(f.blockPosition()).value().getBaseTemperature(); boolean cold = temp <= 0.3f; if (!cold && (temp > 1.5f || lv.isRaining())) return false;
 		String why = cold ? "cold" : "walk", id = who + "|" + key + "|" + why; if (Life.now < THOUGHT.getOrDefault(id, -1) && !Boolean.getBoolean("bmcompanion.roam")) return false;
-		THOUGHT.put(id, Life.now + 3600 + Rooms.rnd(3600)); int odds = key.equals("celi") ? cold ? 7 : 5 : key.equals("ashur") || key.equals("keeper") ? 0 : cold ? 9 : 16; Life.S dare = null;
+		THOUGHT.put(id, Life.now + 3600 + Rooms.rnd(3600)); int odds = key.equals("celi") ? cold ? 7 : 5 : key.equals("ashur") || key.equals("keeper") ? 0 : key.equals("allie") ? cold ? 18 : 50 : cold ? 9 : 16; Life.S dare = null;
 		if (key.equals("celi") && cold) for (Life.S o : Life.crew(st.owner)) if ((o.r.key.equals("emma") || o.r.key.equals("pearlq") || o.r.key.equals("allie")) && o.f.distanceTo(f) < 10 && Life.free(o)) { dare = o; odds = 20; }
 		if (Rooms.rnd(100) >= (Boolean.getBoolean("bmcompanion.roam") ? 100 : odds)) return false;
-		THOUGHT.put(id, Life.now + 16000 + Rooms.rnd(8000)); Life.S d = dare;
+		THOUGHT.put(id, Life.now + (key.equals("allie") ? 9000 : 16000) + Rooms.rnd(8000)); Life.S d = dare;
 		if (d != null && Barefoot.word(d.r.key, "sh.dare") instanceof String line && !line.isEmpty()) { Words.say(st.owner, d.f, line, Chatter.Kind.ANSWER, "happy", "point"); Duo.later(70, () -> { if (!f.isRemoved() && !WHIMS.containsKey(f)) { WHIMS.put(f, new Whim(why, "__bare", f.blockPosition().immutable())); COOL.remove(f); Words.say(st.owner, f, Barefoot.word(key, "sh.dared"), Chatter.Kind.ANSWER, "happy", ""); } }); return true; }
-		WHIMS.put(f, new Whim(why, "__bare", f.blockPosition().immutable())); COOL.remove(f); roamSay(st, cold ? "sh.cold" : "sh.walk"); return true;
+		WHIMS.put(f, new Whim(why, "__bare", f.blockPosition().immutable())); COOL.remove(f); roamSay(st, cold ? "sh.snow" : "sh.walk"); return true;
 	}
 	private static void whims() {
 		for (Life.S st : List.copyOf(Life.STATES.values())) {

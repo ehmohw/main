@@ -75,3 +75,7 @@ mt.on: Matching. I once had a servant whipped for... No. Never mind. It's lovely
 mt.on: INSIGNIA: SHARED. WE ARE A UNIT. | TWO GUARDS. ONE POST.
 @patch
 mt.on: Now you've got a BIT like me! We're the same SET! | Don't worry if it chips! Then it'll REALLY match!
+@allie
+mt.on: We've got the same SIGNAL! | Now nobody can tell which of us is the sidekick! It's BOTH! We're both the sidekick!
+@steve
+mt.on: matching skins lets go | same team

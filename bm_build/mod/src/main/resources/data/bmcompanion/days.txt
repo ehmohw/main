@@ -500,3 +500,29 @@ kn.who: Come IN! Don't knock too hard! I'm BEHIND it! | Tap tap! I tapped back! 
 kn.barge: AAH! (crash) ...It's okay! I'm all over! Come in! | You scared my arm off!
 dc.broke: You broke my {thing}! ...Can I have the PIECES? | {thing}'s gone to bits! Hello, bits!
 dc.back: {thing}'s back! It isn't the same one! I'm not, either! | You fixed it! You're a FIXER! You're one of US!
+@allie
+dy.morn: Good morning, CITY! ...Good morning, ROOM! | I sprang out of bed! The blanket came, too! I'm in a cocoon!
+dy.bed: The city sleeps. So does Allie. ...One eye open. ...Neither eye open. | Sweet dreams, citizen! Evil never sleeps, but I've GOT to!
+dy.rain: Rain on the roof! It's what plays when a hero's having FEELINGS!
+sk.ill: Even heroes get the sdiffles. | I have the plague! It's a cold! I'm being very brave about it! LOOK how brave!
+sk.soup: Soup! My one... my FAVORITE... (sniff) you came all this way! | I can feel my powers returning! It's the noodles!
+st.story: Once there was a girl who wanted to fly SO badly that she jumped off a barn. She didn't fly. But a cat was stuck up there, and she'd got him down on the way. And she thought: "Oh. THAT'S the good part." | One time, I chased a thief for nine blocks! He was just a man who'd forgotten his hat! I had his HAT!
+st.snack: Half for you, half for me, and a crumb for the mouse! | It's a sidekick snack! We're each other's sidekicks!
+st.quiet: (she sits down next to you, legs swinging, and for once she doesn't say one word) | It's nice when nobody needs saving. ...Do you need saving? No? Okay. Nice.
+kn.who: Password?! ...There isn't one! COME IN! | A POLITE visitor! Definitely not a villain!
+kn.barge: FREEZE! Oh! It's you! At ease! ...My FACE was in a dramatic mask! I mean, a sheet mask!
+dc.broke: My {thing}! Who would DO this?! ...YOU?! Is it a plot TWIST?! | {thing}'s down! It's okay! I break nine things before lunch!
+dc.back: {thing} has been RESCUED! By YOU! You're a HERO!
+@steve
+dy.morn: gm | (he's already been outside, and there's a tree missing)
+dy.bed: gn | sleeping so it turns to day
+dy.rain: good fishing weather | lightning rod's up. were good
+sk.ill: got poison. or hunger. one of the green ones | half a heart. im ok
+sk.soup: mushroom stew? bowl included? ty | thats like 6 hunger. ty. fr
+st.story: so i spawned on a beach right. nothing. punched a tree. and that night i dug a hole and stood in it till morning. that was my first house. best house ive had | i had a dog once. i sat him down so hed be safe. im gonna go back for him
+st.snack: (he splits a stack of bread. Exactly) | steak for steak
+st.quiet: (he sits on a block near you, and places a flower between you, and that's it) | nice render distance tonight
+kn.who: its open | (he opens the door. He closes it. He opens it) come in
+kn.barge: could have been a zombie | oh hey
+dc.broke: did you need the {thing} for something | silk touch at least?
+dc.back: oh you put it back. ty | exact same spot. respect

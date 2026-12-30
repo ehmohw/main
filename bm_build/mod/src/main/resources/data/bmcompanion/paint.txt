@@ -90,3 +90,8 @@ bk.thanks: For me, {other}? And it's still in the TIN! How marvelously real! | I
 bk.thanks: {other}. FOOD. I CANNOT EAT IT. I WILL STAND BESIDE IT PROUDLY. | {other} HAS FED THE GUARD. THIS WILL BE REMEMBERED.
 @patch
 bk.thanks: {other} gave me a CAKE! It's got a dent! They KNOW me! | For me, {other}? Can I keep the plate? Can I BE the plate?
+@allie
+og.easel: It's ME! Saving a CITY! The city's a square! | I need more RED! For the ACTION LINES!
+bk.thanks: {other}! A tribute from a grateful CITIZEN! It's still WARM! | {other} saved me a slice! YOU'RE the hero!
+@steve
+bk.thanks: oh ty {other}. thats like +6 | {other} youre the best. full bar

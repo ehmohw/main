@@ -338,3 +338,21 @@ gm.win: I won?! With THAT?! | HAHA! The torn one was GOOD!
 so.over: I'm sleeping OVER! And under! And a bit in the hall! | I brought my drawer! I sleep in it!
 wl.hang: I stuck up {what}! With honey! And a tack! And my finger! Can somebody get my finger? | {what}! It's crooked! That's how I KNOW it's right!
 wl.look: {what}. That's when I got THIS bit. | I look at {what}, and all of me goes warm.
+@allie
+hb: drawing a comic | paper=Allie Avenger, Issue One | writable_book=Issue Two: The Stairs | filled_map=The Big Double-Page Spread
+hb.do: And THEN she goes, "Not on MY watch!" And the watch is broken! It's FUNNY! | How do you draw hands? I'm just going to give everybody MITTENS.
+hb.done: {piece}! It's FINISHED! You're in it! You're on EVERY page! | Hot off the... it's my floor! Hot off the FLOOR! {piece}!
+gm.play: I'm bluffing! Oh no! I SAID it! | A queen! She's got a CAPE! Lucky!
+gm.win: The hero PREVAILS! ...Rematch? You looked sad! | I won? I thought that we were on the same TEAM!
+so.over: SLEEPOVER! I brought my hero sleeping bag! It's got ARMS! | Slumber PATROL! Nobody's sleeping till everybody's TUCKED IN!
+wl.hang: {what}! On the WALL OF JUSTICE! | I hung {what}! With a grappling hook! It's a nail! I threw it!
+wl.look: {what}. We looked so COOL. We were covered in MUD. | I salute {what} every time I go by. My arm's getting really strong.
+@steve
+hb: building a house | dirt=Version 1 (Dirt) | cobblestone=Version 2 (Cobble) | oak_planks=Version 3. It Has a Roof
+hb.do: symmetrical. wait. no. off by one | the door goes in the middle so it has to be odd
+hb.done: {piece} done. its a box. its a good box | {piece}. come look
+gm.play: whats trump | i have a 7. is 7 good
+gm.win: oh did i win? gg | gg wp
+so.over: can i put a bed here. need to set spawn | gn all
+wl.hang: {what}. item frame. rotated it right | hung {what}. used the glow kind
+wl.look: {what}. good day | still got this from {what}

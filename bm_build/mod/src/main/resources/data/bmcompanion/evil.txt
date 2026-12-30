@@ -92,3 +92,7 @@ ev.see: Oh, {other}. That's Father's voice. I'd know it anywhere. Do stop. | It'
 ev.see: {other}. INTENT DETECTED: MISCHIEF. I HAVE PLACED MYSELF IN FRONT OF THE DOOR. | YOUR PLAN HAS A FLAW, {other}. I AM IT.
 @patch
 ev.see: {other}, you're BREAKING things, but you're not KEEPING them! You're doing it WRONG! | Aw, {other}, you've got such a big crack! Want some gold?
+@allie
+ev.see: AHA! {other}! CAUGHT you! Mid-MONOLOGUE! ...Do you want to finish it? It was going really well! | Halt, {other}! ...Is that a trapdoor? Can I SEE it? I mean HALT!
+@steve
+ev.see: {other} is griefing | bro {other} just play normal

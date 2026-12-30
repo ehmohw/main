@@ -159,3 +159,13 @@ sz.shrink: ROOM: REDUCED. I HAVE FOLDED THREE LEGS. | IT IS SMALLER. IT IS EASIE
 sc.cook: I dropped it in the fire! That's cooking, isn't it? | It's crunchy! It was a plate! It's crunchy, though!
 sz.grow: More ROOM! More room to be all over! | I can roll my leg ALL the way over there now!
 sz.shrink: Ooh, it's a box! I like a box! I came in lots of boxes! | Now if I fall apart I don't go far!
+@allie
+sc.cook: Hero fuel! It's eggs! It was going to be an omelette! It had OTHER plans! | Never fear! I can cook this! I can cook THAT, too, now that it's fallen in!
+sc.lift: Training! One! Two! OW, toe! Three! | A hero lifts with her HEART! And her knees! Mostly the knees!
+sz.grow: My secret headquarters! It's got more SECRET in it! | Room for a pose! And a cartwheel! And a second try at the cartwheel!
+sz.shrink: A smaller lair! Harder for villains to find! | It's cozy! I can trip and hit the bed! That's a FEATURE!
+@steve
+sc.cook: 8 items per coal. basic math | steak's almost done. dont open the furnace
+sc.lift: (he's carrying 2,304 blocks of cobblestone. He seems fine) | i carry this every day tbh
+sz.grow: bigger base. nice | room for more chests
+sz.shrink: starter base again. i respect it | cozy. dirt hut vibes

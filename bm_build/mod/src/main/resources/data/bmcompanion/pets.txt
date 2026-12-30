@@ -259,3 +259,15 @@ pt.name: You're {name}! I had that one SPARE! | Hi, {name}! I'm Patch! That's my
 pt.names: Button | Spoon | Bits | Wobble | Other Patch | Clonk | Glue
 pt.day: {name} sleeps in my teapot bit! I'm not allowed to MOVE! | {name} hid my foot! Then brought it BACK! It's a GAME!
 pt.gone: {name} stopped. I tried gold. It isn't that kind. | I kept a bit of {name}'s fluff. It's in me now. In the middle.
+@allie
+pt.new: {pet}! A new SIDEKICK! | Citizen {pet}! You're safe now! That's my bed! It's your bed!
+pt.name: By the power vested in ME! I name you {name}! | {name}! That's a hero name! We'll need to get you BOOTS!
+pt.names: Captain Fluff | Zap | Sidekick | Boom-Boom | Star | Biscuit Lad | Ker-Pow
+pt.day: {name} and I went on patrol! We found a moth! {name} ate the moth! JUSTICE! | {name}'s wearing my spare bow! It's official! We're a DUO!
+pt.gone: {name} was the best sidekick there ever was. I've put it in the comic. On the cover. | I couldn't save {name}. You can't, always. I know that. I KNOW that. ...I put my medal there.
+@steve
+pt.new: theres {pet} in here. ok its mine now | who tamed this {pet}
+pt.name: used my only name tag. {name} | {name}. wont despawn now
+pt.names: Dinnerbone | dog | Dog 2 | Biscuit | Chunk | Stack | jeb_
+pt.day: {name} followed me into the mine. walked it back. it followed me again | {name} sat on the chest. guess im not opening that chest
+pt.gone: {name}. "was slain". it just says that and then the chat scrolls | made a grave for {name}. poppy on it

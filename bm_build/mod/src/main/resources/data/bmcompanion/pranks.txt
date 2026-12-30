@@ -441,3 +441,26 @@ pr.fake: HELLO I AM {other} AND I THINK PATCH SHOULD HAVE ALL THE SPOONS | dear 
 pr.cross: {other} WROTE IN MY BOOK. THEY SPELLED EVERYTHING RIGHT. THATS HOW I KNEW | THERES A JOKE IN HERE AND ITS NOT MINE. KEEPING IT
 pr.pay: HA! That's a broken for a broken, {other}! | We're stuck back together now, {other}!
 jk.off: Oh! Did it break? No? You just STOPPED it? You can DO that? | It's okay! I'll jingle!
+@allie
+pr.eek: AAAH! ...{other}! I nearly used my FINISHING MOVE! It's screaming! That WAS it! | You got me! My hero senses were on LUNCH!
+pr.frame: I'm upside DOWN! So THAT'S how the villain sees me!
+pr.back: On my BACK?! Is it a TRACKER?! ...{other}! You FIEND! That's so GOOD!
+pr.hey: {other}! Don't move! There's a tiny VILLAIN on your back! | Psst, {other}! Your cape's untied! ...You looked for a CAPE!
+pr.copy: {other}'s doing my POSE! Chin up! CHIN up! ...That's better than MINE! | There's TWO of me! Quick! Ask us both a question only I'd get WRONG!
+pr.snow: SNEAK ATTACK! {other}! That's a VILLAIN move! TEACH me it!
+pr.did: It was I! The PRANKSTER! In a completely different HAT!
+pr.fake: Dear diary! It's {other}! I wish that I had pink boots! Everybody wishes that! | Log entry! {other} here! Allie saved me today! From BOREDOM!
+pr.cross: {other}! A FORGERY! I'd have used more exclamation points!!!! | Nice try, {other}. I don't know what a semicolon IS.
+pr.pay: VENGEANCE! It's in the NAME, {other}! It's my LAST name! | We're even, {other}! Back to being FRIENDS! Was that quick? I can't stay mad!
+jk.off: Aw! I was in the middle of my MONTAGE!
+@steve
+pr.eek: BRO | {other} i nearly hit you with an axe
+pr.frame: who rotated my item frame | its upside down. 4 clicks to fix
+pr.back: whats on my back. is it an elytra. ...no | {other} got me
+pr.copy: {other} is crouch spamming at me. respect | ok thats pretty good
+pr.snow: {other} threw a snowball. its over for you {other}
+pr.did: lol it was me | sorry. pressure plate was right there
+pr.fake: day 1. i am {other}. i lost all my stuff in lava | {other} was here
+pr.cross: i dont use capital letters {other}. nice try | who wrote in my book. it doesnt even stack now
+pr.pay: got you back {other}. were good | even
+jk.off: oh was it loud. mb | ok

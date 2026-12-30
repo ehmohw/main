@@ -208,3 +208,13 @@ c.cold: My bits are all shrinking at different SPEEDS! | (clink clink clink) Tha
 c.hot: I'm getting droopy on the left! | My wax is going! My WAX is going! | I could fry an egg on my pot side!
 c.shore: SEA GLASS! It's broken bits that got SOFT! It's the best thing I ever SAW! | Can I have that shell? It's cracked! Can I have THAT shell? | The water takes my foot, and then it brings it BACK!
 c.near: Ooh! That's fixy! I like things that are fixy! | (it knocks on it, to see if it's hollow, too) | Can I live in it?
+@allie
+c.cold: My knees are COLD! Why did I design it with KNEES? | Heroic shivering! It's just like normal shivering, but with your fists on your hips! | Fluff cuffs! Who's laughing NOW?
+c.hot: These boots are SOUP. | I need a sidekick with a FAN! | My bow's wilting! It's an EMERGENCY!
+c.shore: I'm the LIFEGUARD! I've got a WHISTLE! (she's swallowed the whistle. It whistles when she breathes) | I made a sand hero! She's got a sand BOW!
+c.near: Ooh! That'd look good on a ROOF! | (she strikes a pose next to it, and holds it) | This place has main character energy!
+@steve
+c.cold: powder snow. careful | campfire? | i can see my breath. thats new
+c.hot: water bucket. on me. now | no shade. no trees. why | (he's placed one block over your head)
+c.shore: turtles. TURTLES | could make so much glass | free kelp
+c.near: useful block | ooh. right click | (he crafts one more, for no reason)

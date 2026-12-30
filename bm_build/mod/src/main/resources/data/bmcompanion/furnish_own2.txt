@@ -146,3 +146,11 @@ keep echo_shard: Something From Below ~ It hums wrong. It's keeping it away from
 wear chainmail_chestplate+gold/shaper: Mended Armor ~ It's more gold than armor, by now.
 show clock: It's Always Then ~ The hands fell off. It's wearing them.
 keep amethyst_shard: From the Spiky One ~ "It said, 'Take this. I don't care.' It cared."
+@allie
+wear diamond_chestplate+gold/flow: The Serious Suit ~ For when it's serious. She's never found the sleeve.
+show clock: Hero Watch ~ It stopped a bullet once. It was a pebble. It stopped.
+keep emerald: A Kid's Allowance ~ "For being my favorite." She'd never spend it.
+@steve
+wear diamond_chestplate+iron/sentry: The Good Set ~ "for special occasions" (there haven't been any)
+show clock: Night Yet? ~ It's always worth checking.
+keep nether_star: Spare ~ "we did 2 withers. one was by accident"

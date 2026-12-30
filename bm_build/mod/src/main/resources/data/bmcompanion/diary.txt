@@ -304,3 +304,19 @@ di.think: IF I SWAP ALL MY BITS, WHO GETS TO BE PATCH? (ME. I ASKED EVERY BIT.) 
 di.list: BITS I HAVE / SPOON / POT / GLASS / HOPE / OTHER SPOON | BITS I WANT / HINGE / BELL / A LETTER WITH MY NAME ON
 di.verse: I FELL OFF A SHELF / I WENT INTO TWO / I STUCK UP MYSELF / AND THE STICKY WAS YOU
 di.ps: I SPILLED ON THIS PAGE. IT'S A BETTER PAGE. | STILL FORTY-ONE. NO. FORTY-TWO! | READ IT TO MY FOOT. IT CRIED.
+@allie
+di.day: Day 212 of being a hero. Rescued a duck. The duck didn't need it. | Fell off the roof. Landed on a villain! It was a scarecrow. Still counts. | Somebody said "thank you" today. I've drawn it. It was in a yellow kind of voice.
+di.you: {you} clapped when I tripped. Not in a mean way. In a "do it again" way! | I asked {you} what superpower they'd have. They're already USING it. They just don't know.
+di.other: {other} is my new sidekick! I haven't told them. It's a secret identity. | {other} said I'm "a menace." I think that they meant "amazing." They're close!
+di.think: Brave isn't not falling. I'd have noticed. | What if the villain just needed somebody to sit with at lunch?
+di.list: HERO TO-DO / save someone / find other boot / apologize to fence | CATCHPHRASES / "Never fear!" / "Allie's here!" / "Whoops!"
+di.verse: Up in the sky! / It's a bird! It's a bee! / It's on its way down! / Oh no, it's me!
+di.ps: Update: the duck is my friend now. | I read this back, and I'd still be friends with me. | Found the other boot. It was on.
+@steve
+di.day: mined. found iron. 7 | placed a torch every 12 blocks. felt safe | a villager said hrmm. i think about it
+di.you: {you} gave me armor and didnt ask for it back | good player. 10/10 would share a server
+di.other: {other} never sleeps when i do. night takes so long | {other} let me name their sheep
+di.think: you can always go back up the way you came if you put torches on the left | the first night is the scariest. then you have a door
+di.list: NEED / wood / more wood / a door | COORDS / home / home but better / dog
+di.verse: i punched a tree / the tree didnt mind / a little block / was left behind
+di.ps: still need wood | found the dog | gg past me

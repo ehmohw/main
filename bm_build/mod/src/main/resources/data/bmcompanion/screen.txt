@@ -114,3 +114,9 @@ gl.sun: MY EYES ARE HIDDEN. NOBODY CAN TELL MY MOOD. IT IS HAPPY. | COOL. IN BOT
 @patch
 gl.on: These have got TWO windows! | I can see ALL my cracks! There's so MANY! I'm so FANCY!
 gl.sun: Everything's gone like tea! | I'm a COOL lot of junk!
+@allie
+gl.on: My secret identity! Now NOBODY will know it's me! ...How'd you know it's me? | Whoa! There's a STEP there! There's ALWAYS been a step there!
+gl.sun: Undercover! (she's walked into a pole) So far undercover that I can't SEE!
+@steve
+gl.on: gui scale: smaller | i can see so far
+gl.sun: B) | brightness: moody

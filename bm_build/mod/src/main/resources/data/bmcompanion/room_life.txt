@@ -877,3 +877,49 @@ sn.out: I left a button on the pillow! So it's not empty! | I didn't break anyth
 gp.hello: {you}! Sit HERE! I'll move my leg! I'll move it over THERE! | It's {you}! Now we've got ALL the bits!
 gp.tale: ...and I said, "That's not my head, that's a CABBAGE!" And it WAS! | ...so I rolled down the whole stairs, and at the bottom I was a CHAIR!
 gp.gos: {who} mended a sock and hid it! They're GOOD at it! They're one of US! | I found {who}'s old letter in the bin! I didn't read it! I put it BACK! In their pocket!
+@allie
+ac.snack: Refueling! It's a sandwich! It's got sprinkles! | A hero never eats alone! ...Hi, spoon!
+ac.read: She's going to jump! Don't jump! ...SHE JUMPED! | It's a comic. It's got no pictures. It's a book. It's GOOD, though!
+ac.tea: Sidekicks get the cup with the handle! | Pinkies OUT! For JUSTICE!
+ac.fit: Hero squats! Down! Up! ...Down! Still down! Somebody help me UP! | Star jumps! They're NAMED after me! They're not!
+ac.dance: Victory dance! We didn't win anything! PRE-victory dance! | Step, step, kick, lamp! Sorry, lamp!
+ac.loaf: Undercover! As a person lying down!
+ac.train: Hyah! Hoo! Ha! ...I've pulled something. It's the curtain. It's DOWN. | If I practice the landing nine hundred times, one of them'll be on my FEET.
+ac.fart: That was... my JETPACK! ...Nobody's here? ...That was not my jetpack.
+jk.play: This one's my THEME! Till I get a theme! | Hit it! ...Not that HARD! Is it scratched?
+jk.love: This SONG! I could punch a METEOR to this song! | Everybody! Slow-motion WALK!
+jk.hate: Is this what the VILLAIN listens to? | It makes my bow droop.
+bd.fight: We'll settle this like heroes, {other}! ROCK! PAPER! LASER! | You take it, {other}! A true hero gives up the... it looks so SOFT...
+bd.floor: The floor and I go way BACK! | I'm sleeping at ground level! In case of ground-level crime!
+v.same: {other}! We've got the SAME one! It's our TEAM badge! | Copycat! ...I mean TEAMMATE!
+v.got: I got a {thing}! I'm calling it the {thing}-MOBILE! It doesn't move! | My own {thing}! I'm going to put a star on it!
+bx.mine: Somebody's been in my SECRET STASH! They left more stuff! That's the best kind of crime!
+sh.ad: The TROPHY shelf! That one's for "Participation"! I participated SO hard!
+sn.in: {other}? ...Empty! I'll dust for CLUES! I'll just dust! | Nobody here! I'll leave a note that says "SECURE"!
+sn.out: I only broke one thing! I fixed it! It's got a bandage on it! With a HEART!
+gp.hello: {you}! The LEAGUE is complete! | Assemble! ASSEMBLE! We've got chips!
+gp.tale: ...so I said, "Drop the bag!" And he DROPPED it! On my FOOT! | ...and THAT'S why I'm not allowed in the bell tower.
+gp.gos: Between us heroes... {who} has a secret identity! It's just {who}, but in a dressing gown! | I saw {who} help a spider out the window! And then they looked around, to see if anybody SAW! I SAW!
+@steve
+ac.snack: (he eats a whole steak in one and a half seconds) | snack
+ac.read: its a book. mines usually go on enchanting tables | (he's on the last page. It's all enchantments)
+ac.tea: hot leaf potion | no effects but nice
+ac.fit: (he's just jumping. He keeps jumping) | sprint training
+ac.dance: (crouch. Uncrouch. Crouch. Spin) | this is all i know
+ac.loaf: afk | (he's fishing. Indoors. There's no water)
+ac.train: w tap. jump. crit | axe or sword. axe. no. sword
+ac.fart: ...cave noise | (he blames a creeper)
+jk.play: found this in a dungeon | record time
+jk.love: THIS one | takes me back. to like. day 1
+jk.hate: is that 11. turn it off. thats 11 | nah
+bd.fight: we could just craft another {other}. theyre 3 wool | rock paper shears
+bd.floor: ive slept in worse. ive slept in a hole | fine. its fine
+v.same: {other} same build lol | nice {other} has one too
+v.got: got a {thing}. crafted it myself | my own {thing}. its going in the frame
+bx.mine: whos stuff is this | someone put things in my chest. its sorted wrong
+sh.ad: that shelfs looking good | everything on it means something. except the dirt. no the dirt too
+sn.in: {other}? ill come back later. nice base | just looking at the build
+sn.out: didnt take anything. put a torch up | {other} has a spruce trapdoor table. stealing that
+gp.hello: {you} joined the game | oh nice full server
+gp.tale: so then the creeper drops down BEHIND me. in my own house | and thats why you always carry a bucket
+gp.gos: {who} has a secret room. i can tell. the outside is 2 bigger than the inside | {who} waters my crops when im out. they think i dont know

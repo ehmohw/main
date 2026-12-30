@@ -247,3 +247,22 @@ og.dodge: HA! You got my arm! That doesn't COUNT! I wasn't in it! | (it falls to
 og.hide: You'll never find me! I'm in SIX places! | Found my foot! That's only one point!
 og.snowman: I gave him my nose! He LOOKS good! I'll ask for it back in the spring!
 og.dig: BITS! In the GROUND! It's FULL of them! | Somebody buried a pot! It's my GRANDMA!
+@allie
+og.marsh: It's on FIRE! Perfect! That's how I LIKE it! | Mine fell in! It was a HERO!
+og.skip: Skip! Skip! ...Plop! That one was RESTING!
+og.constellations: That's Big Hero! That's Little Hero! That's the Dog Who Helped! | You just connect the dots, and it's an A! They're ALL A's!
+og.fireflies: Tiny heroes! With tiny SIGNALS! | They all light up when they need a friend. That's SMART.
+og.kite: I'm flying! No! IT'S flying! I'm RUNNING! I'm in a BUSH! | If I hold on tight enough, d'you think...? (she's an inch off the ground. For one second)
+og.dodge: You can't hit what you can't... OW! | Super reflexes! (it bounces off her bow)
+og.hide: They'll never find me! I've got a PINK tree! ...It's a normal tree! I'M the pink part!
+og.castle: It's a FORTRESS! For good sand people! | I'll stand guard! Don't step on... I stepped on it.
+og.picnic: Hero lunch! It's all sandwiches! One of them's a decoy!
+og.leaves: SUPERHERO LANDING! (the pile says "whump") | I'm under here! Is everybody SAFE?
+@steve
+og.marsh: cooked. +2 hunger | (he eats it off the stick. He eats the stick)
+og.constellations: thats a creeper. thats also a creeper | if you connect those its a pickaxe
+og.fireflies: particles. but theyre alive | not taking one. ok looking at one
+og.dig: finally something im good at | (he's 30 blocks down) found iron
+og.boats: ice boat road next. trust
+og.skip: does that have physics | 4 skips. ok physics
+og.castle: 1x2 door so no spiders | sand falls. gotta put a torch under

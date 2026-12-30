@@ -76,7 +76,7 @@ public final class Footwear {
 		int day = Math.floorMod((int) (Ties.today() * 31L + key.hashCode() * 13L + biome.hashCode()), 100);
 		// (4.4e, the owner: "have her regular shoes weighted at the most common option, with open-toed shoes weighed as 2nd most common. Same for Ava and Pearl"; "Celi has worn boots most of her life and only tends to wear open-toed in hot or beachy biomes".
 		//  Where a spring or summer outfit comes up by itself, those days are open-toed already: fewer of the others are. All told it's about 45 days in 100, or 35)
-		int open = key.equals("celi") ? hot(biome, temp) ? 70 : 4 : Outfits.sea(key) ? Outfits.breezy(lv, at, who, key) ? 20 : 35 : temp >= 1.2f ? 85 : temp >= 0.7f ? 42 : 20;
+		int open = key.equals("allie") ? temp >= 1.2f ? 95 : temp >= 0.6f ? 65 : 35 : key.equals("celi") ? hot(biome, temp) ? 70 : 4 : Outfits.sea(key) ? Outfits.breezy(lv, at, who, key) ? 20 : 35 : temp >= 1.2f ? 85 : temp >= 0.7f ? 42 : 20;
 		return day < open * Outfits.toes(who, key) ? openToeChoice(who, key) : "";
 	}
 	static boolean hot(String biome, float temp) { return temp >= 0.95f || biome.contains("beach") && temp > 0.3f; }
@@ -862,7 +862,7 @@ public final class Footwear {
 			Barefoot.floats(was.floats(), RoomShoes.length(who, key), 0, 0, 0, RoomShoes.finish(who, key), RoomShoes.jewel(who, key), 0),
 			List.of(RoomShoes.gold(who, key), RoomShoes.bell(who, key)),
 			was.strings(),
-			c == 0 ? List.of() : List.of(c, RoomShoes.second(who, key, c))));
+			c == 0 ? List.of() : RoomShoes.toeColors(who, key, c)));
 		set(d, it);
 	}
 	private static boolean fsIsOwn(ServerLevel lv, TamableAnimal f, String who, String key) { return ownRoom(lv, f, who, key) != null; }
@@ -887,7 +887,20 @@ public final class Footwear {
 		new Sock("stirrup", 0xD2B8F4, 0xFAF0FF, "lavender stirrup lounge socks"),
 		new Sock("stirrup", 0xFAF0DE, 0xE6CCA8, "cream stirrup lounge socks"));
 	/** what each takes to: words in a pair's name */
-	private static final Map<String, List<String>> TASTE = Map.of("emma", List.of("pink", "yellow", "purple", "sky"), "celi", List.of("blue", "white", "gray", "ice"), "ava", List.of("cream", "lavender", "navy", "mint"), "pearlq", List.of("coral", "white", "pink", "cream"));
+	/** 5.8, the owner: "Add preferred sock colors/types to the female followers"; "Allie is prone to wearing fuzzy or holey socks". The pairs that are each one's own, that nobody else has... */
+	private static final Map<String, List<Sock>> OWN = Map.of(
+		"emma", List.of(new Sock("long", 0xFF8AC0, 0xF6F6F2, "long pink socks"), new Sock("stripe", 0xFFD23C, 0x9A5BE0, "yellow and purple striped socks"), new Sock("long", 0x58B7F5, 0xFFD23C, "long sky blue socks")),
+		"celi", List.of(new Sock("sock", 0x2F6FB0, 0xF2F6FA, "blue sports socks"), new Sock("sock", 0xF2F6FA, 0x8A94A8, "white sports socks"), new Sock("stripe", 0x2A3A5A, 0x8CC8F5, "navy striped socks")),
+		"ava", List.of(new Sock("sock", 0xF6EBD6, 0xE8C33A, "cream silk socks with gold tops"), new Sock("sock", 0xC8B4E8, 0xFFFFFF, "lavender silk socks"), new Sock("long", 0x2A3A6A, 0xF6EBD6, "long navy stockings")),
+		"pearlq", List.of(new Sock("stripe", 0xF6F6F2, 0xC8303A, "red and white sailor socks"), new Sock("stripe", 0xFF7A5A, 0xFFF4E8, "coral striped socks"), new Sock("fuzzy", 0x2AC0C0, 0xFFF4E8, "fuzzy sea-green socks")),
+		"ashur", List.of(new Sock("stirrup", 0x3A2A2A, 0xFF8A2A, "charcoal stirrup socks"), new Sock("stirrup", 0xC23A1C, 0xFFC23C, "ember stirrup socks")),
+		"keeper", List.of(new Sock("fuzzy", 0xFFF4DC, 0xE0B84A, "fuzzy ivory socks"), new Sock("long", 0xE6A8D8, 0xFFF4DC, "long rose socks")),
+		"allie", List.of(new Sock("fuzzy", 0xFF6AB0, 0xFFE23A, "fuzzy pink hero socks"), new Sock("fuzzy", 0x3AC8F0, 0xFFFFFF, "fuzzy sky blue socks"), new Sock("holey", 0xE8262E, 0xFFD21E, "holey red hero socks"), new Sock("holey", 0x8A4AF0, 0xFFE23A, "holey purple socks"), new Sock("holey", 0x3AC84A, 0xFFFFFF, "holey green socks")));
+	private static final Map<String, String> LEG_OF = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "ashur", "as", "keeper", "kb", "allie", "al");
+	/** ...and how often it's one of them, in a hundred; which kinds it likes of the rest */
+	private static final Map<String, Integer> OWN_ODDS = Map.of("emma", 45, "celi", 60, "ava", 60, "pearlq", 50, "ashur", 80, "keeper", 50, "allie", 65);
+	private static final Map<String, List<String>> SORT = Map.of("emma", List.of("long", "stripe"), "celi", List.of("sock"), "ava", List.of("sock", "long"), "pearlq", List.of("stripe"), "ashur", List.of("stirrup"), "keeper", List.of("fuzzy"), "allie", List.of("fuzzy", "holey"));
+	private static final Map<String, List<String>> TASTE = Map.of("allie", List.of("pink", "yellow", "red", "sky"), "ashur", List.of("orange", "red"), "keeper", List.of("cream", "white", "yellow"), "emma", List.of("pink", "yellow", "purple", "sky"), "celi", List.of("blue", "white", "gray", "ice"), "ava", List.of("cream", "lavender", "navy", "mint"), "pearlq", List.of("coral", "white", "pink", "cream"));
 	private static final List<Sock> MALE_SOCKS = List.of(
 		new Sock("msock_black", 0xFFFFFF, 0xFFFFFF, "black socks"),
 		new Sock("msock_white", 0xFFFFFF, 0xFFFFFF, "white socks"),
@@ -923,7 +936,9 @@ public final class Footwear {
 			return ms.get(Rooms.rnd(ms.size()));
 		}
 		String season = Holidays.season(l); float heat = heat(lv, l.host.blockPosition()); List<Sock> from = new ArrayList<>();
-		double holeyChance = l.r.key.equals("ava") ? 0.06 : l.r.key.equals("emma") || l.r.key.equals("celi") ? 0.22 : 0.14;
+		double holeyChance = l.r.key.equals("ava") ? 0.06 : l.r.key.equals("allie") ? 0.5 : l.r.key.equals("emma") || l.r.key.equals("celi") ? 0.22 : 0.14;
+		boolean dressed = SEASON.containsKey(season) && Life.chance(0.45);                                                     // (something for the holiday, over what it likes)
+		if (!dressed && Rooms.rnd(100) < OWN_ODDS.getOrDefault(l.r.key, 0)) { List<Sock> own = new ArrayList<>(OWN.getOrDefault(l.r.key, List.of())); own.remove(on); own.removeIf(x -> !Seat.has(x.model + "_" + LEG_OF.getOrDefault(l.r.key, "em") + "_legr")); if (!own.isEmpty()) { MISMATCH.remove(l); if ((l.r.key.equals("emma") || l.r.key.equals("allie")) && own.size() > 1 && Life.chance(0.35)) { Sock a = own.remove(Rooms.rnd(own.size())); MISMATCH.put(l, own.get(Rooms.rnd(own.size()))); return a; } return own.get(Rooms.rnd(own.size())); } }
 		if (Life.chance(holeyChance)) from.addAll(HOLEY);
 		else if (SEASON.containsKey(season) && Life.chance(0.6)) from.addAll(SEASON.get(season));
 		else if (Life.chance(heat < 0.3 || lv.isRaining() ? 0.75 : heat > 1.2 ? 0.05 : 0.25)) from.addAll(WARM);
@@ -931,6 +946,7 @@ public final class Footwear {
 		from.remove(on);
 		List<Sock> like = new ArrayList<>(from); like.removeIf(s -> TASTE.getOrDefault(l.r.key, List.of()).stream().noneMatch(s.name::contains));
 		if (!like.isEmpty() && Life.chance(0.65)) from = like;
+		List<Sock> sort = new ArrayList<>(from); sort.removeIf(x -> SORT.getOrDefault(l.r.key, List.of()).stream().noneMatch(x.model::startsWith)); if (!sort.isEmpty() && Life.chance(0.6)) from = sort;
 		Sock chosen = from.get(Rooms.rnd(from.size()));
 		// Emma & Celi are likely to wear mismatched socks
 		if ((l.r.key.equals("emma") || l.r.key.equals("celi")) && Life.chance(0.45)) {

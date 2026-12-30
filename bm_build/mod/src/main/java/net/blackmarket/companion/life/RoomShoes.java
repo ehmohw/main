@@ -40,6 +40,7 @@ final class RoomShoes {
 		Map<String, Footwear.Pair> footLockSock = new HashMap<>();
 		Map<String, Nails> nails = new HashMap<>();
 		Map<String, Integer> second = new HashMap<>();
+		Map<String, int[]> toes = new HashMap<>();          // (5.8: a color of its own on every toe, big one first)
 		Map<String, Used> used = new HashMap<>();
 		boolean off, polishMenu;
 	}
@@ -90,7 +91,7 @@ final class RoomShoes {
 
 	/** what's on somebody's toenails (0: nothing): at home, or out on a beach, till it's changed */
 	static int polish(String owner, String key) { return data.polish.getOrDefault(owner + "|" + key, 0); }
-	private static void setPolish(String owner, String key, int color) { if (color == 0) data.polish.remove(owner + "|" + key); else data.polish.put(owner + "|" + key, color); dirty = true; }
+	private static void setPolish(String owner, String key, int color) { if (color == 0) data.polish.remove(owner + "|" + key); else data.polish.put(owner + "|" + key, color); if (data.toes != null) data.toes.remove(owner + "|" + key); dirty = true; }
 	static boolean polishMenuOn() { return !disabled() && data.polishMenu; }
 	static void setPolishMenu(boolean on) { data.polishMenu = on; dirty = true; save(); }
 	/** True only when the follower currently has a live shoe rack in their room (removing all racks locks out barefoot/footwear content). */
@@ -195,6 +196,7 @@ final class RoomShoes {
 	/** Per-toe colors (indices 0..4 = Big Toe -> Pinky Toe) driven by accentMask; falls back to alternating two-tone when accentMask is 0. */
 	static List<Integer> toeColors(String owner, String key, int primary) {
 		if (primary == 0) return List.of();
+		int[] own = toes(owner, key); if (own != null) return List.of(own[0], own[1], own[2], own[3], own[4]);
 		int sec = second(owner, key, primary);
 		int mask = accentMask(owner, key);
 		if (mask == 0) return List.of(primary, sec, primary, sec, primary);
@@ -206,6 +208,20 @@ final class RoomShoes {
 			(mask & 16) != 0 ? sec : primary
 		);
 	}
+
+	/**
+	 * 5.8, the owner: "Allie actually really likes being barefoot and fun, multicolored polishes"; "add rainbow polishes for the female followers. They can also paint each toe in any different color now". Sets of five, a toe each. In shoes.txt a color that's a set is "its name #first #-n":
+	 * the n'th of these; 9 is any five there are.
+	 */
+	static final String[] SET_NAMES = { "Rainbow", "Superhero", "Candy shop", "Sunset", "Mermaid", "Comic book", "Spring garden", "Autumn leaves" };
+	static final int[][] SETS = { { 0xE8362E, 0xFF9A2A, 0xFFE23A, 0x3AC84A, 0x2A7AF0 }, { 0xE8262E, 0xFFD21E, 0x2468F0, 0xE8262E, 0xFFD21E }, { 0xFF8AC8, 0x9AF0D0, 0xFFF08A, 0xC8A8FF, 0xFFB88A }, { 0xFFD24A, 0xFF9A3C, 0xFF6A5A, 0xD84A9A, 0x6A3AB0 },
+		{ 0x2AD0C8, 0x3A9AF0, 0x9A7AF0, 0x5AE0A0, 0xF0E8FF }, { 0x18C8F0, 0xFF3AA8, 0xFFE81E, 0x1E1E28, 0xFFFFFF }, { 0xF8B8D8, 0xFFF0A0, 0xB8E8A8, 0xC8B8F8, 0xFFFFFF }, { 0xB8321E, 0xE8782A, 0xF0B83A, 0x8A5A2A, 0x6A7A2A } };
+	private static final int[] ANY = { 0xE8362E, 0xFF9A2A, 0xFFE23A, 0x8AE03A, 0x2AB86A, 0x2AD0C8, 0x3AB3F0, 0x2A5AF0, 0x8A4AF0, 0xE04AD0, 0xFF8AC0, 0xFFFFFF };
+	static int[] toes(String owner, String key) { int[] t = data.toes == null ? null : data.toes.get(owner + "|" + key); return t == null || t.length < 5 || polish(owner, key) == 0 ? null : t; }
+	static void setToes(String owner, String key, int[] t) { setPolish(owner, key, t[0]); if (data.toes == null) data.toes = new HashMap<>(); data.toes.put(owner + "|" + key, t.clone()); dirty = true; }
+	static int[] anyFive() { List<Integer> l = new ArrayList<>(); for (int c : ANY) l.add(c); Collections.shuffle(l); int[] t = new int[5]; for (int i = 0; i < 5; i++) t[i] = l.get(i); return t; }
+	/** (as a coat goes on) its other color, or the set it is */
+	private static void also(String owner, String key, int second) { if (second < 0) { data.second.remove(owner + "|" + key); setToes(owner, key, second == -9 ? anyFive() : SETS[Math.min(SETS.length, -second) - 1]); } else if (second != 0) data.second.put(owner + "|" + key, second); else data.second.remove(owner + "|" + key); }
 
 	/** has it the gold you gave it? (till it's cut off) */
 	static boolean gold(String owner, String key) { return data.gold.contains(owner + "|" + key) || jewel(owner, key) == 1; }
@@ -319,7 +335,7 @@ final class RoomShoes {
 		Coat c = coat(l);
 		if (c != null && c.color != 0) {
 			setPolish(l.r.owner, l.r.key, c.color);
-			if (c.second != 0) data.second.put(l.r.owner + "|" + l.r.key, c.second); else data.second.remove(l.r.owner + "|" + l.r.key);
+			also(l.r.owner, l.r.key, c.second);
 			if (c.finish >= 0) setFinish(l.r.owner, l.r.key, c.finish);
 			if (c.jewel >= 0) setJewel(l.r.owner, l.r.key, c.jewel);
 			dirty = true;
@@ -459,7 +475,7 @@ final class RoomShoes {
 				if (!st.arrived && Life.now < l.taskUntil) return true;
 				if (!st.arrived || x.coat == null || !Barefoot.off(f) || !(x.coat.trim ? Barefoot.trim(f, x.coat.yaw) : Barefoot.nails(f, x.coat.color, x.coat.yaw))) { if (l.task.equals("ft:trim")) x.nextTrim = Life.now + 600; else x.nextNails = Life.now + 1200; x.coat = null; Rooms.stop(l); return true; }
 				x.coat.begun = true;
-				if (x.coat.trim) cut(l.r.owner, l.r.key); else { setPolish(l.r.owner, l.r.key, x.coat.color); if (x.coat.second != 0) data.second.put(l.r.owner + "|" + l.r.key, x.coat.second); else data.second.remove(l.r.owner + "|" + l.r.key); if (x.coat.finish >= 0) setFinish(l.r.owner, l.r.key, x.coat.finish); if (x.coat.jewel >= 0) setJewel(l.r.owner, l.r.key, x.coat.jewel); dirty = true; }
+				if (x.coat.trim) cut(l.r.owner, l.r.key); else { setPolish(l.r.owner, l.r.key, x.coat.color); also(l.r.owner, l.r.key, x.coat.second); if (x.coat.finish >= 0) setFinish(l.r.owner, l.r.key, x.coat.finish); if (x.coat.jewel >= 0) setJewel(l.r.owner, l.r.key, x.coat.jewel); dirty = true; }
 			}
 		}
 		return true;

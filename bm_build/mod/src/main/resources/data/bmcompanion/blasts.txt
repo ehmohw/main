@@ -190,3 +190,13 @@ bl.tnt: It's going to make LOTS of bits! Too many bits! RUN! | Fizzy! The fizzy 
 bl.boom: EVERYTHING'S bits! ...Is everybody still in one? | I was in nine places! I'm coming back! Hold on!
 bl.creep: It didn't even keep its pieces! What a WASTE! | It was sneaky! And then it was EVERYWHERE!
 bl.hurt: You're cracked! There! And THERE! Sit still! | Oh no. You don't go back together like I do. Do you? DO you?
+@allie
+bl.tnt: BOMB! I know this one! Cut the RED... it's ALL red! RUN! | Everyone behind ME! And I'M behind that WALL!
+bl.boom: Is anybody hurt?! Sound off! ...I'm Allie! I'm fine! My EARS are ringing!
+bl.creep: The Green Hisser strikes again! He doesn't even have a MONOLOGUE! | He blew himself up! That's the worst evil plan I ever SAW!
+bl.hurt: CITIZEN DOWN! Hold still! I've got bandages! They've got HEARTS on them! | You're smoking! Don't worry! I failed first aid TWICE, so I know ALL of it!
+@steve
+bl.tnt: TNT TNT TNT | who lit that. who LIT that
+bl.boom: welp | theres my floor
+bl.creep: aw man | (he's just standing there, looking at the hole)
+bl.hurt: how many hearts | eat something quick. here

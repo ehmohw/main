@@ -107,3 +107,9 @@ y.left: UNDERSTOOD. I WILL WALK. IN A STRAIGHT LINE. THROUGH THINGS. | FLY AHEAD
 @patch
 y.up: Emma's got me! Emma's got MOST of me! | I can see my legs! They're down THERE! Hi, legs!
 y.left: Go on! I'll roll! | Take my hand! No, TAKE it! It'll be company!
+@allie
+y.up: I'M FLYING! FOR REAL THIS TIME! | Emma! EMMA! Do a LOOP! ...Oh no! NOT a loop! NOT a loop!
+y.left: Go, go! I'll run underneath and look COOL! | I'll catch you if you fall! I've got a net! It's a hairnet!
+@steve
+y.up: ELYTRA?? oh. its emma. hi emma | im flying in survival
+y.left: ill boat | np ill take the minecart

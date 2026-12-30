@@ -306,3 +306,15 @@ x.wf: {other}'s got cold fire in the broken bit. I'll sit next to you. I'm not s
 z.eth: It USED to be all one! And then it was BITS! And everybody went looking for them! ...I like that story. | It's the most famous broken thing in the WORLD!
 z.wf: Somebody's heart fell off. | I'd fix it. I would. I'd use ALL my gold.
 z.gem: {gem}! You're a BIT! I'M bits! HELLO! | {gem} got broken off, and it's STILL that pretty!
+@allie
+x.eth: {other}! That's a TRANSFORMATION! There was LIGHT! There was HAIR! It was so GOOD! | {other}, you're what I see when I close my eyes and jump off things!
+x.wf: {other}? Every hero has a dark chapter. You get to turn the page. I'll hold the book. | I'm not scared of you, {other}. I'm scared FOR you. That's different. Come here.
+z.eth: Is that a POWER GEM?! I've only got a brooch! It's from a gift shop!
+z.wf: That's somebody's hurt feelings. All of them. In one rock. | We don't fight that. We hug it. ...Gloves first.
+z.gem: {gem}! A MAGIC gem! I'm in the CLUB! Am I in the club?
+@steve
+x.eth: {other} how did you get shaders | ok {other} that is the best particle effect ive seen
+x.wf: {other} u good? | {other} want a steak
+z.eth: is that a nether star. its not a nether star | dont drop it near a cactus
+z.wf: that ones cursed. curse of binding probably | sad rock
+z.gem: {gem}. how rare is that. like y -59 rare? | {gem}. do we need an iron pick for it
