@@ -878,6 +878,51 @@ style('gdoodle',
          rig(48, 1.0, 0, 0, 180, 'lin', 7.4), rig(49, 0.0, 0, 0, 180, 'step', 7.4)), 49))
 
 
+# ---- (5.6) King Emerson: the tide comes in where there's no sea, and he walks out of it. He goes down on one knee, on his sword; he goes home with it, as he came.
+TD = dust('#5ac8e0', 1.4)
+style('emerson',
+      (M(rig(0, 1.0, -2.2), pose(0, 'idle_c'), cmd(0, snd('ambient.underwater.enter', 0.8, 0.8), ring('minecraft:splash', 0.1, 1.4, 14)), [b for t in range(2, 22, 4) for b in cmd(t, puff('minecraft:splash', 0.2, 0.9, 24, 0.2, 0.1), ring(TD, 0.1, 1.0 + t * 0.05, 12, t))], rig(22, 1.0, 0.0, ease='out'), cmd(22, snd('entity.generic.splash', 0.9, 0.7), burst(TD, 0.3, 18, 0.2)), pose(24, 'idle_a'), cmd(26, snd('item.trident.hit_ground', 0.8, 0.7)), rig(36, 1.0)), 36),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.7, 0.7)), pose(8, 'slam'), rig(16, 1.0, -0.5, 14, 0, 'in'), cmd(16, snd('item.armor.equip_chain', 0.9, 0.7)), rig(32, 1.0, -0.5, 14), [b for t in range(20, 44, 4) for b in cmd(t, puff('minecraft:splash', 0.2, 0.7, 16, 0.1, 0.1))], rig(46, 1.0, -2.6, 14, 0, 'in'), rig(47, 0.0, -2.6, 14, 0, 'step')), 47),
+      (M(rig(0, 1.0), pose(0, 'happy'), say(0, 'Call when you need me. I\'ll hear it.'), rig(12, 1.0, 0, 0, 180, 'io'), cycle(12, 34, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 4), rig(34, 1.0, -0.6, 0, 180, 'lin', 1.8), [b for t in range(14, 40, 4) for b in cmd(t, puff('minecraft:splash', 0.1, 0.9, 16, 0.1, 0.1))], rig(44, 1.0, -2.6, 0, 180, 'in', 2.6), rig(45, 0.0, -2.6, 0, 180, 'step', 2.6)), 45))
+
+# ---- King Axel: a wind full of leaves goes round once and he steps out of the middle of it, too fast, and nearly falls over. He faints like a tree. He goes up in leaves.
+LF = (dust('#c8301e', 1.4), dust('#ec7a1e', 1.4), dust('#f4c438', 1.3))
+style('axel',
+      (M(rig(0, 0.0), cmd(0, snd('entity.breeze.wind_burst', 0.5, 1.4), snd('block.azalea_leaves.break', 1.0, 1.0)), [b for i, c in enumerate(LF) for b in spiral(i, 18 + i, c, 0.0, 2.4, 1.5, 2.5, 3, 0.4)], rig(16, 0.0), rig(18, 1.0, 0.7, 0, 0, 'out', -1.6), pose(18, 'jump'), face(18, 'happy'), rig(24, 1.0, 0.0, 0, 0, 'in', -0.6), pose(24, 'run_1'), cmd(24, puff(LF[1], 0.3, 0.6, 16, 0.02)),
+         wobble(24, 34, 3, 12, 1.0, 0.0, -0.6, 0.0), rig(35, 1.0), pose(35, 'happy'), cmd(35, snd('block.note_block.flute', 0.7, 1.4)), pose(44, 'idle_a'), rig(46, 1.0)), 46),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('block.azalea_leaves.break', 1.0, 0.7)), pose(6, 'idle_c'), face(6, 'blink'), wobble(6, 14, 2, 5), rig(24, 1.0, -0.3, -84, 0, 'in'), cmd(24, snd('block.wood.fall', 1.0, 0.7), puff(LF[0], 0.3, 1.0, 24, 0.02), puff(LF[2], 0.3, 1.0, 20, 0.02)), rig(38, 1.0, -0.3, -84), rig(48, 0.0, -0.3, -84, 0, 'in'), cmd(40, rain(LF[1], 2.0, 0.8, 24))), 48),
+      (M(rig(0, 1.0), pose(0, 'happy'), face(0, 'happy'), say(0, 'Come by the kingdom! Bring a coat!'), cmd(4, snd('block.azalea_leaves.break', 0.9, 1.3)), rig(14, 1.0), [b for i, c in enumerate(LF) for b in spiral(12 + i, 34, c, 0.0, 2.8, 0.7, 3.0, 3, 1.4)], rig(32, 0.0, 1.8, 0, 900, 'in'), cmd(32, snd('entity.breeze.wind_burst', 0.4, 1.6))), 32))
+
+# ---- the GameBoy: a gray word slides down the air and goes ping, and it's under it. GAME OVER, blinking. It saves, and switches off to a dot.
+GB4 = dust('#b8cc4a', 1.1)
+style('gameboy',
+      (M(rig(0, 1.0, 3.0), pose(0, 'idle_a'), [b for t in range(0, 24, 3) for b in rig(t + 3, 1.0, 3.0 - 3.0 * (t + 3) / 24, ease='step')], cmd(24, snd('block.note_block.bit', 1.0, 1.05), ring(GB4, 0.1, 0.9, 12)), cmd(28, snd('block.note_block.bit', 1.0, 2.0), burst(GB4, 0.8, 12, 0.14)), face(28, 'happy'), pose(30, 'idle_b'), pose(38, 'idle_a'), rig(40, 1.0)), 40),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('block.note_block.bit', 1.0, 1.2)), cmd(5, snd('block.note_block.bit', 1.0, 0.9)), cmd(10, snd('block.note_block.bit', 1.0, 0.6)), rig(8, 1.0, 0.9, 0, 0, 'out'), rig(16, 1.0, 0.9), rig(24, 1.0, 0.0, 180, 0, 'in'), [b for t in range(26, 42, 4) for b in rig(t, 0.0, 0.1, 180, 0, 'step') + rig(t + 2, 1.0, 0.1, 180, 0, 'step')], rig(44, 0.0, 0.1, 180, 0, 'step'), cmd(44, puff(GB4, 0.5, 0.4, 14, 0))), 44),
+      (M(rig(0, 1.0), pose(0, 'happy'), face(0, 'happy'), say(0, 'SAVING... SAVED! SEE YOU, PLAYER ONE!'), cmd(2, snd('block.note_block.bit', 0.8, 1.4)), cmd(8, snd('block.note_block.bit', 0.8, 1.8)), rig(18, 1.0), pose(18, 'idle_a'), rig(24, 0.55, 0.4, ease='step'), rig(28, 0.25, 0.7, ease='step'), rig(32, 0.0, 0.9, ease='step'), cmd(32, snd('ui.button.click', 0.4, 2.0), 'particle minecraft:end_rod ~ ~0.9 ~ 0 0 0 0 1')), 32))
+
+# ---- Aristocratus: a door that isn't there opens and he's through it, mid-sentence. He swoons, and checks where he'll land. He leaves by the same door, backward, bowing.
+WN = dust('#7a1f38', 1.2)
+style('aristo',
+      (M(rig(0, 0.0), cmd(0, snd('block.dark_oak_door.open' if False else 'block.wooden_door.open', 0.9, 0.9), column('minecraft:wax_on', 2.4, 10, 0.05), ring(dust('#e8b840', 1.0), 2.3, 0.5, 8)), rig(8, 0.0), rig(9, 1.0, 0, 0, 0, 'step', -1.4), pose(9, 'walk_0'), cycle(9, 27, ['walk_0', 'walk_1', 'walk_2', 'walk_3'], 4), rig(27, 1.0, 0, 0, 0, 'lin', 0.0), cmd(14, snd('block.wooden_door.close', 0.8, 1.0)), pose(28, 'idle_b'), cmd(30, snd('item.bottle.fill', 0.6, 1.4)), pose(42, 'idle_a'), rig(44, 1.0)), 44),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.player.hurt', 0.6, 1.1)), pose(8, 'idle_c'), pose(16, 'tired'), rig(26, 1.0, -0.2, 0, 0, 'io'), cmd(26, snd('block.wool.fall', 1.0, 0.8), puff(WN, 0.3, 0.6, 14, 0)), cmd(30, snd('block.glass.break', 0.4, 1.6)), rig(40, 1.0, -0.2), rig(52, 0.0, -0.2, ease='in'), cmd(46, rise(dust('#e8b840', 0.9), 0.3, 10, 0.04))), 52),
+      (M(rig(0, 1.0), pose(0, 'happy'), say(0, 'I\'ll save you a place anyway.'), cmd(4, snd('block.wooden_door.open', 0.8, 0.9)), rig(16, 1.0), pose(16, 'idle_c'), rig(22, 1.0, 0, 18, 0, 'io'), cmd(18, column('minecraft:wax_on', 2.4, 8, 0.05)), rig(36, 1.0, 0, 6, 0, 'lin', -1.4), rig(37, 0.0, 0, 0, 0, 'step', -1.4), cmd(38, snd('block.wooden_door.close', 0.9, 0.9))), 39))
+
+# ---- Axiom: an X burns into the ground, and it comes up through it, a leg at a time. It powers down and settles. It sinks back the way it came.
+XB, XW = dust('#4a92e0', 1.5), dust('#e8f4ff', 1.2)
+def _xmark(y=0.1, r=2.0): return [f'particle {XB if i % 2 else XW} ~{s * r * i / 9:.2f} ~{y} ~{q * r * i / 9:.2f} 0.03 0 0.03 0 1' for i in range(1, 10) for s, q in ((1, 1), (-1, 1), (1, -1), (-1, -1))]
+style('axiom',
+      (M(rig(0, 1.0, -2.6), pose(0, 'sit_a'), [b for t in range(0, 20, 4) for b in cmd(t, _xmark(r=0.6 + t * 0.09))], cmd(0, snd('block.beacon.power_select', 0.8, 0.6)), cmd(12, snd('block.grindstone.use', 0.5, 0.5)), rig(20, 1.0, -2.6), rig(38, 1.0, 0.0, ease='out'), [b for t in range(20, 38, 3) for b in cmd(t, puff(blk('stone'), 0.1, 1.3, 14, 0, 0.1), snd('block.stone.break', 0.5, 0.6))], pose(40, 'alert'), cmd(40, snd('block.anvil.land', 0.5, 0.5), burst(XW, 0.2, 18, 0.25)), face(44, 'happy'), pose(50, 'idle_a'), rig(52, 1.0)), 52),
+      (M(rig(0, 1.0), pose(0, 'hurt'), cmd(0, snd('entity.iron_golem.damage', 1.0, 0.7), burst('minecraft:electric_spark', 1.0, 14, 0.2)), wobble(2, 12, 2, 6), pose(14, 'tired'), face(14, 'sleepy'), cmd(14, snd('block.beacon.deactivate', 1.0, 0.6)), rig(24, 1.0, -0.2, 0, 0, 'in'), cmd(24, snd('block.anvil.land', 0.5, 0.4), puff('minecraft:smoke', 1.2, 0.6, 18, 0.02)), rig(40, 1.0, -0.2), cmd(40, _xmark()), rig(58, 1.0, -2.8, ease='in'), rig(59, 0.0, -2.8, ease='step')), 59),
+      (M(rig(0, 1.0), pose(0, 'happy'), say(0, 'RETURNING TO POST. CALL IF THERE IS A PROBLEM. OR A LEAF.'), pose(16, 'sit_a'), cmd(16, _xmark(), snd('block.beacon.power_select', 0.7, 0.5)), rig(20, 1.0), [b for t in range(20, 40, 5) for b in cmd(t, _xmark(), snd('block.stone.break', 0.4, 0.6))], rig(42, 1.0, -2.8, ease='in'), rig(43, 0.0, -2.8, ease='step')), 43))
+
+# ---- Patch: a crash, a pile of bits; the pile sits up. It comes apart, and one piece rolls off. It throws itself away, underarm.
+PCS = (dust('#9a5ce0', 1.2), dust('#e8574a', 1.2), dust('#4a92e8', 1.2), dust('#f4c93c', 1.2), dust('#5cc26a', 1.2))
+style('patch',
+      (M(rig(0, 1.0, 4.0), pose(0, 'apart'), rig(10, 1.0, -0.4, 0, 200, 'in'), cmd(10, snd('block.decorated_pot.shatter', 1.0, 0.8), snd('block.amethyst_cluster.break', 0.9, 0.9), [l for c in PCS for l in burst(c, 0.3, 5, 0.18, 0.3)]), rig(24, 1.0, -0.4, 0, 200), cmd(16, snd('block.note_block.xylophone', 0.5, 1.2)), cmd(20, snd('block.note_block.xylophone', 0.5, 1.6)), rig(28, 1.0, 0.5, 0, 0, 'out'), pose(27, 'together'), face(27, 'happy'), cmd(27, snd('block.amethyst_block.chime', 1.0, 1.4), puff('minecraft:wax_on', 0.8, 0.5, 14, 0.02)), rig(32, 1.0, 0.0, 0, 0, 'in'), pose(40, 'idle_b'), pose(48, 'idle_a'), rig(50, 1.0)), 50),
+      (M(rig(0, 1.0), pose(0, 'wobble'), cmd(0, snd('block.amethyst_block.hit', 1.0, 0.7)), wobble(0, 12, 2, 14), pose(12, 'apart'), cmd(12, snd('block.amethyst_cluster.break', 1.0, 0.7), [l for c in PCS for l in burst(c, 0.6, 5, 0.2, 0.2)]), rig(12, 1.0), rig(22, 0.8, -0.7, 0, 120, 'in'), cmd(22, snd('block.decorated_pot.hit', 1.0, 0.8)), cmd(30, snd('block.note_block.xylophone', 0.6, 0.7)), rig(40, 0.8, -0.7, 0, 120), rig(48, 0.0, -0.7, 0, 120, 'in')), 48),
+      (M(rig(0, 1.0), pose(0, 'happy'), face(0, 'happy'), say(0, 'Bye! I left you a button!'), pose(12, 'throw_up'), rig(16, 1.0), pose(18, 'apart'), rig(20, 0.8, 0.4, 0, 90, 'out', 0.6), rig(34, 0.4, 2.2, 0, 720, 'out', 5.0), rig(38, 0.0, 1.8, 0, 860, 'in', 6.4), cmd(18, snd('entity.snowball.throw', 1.0, 0.7)), cmd(40, snd('block.decorated_pot.shatter', 0.4, 1.4))), 41))
+
+
 # =================================================================================================== THE OLDER FOLLOWERS (3.3a)
 # (life_old.py wires these to the followers built before rigpet - each its own, like everyone else's)
 

@@ -1,9 +1,9 @@
 """5.6: THREE GENTLEMEN - King Emerson (Emma's father), King Axel (the Autumn King) and Prince Aristocratus (Democratus's elder brother). The heads are the royal family's own scale (9 x 8 x 8, the face 4 texels a unit, royal_face's eyes); everything else is each man's own (the
-owner: "The 3 new male followers look copy and pasted"): his height and build (`shape`), his eyes, the outline of his hair, what he wears over the lot, and how he stands and walks (`stance`). Emerson's a wall of a man, both hands on a planted greatsword; Axel's slight, all hair and twigs and
-a flared cloak of leaves, never quite still; Aristocratus is long and narrow, a glass in his hand, looking down his nose. fol5_kit rigs: feet at y=0, facing -z, his right +x.
+owner: "The 3 new male followers look copy and pasted"): his height and build (`shape`), his eyes, the outline of his hair, what he wears over the lot, and how he stands and walks (`stance`). Emerson's a wall of a man, both hands on a planted greatsword; Axel's young, and every inch a king: a gold crown of
+maple leaves, a red mantle to the floor; Aristocratus is long and narrow, a glass in his hand, looking down his nose. fol5_kit rigs: feet at y=0, facing -z, his right +x.
 
   EMERSON  (the owner's pick: "The King Come Home") a weathered navy traveling cloak over faded royal clothes, brown hair going gray and a short graying beard, Emma's teal eyes gone soft, a thin plain crown. A plain longsword.
-  AXEL     (early twenties, Emma's age) orange, red and yellow, with pumpkin and maple-leaf motifs: a quilted harvest coat, a collar and mantle of maple leaves, auburn hair in a tousle, amber eyes, a circlet of twigs and leaves with a little pumpkin at the brow. A staff with a lit pumpkin lantern.
+  AXEL     (early twenties, Emma's age) orange, red and yellow, with pumpkin and maple-leaf motifs: a quilted harvest coat, a collar and mantle of maple leaves, auburn hair swept back, amber eyes, a gold crown of maple leaves, a mantle to the floor. A staff with a lit pumpkin lantern.
   ARISTO   the crown heir who liked his comforts: a wine-red court coat with gold frogging, a white cravat, sandy hair swept back, his brother's gray-green eyes under one raised brow, a jeweled heir's circlet. A dress rapier.
 Skins are look sets by suffix; '_sh' is each one's shiny."""
 import math
@@ -47,25 +47,47 @@ WHEAT = ['..a..', 'a.a.a', '.aba.', 'a.b.a', '.aba.', '..b..', '..b..']
 DROP = ['...a...', '..aba..', '.aabaa.', '.abcba.', '.abcba.', '..aaa..']
 
 
+def man_eye(im, cx, y, iris, flip, kind, tall=7, lid=0, w=12, iw=5):
+    """(the owner: "make the men's eyes less feminine and sparkly. Leo doesn't have eyes like that"; then "a bit too small now") as Leo's are, a size up: a flat dark lid, a plain eye, the iris hung from the lid. No lashes, no lights in it. w, tall, iw: each man's own"""
+    d, m, l, ink = iris; ink = '#201410'; x0 = cx - w // 2; px = lambda i, j, c: put(im, x0 + (w - 1 - i if flip else i), y + j, c)
+    if kind == 'blink' or kind == 'hurt' and flip:
+        for i in range(1, w - 1): px(i, tall // 2 + 1 + (i in (1, w - 2) if kind == 'blink' else -(i in (3, 4, 5)) + (i > w - 4)), ink)
+        return
+    h = {'happy': tall - 2, 'pout': tall - 1, 'hurt': tall - 3, 'shout': tall + 1}.get(kind, tall) - (lid if kind in (None, 'pout') else 0); top = {'shout': -1, 'happy': 1}.get(kind, tall - h)
+    for i in range(w): px(i, top, ink)
+    px(0, top + 1, ink)
+    a = (w - iw) // 2
+    for j in range(1, h):
+        for i in range(1, w - 1):
+            if j == h - 1 and i in (1, w - 2): continue
+            px(i, top + j, '#f2ede4' if j > 1 else '#d8d0c8')
+        for i in range(a, a + iw):
+            if j == h - 1 and h > 4 and i in (a, a + iw - 1): continue
+            px(i, top + j, ink if a < i < a + iw - 1 and 1 <= j <= max(1, h // 2) and (iw < 5 or i != a + 1 or j > 1) else d if j == 1 else m)
+
+
 def face(kind, c):
     """the family's face (royal_face), a man's: a firmer brow, no blush to speak of, his hair over the top of it; a beard if he has one"""
     im = Image.new('RGBA', (64, 64), hexc(c['skin'])); sk = c['skin_dk']
     for y in range(8):
         for x in range(36): put(im, x, y, sk)
-    ey = c.get('ey', 14); RF._eye(im, 9, ey, c['iris'], False, kind, h=c.get('eye', 11)); RF._eye(im, 27, ey, c['iris'], True, kind, h=c.get('eye', 11))
-    if c.get('lid') and kind in (None, 'pout'):                                            # (half-shut: he's seen better)
-        for cx in (9, 27):
-            for x in range(cx - 7, cx + 7):
-                for y in range(ey - 3, ey + c['lid']): put(im, x, y, c['skin'] if y > ey - 2 else sk)
-            for x in range(cx - 6, cx + 6): put(im, x, ey + c['lid'], '#2a1610'); put(im, x, ey + c['lid'] - 1, sk)
-            put(im, cx - 7 if cx == 9 else cx + 6, ey + c['lid'] - 1, '#2a1610')
-    if kind != 'happy' or c.get('raise'):
+    ey = c.get('ey', 14); em = c.get('eyes', dict(tall=7)); [man_eye(im, cx, ey, c['iris'], fl, kind, lid=c.get('lid', 0), **em) for cx, fl in ((9, False), (27, True))]
+    if True:
         ang = 2 if kind == 'hurt' else -2 if kind in ('pout', 'shout') else 0
         for cx, fl in ((9, False), (27, True)):
             y = c.get('by', 10) - (2 if c.get('raise') and fl and kind in (None, 'happy') else 0)
             RF._brow(im, cx, y, c['brow'], fl, angle=ang); c.get('brows', 2) > 1 and RF._brow(im, cx, y + 1, c['brow'], fl, angle=ang); c.get('brows', 2) > 2 and [put(im, cx + (3 if not fl else -4) + i, y + j, c['brow']) for i in (0, 1) for j in (0, 1)]
     if c.get('blush'): RF._blush(im, 6, 26, c['blush'], dots=c.get('freck', '#c8705c'), freckles=bool(c.get('freck'))); RF._blush(im, 30, 26, c['blush'], dots=c.get('freck', '#c8705c'), freckles=bool(c.get('freck')))
-    RF._nose(im, 17, 23, sk); put(im, 17, 24, sk)
+    nose = c.get('nose', 'plain')
+    if nose == 'snub': [put(im, x, 23, sk) for x in range(16, 20)]; put(im, 15, 22, sk); put(im, 20, 22, sk)                                       # (Axel's: short and broad)
+    elif nose == 'long': [put(im, 19, y, sk) for y in range(15, 23)]; [put(im, x, 23, sk) for x in (16, 17, 18, 19)]; put(im, 20, 22, sk)          # (Aristocratus's: long, with a bridge to look down)
+    else: [put(im, 19, y, sk) for y in range(17, 22)]; [put(im, x, 22, sk) for x in range(16, 21)]
+    for x, y in c.get('marks', ()): put(im, x, y, c.get('mark', '#a8603a'))
+    if c.get('cheek'):                                                                    # (cheekbones, and a narrow chin)
+        for k in range(5): put(im, 2 + k, 26 + k // 2, sk); put(im, 33 - k, 26 + k // 2, sk)
+        for y in range(29, 36):
+            for x in range(0, y - 28): put(im, x, y, sk); put(im, 35 - x, y, sk)
+    if c.get('chin'): put(im, 17, 33, sk); put(im, 18, 33, sk); put(im, 17, 34, sk)
     if c.get('lines'):                                                                    # (laughter's got into the corners)
         for x, y in ((2, 24), (3, 25), (33, 24), (32, 25)): put(im, x, y, sk)
     if c.get('beard'):
@@ -76,6 +98,12 @@ def face(kind, c):
                 if e > 15.5 - max(0, y - 29) * 1.2 or y >= 28 and e < 15.5 and not (28 <= y <= 29 and e < 3.5) or y == 27 and 2.5 < e < 7.5 or y == 26 and 3.5 < e < 6 or y >= 25 and e > 14 or y >= 27 and e > 11:
                     put(im, x, y, (d, m, m, l, m)[(x * 2 + y) % 5])
         RF._mouth(im, kind, 15, 28, ink='#6a2a22')
+    elif c.get('smile') == 'grin' and kind in (None, 'happy'):                            # (a big one, up at one side, and all his teeth)
+        for x in range(11, 25): put(im, x, 27 - (x > 22), '#6a2a1a')
+        for x in range(12, 24): put(im, x, 28, '#fffaf0')
+        for x in range(12 + (kind is None), 24 - (kind is None)): put(im, x, 29, '#fffaf0' if kind is None else '#8a2a2a')
+        for x in range(13, 23): put(im, x, 30, '#6a2a1a')
+        put(im, 10, 26, '#6a2a1a'); put(im, 25, 25, '#6a2a1a')
     else: RF._mouth(im, kind, 15, 28, smile=c.get('smile', 'soft'))
     # the hair across the top: clumps, falling a little further at the temples
     hd, hm, hl = c['hair']; r = random.Random(c['seed'])
@@ -191,11 +219,11 @@ def _emerson(R, B):
     for m in (-1, 1): a, b = sorted((m * .6, m * 4.7)); B('body', (a, 6.0, -1.8), (b, 11.4, 2.9), 'coat2')
     # the cloak: great shoulders of fur, and it closes about him, both sides, down to his boots; worn at the hem
     for m in (-1, 1):
-        a, b = sorted((m * 1.4, m * 8.1)); B('body', (a, 21.4, -3.9), (b, 24.2, 4.2), 'fur', rot=('z', -11 * m, (m * 3, 23, 0))); a, b = sorted((m * 5.6, m * 8.7)); B('body', (a, 20.0, -3.6), (b, 22.4, 3.9), 'fur', rot=('z', -11 * m, (m * 3, 23, 0)))
-        a, b = sorted((m * 7.2, m * 8.3)); B('cape', (a, 3.4, -2.2), (b, 21.6, 4.2), 'cape', shift=False)
+        a, b = sorted((m * 1.4, m * 9.5)); B('body', (a, 21.6, -4.1), (b, 24.6, 4.4), 'fur', rot=('z', -8 * m, (m * 3, 23, 0))); a, b = sorted((m * 6.8, m * 10.1)); B('body', (a, 20.2, -3.8), (b, 22.7, 4.1), 'fur', rot=('z', -8 * m, (m * 3, 23, 0)))
+        a, b = sorted((m * 8.5, m * 9.6)); B('cape', (a, 3.4, -2.2), (b, 21.6, 4.2), 'cape', shift=False)
     B('body', (-3.6, 22.4, 1.6), (3.6, 26.0, 4.4), 'fur'); B('body', (-2.4, 22.0, -4.3), (2.4, 23.4, -3.3), 'trim'); B('body', (-.8, 21.7, -4.7), (.8, 23.6, -4.2), 'gem', full=True)
-    B('cape', (-7.6, 12.6, 3.2), (7.6, 22.8, 4.5), 'cape', shift=False); B('cape', (-8.2, 3.4, 3.5), (8.2, 12.8, 4.8), 'cape', shift=False)
-    for i in range(11): x = -8.2 + i * 1.49; B('cape', (x, 1.6 + (i * 5 % 4) * .5, 3.55), (x + 1.49, 3.5, 4.75), 'cape2')
+    B('cape', (-8.9, 12.6, 3.2), (8.9, 22.8, 4.5), 'cape', shift=False); B('cape', (-9.5, 3.4, 3.5), (9.5, 12.8, 4.8), 'cape', shift=False)
+    for i in range(13): x = -9.5 + i * 1.46; B('cape', (x, 1.6 + (i * 5 % 4) * .5, 3.55), (x + 1.46, 3.5, 4.75), 'cape2')
     greatsword(R, B)
     ring_fx(R, 12, 11, lambda i, x, z, a: (B('fxa', (x - 1.1, 0, z - .5), (x + 1.1, 2.4 + i % 3, z + .5), 'glow', rot=('y', -math.degrees(a), (x, 1, z)), light=12), B('fxa', (x * .82 - .6, 0, z * .82 - .6), (x * .82 + .6, 1.2, z * .82 + .6), 'glow', light=12)))      # (a wave, rolling out)
     for i in range(5): B('fxb', (-4 + i * .4, 9 + i * 1.4, -14 - i * .5), (4 - i * .4, 10 + i * 1.4, -13.4 - i * .5), 'glow', light=13)
@@ -208,7 +236,7 @@ def greatsword(R, B):
 
 def _em_stance(P, limb, T, math):
     # both hands on the pommel, the point in the ground: he can stand like that all day
-    lean = dict(armr=limb(1, 26, -14), forer=limb(1, 62, 0, 34), arml=limb(-1, 26, -14), forel=limb(-1, 62, 0, 34), legr=limb(1, 0, 5), legl=limb(-1, 0, 5))
+    lean = dict(armr=limb(1, 26, -18), forer=limb(1, 62, 0, 42), arml=limb(-1, 26, -18), forel=limb(-1, 62, 0, 42), legr=limb(1, 0, 5), legl=limb(-1, 0, 5))
     return {'idle_a': P(**lean, weapon=T(268, 0, 0), cape=T(1)), 'idle_b': P(**lean, weapon=T(268), head=T(3, 16, -2), cape=T(2)), 'idle_c': P(_face='blink', **lean, weapon=T(268), head=T(12), cape=T(1)),
             'happy': P(_face='happy', armr=limb(1, 18, 8), forer=limb(1, 16), weapon=T(140), arml=limb(-1, 34, 4), forel=limb(-1, 110, 0, 40), legr=limb(1, 0, 5), legl=limb(-1, 0, 5), head=T(-8), cape=T(2))}                                           # (a hand to his heart)
 
@@ -223,7 +251,7 @@ TEAL = ('#0e5662', '#16a0aa', '#6ae2dc', '#082e36')
 def _em_more(c):
     cr = Image.new('RGBA', (64, 64), hexc(c['shirt'])); pic(cr, DROP, 32, 32, {'a': c['trim'], 'b': '#bfe8ee', 'c': c['gem']}, 8)
     return {'crest': cr, 'fur': strands((mix(c['fur'], '#000000', .35), mix(c['fur'], '#000000', .15), c['fur'], mix(c['fur'], '#ffffff', .2), mix(c['fur'], '#ffffff', .45)), 41), 'beard': locks(c['beard'], 31)}
-EM = dict(pivots={'tab': (0, 12.0, -3.0)}, parents={'tab': 'body'}, shape=dict(sw=5.3, sd=3.0, ww=4.6, aw=3.6, lw=3.8, lx=2.3), stance=_em_stance, gait=dict(leg=.8, arm=.6, hop=.4, sway=.5), cuff='trim', brows=3, by=11, ey=16, fur='#8a7a68', booty=6.6, seed=1, skin='#edc3a2', skin_dk='#cf9c7a', iris=TEAL, brow='#5a4434', hair=('#46301e', '#6b4a30', '#94765a'), gray='#c4bcb2', beard=('#5a4636', '#84705e', '#b8aea2'), lines=True, eye=9,
+EM = dict(pivots={'tab': (0, 12.0, -3.0)}, parents={'tab': 'body'}, shape=dict(sw=6.5, sd=3.2, ww=4.9, aw=3.9, lw=3.9, lx=2.4), stance=_em_stance, gait=dict(leg=.8, arm=.6, hop=.4, sway=.5), cuff='trim', brows=3, by=11, ey=15, eyes=dict(tall=7, w=12, iw=5), fur='#8a7a68', booty=6.6, seed=1, skin='#edc3a2', skin_dk='#cf9c7a', iris=TEAL, brow='#5a4434', hair=('#46301e', '#6b4a30', '#94765a'), gray='#c4bcb2', beard=('#5a4636', '#84705e', '#b8aea2'), lines=True, eye=5,
           fringe=lambda x: 7 - 3.2 * math.sin(math.pi * x / 36) + (1.5 if x > 27 else 0), shirt='#d8d2c0', coat='#6a86a0', coat2='#40607e', trim='#c8a860', pants='#4a4a52', boot='#4a3828', belt='#5a3e28', cape='#22344e', cape2='#182538', glove='#6a4a34', gem='#3ad0c8', gem2='#e0fffa', fx='#5ac8e0', fx2='#e8fcff', more=_em_more)
 EMERSON = build('ek_', 1.04, EM, _emerson, {
     '_reg': dict(coat='#2e5f8e', coat2='#f0ead8', shirt='#ffffff', trim='#f0c040', cape='#8a1f34', cape2='#f4f0e6', pants='#f0ead8', boot='#2a2430', gem='#e0305a', gem2='#ffd0dc'),
@@ -234,36 +262,38 @@ EMERSON = build('ek_', 1.04, EM, _emerson, {
 # ------------------------------------------------------------------------------------------------ KING AXEL
 def leafbox(B, part, x, y, z, s, t, rot=None, flip=1): B(part, (x - s, y - s, z - .12), (x + s, y + s, z + .12), t, rot=rot, faces=('north', 'south'), full=True)
 def _axel(R, B):
-    hair_cap(B, 1.0, 2.6, 1.6)                                                            # (short at the back, and everywhere else it does as it likes)
-    r = random.Random(9)
-    for i in range(15):
-        a = math.tau * i / 15 + .2; d = 3.4 + (i % 3) * .5; x, z = d * math.cos(a), d * .9 * math.sin(a); h = 2.2 + (i * 7 % 4) * .55; B('head', (x - 1.15, 32.2, z - 1.15), (x + 1.15, 32.6 + h, z + 1.15), 'hair', rot=('z', max(-40, min(40, -x * 8)), (x, 32.4, z)))
-    for i, (x, h, a) in enumerate(((-1.4, 4.4, 14), (1.2, 3.8, -8), (.2, 5.2, 2))): B('head', (x - .9, 32.6, -1.6 + i), (x + .9, 32.6 + h, .2 + i), 'hair', rot=('z', a, (x, 32.6, -1)))
-    for m in (-1, 1):                                                                     # twigs, like a young stag's, and leaves on them
-        x = m * 3.6; rot = ('z', -m * 26, (x, 33, 0)); B('head', (x - .3, 33, -.3), (x + .3, 38.4, .3), 'wood', rot=rot); B('head', (x + m * .1 - .25, 35.4, -.25), (x + m * .1 + .25, 38.2, .25), 'wood', rot=('z', -m * 62 if m * 62 < 90 else 45, (x, 35.6, 0)))
-        for q, (dx, dy, t) in enumerate(((2.7, 5.0, 'leafr'), (4.2, 3.6, 'leafy'), (1.5, 3.2, 'leafo'))): leafbox(B, 'head', x + m * dx, 33 + dy, -.1 - q * .1, 1.35, t, rot=('z', m * (20 - q * 30), (x + m * dx, 33 + dy, 0)))
-        a, b = sorted((m * 4.5, m * 5.3)); B('head', (a, 27.4, -3.6), (b, 31.6, -1.6), 'hair', rot=('z', m * 10, (m * 4.9, 31, -2)))
-    B('head', (-5.1, 29.4, -4.8), (-1.0, 32.6, -4.0), 'hair', rot=('z', -24, (-3, 31.6, -4.3))); B('head', (-1.6, 30.9, -4.8), (3.4, 32.9, -4.0), 'hair', rot=('z', 12, (1, 32, -4.3))); B('head', (2.6, 30.6, -4.7), (4.95, 32.8, -3.6), 'hair')
-    y = 31.6                                                                              # a circlet of twigs, with leaves in it, and a very small pumpkin
-    for a, b, p, q in ((-5.0, 5.0, -5.0, -4.5), (-5.0, 5.0, 4.6, 5.1), (-5.1, -4.7, -4.9, 5.0), (4.7, 5.1, -4.9, 5.0)): B('head', (a, y, p), (b, y + .55, q), 'wood')
-    for i, (x, s) in enumerate(((-4.0, 1.25), (-2.3, 1.05), (2.3, 1.05), (4.0, 1.25))): leafbox(B, 'head', x, y + .9, -5.2 - .05 * i, s, ('leafr', 'leafy', 'leafo', 'leafr')[i], rot=('z', (-30, -10, 12, 30)[i], (x, y + .6, -5.2)))
-    for s in (-1, 1):
-        for i in range(3): z = -3 + i * 2.8; B('head', (s * 5.25 - .1, y - .3, z - 1.1), (s * 5.25 + .1, y + 1.9, z + 1.1), ('leafo', 'leafr', 'leafy')[i], faces=('east', 'west'), full=True)
-    B('head', (-1.05, y - .2, -5.9), (1.05, y + 1.4, -4.7), 'pump'); B('head', (-.25, y + 1.3, -5.5), (.25, y + 2.0, -5.0), 'stem')
-    # a quilted harvest tunic, short; a maple leaf and a pumpkin worked on it; breeches that puff at the knee, striped stockings, boots with a curl to the toe
-    sw = 3.5; B('body', (-sw - .1, 12.9, -2.45), (sw + .1, 23.1, -2.0), 'front', uv={'north': [0, 0, 16, 16]}, faces=('north', 'up', 'down', 'east', 'west')); B('body', (-3.9, 10.4, -2.5), (3.9, 12.6, 2.5), 'coat'); B('body', (-4.1, 10.0, -2.7), (4.1, 10.8, 2.7), 'trim'); B('body', (-1.15, 11.2, -3.1), (1.15, 13.3, -2.3), 'pump'); B('body', (-.25, 13.2, -2.9), (.25, 13.7, -2.6), 'stem')
-    for p, m in (('legr', 1), ('legl', -1)):
-        x = 1.75 * m; B(p, (x - 1.75, 7.0, -1.75), (x + 1.75, 12.4, 1.75), 'pants', shift=False); B(p, (x - 1.5, 6.4, -1.5), (x + 1.5, 7.3, 1.5), 'trim'); B(p, (x - 1.0, 2.2, -1.0), (x + 1.0, 6.6, 1.0), 'sock', shift=False); B(p, (x - 1.35, 0, -1.4), (x + 1.35, 3.0, 1.4), 'boot'); B(p, (x - 1.2, 0, -3.2), (x + 1.2, 1.3, -1.2), 'boot'); B(p, (x - .7, .9, -3.9), (x + .7, 2.1, -3.0), 'boot'); B(p, (x - 1.5, 2.6, -1.55), (x + 1.5, 3.3, 1.55), 'leafcuff')
-    # the scarf: twice round, and the rest of it wherever the wind likes
-    B('body', (-3.1, 22.4, -2.9), (3.1, 24.9, 3.0), 'scarf'); B('cape', (-2.9, 15.0, 3.4), (-1.0, 23.6, 4.0), 'scarf', rot=('z', -10, (-2, 23, 3.6))); B('cape', (.2, 12.4, 3.5), (2.1, 23.4, 4.1), 'scarf', rot=('z', 8, (1, 23, 3.8))); B('cape', (.1, 11.4, 3.55), (2.2, 12.5, 4.05), 'trim', rot=('z', 8, (1, 23, 3.8)))
-    # the cloak's nothing but leaves: three tiers of them, flaring out like a bell, open in front
+    # (the owner: "Axel doesn't look very kingly. Pls rework a bit (but no facial hair)") hair swept back in waves, a lock of it loose; to his collar behind
+    B('head', (-4.8, 31.2, -3.4), (4.8, 33.6, 4.5), 'hair'); B('head', (-4.8, 25.6, 3.4), (4.8, 31.6, 4.9), 'hair'); B('head', (-3.8, 23.6, 3.8), (3.8, 26.0, 5.4), 'hair')
+    for i in range(5): x = -4.0 + i * 2.0; B('head', (x - 1.15, 32.2, -4.5 + (i % 2) * .3), (x + 1.15, 34.4 + (i % 2) * .5, -.6), 'hair', rot=('x', 14, (x, 33, -3)))
+    for m in (-1, 1): a, b = sorted((m * 4.5, m * 5.2)); B('head', (a, 26.6, -2.8), (b, 31.8, 4.4), 'hair'); a, b = sorted((m * 4.4, m * 5.1)); B('head', (a, 28.2, -4.2), (b, 32.2, -2.4), 'hair', rot=('z', m * 7, (m * 4.8, 32, -3)))
+    B('head', (.6, 29.8, -4.75), (2.0, 33.0, -4.1), 'hair', rot=('z', 18, (1.6, 32.6, -4.4)))
+    # the crown of the Autumn Kingdom: gold, a leaf at every point of it, red ones and amber, and the biggest over his brow
+    y = 32.2
+    for a, b, p, q in ((-5.35, 5.35, -5.2, -4.6), (-5.35, 5.35, 4.9, 5.4), (-5.5, -4.95, -5.1, 5.3), (4.95, 5.5, -5.1, 5.3)): B('head', (a, y, p), (b, y + 1.35, q), 'trim')
+    for a, b, p, q in ((-5.45, 5.45, -5.3, -5.15), (-5.6, -5.45, -5.2, 5.4), (5.45, 5.6, -5.2, 5.4)): B('head', (a, y + .45, p), (b, y + .9, q), 'coat2')
+    leafbox(B, 'head', 0, y + 3.1, -5.05, 2.1, 'leafg'); B('head', (-.6, y + .2, -5.55), (.6, y + 1.4, -5.2), 'gem', full=True)
+    for x, t in ((-3.4, 'leafr'), (3.4, 'leafr')): leafbox(B, 'head', x, y + 2.5, -5.0, 1.5, t)
+    for m in (-1, 1):
+        for i, t in enumerate(('leafg', 'leafo', 'leafg')): z = -3 + i * 3.0; B('head', (m * 5.25 - .1, y + 1.0, z - 1.4), (m * 5.25 + .1, y + 3.8, z + 1.4), t, faces=('east', 'west'), full=True)
+    for x, t in ((-3.0, 'leafo'), (0, 'leafg'), (3.0, 'leafo')): leafbox(B, 'head', x, y + 2.4, 5.15, 1.4, t)
+    # a long coat of state, quilted, its leaf and its pumpkin worked in gold; a broad sash; a chain of office
+    sw = 4.1; B('body', (-sw - .1, 12.9, -2.75), (sw + .1, 23.1, -2.3), 'front', uv={'north': [0, 0, 16, 16]}, faces=('north', 'up', 'down', 'east', 'west')); B('body', (-3.9, 11.2, -2.7), (3.9, 13.2, 2.7), 'scarf'); B('body', (-1.3, 11.0, -3.3), (1.3, 13.4, -2.6), 'trim'); B('body', (-.85, 11.5, -3.5), (.85, 12.9, -3.2), 'pump')
+    for m in (-1, 1): a, b = sorted((m * .35, m * 4.4)); B('body', (a, 4.4, -2.6), (b, 11.6, 2.9), 'coat', shift=False); B('body', (a, 3.6, -2.75), (b, 4.8, 3.05), 'trim'); a, b = sorted((m * .3, m * .95)); B('body', (a, 4.2, -2.85), (b, 11.6, -2.5), 'trim')
+    for i in range(7): t = (i - 3) / 3; x = t * 3.4; B('body', (x - .55, 18.6 + abs(t) * 3.4 - .4, -3.15), (x + .55, 18.6 + abs(t) * 3.4 + .5, -2.75), 'trim')
+    leafbox(B, 'body', 0, 17.2, -3.2, 1.5, 'leafg')
+    # the mantle: deep red to the floor, lined in gold, a great collar of maple leaves over the shoulders of it
     k = ('leafr', 'leafo', 'leafy')
-    for t, (yy, rr, n) in enumerate(((21.8, 3.9, 11), (19.4, 5.4, 14), (16.8, 6.8, 17))):
+    B('cape', (-5.6, 13.0, 2.8), (5.6, 23.4, 3.7), 'cape', shift=False); B('cape', (-6.8, 1.6, 3.0), (6.8, 13.2, 4.1), 'cape', shift=False); B('cape', (-7.0, .6, 2.9), (7.0, 1.9, 4.3), 'trim'); B('cape', (-6.6, 1.8, 2.8), (6.6, 23.0, 2.95), 'lining')
+    for m in (-1, 1): a, b = sorted((m * 5.6, m * 6.6)); B('cape', (a, 2.0, .2), (b, 22.0, 3.6), 'cape', shift=False); a, b = sorted((m * 5.55, m * 6.75)); B('cape', (a, 1.0, .0), (b, 2.2, 3.8), 'trim')
+    for i in range(6): x = -5.8 + i * 2.32; leafbox(B, 'cape', x, 3.9, 4.25, 1.25, k[i % 3])
+    leafbox(B, 'cape', 0, 13.4, 4.0, 3.4, 'leafg')
+    for t, (yy, rr, n) in enumerate(((23.6, 3.6, 10), (22.3, 5.2, 13), (20.8, 6.6, 15))):
         for i in range(n):
-            a = math.radians(38 + (322 - 38) * i / (n - 1)); x, z = -rr * math.sin(a), -rr * .82 * math.cos(a); tl = 24 + t * 6; q = k[(i + t) % 3]; part = 'cape' if z > 1.2 else 'body'
-            B(part, (x - 1.75, yy - 1.9, z - .08), (x + 1.75, yy + 1.6, z + .08), q, rot=('x' if abs(z) > abs(x) else 'z', (tl if z < 0 else -tl) if abs(z) > abs(x) else (tl if x > 0 else -tl), (x, yy + 1.6, z)) if abs(z) > abs(x) else ('y', 90, (x, yy, z)), faces=('north', 'south'), full=True)
+            a = math.radians(24 + (336 - 24) * i / (n - 1)); x, z = -rr * math.sin(a), -rr * .74 * math.cos(a); m = 1 if x > 0 else -1; B('body', (x - 1.5, yy - .1, z - 1.5), (x + 1.5, yy + .12, z + 1.5), k[(i + t) % 3], rot=('z', -m * (16 + t * 13) * min(1, abs(x) / 2.2), (x, yy, z)), faces=('up', 'down'), full=True)
+    B('body', (-3.2, 23.0, 1.6), (3.2, 25.6, 3.4), 'coat2'); B('body', (-3.3, 25.3, 1.5), (3.3, 25.9, 3.5), 'trim'); [B('body', (min(m * 2.0, m * 3.3), 22.8, -2.6), (max(m * 2.0, m * 3.3), 25.2, 2.2), 'coat2') for m in (-1, 1)]
+    for m in (-1, 1): L = 'legr' if m > 0 else 'legl'; x = R.PIVOT[L][0]; B(L, (x - 1.6, 6.4, -1.6), (x + 1.6, 7.6, 1.6), 'trim'); B(L, (x - 1.55, .5, -1.55), (x + 1.55, 6.6, 1.55), 'boot', shift=False); B(L, (x - 1.4, 0, -2.8), (x + 1.4, 1.4, 1.5), 'boot'); B(L, (x - 1.4, 6.0, -1.4), (x + 1.4, 12.6, 1.4), 'pants', shift=False); leafbox(B, L, x, 7.0, -1.85, .95, 'leafg')
     # the staff, a lit pumpkin lantern hung in its crook
-    k = ('leafr', 'leafo', 'leafy'); x, y, z = R.PIVOT['weapon']; B('weapon', (x - .45, y - 12.6, z - .45), (x + .45, y + 13.4, z + .45), 'wood', shift=False); B('weapon', (x - .4, y + 13.0, z - 3.0), (x + .4, y + 13.9, z + .5), 'wood'); B('weapon', (x - .4, y + 11.6, z - 3.4), (x + .4, y + 13.6, z - 2.7), 'wood')
+    k = ('leafr', 'leafo', 'leafy'); x, y, z = R.PIVOT['weapon']; B('weapon', (x - .45, y - 12.6, z - .45), (x + .45, y + 13.4, z + .45), 'wood', shift=False); [B('weapon', (x - .62, y + d, z - .62), (x + .62, y + d + 1.0, z + .62), 'trim') for d in (-12.8, -2.2, 1.6, 12.2)]; B('weapon', (x - .4, y + 13.0, z - 3.0), (x + .4, y + 13.9, z + .5), 'wood'); B('weapon', (x - .4, y + 11.6, z - 3.4), (x + .4, y + 13.6, z - 2.7), 'wood')
     B('weapon', (x - .1, y + 10.4, z - 3.15), (x + .1, y + 11.7, z - 2.95), 'trim'); B('weapon', (x - 1.7, y + 7.4, z - 4.75), (x + 1.7, y + 10.4, z - 1.35), 'jack', light=9, uv={f: [0, 0, 16, 16] for f in ('north', 'south', 'east', 'west', 'up', 'down')}); B('weapon', (x - .3, y + 10.3, z - 3.4), (x + .3, y + 11.0, z - 2.7), 'stem')
     for i, (dy, a) in enumerate(((11.6, 20), (6.0, -30))): B('weapon', (x + .5, y + dy - 1.0, z - 1.0), (x + .7, y + dy + 1.0, z + 1.0), k[i], rot=('x', a, (x, y + dy, z)), faces=('east', 'west'), full=True)
     r = random.Random(3)
@@ -298,18 +328,18 @@ def _ax_more(c):
     for x in range(64): put(fr, x, 60, y); put(fr, x, 61, y if x % 4 < 2 else a)
     sc = cloth(c['scarf'], 23); [put(sc, x, y_, y) for x in range(64) for y_ in range(64) if y_ % 12 < 3]
     st = cloth(c['shirt'], 26); [put(st, x, y_, c['coat2']) for x in range(64) for y_ in range(64) if y_ % 8 < 4]
-    return {'sock': st, 'leafcuff': cloth(b, 27), 'leafr': lf(a, mix(a, '#ffffff', .3)), 'leafo': lf(b, mix(b, '#ffffff', .35)), 'leafy': lf(y, mix(y, '#ffffff', .5)), 'pump': pump, 'jack': jack, 'stem': cloth('#4a7a34', 22), 'front': fr, 'scarf': sc}
+    return {'sock': st, 'leafcuff': cloth(b, 27), 'lining': cloth(c['trim'], 28), 'leafg': lf(c['trim'], '#fff6d0'), 'leafr': lf(a, mix(a, '#ffffff', .3)), 'leafo': lf(b, mix(b, '#ffffff', .35)), 'leafy': lf(y, mix(y, '#ffffff', .5)), 'pump': pump, 'jack': jack, 'stem': cloth('#4a7a34', 22), 'front': fr, 'scarf': sc}
 def _ax_stance(P, limb, T, math):
-    # the staff over his shoulder, his weight on one leg; he shifts; he bounces on his toes
-    sh = dict(armr=limb(1, 34, 6), forer=limb(1, 104, 0, 6), weapon=T(92), arml=limb(-1, -10, 26), forel=limb(-1, 58, 0, -44))
-    d = {'idle_a': P(**sh, body=T(0, 0, 4), head=T(0, 8, -9), legr=limb(1, 4, 0), legl=limb(-1, 12, 10), cape=T(3)), 'idle_b': P(lift=.5, _face='happy', **sh, body=T(0, 0, -3), head=T(-3, -12, 8), legr=limb(1, 10, 8), legl=limb(-1, 0), cape=T(6)), 'idle_c': P(armr=limb(1, 8, 10), forer=limb(1, 20), weapon=T(28), arml=limb(-1, 150, 8), forel=limb(-1, 70, 0, 20), head=T(8, -10, 6), body=T(2, 0, -3), legl=limb(-1, 10, 8), cape=T(4)),
-         'happy': P(lift=2.0, _face='happy', armr=limb(1, 150, 22), forer=limb(1, 10), weapon=T(160), arml=limb(-1, 150, 30), forel=limb(-1, 10), legr=limb(1, 40, 6), legl=limb(-1, -24, 6), head=T(-10), cape=T(-14)), 'jump': P(lift=2.0, _face='happy', armr=limb(1, 60, 30), forer=limb(1, 40), weapon=T(100), arml=limb(-1, 130, 40), forel=limb(-1, 10), legr=limb(1, 60), legl=limb(-1, -30), cape=T(-20))}
-    for i in range(4): a = math.sin(math.pi * i / 2 + math.pi / 4) * 1.35; d[f'walk_{i}'] = P(lift=.9 * (i % 2), body=T(3, a * 7, a * 3), head=T(-2, -a * 5, -a * 3), legr=limb(1, 36 * a), legl=limb(-1, -36 * a), **dict(sh, arml=limb(-1, 40 * a, 14), forel=limb(-1, 24)), cape=T(12 + 7 * (i % 2)))
+    # upright, the staff planted beside him at arm's length, the other hand on his hip under the mantle: he's practiced this. Then somebody makes him laugh
+    st = dict(armr=limb(1, 40, 24), forer=limb(1, 30, 0, 0), weapon=T(70), arml=limb(-1, -16, 30), forel=limb(-1, 62, 0, -62)); up = dict(legr=limb(1, 6, 5), legl=limb(-1, -3, 4))
+    d = {'idle_a': P(**st, **up, head=T(-4, -6, 0), cape=T(3)), 'idle_b': P(**st, **up, head=T(-2, 18, 3), cape=T(4)), 'idle_c': P(_face='happy', **dict(st, arml=limb(-1, 60, 4), forel=limb(-1, 100, 0, 34)), **up, head=T(6, -8, 5), cape=T(4)),
+         'happy': P(lift=1.0, _face='happy', armr=limb(1, 150, 22), forer=limb(1, 10), weapon=T(160), arml=limb(-1, 150, 30), forel=limb(-1, 10), legr=limb(1, 24, 6), legl=limb(-1, -14, 6), head=T(-10), cape=T(-8))}
+    for i in range(4): a = math.sin(math.pi * i / 2 + math.pi / 4) * 1.35; d[f'walk_{i}'] = P(lift=.4 * (i % 2), body=T(1, a * 4, 0), head=T(-2, -a * 3, 0), legr=limb(1, 30 * a), legl=limb(-1, -30 * a), armr=limb(1, 34 - 16 * a, 16), forer=limb(1, 36), weapon=T(70 - 16 * a), arml=limb(-1, 26 * a, 10), forel=limb(-1, 20), cape=T(14 + 6 * (i % 2)))
     return d
-AX = dict(shape=dict(sw=3.5, sd=2.1, ww=3.0, aw=2.4, lw=2.6, lx=1.75), stance=_ax_stance, legs=True, cuffy=16.0, seed=2, staff=True, skin='#f0c8a4', skin_dk='#d8a07a', iris=('#7a3406', '#d07a12', '#ffc850', '#3a1604'), brow='#7a3414', hair=('#6a2a10', '#a5481c', '#dc7a38'), blush='#f4a48c', freck='#c8703c', eye=13, ey=13, brows=1, by=9,
-          fringe=lambda x: 6.5 + 2.6 * math.sin(x / 3.1) + (2 if x < 6 else 0), shirt='#f4e4c0', coat='#d8641e', coat2='#a62c1c', trim='#f0b83a', pants='#6a4226', boot='#4a2c1a', belt='#5a3018', cape='#8e2416', cape2='#d8641e', glove='#8a5228', gem='#ffb83a', gem2='#fff4c0', fx='#f09028', fx2='#ffe890', cuff='coat2',
+AX = dict(shape=dict(sw=4.2, sd=2.3, ww=3.4, aw=2.7, lw=2.8, lx=1.8), stance=_ax_stance, legs=True, cuffy=16.0, seed=2, staff=True, skin='#e0a878', skin_dk='#c08050', iris=('#7a3406', '#d07a12', '#ffc850', '#3a1604'), brow='#7a3414', hair=('#6a2a10', '#a5481c', '#dc7a38'), blush='#cc7a50', freck='#c8703c', eyes=dict(tall=8, w=12, iw=6), ey=14, brows=3, by=9, nose='snub', smile='grin', chin=True, marks=((4, 23), (7, 24), (10, 23), (13, 21), (22, 21), (25, 23), (28, 24), (31, 23), (17, 20), (19, 21)), mark='#b8703e',
+          fringe=lambda x: 4.5 - 2.2 * math.sin(math.pi * x / 36) + (3.4 if x > 29 or x < 3 else 0), shirt='#f4e4c0', coat='#d8641e', coat2='#a62c1c', trim='#f0b83a', pants='#7a3a1e', boot='#4a2c1a', belt='#5a3018', cape='#8e1c16', cape2='#d8641e', glove='#8a5228', gem='#ffb83a', gem2='#fff4c0', fx='#f09028', fx2='#ffe890', cuff='coat2',
           leaf=('#c8301e', '#ec7a1e', '#f4c438'), pump='#f0801e', scarf='#c03420', more=_ax_more)
-AXEL = build('au_', 0.9, AX, _axel, {
+AXEL = build('au_', 0.98, AX, _axel, {
     '_frost': dict(coat='#8a6a5a', coat2='#5a4a4c', cape='#4a3a40', leaf=('#a08a86', '#d8c8b8', '#eef4f8'), pump='#e8dcc8', scarf='#6a8aa8', trim='#dfe8f0', hair=('#4a3a34', '#7a6054', '#b09a88'), fx='#bfe0f0', fx2='#ffffff'),
     '_green': dict(coat='#6a8a34', coat2='#3a5a24', cape='#2c4a1e', leaf=('#3f7a2a', '#7ab03a', '#c8d850'), pump='#8ab04a', scarf='#e8b03a', trim='#f0d060', fx='#8ac850', fx2='#f0ffc0')},
     dict(coat='#f4c83a', coat2='#fff2c8', cape='#fff6dc', leaf=('#ffd23a', '#ffe88a', '#fffbe8'), pump='#ffd84a', scarf='#ffffff', trim='#ffffff', pants='#c8a050', boot='#8a6a2a', hair=('#b88a2a', '#f0cc5a', '#fff2b0'), brow='#b88a2a', fx='#ffe060', fx2='#ffffff'))
@@ -359,9 +389,9 @@ def _ar_stance(P, limb, T, math):
          'happy': P(_face='happy', arml=limb(-1, 150, 10), forel=limb(-1, 14), glass=T(-164), armr=limb(1, 26, 6), forer=limb(1, 90, 0, 40), _hide=no, head=T(-10, 0, 4), cape=T(6)), 'jump': P(lift=1.2, **g, _hide=no, legr=limb(1, 26), legl=limb(-1, -10), cape=T(-10))}
     for i in range(4): a = math.sin(math.pi * i / 2 + math.pi / 4) * 1.35; d[f'walk_{i}'] = P(lift=.2 * (i % 2), body=T(-3, a * 4, 0), head=T(-5), legr=limb(1, 24 * a), legl=limb(-1, -24 * a), arml=limb(-1, 10 * a + 26, 10), forel=limb(-1, 96, 0, 24), glass=T(-120 - 10 * a), armr=limb(1, -26, 12), forer=limb(1, 46, 0, 60), _hide=no, cape=T(10 + 6 * (i % 2)))
     return d
-AR = dict(shape=dict(sw=3.8, sd=2.0, ww=2.7, aw=2.5, lw=2.6, lx=1.5), stance=_ar_stance, legs=True, pivots={'hip': (-3.6, 12.6, -2.2), 'glass': (-4.35, 13.4, -.6)}, parents={'hip': 'body', 'glass': 'forel'}, brows=1, by=10, ey=14, lid=4, seed=3, skin='#f2ceb4', skin_dk='#d8a68a', iris=('#33483a', '#6a8a6c', '#b4d0a8', '#18241c'), brow='#8a6434', hair=('#8a6230', '#c09450', '#ecd08a'), smile='sly', eye=11, wine='#8a1030', **{'raise': True},
-          fringe=lambda x: 4 - 2.4 * math.sin(math.pi * x / 36), shirt='#faf4ea', coat='#7a1f38', coat2='#4e1226', trim='#e8b840', pants='#f0e8d8', boot='#2a1c20', belt='#4e1226', cape='#4e1226', cape2='#c8a050', glove='#f4ecdc', gem='#d02850', gem2='#ffd0dc', sash='#e0d4f0', fx='#e8b840', fx2='#fff4c8', more=_ar_more)
+AR = dict(shape=dict(sw=3.8, sd=2.0, ww=2.7, aw=2.5, lw=2.6, lx=1.5), stance=_ar_stance, legs=True, pivots={'hip': (-3.6, 12.6, -2.2), 'glass': (-4.35, 13.4, -.6)}, parents={'hip': 'body', 'glass': 'forel'}, brows=1, by=9, ey=14, lid=2, nose='long', cheek=True, marks=((29, 25), (30, 25)), mark='#5a3428', eyes=dict(tall=7, w=13, iw=5), seed=3, skin='#f2ceb4', skin_dk='#d8a68a', iris=('#3a2a7a', '#6a5ad0', '#b8b0f0', '#1a1438'), brow='#8a6434', hair=('#8a6230', '#c09450', '#ecd08a'), smile='sly', eye=5, wine='#8a1030', **{'raise': True},
+          fringe=lambda x: 4 - 2.4 * math.sin(math.pi * x / 36), shirt='#faf4ea', coat='#34409a', coat2='#4a2478', trim='#e8b840', pants='#ece8f4', boot='#1c1a2e', belt='#3a1c60', cape='#3a1c62', cape2='#8a9ae8', glove='#f0ecf8', gem='#7a4ae8', gem2='#e0d8ff', sash='#b49af0', fx='#e8b840', fx2='#fff4c8', more=_ar_more)
 ARISTO = build('hr_', 1.0, AR, _aristo, {
-    '_navy': dict(coat='#26396e', coat2='#182448', cape='#182448', belt='#182448', sash='#b83048', gem='#4a8aff', gem2='#e0f0ff'),
+    '_navy': dict(coat='#6a2a8e', coat2='#3e1658', cape='#1c2c68', cape2='#6a8ae0', belt='#3e1658', sash='#8ab0f4', gem='#4a8aff', gem2='#e0f0ff'),
     '_vine': dict(coat='#2e5a3c', coat2='#1c3a28', cape='#1c3a28', belt='#1c3a28', sash='#8a3a6a', gem='#8a3ad0', gem2='#f0d8ff', trim='#d8c070')},
     dict(coat='#1a1a24', coat2='#0e0e16', cape='#0e0e16', cape2='#ff5a8a', trim='#ff8ab0', belt='#0e0e16', pants='#2a2a38', shirt='#ffe4ee', glove='#ffe4ee', sash='#ff5a8a', gem='#ff3a7a', gem2='#ffffff', hair=('#7a7a8c', '#c8c8d8', '#ffffff'), brow='#7a7a8c', fx='#ff7aa8', fx2='#ffffff'))

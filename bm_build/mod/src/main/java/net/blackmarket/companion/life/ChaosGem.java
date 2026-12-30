@@ -82,7 +82,7 @@ import java.util.concurrent.ThreadLocalRandom;
  *  - No text emojis: communicates via its shifting Abyssal Slit-Eye (calm/battle/overdrive/happy/sleep/shiny),
  *    expressive crystal posture, and haunting harmonic chimes.
  *  - Original Reliquary Amulet summon item ("The Fractured Reliquary" / chaos_prism): Use = Call / Call Over; Sneak+Use = Wardrobe Menu.
- *  - Unified Partner Wheel offhand-add (bm.pw64) + Take off the Pack (code 99660) + Heist Den Recruiter contract (code 8084).
+ *  - Unified Partner Wheel offhand-add (bm.pw90) + Take off the Pack (code 99660) + Heist Den Recruiter contract (code 8084).
  *  - Owner death cleanup + 1-second orphan model sweeper.
  */
 public final class ChaosGem {
@@ -351,7 +351,7 @@ public final class ChaosGem {
 	private static void ensureObjectives(MinecraftServer s) {
 		Scoreboard sb = s.getScoreboard();
 		for (String name : new String[]{
-			"bm.cx_own", "bm.pw64", "bm.cx_look", "bm.cx_wucos", "bm.cx_aura_own", "bm.cx_aura",
+			"bm.cx_own", "bm.pw90", "bm.cx_look", "bm.cx_wucos", "bm.cx_aura_own", "bm.cx_aura",
 			"bm.cx_shiny_own", "bm.cx_shiny", "bm.cx_over_force", "bm.cx_raid",
 			"bm.cx_tday", "bm.cx_tcnt", "bm.cx_ch", "bm.cx_quiet", "bm.cx_call", "bm.cx_swap",
 			"bm.hn_chaos", "bm.kua"
@@ -384,7 +384,7 @@ public final class ChaosGem {
 
 	public static boolean onWheel(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
-		return s != null && score(s, p, "bm.pw64") >= 1;
+		return s != null && score(s, p, "bm.pw90") >= 1;
 	}
 
 	/** earned, on the Rat Pack, or its Reliquary in hand */
@@ -590,7 +590,7 @@ public final class ChaosGem {
 		setScore(s, p, "bm.cx_own", 1);
 		Bonds.Memo m = Bonds.of(p.getUUID(), "chaos");
 		if (m.met < 0) { m.met = s.overworld().getDefaultClockTime() / 24000L; Bonds.touch(); }
-		if (!hasItem(p, "chaos_prism") && score(s, p, "bm.pw64") < 1) give(p, makePrism());
+		if (!hasItem(p, "chaos_prism") && score(s, p, "bm.pw90") < 1) give(p, makePrism());
 		if (celebrate) {
 			p.sendSystemMessage(Component.literal("[").withStyle(st -> st.withColor(0x555555))
 				.append(Component.literal("Black Market").withStyle(st -> st.withColor(0xAA00AA).withBold(true)))
@@ -1996,8 +1996,8 @@ public final class ChaosGem {
 			case CODE_WARDROBE -> openWardrobe(p);
 			case CODE_SETTINGS -> openSettings(p);
 			case CODE_TAKEBACK -> {
-				if (score(s, p, "bm.pw64") >= 1) {
-					setScore(s, p, "bm.pw64", 0);
+				if (score(s, p, "bm.pw90") >= 1) {
+					setScore(s, p, "bm.pw90", 0);
 					p.removeTag("bm.pw_chaos");
 					give(p, makePrism());
 					p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.7f, 1.2f);

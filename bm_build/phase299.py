@@ -30,6 +30,8 @@ ROSTER = {
     'glitch': ('glitch_pet_art', None, 'float'), 'gdoodle': ('goldendoodle_pet_art', None, 'bird'),
     'gem': ('gem_art', 'bm.cgp_', 'float'),                     # (3.4b: the Gem of Creativity - its sketches for Kettle, Capshun and Emma)
     'pearl': ('pearlman_art', 'bm.pmp_', 'biped'),              # (3.6c, the owner: he had no life of his own - nothing to pet, nothing to say)
+    'emerson': ('f5art_emerson', None, 'biped'), 'axel': ('f5art_axel', None, 'biped'), 'gameboy': ('f5art_gameboy', None, 'biped'), 'aristo': ('f5art_aristo', None, 'biped'),       # (5.6)
+    'axiom': ('f5art_axiom', None, 'quad'), 'patch': ('f5art_patch', None, 'biped'),
     'vexis': ('vexis_art', None, 'biped'),                      # (3.6i, the owner: "Vexis needs to be added to the followers' full of life")
     'keeper': ('keeper_art', None, 'float'),                    # (3.4e: the Keeper of Bonds - its idle weaving and wings, and its threads)
 }
@@ -43,9 +45,9 @@ SPRING_NAMES = {'tail': (9, 70), 'tail1': (10, 40), 'tail2': (8, 45), 'tail3': (
                 'cape': (7, 45), 'skirt': (12, 22), 'wingl': (11, 25), 'wingr': (11, 25), 'winglo': (9, 30), 'wingro': (9, 30), 'finl': (12, 30), 'finr': (12, 30),
                 'weed': (6, 60), 'fish': (14, 20), 'tend': (6, 50), 'tendl': (6, 50), 'neck1': (14, 12), 'neck2': (12, 16), 'neck3': (10, 20),
                 'w1l': (11, 20), 'w1r': (11, 20), 'w2l': (10, 24), 'w2r': (10, 24), 'w3l': (9, 28), 'w3r': (9, 28), 'trail': (6, 60), 'shards': (8, 30),
-                'lid': (10, 30), 'threadr': (7, 55), 'threadl': (7, 55), 'wing_r': (11, 25), 'wing_l': (11, 25), 'bubble': (6, 30), 'chunk': (8, 40), 'pool': (4, 0)}
+                'lid': (10, 30), 'threadr': (7, 55), 'threadl': (7, 55), 'wing_r': (11, 25), 'wing_l': (11, 25), 'bubble': (6, 30), 'chunk': (8, 40), 'pool': (4, 0), 'tab': (9, 30), 'cart': (14, 6), 'core': (10, 14)}
 NOT_SPRINGS = {'pool', 'bubble'}            # (3.4g: a bubble holds its follower - Bones's; swung, it tipped into a great flat disc)
-HEAD = {'fishy': 'fish', 'cecil': 'head'}
+HEAD = {'gameboy': 'body', 'fishy': 'fish', 'cecil': 'head'}
 
 
 def parts_of(key, A):
@@ -78,6 +80,7 @@ def parents(key, A, parts):
 
 def bones(key, parts, kind):
     b = {'head': HEAD.get(key, 'head' if 'head' in parts else None), 'body': 'body' if 'body' in parts else ('core' if 'core' in parts else parts[0])}
+    if key == 'axiom': b['body'] = 'body'
     if kind == 'quad':
         b.update(armr='legfr', arml='legfl', legs=[p for p in ('legfr', 'legfl', 'legbr', 'legbl') if p in parts], front=['legfr', 'legfl'], back=['legbr', 'legbl'])
     else:
@@ -93,6 +96,8 @@ def generate(G):
     import phase95 as FX
     out, faces = {}, 0
     for key, (mod, pre, kind) in ROSTER.items():
+        import fol5art
+        if key in fol5art._MAKERS and mod.startswith('f5art_'): fol5art.get(key)
         A = importlib.import_module(mod)
         who = phase125.WHO[key]
         name, pron, col = who[0], who[1], who[2]

@@ -6,8 +6,8 @@ generator for them, so they're kept as files).
 
 It was first patched straight into a built pack and never into the source; this is that work, written where a build makes it.
 
-Its numbers (saved in worlds - never move them): 64 on the Rat Pack (bm.pw64, storage bm:pw p<pid>.k64), 63 on the full-house card.
-A new follower would take 64 next: skip over it (generate() stops the build if one lands on it)."""
+Its numbers: 90 on the Rat Pack (bm.pw90, storage bm:pw p<pid>.k90), 90 on the full-house card. (Until 5.6 they were 64 and 63; the six new followers count on through those, so a world from before is moved over once a player: p301/move, tag bm.cxm90.)
+Never move them again: they're saved in worlds."""
 import json, os, shutil
 from items import T, item
 from nbt import snbt
@@ -15,7 +15,7 @@ import phase28 as P28
 
 NAME, COL = 'The Gem of Chaos', '#d848ff'
 TCOL = '#e040c8'                       # (its name at the Tailor's)
-SLOT, FHW = 64, 63
+SLOT, FHW = 90, 90
 HOST = 'type=minecraft:wolf,tag=bm.cxpet'
 OUT = HOST + ',tag=!bm.ffpet'          # (not a framed one)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -122,7 +122,11 @@ def generate(G):
     assert f'p179/w/add{SLOT}' not in F and f'p277/ap/f{SLOT}' not in F, f'slot {SLOT} on the Rat Pack is the Gem of Chaos: a new follower takes the next one'
     import phase282 as P282
     assert f'execute if score @s bm.fhw matches {FHW} run return run function' not in '\n'.join(F['p282/call']), f'{FHW} on the full-house card is the Gem of Chaos'
-    objs = ['bm.pw64', 'bm.cx_own', 'bm.cx_raid', 'bm.cx_wucos', 'bm.cx_aura_own', 'bm.cx_aura', 'bm.cx_swap', 'bm.cx_call']
+    PW = __import__('phase179').PW; LAST = len(PW) - 1                        # (5.6: whoever's the last on the wheel)
+    fn('p301/move', ['tag @s add bm.cxm90', 'execute unless score @s bm.pw64 matches 1 run return 0', 'function bm:p179/w/pid', 'function bm:p301/movem with storage bm:tmp pw', f'scoreboard players set @s bm.pw{SLOT} 1', 'scoreboard players reset @s bm.pw64'])
+    fn('p301/movem', [f'$data modify storage bm:pw p$(pid).k{SLOT} set from storage bm:pw p$(pid).k64', '$data remove storage bm:pw p$(pid).k64'])
+    F['loop/second'].append('execute as @a[tag=!bm.cxm90] run function bm:p301/move')
+    objs = [f'bm.pw{SLOT}', 'bm.cx_own', 'bm.cx_raid', 'bm.cx_wucos', 'bm.cx_aura_own', 'bm.cx_aura', 'bm.cx_swap', 'bm.cx_call']
     F['load'][-1:-1] = [f'scoreboard objectives add {o} dummy' for o in objs]
     G.OBJECTIVES += objs
     own = 'execute if score @s bm.cx_own matches 1.. '
@@ -152,7 +156,7 @@ def generate(G):
                            f'execute if score #q bm.rng matches 1 run data modify storage bm:ui tl.r_cx{i} set value {snbt(T("OWNED", "#7aff7a", bold=True))}']
         dlg.append(P28.btn([T(nm, col, bold=True), T('  '), f'@@RAW:r_cx{i}@@'], code, width=220))
         fn(f'p103/tl/cx{i}', ['execute unless score @s bm.menu matches 7740 run return run function bm:p28/stale'] + has(bit) + [
-            'scoreboard players set #tlp bm.rng 66', f'execute if score #q bm.rng matches 1 run return run function bm:p103/tl/note {{t:"{nm} is in {NAME}\'s wardrobe already."}}',
+            'scoreboard players set #tlp bm.rng 198', f'execute if score #q bm.rng matches 1 run return run function bm:p103/tl/note {{t:"{nm} is in {NAME}\'s wardrobe already."}}',
             'function bm:p103/wallet', f'execute if score #tw bm.rng matches ..{price - 1} run return run function bm:p103/tl/poor {{n:{price}}}',
             f'scoreboard players set #need bm.rng {price}', 'function bm:p103/spend', f'scoreboard players add @s bm.cx_wucos {bit}',
             unlocked(nm, TCOL, 'Equip it in its Wardrobe menu.'), yes, 'function bm:p103/tl/p_chaos'])
@@ -164,15 +168,15 @@ def generate(G):
                    dlg + [P28.btn([T('« The Tailor', 'gray')], 7740, width=180)], columns=2)
     fn('p103/tl/p_chaos_dlg', [f'$dialog show @s {P28.inline(dl)}'])
     act.append(f'execute if score #act bm.pay matches {B_PAGE} run return run function bm:p103/tl/p_chaos')
-    act.append(f'execute if score #act bm.pay matches {B_AURA} run return run function bm:p138/tl/a64')
-    F['p103/tl/reopen'].append('execute if score #tlp bm.rng matches 66 run return run function bm:p103/tl/p_chaos')
+    act.append(f'execute if score #act bm.pay matches {B_AURA} run return run function bm:p138/tl/a99')
+    F['p103/tl/reopen'].append('execute if score #tlp bm.rng matches 198 run return run function bm:p103/tl/p_chaos')
     add = lambda st, x: f'data modify storage bm:ui {st}.acts append value {snbt(x)}'
     _before(F['p103/tl/main'], 'function bm:p261/pg/tl', [own + 'run ' + add('tl', P28.btn([T(NAME, TCOL, bold=True)], B_PAGE, width=180))])
     _before(F['p103/tl/auras'], 'function bm:p261/pg/ta', [
         own + f'{w} score @s bm.cx_aura_own matches 1.. run ' + add('tl', P28.btn([T(AURA, TCOL, bold=True), T(f' ({NAME})  ', 'gray'), t], B_AURA, width=200))
         for w, t in (('unless', T(f'{AURA_PRICE} coins', '#ffcf40')), ('if', T('OWNED', '#7aff7a', bold=True)))])
     _before(F['p28/act'], 'matches 7729 run return run function bm:p104/leave_now', [f'execute if score #act bm.pay matches {B_PAGE} if score @s bm.menu matches 7740 run return run function bm:p103/tl/act'])
-    fn('p138/tl/a64', ['execute unless score @s bm.menu matches 7740 run return run function bm:p28/stale', 'scoreboard players set #tlp bm.rng 65',
+    fn('p138/tl/a99', ['execute unless score @s bm.menu matches 7740 run return run function bm:p28/stale', f'scoreboard players set #tlp bm.rng {len(__import__("phase99").BASE) + 1}',
                        f'execute if score @s bm.cx_aura_own matches 1.. run return run function bm:p103/tl/note {{t:"{NAME} has {AURA} already."}}', 'function bm:p103/wallet',
                        f'execute if score #tw bm.rng matches ..{AURA_PRICE - 1} run return run function bm:p103/tl/poor {{n:{AURA_PRICE}}}', f'scoreboard players set #need bm.rng {AURA_PRICE}',
                        'function bm:p103/spend', 'scoreboard players set @s bm.cx_aura_own 1', 'scoreboard players set @s bm.cx_aura 1',
@@ -180,14 +184,14 @@ def generate(G):
 
     # ---- the Recruiter: its Raid Contract
     carried = 'if items entity @s container.* *[minecraft:custom_data~{bm:"chaos_contract"}]'
-    fn('p137/rc/f63', ['scoreboard players set #rcp bm.rng 0', 'execute unless score @s bm.cx_own matches 1.. run return run function bm:p137/rc/note {t:"He only deals in names you know."}',
+    fn('p137/rc/f99', ['scoreboard players set #rcp bm.rng 0', 'execute unless score @s bm.cx_own matches 1.. run return run function bm:p137/rc/note {t:"He only deals in names you know."}',
                        f'execute if score @s bm.cx_raid matches 1.. run return run function bm:p137/rc/note {{t:"{NAME} is signed on already."}}',
                        f'execute {carried} run return run function bm:p137/rc/note {{t:"You have that contract - use it to sign {NAME} on."}}', 'function bm:p103/wallet',
                        f'execute if score #tw bm.rng matches ..{CONTRACT_PRICE - 1} run return run function bm:p137/rc/poor {{n:{CONTRACT_PRICE}}}', f'scoreboard players set #need bm.rng {CONTRACT_PRICE}',
                        'function bm:p103/spend', 'loot give @s loot bm:items/chaos_contract', yes,
                        tellraw('@s', [T('[', 'dark_gray'), T('Heist', '#ffcf40', bold=True), T('] ', 'dark_gray'), T('The Recruiter hands you ', 'gray'),
                                       T(f'Raid Contract: {NAME}', COL, bold=True), T('. Use it once to sign it on.', 'gray')]), 'function bm:p137/rc/reopen'])
-    F['p137/rc/act'].append(f'execute if score #act bm.pay matches {B_CONTRACT} run return run function bm:p137/rc/f63')
+    F['p137/rc/act'].append(f'execute if score #act bm.pay matches {B_CONTRACT} run return run function bm:p137/rc/f99')
     st = lambda k, t: f'execute if score #st bm.rng matches {k} run ' + add('rc', P28.btn([T(NAME, COL, bold=True), T('  '), t], B_CONTRACT, width=180))
     _before(F['p137/rc/main'], 'execute store result storage bm:ui rc.n int 1', [
         'scoreboard players set #st bm.rng 0', own + 'run scoreboard players add #n bm.rng 1', own + 'run scoreboard players set #st bm.rng 1',
@@ -205,13 +209,13 @@ def generate(G):
                              tellraw('@s', PREFIX + [T(NAME, COL, bold=True), T(' goes on your Rat Pack. ', 'gray'), T(f'(Use the Rat Pack to call {NAME}.)', 'dark_gray')])])
     fn(f'p179/w/addm{SLOT}', [f'$data modify storage bm:pw p$(pid).k{SLOT} set from entity @s equipment.offhand'])
     use = F['p179/w/use']
-    egg = 'minecraft:custom_data~{bm:"doodle_egg"}'
+    egg = f'minecraft:custom_data~{{bm:"{PW[-1][7]}"}}'
     k = next(i for i, l in enumerate(use) if l.startswith('execute unless score @s bm.rq_pwheel') and egg in l); use[k] = use[k].replace(egg, egg + '|minecraft:custom_data~{bm:"chaos_prism"}', 1)
-    _after(use, 'function bm:p179/w/add63', [f'execute if score @s bm.rq_pwheel matches 1.. {HAS}run return run function bm:p179/w/add{SLOT}'])
-    _after(F['p179/w/wuse'], 'function bm:p179/w/add63', [f'execute {HAS}run return run function bm:p179/w/add{SLOT}'])
+    _after(use, f'function bm:p179/w/add{LAST}', [f'execute if score @s bm.rq_pwheel matches 1.. {HAS}run return run function bm:p179/w/add{SLOT}'])
+    _after(F['p179/w/wuse'], f'function bm:p179/w/add{LAST}', [f'execute {HAS}run return run function bm:p179/w/add{SLOT}'])
     _after(F['p179/w/recall'], 'function bm:p179/w/fetch', [f'execute as @e[{OUT}] if score @s bm.pid = #me bm.pid at @s run function bm:p179/w/fetch'])
-    _after(F['p259/w/rows'], 'bm.pw63 matches 1', [f'execute if score @s bm.pw{SLOT} matches 1 run scoreboard players set #pwany bm.rng 1'])
-    _after(F['p277/ap/k_fol'], 'function bm:p277/ap/f63', [f'execute unless score @s bm.pw{SLOT} matches 1 if items entity @s container.* *[minecraft:custom_data~{{bm:"chaos_prism"}},!minecraft:custom_data~{{bm_rpno:1b}}] run function bm:p277/ap/f{SLOT}'])
+    _after(F['p259/w/rows'], f'bm.pw{LAST} matches 1', [f'execute if score @s bm.pw{SLOT} matches 1 run scoreboard players set #pwany bm.rng 1'])
+    _after(F['p277/ap/k_fol'], f'function bm:p277/ap/f{LAST}', [f'execute unless score @s bm.pw{SLOT} matches 1 if items entity @s container.* *[minecraft:custom_data~{{bm:"chaos_prism"}},!minecraft:custom_data~{{bm_rpno:1b}}] run function bm:p277/ap/f{SLOT}'])
     fn(f'p277/ap/f{SLOT}', ['data modify storage bm:rp a.id set value "chaos_prism"', f'data modify storage bm:rp a.i set value {SLOT}', 'execute unless function bm:p277/ap/find run return 0',
                             'function bm:p277/ap/fol with storage bm:rp a', 'scoreboard players set @s bm.cx_own 1',
                             tellraw('@s', [T('[', 'dark_gray'), T('Rat Pack', '#b48cff', bold=True), T('] ', 'dark_gray'), T(NAME, COL, bold=True),

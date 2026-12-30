@@ -43,7 +43,8 @@ CODE = 7900                       # (the ledger's: followers 7900+, vault hires 
 def ccode(i):
     """(2.87) a called follower's ledger code: the first twenty 7900-7919, the next fifteen 7884-7898 (7920 on are the vault hires),
     then (2.98) 7986-7999, then (3.1, the new followers) 7936-7949 (past the hirelings' 7930-7935)"""
-    assert i < 63, i
+    assert i < 83, i
+    if i >= 63: return 8510 + (i - 63)                     # (5.6: 8510-8529)
     return CODE + i if i < 20 else 7884 + (i - 20) if i < 35 else 7986 + (i - 35) if i < 49 else 7936 + (i - 49)
 VAULT = '#e8b8ff'
 
@@ -56,14 +57,14 @@ def generate(G):
     fn, wjson, title, tellraw, give, PREFIX = G.fn, G.wjson, G.title, G.tellraw, G.give, G.PREFIX
     say = lambda txt, col='gray': title('@s', 'actionbar', T(txt, col))
     tick, fast, second = [], [], []
-    objs = ['bm.crew', 'bm.crewoff', 'bm.crewoff2', 'bm.crewoff3', 'bm.eskl']
+    objs = ['bm.crew', 'bm.crewoff', 'bm.crewoff2', 'bm.crewoff3', 'bm.crewoff4', 'bm.eskl']
     G.FUNCS['load'][-1:-1] = [f'scoreboard objectives add {o} dummy' for o in objs]
     G.OBJECTIVES += objs
     P = PREFIX
     BIT = P89.BIT
     init = ['execute unless score @s bm.pid matches 1.. run function bm:p21/pid', 'scoreboard players operation #me bm.pid = @s bm.pid',
             'execute unless score @s bm.fcon matches 0.. run scoreboard players set @s bm.fcon 0', 'execute unless score @s bm.fcon2 matches 0.. run scoreboard players set @s bm.fcon2 0', 'execute unless score @s bm.fcon3 matches 0.. run scoreboard players set @s bm.fcon3 0', 'execute unless score @s bm.crew matches 0.. run scoreboard players set @s bm.crew 0',
-            'execute unless score @s bm.crewoff matches 0.. run scoreboard players set @s bm.crewoff 0', 'execute unless score @s bm.crewoff2 matches 0.. run scoreboard players set @s bm.crewoff2 0', 'execute unless score @s bm.crewoff3 matches 0.. run scoreboard players set @s bm.crewoff3 0']
+            'execute unless score @s bm.crewoff matches 0.. run scoreboard players set @s bm.crewoff 0', 'execute unless score @s bm.crewoff2 matches 0.. run scoreboard players set @s bm.crewoff2 0', 'execute unless score @s bm.crewoff4 matches 0.. run scoreboard players set @s bm.crewoff4 0', 'execute unless score @s bm.crewoff3 matches 0.. run scoreboard players set @s bm.crewoff3 0']
     fn('p98/init', init)
     def bit(obj, b):
         return [f'scoreboard players operation #q bm.rng = @s {obj}', f'scoreboard players set #bit bm.rng {b}',
@@ -73,9 +74,10 @@ def generate(G):
     #  switched the Frog hireling off too. Their own score now)
     OFF3 = {k: 2 ** j for j, (k, *_r) in enumerate(HIRED)}
     # (2.96: past the 31st follower the bits go on in a second score, bm.crewoff2)
-    OFF2 = {k: 2 ** (i - 31) for i, (k, *_r) in enumerate(CALLED) if i >= 31}
+    OFF2 = {k: 2 ** (i - 31) for i, (k, *_r) in enumerate(CALLED) if 31 <= i < 62}
+    OFF4 = {k: 2 ** (i - 62) for i, (k, *_r) in enumerate(CALLED) if i >= 62}                # (5.6: and on in a fourth)
     assert len(OFF2) <= 31, f'bm.crewoff2 is full ({len(OFF2)}): a third crew score is needed'     # (3.1j: the build stops, not 2^31)
-    off_obj = lambda k: ('bm.crewoff3', OFF3[k]) if k in OFF3 else ('bm.crewoff2', OFF2[k]) if k in OFF2 else ('bm.crewoff', OFF[k])
+    off_obj = lambda k: ('bm.crewoff3', OFF3[k]) if k in OFF3 else ('bm.crewoff4', OFF4[k]) if k in OFF4 else ('bm.crewoff2', OFF2[k]) if k in OFF2 else ('bm.crewoff', OFF[k])
     FILED = {k: 2 ** j for j, (k, *_r) in enumerate(HIRED)}
     FILED.update({i: 2 ** (1 + i) for i in P77.HIRE})
     in_heist = 'execute if entity @s[tag=bm.gvp] if dimension bm:gutter'

@@ -410,6 +410,9 @@ _MAKERS = {'gdoodle': _gdoodle, 'talus': lambda: _kaiju('kaiju_ape_art', 'talus'
            'rex': _rex, 'ferro': _ferro, 'knight': _knight, 'mimic': _mimic, 'glitch': _glitch, 'cake': _cake, 'sapling': _sapling, 'spawner': _spawner, 'cairn': _cairn}
 
 
+_MAKERS.update({w: (lambda w: lambda: __import__('fol6').art(w))(w) for w in fol5._F6.ORDER6})
+
+
 def get(w):
     if w not in _MADE:
         a = _MAKERS[w]()

@@ -148,6 +148,12 @@ SIG = {
               px('minecraft:dust{color:[0.29,0.69,1.0],scale:1.0}', 0.0, 0.3, 0.0, 6)]), (16, P('block_1'), []), (19, IDLE, [snd('minecraft:block.note_block.bit', 0.4, 1.2)]), (22, IDLE, [])],
     'pxcecil': [(1, P('hex_0'), [snd('minecraft:block.note_block.bit', 0.4, 0.8)]), (4, P('hex_1'), []), (7, P('hex_2'), [px('minecraft:witch', 0.0, 0.3, 0.0, 6)]),
                 (10, P('hex_3'), [snd('minecraft:block.note_block.bit', 0.4, 1.4)]), (16, P('hex_1'), []), (19, IDLE, []), (22, IDLE, [])],
+    'emerson': hold(P('idle_c'), 40, [px('minecraft:end_rod', 0.0, 0.3, 0.01, 2), snd('item.armor.equip_leather' if False else 'minecraft:item.armor.equip_leather', 0.4, 0.8)]),
+    'axel': hold(P('idle_c'), 34, [px('minecraft:dust{color:[0.94,0.48,0.12],scale:1.0}', 0.4, 0.4, 0.0, 8), snd('minecraft:block.azalea_leaves.break', 0.4, 1.4)]),
+    'gameboy': [(1, P('press'), [snd('minecraft:block.note_block.bit', 0.4, 1.2)]), (8, IDLE, []), (12, P('press'), [snd('minecraft:block.note_block.bit', 0.4, 1.5)]), (20, IDLE, [face('happy', 14), snd('minecraft:block.note_block.bit', 0.4, 1.9)]), (34, IDLE, [])],
+    'aristo': hold(P('idle_b'), 34, [snd('minecraft:entity.generic.drink', 0.35, 1.2), face('blink', 14)]),
+    'axiom': [(1, P('idle_c'), [snd('minecraft:block.piston.extend', 0.2, 0.7)]), (20, P('idle_b'), [px('minecraft:electric_spark', 0.6, 0.4, 0.05, 6)]), (40, IDLE, [snd('minecraft:block.piston.contract', 0.2, 0.7)]), (46, IDLE, [])],
+    'patch': [(1, P('wobble'), [snd('minecraft:block.note_block.xylophone', 0.4, 1.0)]), (8, P('apart'), [px('minecraft:wax_on', 0.0, 0.4, 0.02, 6), snd('minecraft:block.amethyst_block.break', 0.4, 1.2)]), (18, P('together'), [face('happy', 14), snd('minecraft:block.amethyst_block.chime', 0.5, 1.5)]), (32, IDLE, [])],
     'gdoodle': [(1, P('alert'), [face('surprised', 10)]), (10, P('proud'), [face('happy', 20), px('minecraft:wax_on', 0.2, 0.3, 0.0, 5), snd('minecraft:entity.wolf.ambient', 0.4, 1.3)]), (32, IDLE, [])],
 }
 

@@ -15,7 +15,9 @@ import fol5flag as FL
 
 ORDER = ['glitch', 'cake', 'sapling', 'spawner', 'cairn', 'knight', 'mimic', 'ferro', 'rex', 'talus', 'trivyrn', 'gdoodle']
 FLAG = {'glitch': 'GLITCH', 'cake': 'CAKE', 'sapling': 'SAPLING', 'spawner': 'SPAWNER', 'cairn': 'CAIRN', 'knight': 'KNIGHT', 'mimic': 'MIMIC', 'ferro': 'FERRO', 'rex': 'REX', 'talus': 'TALUS', 'trivyrn': 'TRIVYRN', 'gdoodle': 'GDOODLE'}
-PHASE = {'glitch': 'phase264', 'cake': 'phase265', 'sapling': 'phase266', 'spawner': 'phase267', 'cairn': 'phase268', 'knight': 'phase269', 'mimic': 'phase270', 'ferro': 'phase271', 'rex': 'phase272', 'talus': 'phase273', 'trivyrn': 'phase274', 'gdoodle': 'phase275'}
+import fol6 as _F6                                  # (5.6: six more)
+ORDER += list(_F6.ORDER6); FLAG.update({w: w.upper() for w in _F6.ORDER6})
+PHASE = {**_F6.PHASE6, 'glitch': 'phase264', 'cake': 'phase265', 'sapling': 'phase266', 'spawner': 'phase267', 'cairn': 'phase268', 'knight': 'phase269', 'mimic': 'phase270', 'ferro': 'phase271', 'rex': 'phase272', 'talus': 'phase273', 'trivyrn': 'phase274', 'gdoodle': 'phase275'}
 NOT_IN_COMPASS = True
 
 
@@ -46,7 +48,7 @@ def _dyes(word, d1, d2, d3, looks):
 P8 = '@a[distance=..8,gamemode=!spectator]'           # (phase180's golden doll: everyone near it)
 _P = lambda p, n=24, s=0.4, h=0.7, v=0.03: f'{p} ~ ~1 ~ {s} {h} {s} {v} {n}'     # (phase226.P)
 
-SPEC = {}
+SPEC = dict(_F6.SPEC6)
 
 # ---------------------------------------------------------------------------------------------------- 53: THE GLITCH
 _gl = _looks('Bezel', ('Beige 1989', ('#3a3020', '#c8b890', '#f4ecd4')), ('Clear Purple', ('#1a0a30', '#7a4ac8', '#d8c0ff')),

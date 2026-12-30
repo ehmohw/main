@@ -288,6 +288,7 @@ def generate(G):
     hub['actions'].insert(0, copy.deepcopy(PLAN_BTN))       # (later phases that rebuild the Office from HUB put this back on top - see phase117)
     fn('p80/office_dlg', [f'$dialog show @s {P28.inline(hub)}'])
     G.FUNCS['p28/act'].append(f'execute if score #act bm.pay matches {MENU_CODE}..{MENU_CODE + 199} run return run function bm:p80/act')
+    G.FUNCS['p28/act'].append('execute if score #act bm.pay matches 8510..8529 run return run function bm:p80/act')      # (5.6: the crew ledger's followers past the 63rd)
     act = ['execute unless function bm:p80/can run return run function bm:p28/stale',
            f'execute unless score @s bm.menu matches {MENU_CODE}..{MENU_CODE + 199} run return run function bm:p28/stale',
            f'execute if score #act bm.pay matches {MENU_CODE} run return run function bm:p80/office',
