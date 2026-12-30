@@ -279,3 +279,10 @@ gold_nugget: First Medal ~ It's from a cereal box. She's never been prouder.
 feather: Aerodynamics ~ She's studied it. It didn't help.
 string: Spare Cape ~ It's a cape for a mouse. There's a mouse.
 glass_bottle: Mystery Goo ~ "EVIDENCE!" It's jam.
+@vivi
+paper: An Invoice ~ "For: Being in the same room as me."
+gold_nugget: First Nugget ~ She found it in a drain. She went back every day for a year.
+copper_ingot: Spare Heart Part ~ It turns by itself, a little.
+clock: Somebody's Watch ~ It has somebody else's initials on it. She's never said whose.
+string: Boot Laces ~ Knotted in four places. She could buy the shop.
+glass_bottle: Perfume ~ "Eau de Interest." It's mostly violets.

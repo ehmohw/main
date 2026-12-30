@@ -401,3 +401,13 @@ d.drown: SWIM, citizen! UP! Toward the SHINY! | I'm coming in! I can't swim! I'M
 d.fire: STOP! DROP! I always forget the last one! ROLL! | You're a HUMAN TORCH! That name's TAKEN!
 d.cactus: The Prickler! We meet AGAIN! | I hugged one once. I thought that it was waving.
 d.lava: NO! NO NO NO! GRAB MY HAND! GRAB IT! | Don't you EVER... I'm not fast enough for lava. Please don't make me find out.
+@vivi
+k.1: Nobody move. It's keeping accounts. | That's one. I know a warning letter when I hear one.
+k.2: That's the second notice, darling. You don't want the third. | (she's stuffed a glove against her chest, and it's STILL ticking)
+k.3: Final demand. I'm leaving. You're leaving. That's not a suggestion. | I've got a whole vault of things that I can't replace, and I'm looking at one. MOVE.
+k.4: Run! I'll be right behind you! I'll be in FRONT of you! RUN! | It's come to COLLECT!
+d.fall: What a drop! I've seen banks do that! | Next time, borrow the parasol! I'll waive the deposit!
+d.drown: UP! Kick! I did NOT approve this! | You can't be liquid ALL the time, darling! Breathe!
+d.fire: You're on FIRE! Put it OUT! You're not even INSURED! | Roll! In the DIRT! I don't care what it costs, ROLL!
+d.cactus: That plant's got a better lawyer than you have. | Ooh. Pointed. I like it. Not on you.
+d.lava: NO! Get OUT of there! Leave the things! LEAVE THEM! They're only THINGS! | (she's shaking) I've watched things go into a furnace. Don't. Not you.

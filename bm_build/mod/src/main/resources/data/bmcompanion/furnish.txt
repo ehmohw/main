@@ -39,3 +39,4 @@ axiom | iron copper anvil lodestone lightning_rod stone_bricks blue_carpet leaf_
 patch | decorated_pot stained_glass amethyst brick loom purple_wool yellow_wool cracked | brick amethyst_shard clock bucket string | kebab unpacked pool changing plant | wither fire burning_skull
 steve | crafting_table furnace chest oak_planks cobblestone torch red_bed grass_block | iron_pickaxe torch apple map compass wheat_seeds | creebet pigscene wanderer meditative | wither skull_and_roses
 allie | pink_wool pink_carpet white_wool yellow_wool pink_bed bell red_banner pink_stained_glass | cookie paper clock spyglass pink_tulip firework_rocket | match donkey_kong wanderer changing kebab | wither skull_and_roses wasteland
+vivi | purple_wool purple_carpet yellow_wool gold_block purple_bed clock yellow_banner lantern | gold_ingot clock emerald honey_bottle copper_ingot amethyst_shard | match wanderer aztec bust | wasteland creebet pool

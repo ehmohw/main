@@ -33,6 +33,10 @@ final class Quirks {
 		"aristo", List.of(
 			List.of(b(0, "swat", 14, "serious"), b(18, "spin", 18, "happy", "item.armor.equip_leather 0.7 1.1", "", ""), b(40, "bow", 24, "happy", "", "minecraft:wax_on", "")),
 			List.of(b(0, "read", 60, "serious", "item.book.page_turn 0.6 1", "", ""), b(64, "laugh", 18, "happy"), b(84, "shake", 14, "serious"))),
+		"vivi", List.of(
+			List.of(b(0, "scribble", 40, "happy", "block.chain.place 0.4 1.8", "minecraft:wax_on", ""), b(44, "nod", 14, "happy", "block.note_block.bell 0.4 2", "", "")),
+			List.of(b(0, "spin", 16, "happy", "item.elytra.flying 0.12 2", "", ""), b(20, "bow", 24, "happy"), b(48, "laugh", 24, "happy")),
+			List.of(b(0, "lean", 26, "serious", "block.tripwire.click_on 0.4 1.8", "", ""), b(30, "shake", 14, "serious"), b(48, "fist", 20, "happy", "block.note_block.bell 0.4 1.6", "", ""))),
 		"allie", List.of(
 			List.of(b(0, "fist", 22, "serious", "block.note_block.bell 0.5 1.4", "", ""), b(24, "spin", 16, "happy"), b(42, "tumble", 24, "surprised", "entity.player.small_fall 0.6 1.3", "minecraft:poof", ""), b(70, "cheer", 26, "happy", "block.note_block.bell 0.5 1.9", "minecraft:heart", "")),
 			List.of(b(0, "jacks", 60, "happy"), b(62, "flinch", 14, "hurt"), b(78, "laugh", 20, "happy")),

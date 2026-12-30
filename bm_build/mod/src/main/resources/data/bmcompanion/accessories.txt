@@ -79,3 +79,5 @@ ac.on: Is it for me or for a BIT of me? | It's stuck on! I've only got one glue,
 ac.on: oh sick, cosmetics | ty. does it have protection
 @allie
 ac.on: A new gadget! What's it do? ...Look CUTE? Its power is CUTENESS! | Every hero needs an accessory! It's in the handbook! I wrote the handbook!
+@vivi
+ac.on: It suits me. Everything expensive does. | Is it one of a kind? Say yes. Lie to me.

@@ -1068,6 +1068,7 @@ if __name__ == '__main__':
     import steve_art; steve_art.armor(OUTROOT + '/BlackMarket_RP')     # (5.8: the armor he can be given, on him)
     import men_shoes_art; men_shoes_art.apply(OUTROOT + '/BlackMarket_RP')     # (5.6: Emerson's, Axel's and Aristocratus's)
     import gemini43; gemini43.apply(OUTROOT + '/BlackMarket_RP')     # 4.4: what was only ever drawn into the jar (4.0 - 4.3o)
+    import vivi_art; vivi_art.things(OUTROOT + '/BlackMarket_RP')       # (6.5) Vivienne's safe, and her coin
     import shadow_art; shadow_art.apply(OUTROOT + '/BlackMarket_RP', os.path.dirname(os.path.abspath(__file__)) + '/mod/src/main/resources/assets/bmcompanion')     # (6.5) Dread Shadows: after everybody else's models, since it takes their shapes
     import item_tidy; item_tidy.apply(OUTROOT + '/BlackMarket_RP')
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta

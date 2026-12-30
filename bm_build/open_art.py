@@ -9,7 +9,7 @@ import fits2_art as F2
 import shoes_art as SA
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WHO = {'em': 'emma', 'ce': 'celi', 'av': 'ava', 'pq': 'pearlq', 'al': 'allie'}
+WHO = {'em': 'emma', 'ce': 'celi', 'av': 'ava', 'pq': 'pearlq', 'al': 'allie', 'vv': 'vivi'}
 # the seasons', and the places': sole, strap, charm's color, its light, metal, picture. (Everybody else's come out of their outfit's own row, fits2_art.PAL)
 PAL = {
     'sp': dict(em=('#d8b48a', '#8fd07a', '#ff9ac8', '#fff4fa', '#f0c040', 'daisy'), ce=('#c8b8a0', '#a8c8f0', '#c8a0f0', '#ffffff', '#d8dce8', 'wisteria'), av=('#d0b088', '#c8a8e8', '#f8e8ff', '#ffe08a', '#e8c04a', 'wisteria'), pq=('#d8b080', '#7ad8c0', '#ff9a8a', '#fff0d8', '#f0c040', 'blossom'), al=('#e0b8a0', '#ff9ad0', '#ffffff', '#ffe23a', '#f0c040', 'daisy')),

@@ -39,3 +39,4 @@ axiom | raw_iron*6 raw_copper*8 coal*8 | iron_block*1 diamond*1 raw_gold*4
 patch | string*4 brick*6 gold_nugget*9 flint*4 | gold_ingot*4 amethyst_shard*8 bm:token*1
 steve | bread*8 torch*16 coal*8 cobblestone*32 | iron_ingot*8 diamond*1 golden_apple*1
 allie | cookie*6 pink_dye*4 paper*6 apple*4 | golden_apple*1 firework_rocket*8 bm:token*1
+vivi | gold_nugget*9 honey_bottle*2 emerald*2 copper_ingot*8 | golden_apple*1 gold_ingot*4 bm:token*1

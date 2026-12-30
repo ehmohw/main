@@ -74,7 +74,7 @@ public final class Accessories {
 	}
 
 	/** (5.9, the owner: "remove the pj night caps from non-human followers") people, and nobody else */
-	private static final java.util.Set<String> NIGHTCAPS = java.util.Set.of("emma", "celi", "ava", "pearlq", "allie", "aristo", "axel", "chef", "dennis", "neighbor");
+	private static final java.util.Set<String> NIGHTCAPS = java.util.Set.of("emma", "celi", "ava", "pearlq", "allie", "vivi", "aristo", "axel", "chef", "dennis", "neighbor");
 	private static final Map<String, ItemDef> ALL = new LinkedHashMap<>();
 	private static final Map<Slot, List<ItemDef>> BY_SLOT = new LinkedHashMap<>();
 	private static void add(Slot slot, String key, String name, int color) { add(slot, key, name, color, null); }

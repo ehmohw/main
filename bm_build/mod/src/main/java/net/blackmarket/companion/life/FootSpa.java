@@ -444,7 +444,7 @@ final class FootSpa {
 		String far = far(lv);                                             // (5.7, the owner: "There should also be barefoot moments in these dimensions")
 		if (!far.isEmpty()) {
 			String fid = who + "|" + key + "|" + far; boolean test = Boolean.getBoolean("bmcompanion.roam"); if (Life.now < THOUGHT.getOrDefault(fid, -1) && !test || !f.onGround() || hotUnder(lv.getBlockState(f.getOnPos())) || key.equals("ashur") || key.equals("keeper")) return false;
-			THOUGHT.put(fid, Life.now + 3600 + Rooms.rnd(3600)); if (Rooms.rnd(100) >= (test ? 100 : key.equals("celi") ? 6 : key.equals("allie") ? 28 : 12)) return false;
+			THOUGHT.put(fid, Life.now + 3600 + Rooms.rnd(3600)); if (Rooms.rnd(100) >= (test ? 100 : key.equals("celi") ? 6 : key.equals("allie") ? 28 : key.equals("vivi") ? 16 : 12)) return false;
 			THOUGHT.put(fid, Life.now + 16000 + Rooms.rnd(8000)); WHIMS.put(f, new Whim(far, "__bare", f.blockPosition().immutable())); COOL.remove(f); roamSay(st, "sh." + far); return true;
 		}
 		if (lv.dimension() != net.minecraft.world.level.Level.OVERWORLD || lv.isThundering() || lv.getBrightness(net.minecraft.world.level.LightLayer.SKY, f.blockPosition().above()) < 9) return false;

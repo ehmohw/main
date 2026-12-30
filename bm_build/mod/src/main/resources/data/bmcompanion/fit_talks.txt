@@ -87,3 +87,5 @@ emma celi | ha | emma: Braaains! | celi: You've already got some. Use them. | em
 celi leo | ha | celi: You look awful. | leo: So do you. | celi: Thanks.
 cecil emma | ha | cecil: Are you a REAL zombie?! | emma: No! It's me! Emma! | cecil: That's what a real one would SAY!
 ava pearlq | ha | ava: Give the little ones the big pieces, Pearl. | pearlq: And what do the big ones get? | ava: Broccoli.
+vivi emma | ha | vivi: What are you supposed to be? | emma: A zombie! What are you? | vivi: Rich. | emma: That's what you ARE! | vivi: It's a very good costume.
+vivi emma | va | emma: I made you a valentine! | vivi: What does it say in the small print? | emma: It says "Love, Emma." | vivi: ...I'll have to have somebody look at that.

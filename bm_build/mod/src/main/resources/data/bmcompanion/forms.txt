@@ -318,3 +318,9 @@ x.wf: {other}? Every hero has a dark chapter. You get to turn the page. I'll hol
 z.eth: Is that a POWER GEM?! I've only got a brooch! It's from a gift shop!
 z.wf: That's somebody's hurt feelings. All of them. In one rock. | We don't fight that. We hug it. ...Gloves first.
 z.gem: {gem}! A MAGIC gem! I'm in the CLUB! Am I in the club?
+@vivi
+x.eth: {other}, you're GLOWING. What's it cost to run? Who do I CALL? | That's not something you can buy, is it, {other}? ...No. I can tell. I always want those the most.
+x.wf: {other}, I know that fire. It's what you burn when you've run out of coal. | Come away from it, {other}. I ran on spite for years. It's cheap, but you should see what it does to the pipes.
+z.eth: (she's stopped talking. She has never, ever wanted anything so much) ...How much?
+z.wf: Somebody's whole grudge, in one stone. I've got one of those. Mine ticks. | It's warm. That's how it gets you.
+z.gem: {gem}! Oh, you BEAUTY. I'm not touching. My hands are behind my back. I've got one eye shut.

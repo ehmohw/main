@@ -858,3 +858,25 @@ bc.resist: Bulletproof! Kick me! ...Not THERE!
 bc.jump: Up, up and... CEILING! | BOING! I can see the whole CITY! ...It's a field! I can see the whole FIELD!
 bc.strength: I can lift a CART! There's a person in it! Hi! | Super strength! I shook a man's hand! I've written him an apology!
 bc.regen: Heroic healing! That's nine bruises gone! There's a tenth! There it goes! | Ahh. My knees are saying thank you. They don't get to say it much.
+@vivi
+hm.wake: Mm. That's an early-morning rate, darling. ...Good morning. | I was counting coins. They were jumping over a fence.
+hm.back: You're home! You owe me nine hours of attention. I take installments. | I didn't wait up. I sat facing the door, in the dark, for a different reason.
+aw.1: Darling? My time's worth forty gold a minute. This one's free. | You've gone quiet. That's how I look when I'm about to buy something.
+aw.2: If you're a statue now, I'd like to be told. I collect them. | Blink, sweetie. I can't sign for you. ...Well. I can.
+aw.poke: (she taps your forehead with the end of her parasol. Tick. Tick) | Anybody in? I'd like to make an offer.
+aw.food: Open. It's candied. It's got gold on it. It's got real gold on it. | Eat something. You're an investment.
+aw.throw: (a coin bounces off your nose. She wants it back) | Penny for your thoughts? Not THIS penny. A different one.
+aw.back: There you are! I'd started on your eulogy. It was mostly about me. | Welcome back. I've been so good. Don't count your pockets.
+th.snow: In my CURLS?! That's a set and style, darling! That's going on your bill! | Oh, we're PLAYING? How fun. (the parasol goes click)
+th.egg: Yolk. On velvet. I'm smiling. Look how I'm smiling. | You'll be hearing from me. I'm standing right here, but you'll be HEARING from me.
+th.ice: Free ice! It used to cost me a day's work, that much ice.
+go.web: Get it OFF! I'm not trapped, I'm being DETAINED! | Spider silk's nine gold a yard. ...Leave me here a minute.
+go.sand: It's got my heel. Those are imported, you greedy little floor. | I don't sink, darling. I DIVERSIFY.
+bc.off: All that lovely metal, and nobody's switched it on. It's like looking at me asleep. | I'd have put my name on that. In lights. AS the lights.
+bc.on: A light that goes all the way up. That's what I wanted, when I was small. Exactly that.
+bc.speed: Time is money, and I've just made a FORTUNE! | Try and keep up. My shoes cost more than your legs.
+bc.haste: Tick-tick-tick-tick! That's my heart, darling. It likes this one.
+bc.resist: I've always been hard to hurt. It's nice that it's official.
+bc.jump: Going UP! It's my favorite direction! | (she floats down on the parasol, looking very pleased about it)
+bc.strength: I could always crush a man's hand. Now I needn't take off my glove. | Ooh. I feel like a merger.
+bc.regen: That's ten years of coal dust, gone. Do you know what doctors charge for that? | Mm. Warm. ...Don't look at me when I'm like this, it lowers my price.

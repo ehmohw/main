@@ -271,3 +271,9 @@ pt.name: By the power vested in ME! I name you {name}! | {name}! That's a hero n
 pt.names: Captain Fluff | Zap | Sidekick | Boom-Boom | Star | Cookie Lad | Ker-Pow
 pt.day: {name} and I went on patrol! We found a moth! {name} ate the moth! JUSTICE! | {name}'s wearing my spare bow! It's official! We're a DUO!
 pt.gone: {name} was the best sidekick there ever was. I've put it in the comic. On the cover. | I couldn't save {name}. You can't, always. I know that. I KNOW that. ...I put my medal there.
+@vivi
+pt.new: Who's this? {pet}? Does it do anything? ...It just sits there and is loved? Must be NICE. | {pet} can stay. I'll draw something up. ...Look at its little FEET.
+pt.name: I'm calling you {name}. It's in the will. | {name}! From now on you want for NOTHING. I mean it. Nothing.
+pt.names: Dividend | Penny | Ducat | Mister Moneybags | Farthing | Collateral | Sterling
+pt.day: I've put {name} on the payroll. Vice president. | {name} was on my good chair. I moved to the bad chair.
+pt.gone: I'd have paid anything. You know that? I stood there with my purse open, and {name}... they don't TAKE it. | {name}'s collar's in the vault. The front of the vault. In front of everything.

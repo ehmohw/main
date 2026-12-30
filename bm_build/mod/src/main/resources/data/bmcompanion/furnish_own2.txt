@@ -154,3 +154,7 @@ keep nether_star: Spare ~ "we did 2 withers. one was by accident"
 wear diamond_chestplate+gold/flow: The Serious Suit ~ For when it's serious. She's never found the sleeve.
 show clock: Hero Watch ~ It stopped a bullet once. It was a pebble. It stopped.
 keep emerald: A Kid's Allowance ~ "For being my favorite." She'd never spend it.
+@vivi
+wear diamond_chestplate+gold/spire: The Takeover Suit ~ Worn once. The company's gone.
+show clock: The Spare Movement ~ It's for her heart. It keeps very good time.
+keep copper_ingot: Wages ~ One week's, from when she was eight. She never picked it up. She went back and bought it.

@@ -923,3 +923,26 @@ sn.out: I only broke one thing! I fixed it! It's got a bandage on it! With a HEA
 gp.hello: {you}! The LEAGUE is complete! | Assemble! ASSEMBLE! We've got chips!
 gp.tale: ...so I said, "Drop the bag!" And he DROPPED it! On my FOOT! | ...and THAT'S why I'm not allowed in the bell tower.
 gp.gos: Between us heroes... {who} has a secret identity! It's just {who}, but in a dressing gown! | I saw {who} help a spider out the window! And then they looked around, to see if anybody SAW! I SAW!
+@vivi
+ac.snack: One for now. One for the drawer. One for the drawer BEHIND the drawer. | It's candied violet. It tastes like a very rich bathroom.
+ac.read: "Chapter One: She Was Poor But Honest." (she's skipped to Chapter Nine) | Reading's the best thing that I ever stole. I sat under a schoolroom window for a winter.
+ac.tea: Real china. You can see your fingers through it. | Tea, darling. Fresh leaves. Not a one of them's been used before.
+ac.fit: One hundred squats. In heels. With a smile. | You think that all this just HAPPENS?
+ac.dance: And turn, and turn, and there's nobody to charge for it. | I learned it through a keyhole. I only know the one half.
+ac.loaf: I'm not lying down. I'm liquidating.
+ac.train: Open. Close. Open. Close. (shink, shink, shink) Isn't it a PRETTY noise? | Sweet face, straight wrist. That's all there is to it.
+ac.fart: That was a gasket. ...It was a GASKET. I'm full of them.
+jk.play: Put it on. I've bought the band. | A song for a nickel. I used to dance to other people's.
+jk.love: This was playing the night that I made my first million! It's STILL playing! I bought the song! | Oh, it's got a WALTZ in it. Somebody ask me. Somebody ask me QUICKLY.
+jk.hate: It sounds like where I'm from. Turn it off. | Who's responsible for this? I'd like to buy it, and then not HAVE it anymore.
+bd.fight: I'll give you ten gold for it, {other}. Twenty. My final offer's a small hotel. | {other}, sweetie, I've slept on a pipe. I've DONE my floor.
+bd.floor: The floor. Well. Hello again. | Don't fuss. I know how. You put your coat UNDER, not over.
+v.same: {other}! You've got my exact {thing}! Mine was more. | We match, {other}. One of us has to sell.
+v.got: A {thing}! Now I've got one, and nobody else has! ...Has anybody else got one? | I've acquired a {thing}. I'd like you all to be a little bit jealous.
+bx.mine: Somebody's put things IN. I've been over it nine times. Nothing's gone. They put things IN.
+sh.ad: Everything on that shelf was hard to get. That's what makes it pretty.
+sn.in: {other}? Yoo-hoo? ...I'm only looking. I've got my hands behind me. | Not in. I'll leave my card. I'll leave nine.
+sn.out: I didn't take a thing! Turn out my pockets! Not THAT one!
+gp.hello: {you}! Sit by me. I've had the seat warmed. | We were just talking about you! It was very profitable!
+gp.tale: ...so I said, "I don't want your factory." And he smiled. And I said, "I'd like you to sweep it." | ...and that, darlings, is how I got the elephant.
+gp.gos: I happen to know that {who} is worth less than they let on. And I like them MORE for it. Isn't that awful? | {who} gave away their lunch. The whole thing. I've been thinking about it all day. Who DOES that?

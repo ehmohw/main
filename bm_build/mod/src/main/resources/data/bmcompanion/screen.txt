@@ -120,3 +120,6 @@ gl.sun: B) | brightness: moody
 @allie
 gl.on: My secret identity! Now NOBODY will know it's me! ...How'd you know it's me? | Whoa! There's a STEP there! There's ALWAYS been a step there!
 gl.sun: Undercover! (she's walked into a pole) So far undercover that I can't SEE! | These glasses make everything look like NIGHT! I'm a creature of the NIGHT!
+@vivi
+gl.on: Now I can read the small print! I WROTE the small print! | I look like I'm about to turn down your loan. I love it.
+gl.sun: So nobody can see what I'm looking at. (it's your purse) | The future's so bright, I've taken out a patent.

@@ -162,3 +162,10 @@ bk.egg: I cracked it with one hand! It's in my boot, but it was ONE HAND!
 bk.wait: A hero is PATIENT. ...Is it done? ...Is it done NOW?
 bk.burnt: The cake has fallen! AVENGE THE CAKE! ...What's the cake's enemy? The OVEN?
 bk.done: VICTORY! It's a bit lumpy! So's victory! | I put a star on it! It's a blob! It's a star in its HEART!
+@vivi
+bk.go: I'll supervise. ...Fine. But I'm wearing the gloves. | A bakery threw out its burnt ones at six o'clock. I was always there by five.
+bk.flour: That's a white-powder finish. People pay extra for that.
+bk.egg: Twelve eggs. A dozen. I still count them twice.
+bk.wait: Watching a thing get more valuable. It's my whole personality.
+bk.burnt: Burnt ones were free, darling. I LIKE the burnt ones. Give it here.
+bk.done: Gold leaf on top. Don't argue. It tastes like winning. | One for you. One for me. And one I'm going to hide, because I always do.

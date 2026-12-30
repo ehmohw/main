@@ -320,3 +320,11 @@ di.think: Brave isn't not falling. I'd have noticed. | What if the villain just 
 di.list: HERO TO-DO / save someone / find other boot / apologize to fence | CATCHPHRASES / "Never fear!" / "Allie's here!" / "Whoops!"
 di.verse: Up in the sky! / It's a bird! It's a bee! / It's on its way down! / Oh no, it's me!
 di.ps: Update: the duck is my friend now. | I read this back, and I'd still be friends with me. | Found the other boot. It was on.
+@vivi
+di.day: Up: nine percent. Down: nobody I like. | I was charming today. It took four hours, and I got a railroad. | Bought the bakery on Cinder Street. Told them they're to give the burnt ones away, and that if they tell anybody that it was me, I'll have them ruined.
+di.you: I gave {you} a discount. I didn't mean to. It just came out. | {you} asked how I was, and then waited for the answer. I looked for the catch for an hour. There's no catch. I'm furious.
+di.other: {other} can't be bought. I tried three ways. It's so ATTRACTIVE in a person. | Lent {other} my second-best parasol. No interest. I must be sickening for something.
+di.think: What do you give the girl who has everything? She never says. She doesn't know. | If I had it ALL, would I hear it ticking? Or would it stop?
+di.list: ACQUIRE / a mountain / a smaller mountain, to put next to it / whatever Emma's got | THINGS THAT CAN'T BE BOUGHT / (this page is blank. It's been rubbed out a lot)
+di.verse: Copper for the kettle, / silver for the spoon, / gold for the girl / who's going to own the moon.
+di.ps: P.S. I'm not lonely. I'm exclusive. | P.S. The penny's still there. I checked. I checked twice. | P.S. If you're reading this, that's twelve gold.

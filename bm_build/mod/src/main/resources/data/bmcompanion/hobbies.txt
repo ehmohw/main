@@ -356,3 +356,12 @@ gm.win: The hero PREVAILS! ...Rematch? You looked sad! | I won? I thought that w
 so.over: SLEEPOVER! I brought my hero sleeping bag! It's got ARMS! | Slumber PATROL! Nobody's sleeping till everybody's TUCKED IN!
 wl.hang: {what}! On the WALL OF JUSTICE! | I hung {what}! With a grappling hook! It's a nail! I threw it!
 wl.look: {what}. We looked so COOL. We were covered in MUD. | I salute {what} every time I go by. My arm's getting really strong.
+@vivi
+hb: building a clockwork bird | copper_ingot=One Wing, Bent | clock=The Works | feather=The Bird That Sings One Note
+hb.do: This gear drives that gear, and that one drives everybody crazy. | It won't sing. I've offered it double.
+hb.done: {piece}! Made by hand! By MY hand! I'd forgotten that these did anything but point! | {piece}! It's not for sale. ...Listen to me! "Not for SALE"!
+gm.play: I raise you a small island. | You've got such an honest face. How awful for you.
+gm.win: Pay up, darlings! ...It's buttons? We were playing for BUTTONS? Pay UP! | I won! I had four aces! I always bring four aces.
+so.over: I've never been asked to one of these. I've brought my own sheets. And a guard. The guard's a doll. | Do we do hair? I heard that there's hair. I've got a budget.
+wl.hang: {what}. In a gold frame. You'd have used STRING, I expect. | I've hung {what} where the light hits it. That's where the safe was going to go.
+wl.look: {what}. I've had it valued. The man said "sentimental." I had him say it again. | I look at {what} more than I look at the gold. I'm seeing somebody about it.

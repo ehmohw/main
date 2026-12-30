@@ -477,3 +477,15 @@ tk.good: You have POWERS! | Ten out of ten! Give that hero a MEDAL! I've got a s
 tk.not: A hero knows when to say no! | That's okay! I can't do it, either! Look! (crash) See?
 tk.treat: Hero snack! It's a cookie! It's a cookie for HEROES! | For services to CUTENESS, {other}!
 tk.belly: I've found the weak spot! It's ADORABLE! | You're defeated, {other}! By TICKLES!
+@vivi
+pf.go: Goose down! At THREE GOLD a pound! Take THAT! | I'm aiming for the FACE, darlings! It's where the value is!
+pf.hit: Sorry, {other}! That's my backhand! It's EXPENSIVE! | {other}! In the TEETH! With SILK!
+pf.win: I win! What do I win? ...I just win? Hm. That's rather nice. | Another hostile takeover!
+gh.tell: There was a machine that they fed with coal, and a girl who fed it. All night, every night. And one night it said, "Is that all you've got?" And she looked in the bucket. And it WAS all that she'd got. So she climbed up, and shut it off, and it's never been warm in that house since. | It comes to the foot of your bed. And it holds out its hand. And it says... "You're OVERDRAWN."
+gh.hear: I'm not frightened. I'm ticking at a normal rate. (she's ticking very fast) | Is it after money? Ask it if it's after MONEY!
+gh.up: I'll take first watch. And second. And I'd like the lamp on. | I counted the doors. Then I counted them again, in case one was new.
+tk.ask: {other}, sweetie. {trick}, and I'll make it worth your while. | A contract, {other}: you {trick}, I hand over the treat. Initial here. Paw's fine.
+tk.good: What TALENT! Who represents you? | You've earned it. That's the only way that I know how to say it.
+tk.not: He's holding out for more. I respect that SO much. | No? Well played. We'll talk again Thursday.
+tk.treat: Wages, {other}. Paid the same day. Always pay them the same day. | There, {other}. Don't tell anybody that I do this for free.
+tk.belly: Oh, {other}. Look at you. No assets at all, and happy as a CLAM. | (she's looked both ways, taken off one glove, and is scratching {other}'s belly)

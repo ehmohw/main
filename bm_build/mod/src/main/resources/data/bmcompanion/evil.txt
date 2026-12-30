@@ -96,3 +96,5 @@ ev.see: {other}, you're BREAKING things, but you're not KEEPING them! You're doi
 ev.see: {other} is griefing | bro {other} just play normal
 @allie
 ev.see: AHA! {other}! CAUGHT you! Mid-MONOLOGUE! ...Do you want to finish it? It was going really well! | Halt, {other}! ...Is that a trapdoor? Can I SEE it? I mean HALT!
+@vivi
+ev.see: {other}, sweetie, that's a TERRIBLE plan. Who's your investor? ...I'm not saying no. | Amateur hour, {other}. Where's the contract? You ALWAYS get it in a contract.

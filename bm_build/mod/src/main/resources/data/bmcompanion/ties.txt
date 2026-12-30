@@ -1188,3 +1188,31 @@ as.hint: Citizen? The hero's got a favor to ask. It's not a dangerous one. | I'v
 as.stop: HOLD! ...No danger! Just LOOK at that! | Can we freeze-frame here a second?
 as.ta: You stopped for me! That's going in the COMIC! | Okay! Memory CAPTURED! Onward!
 as.mem: {wish}! Best issue we ever DID! | When I'm scared I think about {wish}. Then I'm brave. It's my actual superpower.
+@vivi
+ti.out: {other} and I aren't on terms. I'd tell you what the terms were, but I'm too upset. | I've closed {other}'s account.
+ti.sorry: {other}. I've drafted this nine times, and my lawyer says not to. I'm sorry. | I was wrong, {other}. There. That's the most expensive thing that I've ever said.
+ti.ok: Account reopened! I've waived the fees! I've waived ALL the fees! | Oh, thank goodness, {other}. I'd bought you a present, and I'd have had to be so cold about it.
+mo.tired: I'm running down. Listen. Tick. ...Tick. | I'll sleep when I'm rich. ...I'm rich. Oh.
+mo.buzz: I can't stop thinking about {what}! I've sketched it! In BRASS! | {what}! I'd pay to see it again! ME! PAY!
+mo.cheer: Who made you sad, {other}? Do they own their house? | {other}, sweetie. Look. (she's put a gold piece in your hand and folded your fingers over it) It doesn't fix it. But it's heavy. It helps.
+mo.ta: You did that for nothing. You did that... for NOTHING. | (she's ticking very quietly) Thank you. I don't have it itemized. Just thank you.
+nw.tell: This is privileged information, {other}: {news}! | {other}! Sit down! You can have this one for free: {news}!
+nw.hear: Get it in WRITING! | And what's THAT worth to somebody?
+nw.you: I hear {news}. I hear everything. I pay for it. | Is it true? {news}? I had ten gold on it.
+nw.fix: That's been marked up. I was there. | It was half that, darling. I know inflation when I hear it.
+ry.eat: {other}, who taught you to do this? What do they WANT? | I've had it at the best tables in the world, {other}. It never tasted like somebody MEANT it.
+ry.wash: You missed a spot. Give it here. I did a thousand a night. | Hot water. All that you want. I'll never get over it.
+pj.do: {other} and I have gone into business. It's a {project}. I'm the money. I'm also, somehow, the hammer. | Fifty-fifty, {other}. ...I've never SAID that before. Fifty-fifty.
+pj.done: The {project}'s done! We'll be RICH, {other}! ...We're not selling it? We're just going to HAVE it? | It says "{other} and Vivienne." I let {other} go first. On the {project}. In ENGRAVING.
+tr.eve: {other}'s birthday is tomorrow. I've got the cake, the band, and a man with a goose. | Not a word to {other}! I've spent a FORTUNE on tomorrow! I've spent a fortune on the SECRET!
+tr.mine: It's my birthday! I picked the date myself. Nobody wrote the real one down. | You all CAME. I didn't even have it in the contract.
+tr.wish: Happy birthday, {other}! I got you something that you can't return! | {other}! Another year, and you've only gone UP!
+tr.chair: That's {other}'s chair. It's not for sale. I checked with myself. | I'm holding {other}'s place. There's a deposit on it. My hat.
+tm.behind: Behind you, darling! (shink) Never mind. | On your LEFT! That's worth a raise! Give ME a raise!
+tm.cover: Hands OFF {other}! I'm not done being annoyed by them! | {other}, get under the parasol! NOW!
+tm.good: {other}, that was a beautiful piece of BUSINESS! | You and me, {other}! We could take over a small country!
+tm.gripe: {other}! You let the one with the POCKETS get away! | I had him, {other}! I had him on a payment PLAN!
+as.hint: Darling, I'd like something. It's not expensive. That's what's so strange about it. | There's a thing I want, and you can't get it in a shop.
+as.stop: Stop a second. Look at it. It doesn't belong to anybody. | Wait. I'd like to stand here, and not buy it.
+as.ta: You just... said yes. No terms. | Thank you, darling. I'll never forget it. I never forget a debt, and this is NICER.
+as.mem: {wish}. It's the only thing in the vault that you can't see. | I went over it again last night, {wish}. It's gone UP.

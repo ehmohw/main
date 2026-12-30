@@ -320,3 +320,11 @@ a.enchant: Your sword's got POWERS now! Does it need a secret identity? | It's g
 a.trade: You drove a hard bargain, citizen! JUSTICE is served! With bread! | He said "hrmm"! That's what the mayor always says!
 a.brew: Don't fall in! ...I'm talking to me! | That bubbles just like Doctor Goop's lab! I made up Doctor Goop!
 a.farm: You saved these vegetables! From the GROUND! | I helped! I sat on one! I'm sorry! It's a squash now!
+@vivi
+a.craft: Handmade! Triple the price. Say it was your grandmother. | Two sticks and a rock, and now it's an ASSET. I love watching you do that. | I built my first machine from a drainpipe. It bit me. I was so proud.
+a.smelt: Ore in, money out. It's the most romantic thing I know. | Mind the heat. I've got the scar to match that one.
+a.anvil: BANG! That's a repair bill! That's somebody else's repair bill! | You'd mend it? You wouldn't just get another? ...No. No, mend it. I like that.
+a.enchant: It's worth nine times as much when it glows. So am I. | Pay in knowledge? That's the only currency I can't get my hands on.
+a.trade: You took his FIRST price?! Sit down. Give me the emerald. Watch. | "Hrmm," he says. "HRMM," I say back. That's how you get forty percent.
+a.brew: Bottle it. Label it. Mark it up. | It'll cure what ails you. Unless it's me.
+a.farm: Dirt that pays DIVIDENDS! | I never saw a vegetable till I was ten. I thought that carrots were a kind of candle.

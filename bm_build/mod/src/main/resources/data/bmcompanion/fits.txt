@@ -242,3 +242,5 @@ fx.see: {other}! You swapped ALL your bits! | {other}, you look brand new! Don't
 fx.see: nice skin {other} | {other} where do you get skins
 @allie
 fx.see: {other}! New COSTUME! Do you have a new NAME, too?! | {other}! That's a LOOK! That's a splash PAGE!
+@vivi
+fx.see: {other}! Is that VELVET? Let me feel it. ...It is. I'm so jealous I could FORECLOSE. | Turn around, {other}. Again. I'll give you forty for it. I'll give you FIFTY.

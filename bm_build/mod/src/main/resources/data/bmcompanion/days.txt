@@ -526,3 +526,16 @@ kn.who: Password?! ...There isn't one! COME IN! | A POLITE visitor! Definitely n
 kn.barge: FREEZE! Oh! It's you! At ease! ...My FACE was in a dramatic mask! I mean, a sheet mask!
 dc.broke: My {thing}! Who would DO this?! ...YOU?! Is it a plot TWIST?! | {thing}'s down! It's okay! I break nine things before lunch!
 dc.back: {thing} has been RESCUED! By YOU! You're a HERO!
+@vivi
+dy.morn: Good morning, darling! I've been up since four. I've bought a street. | I wake up, I check that it's all still there. Then I breathe. Good morning.
+dy.bed: I've locked it. I've checked it. I've checked it again. NOW I can sleep. | Wind me before you go? No, I'm joking. ...It's the little key. On the left.
+dy.rain: Rain on a roof that I OWN. There's no better sound in the world.
+sk.ill: By doze is rudding. It's very expedsive. | I'm not ill, I'm undervalued.
+sk.soup: You brought me soup, and you don't want anything? ...What do you want? ...Nothing? ...Oh. | It's only soup. (she's holding the bowl very close) It's only soup.
+st.story: There was a girl who polished the brass on other people's doors. And one night she pressed her ear up to one, and it was warm in there, and somebody was laughing. She's bought that house. She's bought every house on the street. It's never once sounded like that. | My first company was me, a bucket, and a sign that said "AND ASSOCIATES." The associates were rats. They got shares.
+st.snack: Take the last one. ...I said take it, before I change my mind. | I don't share, as a rule. You're an exception. I've got it written down.
+st.quiet: (she sits by you with her shoes off, and turns a copper coin over and over, and doesn't say what it's worth) | This isn't costing me anything. How odd. It feels like it ought to.
+kn.who: State your business and your net worth! ...Oh, it's YOU. Come in, come in. | A knock! With MANNERS! That's worth a cookie. Just the one.
+kn.barge: I could have been counting! NAKED counting! With no GLOVES on!
+dc.broke: That was a {thing}. It was MINE. I'm not cross. I'm just going to write it down. | You broke my {thing}? Darling. Sweetie. Lamb. RUN.
+dc.back: My {thing}! You put it back. People don't. They really don't, you know.

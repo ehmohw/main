@@ -169,3 +169,8 @@ sc.cook: Hero fuel! It's eggs! It was going to be an omelette! It had OTHER plan
 sc.lift: Training! One! Two! OW, toe! Three! | A hero lifts with her HEART! And her knees! Mostly the knees!
 sz.grow: My secret headquarters! It's got more SECRET in it! | Room for a pose! And a cartwheel! And a second try at the cartwheel!
 sz.shrink: A smaller lair! Harder for villains to find! | It's cozy! I can trip and hit the bed! That's a FEATURE!
+@vivi
+sc.cook: I had a chef. I had three. Now I've got an egg. We're negotiating. | One pinch of salt. Salt was a holiday, when I was small.
+sc.lift: One. Two. A lady carries her own gold, darling. | This is a coin purse, and I can do this all day.
+sz.grow: MORE floor! I don't even need it! That's the best kind! | Now my echo has somewhere to live.
+sz.shrink: You've cut my square footage. I'll remember it so SWEETLY. | Smaller. Warmer. ...I grew up in a boiler closet, you know. I know how to do small.

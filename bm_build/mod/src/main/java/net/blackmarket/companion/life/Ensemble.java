@@ -53,6 +53,11 @@ final class Ensemble {
 		a("allie zib", "Hats and Capes", "speed jump", 0xFF8AD8, 0x8AE05A, 9, "whirl", "block.note_block.bell");
 		a("steve axiom", "Down to Bedrock", "haste2 resist", 0x3AC0C0, 0x4A92E0, 12, "quake", "block.deepslate.break");
 		a("axiom kw", "High Voltage", "strength", 0x4A92E0, 0xFFE84A, 13, "cross", "entity.lightning_bolt.impact");
+		a("vivi emma", "Best Frenemies", "luck speed", 0xFFC84A, 0xFFA0D8, 10, "whirl", "block.note_block.bell");
+		a("vivi axiom", "Not for Sale", "strength resist", 0xFFC84A, 0x4A92E0, 13, "quake", "block.vault.open_shutter");
+		a("vivi aristo", "Old Money, New Money", "luck", 0xFFC84A, 0xB03A5A, 10, "cross", "block.chain.place");
+		a("vivi steve", "Free Market", "haste luck", 0xFFC84A, 0x3AC0C0, 10, "burst", "entity.experience_orb.pickup");
+		a("vivi emma axiom", "Hostile Takeover", "luck strength", 0xFFC84A, 0xFFA0D8, 18, "quake", "block.vault.activate");
 		a("emma axel axiom", "The Autumn Court", "regen strength resist", 0xF0902A, 0xFFA0D8, 18, "whirl", "block.bell.use");
 		a("emerson ava emma", "All Home for Supper", "regen2 resist", 0x5AC8F0, 0xFFE08A, 17, "wave", "block.bell.use");
 		a("gameboy gem glitch", "High Score", "speed2 haste", 0xB8CC4A, 0xFF7AC8, 18, "burst", "ui.toast.challenge_complete");
@@ -76,11 +81,7 @@ final class Ensemble {
 		boolean chaos = false; for (var w : lv.getEntitiesOfClass(net.minecraft.world.entity.TamableAnimal.class, p.getBoundingBox().inflate(20), e -> e.entityTags().contains("bm.cxpet") && e.getOwner() == p)) chaos = true;
 		for (Act x : ALL) {
 			boolean all = true; for (String k : x.who) if (!by.containsKey(k) && !(k.equals("chaos") && chaos)) { all = false; break; } if (!all) continue; List<LivingEntity> us = new ArrayList<>(List.of(p)); for (String k : x.who) if (by.get(k) != null) us.add(by.get(k).f);
-			for (Fx f : x.fx) for (LivingEntity e : us) { var was = e.getEffect(f.e); if (was == null || was.getAmplifier() < f.lv || was.getAmplifier() == f.lv && was.getDuration() < 60) e.addEffect(new MobEffectInstance(f.e, 100, f.lv, true, false)); }
-			if (seen.computeIfAbsent(p.getStringUUID(), k -> new HashSet<>()).add(x.name)) {
-				save(); StringBuilder w = new StringBuilder(), n = new StringBuilder(); for (int i = 0; i < x.who.size(); i++) w.append(i == 0 ? "" : i == x.who.size() - 1 ? " and " : ", ").append(name(x.who.get(i))); for (Fx f : x.fx) n.append(n.isEmpty() ? "" : ", ").append(f.name).append(f.lv > 0 ? " II" : "");
-				p.sendSystemMessage(Component.literal(x.name).withColor(x.a).append(Component.literal(": " + w + " fight well together. " + n + " while they're both near you, and a blow of their own.".replace("they're both", x.who.size() > 2 ? "they're all" : "they're both")).withColor(0xC8C8C8))); Life.at(p, "playsound minecraft:block.note_block.chime player @s ~ ~ ~ 0.8 1.3");
-			}
+			// (6.5: what they do for each other, the news of it and the honor for it are the pack's now, as everybody else's are: bonds6.py. What's left here is the blow they strike together)
 			String id = p.getStringUUID() + x.name; if (Life.now < NEXT.getOrDefault(id, 0)) continue; LivingEntity foe = null; double bd = 14; for (LivingEntity q : us) if (q != p && q instanceof net.minecraft.world.entity.Mob m && m.getTarget() != null && m.getTarget().isAlive() && m.distanceTo(m.getTarget()) < bd && !Foes.spared(m.getTarget(), p)) { bd = m.distanceTo(m.getTarget()); foe = m.getTarget(); } if (foe == null) continue;
 			NEXT.put(id, Life.now + 260 + Rooms.rnd(120)); strike(p, lv, x, us, foe); return;
 		}

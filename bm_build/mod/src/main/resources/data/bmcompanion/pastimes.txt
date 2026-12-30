@@ -266,3 +266,14 @@ og.hide: They'll never find me! I've got a PINK tree! ...It's a normal tree! I'M
 og.castle: It's a FORTRESS! For good sand people! | I'll stand guard! Don't step on... I stepped on it.
 og.picnic: Hero lunch! It's all sandwiches! One of them's a decoy!
 og.leaves: SUPERHERO LANDING! (the pile says "whump") | I'm under here! Is everybody SAFE?
+@vivi
+og.marsh: Caramelized! Now it's worth double! | I ate mine plain. Old habit. You never know if there'll be a fire.
+og.skip: A flat stone, and somebody to stand next to. It's shocking how little it costs.
+og.constellations: That's the Big Safe. That's the Little Safe. That's the Man I Ruined. | We couldn't see them where I'm from. Smoke. I thought that people made them UP.
+og.fireflies: They're giving off LIGHT, for FREE, and they don't even want CREDIT. | I caught one. ...I let it go. Did you see? Nobody saw. Good.
+og.kite: Up, up! Higher! It's on MY string! | I had one, out of newspaper. The financial pages. It flew beautifully.
+og.dodge: I don't get hit, darling. I get EVEN. | Not the HAT! Anything but the... right. Who THREW that?
+og.hide: I used to be so good at this. You had to be, on rent day.
+og.castle: It wants a moat, a vault, and a tasteful statue of me. | The tide's taken it. It didn't even give NOTICE.
+og.picnic: There's too much. I always order too much. Go on, all of you, EAT. I like to watch it go.
+og.leaves: Gold! Heaps of it! Just lying AROUND! (whump) | Nobody look at me. I'm having a lovely time.

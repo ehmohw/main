@@ -349,3 +349,11 @@ vs.mount: emeralds in that | pillar up or go around
 vs.cave: need more torches. need ALL the torches | big cave. big ore
 vs.falls: easy elevator | (he puts one finger in it. He goes up it. He comes back down)
 c.wild: (he looks at the tree. He's going to punch it. He doesn't) | grass. nice
+@vivi
+vs.fire: Look at it eat! And it doesn't even ENJOY it! | I kept one going for nine years. Never once got to sit in front of it.
+vs.lava: It looks just like money, and it'd kill you just as quick. | Mind my hem. That's the real thing. Both of them are.
+vs.sea: From up here you can't even see the coal ships. | It keeps coming in, and it keeps going out. That's called cash flow.
+vs.peak: The top. I always KNEW I'd be at the top. ...It's windy, isn't it? It's awfully quiet. | See that? Down there? I'm TALLER than it!
+vs.mount: Somebody ought to put a hotel on that. I ought to. | It's been there forever, and it's never done a day's work.
+vs.cave: All of that dark, and just the one of me. Listen to me TICK. | You could fit nine vaults in here. I've measured. With my heart.
+vs.falls: There it goes, over the edge, and there's always MORE of it. That's how I'd like it to feel. | I'd have a wheel under that by noon.

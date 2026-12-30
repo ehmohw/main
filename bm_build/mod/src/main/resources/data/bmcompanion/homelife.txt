@@ -1087,3 +1087,30 @@ rg.wait: My hero senses said that you'd be here! They said it an HOUR ago, but s
 rg.miss: You missed {what}! Were you SAVING someone?! ...Somebody should always be saving someone. It's okay. | We did {what}! I saved you a balloon! It's on the ceiling! I can't reach it!
 rm.tell: PREVIOUSLY, on Us! {what}! | {what}! It's my favorite issue!
 rm.no: No, no, {other}! I tripped FIRST! THEN the horse! | In MY version, {other}, there's an explosion! ...There wasn't! But imagine if there WAS!
+@vivi
+hd.as: gold_block=a gold bar
+hd.tree: More tinsel. MORE. It's not finished till it's a fire hazard! | I used to look at one of these through a window. The window was very clean. I'd cleaned it.
+hd.gift: For you, {other}. It cost the EARTH. I left the price on by accident on purpose. | {other}! Open it! There's no contract in it! There WAS, but I took it out!
+hd.ta: {other}, you bought this for ME? With your own... and it's not even TAX season... (she's gone to look out the window) | It's homemade, {other}? So there's just the one. (she's holding it very carefully) There's just the ONE.
+hd.you: Merry Christmas, darling. I didn't know what you'd like, so I got you a street. ...I got you THIS. The street fell through. | It's wrapped in real gold. You can keep the paper. You can keep all of it. That's how it works, isn't it?
+hd.boo: Boo, darling. I'm {costume}. I'm terribly valuable. Guard me. | Who, me? Vivienne? No, no. {costume}. She sounds FASCINATING, though.
+hd.trick: Trick or treat, {other}! Or a small percentage! | I've been to every house on this street, {other}. I'm thinking of buying it.
+hd.treat: Take one, {other}. ONE. ...Take two. Don't tell the others I've gone soft. | You go door to door and they GIVE it to you, {other}?! Who came UP with this? They're a GENIUS!
+hd.year: To next year! May it belong to ME! | The books are closed! ...I made something else this year, and it's not in the books. It's you lot. Don't clap.
+wd.sun: Look at it. Solid gold, and I can't get to it. Every single night. | It's setting. They never give you a refund.
+wd.mob: There's a {mob} on my lawn. Is it a customer? | {mob}. Loitering. I'll have it towed.
+wd.you: It's {you}. Coming up MY path. How's my hat? | There's {you}! Look bored! Everybody look BORED!
+sg.look: You can't own those. I've had people look into it. | I used to pick one and say that it was mine. I was little. ...It's that one.
+sg.pair: They're all just sitting out there, {other}. Unguarded. | {other}? You can have that one. No, I'm GIVING it to you. Don't make a face.
+ty.do: I did floors for nine years. I'm the best you'll ever see. Lift your FEET. | (she's scrubbing the brass, very fast. She's got a look on. You don't interrupt it)
+ty.say: Darling. {other}. I've seen COAL CELLARS. | {other}, sweetie, I'll pay somebody. I'll pay YOU.
+sk.see: A sock. On a floor. I could have you BOTH evicted. | {other}, one of your socks has defaulted.
+hw.gift: gold_nugget=a gold nugget
+hw.in: {other}! For your new place, {gift}! It's real! You can bite it! | Every house wants {gift} in it, {other}. So it's never the first time that somebody's hungry in it. ...What? I'm being FESTIVE!
+hw.ta: You came to my HOUSE, {other}. With a thing in your hands. And you weren't SELLING. | For me? {other}, put it there. No. There. Where people'll see it.
+bn.play: I'm on the cash register. (ding!) It's an INSTRUMENT. (ding!) | Keep up, darlings! I'm the metronome! I literally can't HELP it!
+bn.done: We could charge for that! We could charge people for US! | I came in on time. Every time. I'd like it noted.
+rg.wait: You're four minutes late. I'm not counting. I'm TICKING. There's a difference. | I kept a chair for you. It's upholstered. I had it upholstered.
+rg.miss: You missed {what}. I'm not hurt. I've had it priced, and it's only a LITTLE hurt. | We had {what}, and I kept looking at the door. For the draft.
+rm.tell: Remember {what}? I should've sold TICKETS. | {what}! I was magnificent. You were there, too.
+rm.no: That is NOT how it went, {other}. I've got receipts. | {other}, I'd remember if I'd screamed. I'd have invoiced somebody.

@@ -394,6 +394,7 @@ final class Moments {
 
 	private static String campfireOpen(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "A fire that's just for SITTING by. Imagine.";
 			case "allie" -> "Fire! ...The GOOD kind! Everybody, hero circle!";
 			case "steve" -> "s'mores mod when";
 			case "emerson" -> "There. That's the best ceiling there is, and the best company under it.";
@@ -433,6 +434,7 @@ final class Moments {
 
 	private static String campfireReply(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "We used to burn chair legs. Then chairs. I bought a chair factory. Guess why.";
 			case "allie" -> "I once saved a marshmallow from a fire like this! I ATE it! But I SAVED it!";
 			case "steve" -> "(he looks at the fire. He puts a steak on it)";
 			case "emerson" -> "I used to look at a painted sky, and think that it was enough.";
@@ -472,6 +474,7 @@ final class Moments {
 
 	private static String campfireClose(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "I'll take first watch. Nobody robs MY camp.";
 			case "allie" -> "I'll keep watch! All ni... (snore)";
 			case "steve" -> "gn all";
 			case "emerson" -> "I'll watch the embers. Sleep, all of you.";
@@ -882,6 +885,7 @@ final class Moments {
 						case "aristo" -> bname + ". How tiresome. Do hold my glass.";
 						case "axiom" -> bname + ": THREAT CONFIRMED. I WILL TAKE THE FRONT.";
 						case "patch" -> bname + "'s REALLY big! It'll make LOADS of bits!";
+						case "vivi" -> bname + "! Is that a crown?! Is that a REAL crown?!";
 						case "allie" -> bname + "! A SUPERVILLAIN! A real one! Hold my COOKIE!";
 						case "steve" -> bname + ". ok. sword out";
 						case "vexis" -> bname + ". It is one, and we are several. I know how that ends. I was the one.";
@@ -926,6 +930,7 @@ final class Moments {
 					case "aristo" -> "It's flagging! Finish it, before I say something clever!";
 					case "axiom" -> "ENEMY AT 50 PERCENT. WE ARE AT 100. PROCEED.";
 					case "patch" -> "It's got a CRACK! Hit it in the CRACK!";
+					case "vivi" -> "It's flinching! Raise the price!";
 					case "allie" -> "It's WINCING! I saw a WINCE! Keep going!";
 					case "steve" -> "half hp";
 					case "vexis" -> "It is losing count of us! I remember that part! Keep going!";
@@ -984,6 +989,7 @@ final class Moments {
 
 	private static String sunriseLine(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "Good morning! It's already up nine percent!";
 			case "allie" -> "GOOD MORNING, CITY! ...Morning, field!";
 			case "steve" -> "mobs are burning";
 			case "emerson" -> "Another one. I'll never be tired of being given another one.";
@@ -1019,6 +1025,7 @@ final class Moments {
 
 	private static String sunsetLine(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "Gold! The whole SKY! Somebody get a bucket!";
 			case "allie" -> "The sky's gone my COLORS! It's a FAN!";
 			case "steve" -> "should sleep soon";
 			case "emerson" -> "Lamps on. Let's see who's still out.";

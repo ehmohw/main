@@ -195,3 +195,9 @@ tg.do: I'll use my HEART-ARANG! It's a boomerang! It hasn't come back since TUES
 tg.hit: BULLSEYE! Did you see?! I had my eyes SHUT!
 pn.do: It's the logo! It's an A! With a WINK in it!
 dn.bye: {other}'s sign is up! A hero respects BOUNDARIES! (she bows, and walks into the door)
+@vivi
+sp.do: This is my face for negotiations. (THWACK) And this is me closing. | Nothing personal, darling. (thwack) You just look like a landlord.
+tg.do: One coin, dead center. I never miss. I can't afford to. I can, but it's the principle.
+tg.hit: Bullseye! That's what a penny does, thrown by somebody who means it!
+pn.do: It's a portrait. It's of me. I've made me slightly bigger than the building.
+dn.bye: {other}'s closed for business. How rude. How WISE. I'll try that.

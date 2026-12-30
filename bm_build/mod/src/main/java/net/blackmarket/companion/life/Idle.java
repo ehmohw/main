@@ -254,6 +254,7 @@ final class Idle {
 
 	private static String bedSleepLine(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "Closing my eyes. I'm not asleep. I'm UNAVAILABLE.";
 			case "allie" -> "Hero nap! In the BOOTS! ...Okay, no boots!";
 			case "steve" -> "setting spawn";
 			case "emerson" -> "Only for a minute. Wake me if anyone calls.";
@@ -295,6 +296,7 @@ final class Idle {
 
 	private static String groundNightNapLine(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "On the ground, darling? I've done it before. I know which rock's a pillow.";
 			case "allie" -> "The whole ground's my bed! It's got a ROOT in it!";
 			case "steve" -> "no bed. ok";
 			case "emerson" -> "The deck was harder. Good night, all.";
@@ -355,6 +357,7 @@ final class Idle {
 
 	private static String cushionSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "Ooh! It gives! Like a customer!";
 			case "allie" -> "PLOOF! It's a cloud that gave UP!";
 			case "steve" -> "soft block";
 			case "emerson" -> "Now, that's kind on old knees.";
@@ -401,6 +404,7 @@ final class Idle {
 
 	private static String slabSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "I'll sit. It's worth more now.";
 			case "allie" -> "A hero's perch! It's very LOW!";
 			case "steve" -> "half block";
 			case "emerson" -> "Good stone. It's still warm from the sun.";
@@ -447,6 +451,7 @@ final class Idle {
 
 	private static String groundSeatLine(Roster.F r) {
 		return switch (r.key) {
+			case "vivi" -> "Is this seat taken? It's taken. It's MINE.";
 			case "allie" -> "Team meeting! On the FLOOR!";
 			case "steve" -> "(he sits. His legs go straight out)";
 			case "emerson" -> "I'll join you. Mind the cloak.";

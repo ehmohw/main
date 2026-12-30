@@ -481,3 +481,15 @@ fd.golem: A tiny robot citizen! Carry on, sir! | He saluted me! He was holding a
 fd.statue: Oh no. He's been turned to STONE! ...Copper! The Copper Villain got him!
 fd.egg: There's a baby in there! PROTECT THE EGG! I'll keep it warm! With my HAIR!
 fd.press: What does THIS button do?! ...It's the first rule! NEVER ask that! I ask it every TIME!
+@vivi
+fd.bell: Service! ...I've always wanted to ring it from THIS side. | DING! Somebody bring me something! ...It's still fun.
+fd.clock: Tick, tock. We're in time, it and I. We always are. | Is it slow, or am I fast? I'm fast.
+fd.cake: Is that for me? It's for me. I'll have it notarized. | One slice. Then I'll own a SHARE of the cake. Then we'll talk.
+fd.pot: Growth! In a POT! It's a start-up! | There. Now it's got something to be a pot FOR.
+fd.water: Drink up, little one. I expect a return.
+fd.ghast: {name}! Who left you out to dry?! I want a name! Somebody fetch WATER! I'll PAY! | You're so small, {name}. Everybody worth anything started out small.
+fd.note: That's a B flat. I know, because I own a B flat.
+fd.golem: Look at him, polishing away. ...He's got a little rag. I had a little rag. Give him a RAISE.
+fd.statue: He worked till he seized up. Nobody so much as oiled him. (she's getting out her own oilcan)
+fd.egg: One of one. In the entire WORLD. (she's hugging it. She's trying to look like she's not)
+fd.press: I love a button. Somebody, somewhere, has to do something now.

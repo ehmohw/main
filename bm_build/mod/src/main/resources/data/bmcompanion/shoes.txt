@@ -511,3 +511,79 @@ sh.coldtoes: YIPE! {other}! Your feet are SUPERVILLAINS! | {other}, take a fuzzy
 sh.warm: Heated floor! Whose GENIUS is this?! | I'm never leaving this square! It's MY square!
 sh.sore: Nine rescues! Eight of them were ME! My feet HURT! | Saving the day is a lot of STANDING!
 sh.stub: MY TOE! It was so BRAVE! | The table came out of NOWHERE! It's been there a YEAR!
+@vivi
+sh.comfy: I've got forty pairs, darling. This is the forty-first. It's called "none." | Eleven years in somebody else's boots. Let a girl have her toes OUT.
+sh.walk: Heels off! Grass! It's like walking on a very cheap carpet! I LOVE it! | I went barefoot because we couldn't afford not to. Now I do it because I WANT to. It's a completely different foot.
+sh.walkend: Shoes on. I've got a reputation, and it's four inches tall. | There. Back to my full height. Nobody mention my full height.
+sh.nether: Heated floors! In EVERY direction! | They're paving with GOLD down here, and I'm going to feel every bit of it.
+sh.end: Bare feet on a new world. I hereby claim it. (she's stamped) | It's dusty. It's empty. It's between my toes. It's MINE.
+sh.farend: Shoes! Before something with purple eyes gets IDEAS! | That's enough. I've seen what they do to blocks.
+sh.snow: I did a winter without any. Let's see if I've still got it. | It's only snow. It can't hurt me. It's got no MONEY.
+sh.coldmid: I'd forgotten. You can't feel them, and then you CAN. | This is a terrible idea, and I'm winning.
+sh.coldend: Never again! I SAID never again! I was NINE! Where are my SOCKS?! | Rub them! Not like that! Like they're worth something!
+sh.dare: Emma, sweetie. Bare feet. Snow. First to squeal buys lunch.
+sh.dared: I never walk away from a bet. I HOP away from it. Afterwards. | You're on. What are the stakes? I need STAKES.
+sh.puddle: I've got nine pairs of dry shoes, so WHO CARES?! (splash) | Splash! That was the good stocking! There's ANOTHER good stocking!
+sh.lush: It gives! It's like standing on a rich person! | Moss. Somebody bottle this. Somebody bottle it for ME.
+sh.spring: Hot water comes out of the GROUND? For NOTHING? Nobody tell anyone. I'll have it fenced by Friday. | Ohhh. Oh, that's obscene. That's better than compound interest.
+sh.wsock: Wet stocking. I'd rather be ROBBED. | (squish) Everybody pretend that you didn't hear that. I'll make it worth your while.
+sh.ssock: I've got a beach in my stocking. I didn't sign for a beach. | Sand! It gets everywhere, it's worth nothing! It's like RELATIVES!
+sh.tmoss: It's softer than my carpets. I'll have the carpets SHOT. | Oh! It's DAMP! Oh. It's nice, though. It's damp and it's NICE.
+sh.thot: Hot, hot, HOT! It's burning my ASSETS! | (she's crossing it on tiptoe, at a sprint, without once losing her smile)
+sh.cold: This floor's like a bank manager! | COLD! I pay for HEATING!
+sh.tcold: There isn't a stone floor in the world that I haven't scrubbed. They're all THIS cold. | Eep! My toes just went into a recession!
+sh.tcarp: Deep pile. I can lose a whole foot in it. That's how you know. | Nobody look. I'm wiggling them.
+sh.shoes: My SHOES! You carried them? You didn't try and sell ONE? | Both of them! Most people would only bring back the left!
+sh.puton: These? They pinch, they cost a fortune, and I look like a DREAM. Next! | Slip it on for me, darling. Yes. JUST like in the story.
+sh.clean: I can see my face in that one. Hello, gorgeous. | You polished them. By HAND. You know, I can always tell.
+sh.new: New shoes! Forty-ONE! | These are the same as my others, but MORE.
+sh.old: Oh! You... I was going to have them bronzed. | My old ones. The heel's worn on the left. That's from standing at counters.
+sh.chase: STOP THAT DOG! He's got SILK! | Get back here, you furry little EMBEZZLER!
+sh.won: Mine! (it's soaking) ...I'd like to sell this. | Recovered! With DAMAGES! Look at the damages!
+sh.open: Leather! I'll have sandals with a gold buckle, and slippers with a gold buckle, and a gold buckle. | Open toes! What's the point of paying for a pedicure if nobody SEES it?
+sh.sock: {socks}. Silk. It was a whole year's wages, once. Now I've got a drawer. | {socks}. If you must know, I've got a coin in the left one. For emergencies.
+sh.bye: Off they come! I'm not picking those up. ...I'm picking those up. | Goodbye, stockings! You've been wonderful support!
+sh.dirty: I have worn the same pair for a week. ONCE. It was called "childhood." | Good heavens. They're standing up by themselves. They'll want a SALARY.
+sh.ta: You picked up my stockings? With your HANDS? ...You're hired. | I've washed other people's all my life. Nobody ever once handed me mine.
+sh.sniff: *sniff* ...Violets. And then not violets. | *sniff* I'm rich! How can I be RICH and smell like THAT?!
+sh.off: Heels off! The beach is no place for leverage! | Sand between my toes! I'll be shaking money out of it for WEEKS!
+sh.sun: Don't stand there, sweetie. You're in my light. I've leased it. | I'm tanning. Evenly. I've got it on a schedule.
+sh.on: Shoes back on. I miss being taller than problems. | There's sand in my heel. It's following me home. They ALL do.
+sh.steal: That's a HAND-LASTED HEEL, you mutt! | Drop it! I'll give you a TREAT! I'll give you a BAKERY!
+sh.back: He's chewed the bow off. It looks... hm. It looks rather CHIC. | You're lucky you're cute. That's how I got away with it, too.
+sh.rack: One little shelf! It's a start! I'll need nine more! | In a row, by price. ...No. By how much I like them. When did I start doing THAT?
+sh.nails: {color}! Ten tiny little status symbols! | {color}. Don't touch, they're wet, they're PERFECT, and they're worth more than your boots.
+sh.long: Look at that. I could sign a contract with that. | (tick, tick, tick) That's not my heart, that's my TOES!
+sh.trim: Short and neat. Like a good threat. | All trimmed. I kept them short for years. You'd catch them on the grates.
+sh.bare: Nothing on them at all. Don't tell the papers. | Plain. How modest. How AWFUL. Somebody get the gold.
+sh.colors: plum #7a2a6a | rose gold #e8a08a | gold leaf #ffc83a | emerald #1a8a5a | oxblood #7a1422 | black and gold #1a1418 #ffc83a | brass and violet #c08a3a #8a4ac0 | gems #b83a8a #-6
+sh.bold: solid gold #ffd24a | black and gold #1a1418 #ffc83a | gems #1a8a5a #-6
+sh.show: Black and gold, alternating. Like a chessboard. I always win at chess, darling, I own the board. | Feast your eyes! That's a week's wages on every TOE!
+sh.own: It's an anklet. It's real. It's got a tiny little lock on it. I've got the tiny little key. | I bought myself gold for my FEET! I've run out of places! Isn't it WONDERFUL?!
+sh.guest: I'll leave my shoes by your door. They're worth more than the door. | Shoes off? In somebody's HOME? ...I was never let past the kitchen, before.
+sh.towel: A place in the sun! I've put my hat on it! That's legally binding! | Reserved. Reserved. That one's reserved, too.
+sh.shade: Shade! I brought my own! It's got knives in it, but it's SHADE! | Perfect. Not a freckle till Thursday.
+sh.likes: yellow | purple | pink
+sh.wade: Ooh! It's trying to get my ANKLE bracelet! | The sea goes in and out, in and out. It's got no idea what it WANTS.
+sh.tracks: Oh no. Who's going to scrub... I know who's going to scrub that. Give me the brush. | Tiny little feet, straight across the marble. It looks like somebody broke IN.
+sh.wipe: Always wipe your feet. You never know whose floor it'll turn out to be. | Wipe, wipe. There. Nobody'd ever guess.
+sh.soak: You want to know what I bought first? A tub. Before the vault. A TUB. | (her eyes are shut, and she's ticking slower than you've ever heard)
+sh.soak_hot: Hotter. HOTTER. I want to be able to feel it from HERE to when I was eight. | Steam that isn't doing any WORK. What a luxury.
+sh.soak_scent: Violets, rose, and a drop of something illegal. | It smells like the lady at number nine. I used to stand near her on PURPOSE.
+sh.towel_dry: Between each one, darling. We're not ANIMALS. | A warm towel. I'd like it known that I nearly cried, and that I didn't.
+sh.pier: Feet over the edge. No meetings. I've told the fish that I'm out. | If I drop a shoe in, that's not littering, that's a RESERVE.
+sh.firewarm: Not too close. I know about fire. ...That's just right. | All my life I've made the fire for somebody else. Scoot over.
+sh.pedi: Give me your foot, darling. I was the best on Cinder Street, and I've never once done it for a friend. | Hold still. I'm doing you in gold. I don't do ANYBODY in gold.
+sh.dye: {color}! Crushed petals! That's how the OLD money does it! | {color}, on me! Look at that! It's gone up in value already!
+sh.finish: They GLEAM! I could signal a SHIP! | A top coat's just insurance, for PRETTY.
+sh.jewel: For my ANKLE? Is it real? ...I don't care if it's real. Oh, I've never SAID that before! | (jingle) Do you hear that? That's the sound of ARRIVING.
+sh.soft: I'm sinking in! Don't rescue me! | It's soft all the way DOWN. I'd have slept on this for a MONTH.
+sh.slime: Ew! Ew! It's... bouncy. Ew. AGAIN. | It won't let go! It wants to KEEP me! I've got good TASTE on me!
+sh.honey: Stuck in HONEY! Finally! A problem that I like! | It's between my toes, it's liquid gold, and it's DELICIOUS. This is my best day.
+sh.pebble: OW! Who left that there? Who OWNS that? | That pebble's going to be GRAVEL by morning.
+sh.slide: Wheeee! Marble floors! THIS is what they're for! | (she's slid the whole length of it, arms out, without a sound. She looks round. She does it again)
+sh.lotion: Mmm. Somebody else is doing it. Somebody else is doing it, and it's for ME. | You've got lovely hands. Have you ever thought of having them insured?
+sh.coldtoes: {other}! Those are ICICLES! Get your own WARM! | Give them here, {other}. Under my coat. I had six in a bed. I know how it's done.
+sh.warm: A warm FLOOR! It's like having a servant who's a FLOOR! | I'm standing on this square until I've had my money's worth.
+sh.sore: Twelve hours in heels. I did it smiling. Now get them OFF me. | My feet hurt like they used to. It's almost funny.
+sh.stub: OW! That's a hundred-year-old TABLE! ...Is the table all right? | My TOE! I want the chair ARRESTED!

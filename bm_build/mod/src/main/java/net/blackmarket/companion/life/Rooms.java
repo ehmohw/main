@@ -1291,7 +1291,7 @@ public final class Rooms {
 		Map.entry("gdoodle", Set.of("Tribute", "Lesser Feather")),
 		Map.entry("gem", Set.of(". . .")),
 		Map.entry("keeper", Set.of("The Red That Runs")),
-		Map.entry("vexis", Set.of("Cookie, Second Kind")), Map.entry("emerson", Set.of("Bent Quill")), Map.entry("axel", Set.of("Emergency Snack", "From a Really Good Goose")), Map.entry("gameboy", Set.of("Battery Crumbs", "A Spare A")), Map.entry("aristo", Set.of("A Button", "The Last of the '09")), Map.entry("axiom", Set.of("Oil, Emergency", "Off-cut")), Map.entry("patch", Set.of("Not Broken Yet", "A Good Corner")), Map.entry("allie", Set.of("Mystery Goo", "Aerodynamics")), Map.entry("steve", Set.of("Still No Flint", "Extra Stick")));
+		Map.entry("vexis", Set.of("Cookie, Second Kind")), Map.entry("emerson", Set.of("Bent Quill")), Map.entry("axel", Set.of("Emergency Snack", "From a Really Good Goose")), Map.entry("gameboy", Set.of("Battery Crumbs", "A Spare A")), Map.entry("aristo", Set.of("A Button", "The Last of the '09")), Map.entry("axiom", Set.of("Oil, Emergency", "Off-cut")), Map.entry("patch", Set.of("Not Broken Yet", "A Good Corner")), Map.entry("vivi", Set.of("Spare Heart Part", "Perfume")), Map.entry("allie", Set.of("Mystery Goo", "Aerodynamics")), Map.entry("steve", Set.of("Still No Flint", "Extra Stick")));
 	/** one of its own out of that chest (its mark's on it: never anything of yours, nor what it's left there for you): which slot it was in, or -1. It finds itself another in a week */
 	private static int throwOut(ServerLevel lv, Live l, BlockPos b, Container c) {
 		List<Thing> all = THINGS.get(l.r.key); Set<String> junk = JUNK.getOrDefault(l.r.key, Set.of());

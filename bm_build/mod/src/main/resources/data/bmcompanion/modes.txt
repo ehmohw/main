@@ -282,3 +282,10 @@ s: Powers down! It's okay! You were a hero BEFORE!
 g: They've been KIDNAPPED! In front of my EYES! I had ONE JOB! | Citizen?! CITIZEN?! I'll find you! I'll look EVERYWHERE! STARTING WITH UP!
 b: You're BACK! I was writing the ransom note! ...I mean READING! I was going to READ one! | (she's hugging you very hard, and pretending that it's a wrestling move)
 m: Last time you turned invisible, I patrolled for nine hours. I found four cats. They weren't you.
+@vivi
+c: You can just MAKE it?! Gold? Out of the AIR?! Marry me. BUSINESS marry me. | Unlimited supply. Do you know what that does to a PRICE? You monster. You WONDERFUL monster.
+f: No strings? No balloon? No PATENT? Tell me nobody else has seen! | You FLY, and she flies, and I've got an umbrella. FINE.
+s: And you're down. Welcome back to having to pay for things.
+g: Where'd they... hello? That's not funny. I don't find that... darling? | They've been TAKEN! Somebody took something of MINE! Nobody LEAVE!
+b: You vanished. You were there, and I put out my hand, and you weren't. Don't. Don't do that. | Oh, it's you. I hadn't noticed. (she's got hold of your sleeve)
+m: Last time you left like that, I offered a reward. It was... quite a big reward. Don't ask.

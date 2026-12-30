@@ -39,3 +39,4 @@ axiom | like | fine | guard | iron_block copper_block anvil lodestone lightning_
 patch | fine | fine | castle | decorated_pot anvil loom grindstone stained_glass amethyst smithing_table | string brick flint gold_nugget honeycomb iron_nugget
 steve | fine | fine | dig | crafting_table furnace chest torch bed oak grass_block | bread cooked_beef torch oak_sapling apple coal
 allie | hate | hate | castle | bell pink_wool banner cake jukebox painting | pink_dye paper cookie feather string pink_tulip
+vivi | hate | fine | castle | gold_block copper_block clock bell chest purple_wool glowstone jukebox | gold_ingot gold_nugget copper_ingot honey_bottle amethyst_shard glow_berries

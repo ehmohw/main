@@ -359,3 +359,12 @@ o.room: I left a decoy in my room! It's a mop! With a BOW! | My headquarters has
 o.thanks: I'm still thinking about {thing}! It's so SHINY in my head!
 o.want: Do you think that a hero COULD have {thing}? Is there a RULE?
 r.treat: SUPPLY DROP! In the chest! It's {thing}! | A grateful hero has left you {thing}! It's me! I'm the hero! I'm GRATEFUL!
+@vivi
+n.open: PRIVATE. Trespassers will be charged by the word. (That's six, {you}.) | From the desk of Vivienne Vault. It's a very big desk. You'd love it.
+n.thanks: You gave me {thing}. I went over it for strings. There weren't any. I've gone over it TWICE. | {thing}! In MY room! I keep walking past it, to see if it's still mine.
+n.wish: A lady doesn't beg. A lady leaves a list where you'll find it. {thing}. | Item one: {thing}. Item two: see item one.
+n.egg: (a column of figures. In the margin, very small, a drawing of a loaf of bread) | (somebody's written "MINE" on this page. And then underneath it, "ours?" And then crossed it out. And then written it again) | (a page of signatures. The first few are only an X)
+o.room: I've left nobody guarding my room. I'm in PAIN. | I miss my locks.
+o.thanks: That {thing} you gave me. I haven't put a price on it. I just thought you ought to know.
+o.want: I saw {thing}, and I thought about you buying it for me. It's only a daydream. A detailed one.
+r.treat: There's {thing} in the chest. For YOU. I left it before I could stop myself. | {thing}. It's yours. Quick, take it. TAKE it!

@@ -200,3 +200,8 @@ bd.day: Rest, citizen! I'll hold the sun back! ...With a blanket! On the window!
 bd.eve: Use the headquarters bed! It's got STARS on it! | I'll take the floor! I end up there anyway!
 bd.late: Can't sleep? I've got a cure! It's called "Allie tells you about her day." | Shh. I'll sit on the end and fight the bad dreams. Hyah. ...Hyah.
 bd.woke: Is it a crime?! ...You just want the BED? ...That's a tiny crime! | (she rolls out, salutes, and falls asleep standing up)
+@vivi
+bd.day: Napping at noon! That's real wealth, darling. | Go on. The sheets are silk. I'll put it on your tab. ...I'm teasing. A bit.
+bd.eve: Take the good pillow. I've got six more good pillows. | You know what I love about beds? You can keep things under them.
+bd.late: Can't sleep? Count money. If you haven't any, count mine. | Hush. Listen to my heart. Tick, tick. I used to hate that sound. It's rather good company.
+bd.woke: This had better be a fire or a bargain. | Mmf. Take it. I've slept in a coal scuttle. I can sleep in a chair.

@@ -240,3 +240,9 @@ ot.play: I'll catch it! With my FACE! | GO LONG! ...I went long! I'm in the POND
 ot.rest: Even justice takes a nap. | That cloud looks like a hero! She's got one arm up! ...She's got no arms now. Bye, hero!
 ot.wet: CANNONBALL OF JUSTICE! | I've defeated the PUDDLE! There's another one! It had BACKUP!
 ot.sick: I was brought down by my archenemy. Puddles. (sneeze) | Tell the city... Allie's in bed. (she posts it on the window)
+@vivi
+ot.go: Come along! Fresh air's the only thing that they give away! | We're going OUT! I've got the hat, I've got the parasol, I've got a flask!
+ot.play: I never learned this one. We had a brick. ...No, the BRICK was the game. | I caught it! It's MINE! ...I've got to throw it BACK? What kind of system IS this?!
+ot.rest: Lying on grass. In the daytime. With nobody shouting. This is it. This is what it was FOR. | That cloud looks like a money bag. They all do. Every one.
+ot.wet: These boots are HANDMADE! ...(splash) ...Oh, hang the boots! | I've never been so undignified! AGAIN!
+ot.sick: I took a day off, and look what it GOT me. (sneeze) | A cold! From FUN! I knew there'd be a fee!

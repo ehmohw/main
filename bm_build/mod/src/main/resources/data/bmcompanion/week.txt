@@ -241,3 +241,9 @@ wk.on: It's {what}! LEAGUE, ASSEMBLE! | {what}! I've been in costume since DAWN!
 sp.say: I've got a mask ON! My secret identity's SAFE! It smells like CUCUMBER! | Do my nails match my BOOTS? Do my toes match my NAILS?
 mr.in: {other}! What HAPPENED here?! Was there a STRUGGLE? ...It's always like this? RESPECT! | Never fear, {other}! CLEANING POWERS! (crash) ...That was already broken!
 mr.ow: They left! Was it the banana peel? I use that for TRAINING! | Come BACK! It's not MESS! It's a CRIME SCENE!
+@vivi
+wk.gift: A schedule! Time's money, and this is what we're spending it on! | I've costed the whole week. Then somebody wrote "fun" on Tuesday, and I don't know what to charge.
+wk.on: It's {what}! I've had invitations ENGRAVED! | {what} tonight! I'd have paid to be asked. I was just... asked.
+sp.say: Cucumber on the eyes, gold on the toes, and NOBODY'S to talk about interest rates. | I used to do this for ladies at two coppers a foot. Sit DOWN, darling. It's my treat.
+mr.in: {other}, sweetie. I'll fetch the broom. I'll fetch MY broom. I still have it. | Has there been a RUN on the place, {other}?
+mr.ow: They left? Because of THAT? That's not mess! That's INVENTORY! | Fine! More cookies for ME! ...That's a lot of cookies.

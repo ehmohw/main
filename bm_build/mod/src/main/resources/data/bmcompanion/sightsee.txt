@@ -761,3 +761,22 @@ s.bastion: Piggy bandits! With GOLD! Hands UP! Hooves! HOOVES up!
 s.endcity: Floating TOWERS! I've got to land on ONE of them! It's a hero's DREAM! Don't let me miss!
 s.outpost: PRISONERS! At LAST! I mean... that's terrible! I mean, I'M COMING! | That's a bad guy flag! It's got a frowny face! That's how you KNOW!
 s.wreck: I'm too late, aren't I? ...I'll salute, then.
+@vivi
+g.up: THAT'S more like it! You look like somebody with a TOWER! | Turn around. Yes. That's a face you'd lend to. | Better armor, better credit!
+g.down: Oh, darling. Have we had a bad quarter? | That's a downgrade. I'm being brave about it.
+g.first: The first thing that's ever really yours. You don't forget it. Stand up straight. | Look at YOU! Self-made!
+g.same: A change of image! The same firm! | New look, same value. High.
+g.bare: No armor? With THESE prices? | You look so... touchable. Put something on.
+g.cold: You're standing in a war in your SHIRT. That's my investment in that shirt! | Get something metal on. NOW. I'm not asking as a friend. ...I'm asking as a friend.
+s.pyramid: He took it ALL with him! And it didn't WORK! It's all still HERE! Get the bag!
+s.jungle: It's overgrown. It's under-managed. I see a hotel.
+s.monument: An underwater mansion, guarded by FISH. That's old money for you.
+s.mansion: Every door I ever stood outside of. (she's fixed her hat) Let's go in the FRONT.
+s.stronghold: A library, a portal and no reception desk. It'll never sell.
+s.city: There's nobody to buy it from. That's the saddest thing that I ever said.
+s.trial: You fight, and it PAYS you? On the spot? In KEYS? I'm never leaving!
+s.fortress: It's got a bridge, it's got a moat of FIRE, and they've let the blazes in. What a waste.
+s.bastion: Pigs who'll drop everything for one gold bar. Finally. My PEOPLE.
+s.endcity: Penthouses! ALL of it's penthouses!
+s.outpost: Four men and a crossbow. That's not a business, that's a hobby. | They've got a banner. I'd have gone with a logo.
+s.wreck: Lost with all hands. (she's got her own hand on the coin) ...And cargo. Let's look at the cargo.

@@ -218,3 +218,8 @@ c.cold: My knees are COLD! Why did I design it with KNEES? | Heroic shivering! I
 c.hot: These boots are SOUP. | I need a sidekick with a FAN! | My bow's wilting! It's an EMERGENCY!
 c.shore: I'm the LIFEGUARD! I've got a WHISTLE! (she's swallowed the whistle. It whistles when she breathes) | I made a sand hero! She's got a sand BOW!
 c.near: Ooh! That'd look good on a ROOF! | (she strikes a pose next to it, and holds it) | This place has main character energy!
+@vivi
+c.cold: Nobody that I know is ever going to be cold again. That's not a kindness, it's a POLICY. | My gears are seizing. Hold my hand. It's for the GEARS. | I hate it. I hate it. I've got fur ON, and I hate it.
+c.hot: I'm melting! I'm fourteen-carat, darling, I'll be a PUDDLE! | Shade costs nothing. (click goes the parasol) This shade cost nine hundred. | You'd be amazed at what I'd pay for a peach.
+c.shore: Buy beach. They're not making any more of it. ...That one's a wave. It IS making more of it. | I'm sunbathing. I'm an asset, APPRECIATING.
+c.near: Whose is that? Is anybody USING it? | I had one of those. I had TWO of those. | It's got good bones, that. I'd put a door on it, and charge.

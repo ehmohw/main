@@ -320,3 +320,11 @@ b.cramped: I kicked somebody in my sleep! Was it a VILLAIN? | It's a very small 
 b.company: A hero works alone! ...I hated it! I'm so glad you're all HERE!
 l.like: Dramatic lighting! Look at my SHADOW! It's so HEROIC! | I can see the floor! I've only tripped twice!
 l.not: Something's lurking in that corner! ...It's my cape rack! I don't even wear a cape!
+@vivi
+b.good: {other} pays the rent in compliments. I've never had a better tenant. | {other} snores. I tick. It's practically an orchestra.
+b.bad: {other} touched my jar. NOBODY touches my jar. | I've drawn a line down the middle, {other}. My half's the half with the things in it.
+b.claim: This {thing}'s mine. I've had it appraised. | {thing}! Dibs. That's legally binding.
+b.cramped: I've lived nine to a room, and I swore I'd never... it's fine. Scoot OVER. | If one more person moves in, I'm charging admission.
+b.company: Somebody breathing on the other side of the room. I'd forgotten what that was worth.
+l.like: Candles! You can't see the patches by candlelight. ...What patches? | Low light, warm brass. I look like a painting of money.
+l.not: It's as dark as a boiler room. I'd like a lamp. I'd like it NOW, please.

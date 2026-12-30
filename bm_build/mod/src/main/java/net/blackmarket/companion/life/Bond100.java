@@ -57,6 +57,7 @@ public final class Bond100 {
 		DEFS.put("gameboy", new Def("The Extra Life", "bm:hl_gameboy", 0xB8CC4A, "It only ever found one. It gave it to you.", "Carry it: once a day, it saves you from dying."));
 		DEFS.put("aristo", new Def("Letter of Good Standing", "bm:hl_aristo", 0x8A7AF0, "\"Be kind to this person. They were kind to me.\"", "Right-click: villagers treat you as a hero for 10 minutes. Works once per day."));
 		DEFS.put("axiom", new Def("Heart Magnet", "bm:hl_axiom", 0x4A92E0, "It points at whatever you've dropped.", "Right-click: pull every dropped item within 20 blocks to you."));
+		DEFS.put("vivi", new Def("The Interest Purse", "bm:hl_vivi", 0xE0A040, "It's warm. It's breeding.", "Right-click: earn 1 gold ingot for every 8 you're carrying, up to 16. Works once per day."));
 		DEFS.put("allie", new Def("Up, Up and Oops", "bm:hl_allie", 0xFF6AB0, "It's a cape clip. It's got a rocket in it. That was a mistake.", "Right-click: shoot straight up, then glide down slowly."));
 		DEFS.put("steve", new Def("The First Pickaxe", "bm:hl_steve", 0x3AC0C0, "wood. still works", "Carry it: mine faster, all the time. Right-click: light up the dark around you for a minute."));
 		DEFS.put("patch", new Def("The Everything Drawer", "bm:hl_patch", 0xB070F0, "It rattles. That's how you know it's working.", "Right-click: open a crafting table anywhere. Sneak + right-click: a grindstone."));

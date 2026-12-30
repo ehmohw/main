@@ -42,7 +42,7 @@ final class Newcomers {
 		if (Life.now % 200 >= 20) return;
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			if (p.isSpectator()) continue;
-			hero(s, p);
+			hero(s, p); money(s, p);
 			List<Rooms.Live> home = new ArrayList<>(); String me = p.getStringUUID(); for (Rooms.Live l : Rooms.LIVE.values()) if (l.r.owner.equals(me) && l.scan != null && !l.scan.stands.isEmpty()) home.add(l);
 			for (Rooms.Live l : home) if (l.r.key.equals("patch") && l.host != null) mend(s, p, l);
 			if (home.isEmpty()) continue;
@@ -63,6 +63,15 @@ final class Newcomers {
 		if (b == null) b = p.blockPosition(); String at = "execute in " + lv.dimension().identifier() + " positioned " + (b.getX() + 0.5) + " " + b.getY() + " " + (b.getZ() + 0.5) + " run ";
 		for (String c : List.of("function bm:p310/enc/place", "particle minecraft:heart ~ ~1 ~ 0.6 0.6 0.6 0 10", "particle minecraft:firework ~ ~0.6 ~ 0.3 0.3 0.3 0.2 40", "playsound minecraft:entity.firework_rocket.large_blast neutral @a[distance=..40] ~ ~ ~ 1 1.2")) s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), at + c);
 		p.sendSystemMessage(Component.literal("Something pink has just landed in the middle of your venue. It bounced. Twice. It's getting up.").withColor(0xE8D8B0).withStyle(x -> x.withItalic(true)));
+	}
+	/** 6.5: Vivienne Vault. Sixty-four gold ingots on you (bars or blocks, a block's nine), above ground or in anybody's house, and a quarter of a minute: she's heard */
+	private static void money(MinecraftServer s, ServerPlayer p) {
+		if (p.entityTags().contains("bm.vvmet") || p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD) return; String k = p.getStringUUID() + "vivi"; int n = 0; for (int i = 0; i < p.getInventory().getContainerSize(); i++) { var it = p.getInventory().getItem(i); if (it.is(net.minecraft.world.item.Items.GOLD_INGOT)) n += it.getCount(); else if (it.is(net.minecraft.world.item.Items.GOLD_BLOCK)) n += 9 * it.getCount(); } if (n < 64) { DUE.remove(k); return; }
+		int due = DUE.computeIfAbsent(k, x -> Life.now + 300); if (Life.now < due || Chatter.hushed(p) || p.isPassenger()) return; ServerLevel lv = p.level(); BlockPos b = null, v = p.blockPosition();
+		for (int i = 0; i < 90 && b == null; i++) { BlockPos q = v.offset(Rooms.rnd(11) - 5, 0, Rooms.rnd(11) - 5); if (q.distManhattan(v) < 3) continue; for (int y = 2; y >= -3; y--) { BlockPos u = q.above(y); if (lv.getBlockState(u).getCollisionShape(lv, u).isEmpty() && lv.getBlockState(u.above()).getCollisionShape(lv, u.above()).isEmpty() && lv.getBlockState(u.below()).isFaceSturdy(lv, u.below(), net.minecraft.core.Direction.UP) && lv.getBlockState(u).getFluidState().isEmpty()) { b = u; break; } } }
+		if (b == null) { DUE.put(k, Life.now + 200); return; } DUE.put(k, Life.now + 12000); String at = "execute in " + lv.dimension().identifier() + " positioned " + (b.getX() + 0.5) + " " + b.getY() + " " + (b.getZ() + 0.5) + " run ";
+		for (String c : List.of("function bm:p312/enc/place", "particle minecraft:wax_on ~ ~1 ~ 0.6 0.8 0.6 0 40", "particle minecraft:large_smoke ~ ~0.4 ~ 0.4 0.3 0.4 0.01 14", "playsound minecraft:block.vault.open_shutter neutral @a[distance=..32] ~ ~ ~ 1 1.1", "playsound minecraft:block.note_block.bell neutral @a[distance=..32] ~ ~ ~ 1 1.8")) s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), at + c);
+		p.sendSystemMessage(Component.literal("Tick. Tick. Tick. Somebody in a very small hat is standing behind you, and she isn't looking at your face. She's looking at your pockets.").withColor(0xE8D8B0).withStyle(x -> x.withItalic(true)));
 	}
 	private static Rooms.Live of(List<Rooms.Live> home, String key) { for (Rooms.Live l : home) if (l.r.key.equals(key)) return l; return null; }
 	private static double far(Rooms.Live a, Rooms.Live b) { return !a.r.dim.equals(b.r.dim) ? 1e9 : Math.sqrt(Math.pow(a.r.x - b.r.x, 2) + Math.pow(a.r.z - b.r.z, 2) + Math.pow(a.r.y - b.r.y, 2)); }

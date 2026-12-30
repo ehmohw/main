@@ -187,6 +187,10 @@ final class Sights {
 		add(PLACES, "p199_kingdom", "emerson", "...They kept the lamps lit. Give me a moment. I'm home.", "aristo", "That's the wall. They've hung a rather nice tapestry on it. Good.", "axel", "This is where Emma grew UP? It GLOWS! Do I look okay? Is there seaweed on me?", "axiom", "THIS KINGDOM STILL HAS ITS GATE. WELL DONE, WHOEVER YOU ARE.", "patch", "It's a whole town in a BOWL! Nobody DROP it!", "gameboy", "WATER LEVEL HUB WORLD! THE GOOD KIND!");
 		add(PLACES, "black_market", "aristo", "My father would have burned it down. I've bought three hats.", "patch", "SECOND-HAND! It ALL is! I LOVE it here!");
 		// 5.8: Allie and Steve
+		add(BOSSES, "sovereign", "vivi", "All that power, and he never once thought to CHARGE for it.");
+		add(BOSSES, "tide", "vivi", "It's rising! Things that rise are supposed to be GOOD!");
+		add(PLACES, "p199_kingdom", "vivi", "So this is what she grew up in. ALL of this. ...She never even mentioned it.");
+		add(PLACES, "black_market", "vivi", "Oh, it's beautiful. It's so CROOKED. I'm home.");
 		add(BOSSES, "sovereign", "allie", "That's a LOT of eyes! They can all watch me WIN! ...Please let me win!", "steve", "final boss");
 		add(BOSSES, "tide", "allie", "Somebody pull his PLUG!");
 		add(PLACES, "p199_kingdom", "allie", "A whole city! Under the SEA! Who's their HERO?! Are they HIRING?!", "steve", "who built this");
@@ -444,7 +448,7 @@ final class Sights {
 		Map.entry("nia", "(one jingle, and Nia is gone from where she was to where you are)"),
 		Map.entry("gdoodle", "(she honks back at the sky, louder)"),
 		Map.entry("*", "That was close! Are you all right?"),
-		Map.entry("~", "(jumps, and comes to stand against your legs)"), Map.entry("emerson", "Everybody in. Now. I'll come last."), Map.entry("axel", "WHOA! It hit the TREE! Is the tree okay?!"), Map.entry("gameboy", "WARNING! CAMERA FLASH FROM SKY!"), Map.entry("aristo", "That was aimed at ME. I'm the tallest. It's the hair."), Map.entry("axiom", "STRIKE DISTANCE: TOO SMALL. STAND AWAY FROM ME. I AM THE POLE."), Map.entry("patch", "It CRACKED! Right THERE! I heard it go!"), Map.entry("allie", "It's my SIGNAL! ...It hit a tree! It's a VERY strong signal!"), Map.entry("steve", "close one"));
+		Map.entry("~", "(jumps, and comes to stand against your legs)"), Map.entry("emerson", "Everybody in. Now. I'll come last."), Map.entry("axel", "WHOA! It hit the TREE! Is the tree okay?!"), Map.entry("gameboy", "WARNING! CAMERA FLASH FROM SKY!"), Map.entry("aristo", "That was aimed at ME. I'm the tallest. It's the hair."), Map.entry("axiom", "STRIKE DISTANCE: TOO SMALL. STAND AWAY FROM ME. I AM THE POLE."), Map.entry("patch", "It CRACKED! Right THERE! I heard it go!"), Map.entry("vivi", "Nobody's insured for THAT!"), Map.entry("allie", "It's my SIGNAL! ...It hit a tree! It's a VERY strong signal!"), Map.entry("steve", "close one"));
 
 	// ------------------------------------------------------------------------------------------------ bosses (Moments)
 	static boolean isBoss(LivingEntity e) {

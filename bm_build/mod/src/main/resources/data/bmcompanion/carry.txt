@@ -113,3 +113,6 @@ y.left: ill boat | np ill take the minecart
 @allie
 y.up: I'M FLYING! FOR REAL THIS TIME! | Emma! EMMA! Do a LOOP! ...Oh no! NOT a loop! NOT a loop!
 y.left: Go, go! I'll run underneath and look COOL! | I'll catch you if you fall! I've got a net! It's a hairnet!
+@vivi
+y.up: Hold me TIGHTER! I'm wearing eleven pounds of jewelry! | Emma, sweetie, if you drop me, I'll be so charming about it. In court.
+y.left: Off she goes. Without a ticket. Without so much as a TOLL. | Fine! I've got a parasol! I can float DOWN any time I like!

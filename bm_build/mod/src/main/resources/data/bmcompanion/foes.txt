@@ -321,3 +321,11 @@ f.creeper: Back, Hisser! BACK! ...I meant ME! I'll go back!
 f.alien: By the power of ME! Go HOME! | I'll save you AND your weird little spaceship!
 f.lucky: That one's sparkly! It's a SHINY villain! | It's got loot in it! It's a PIÑATA of justice!
 f.prime: Sorry, Mr. Cow! It's for the good of the BARBECUE!
+@vivi
+f.warden: It hunts by sound, and I'm full of CLOCKWORK, darling. I'll be over there. Farther. | Can it be bribed? Has anybody ASKED?
+f.creaking: Leave the tree. Shoot the tree. I mean the OTHER thing.
+f.enderman: Hands off! He's just picked up part of my VIEW!
+f.creeper: Not near the merchandise!
+f.alien: Tell your admiral that I'll take twenty ships, and I want them in PLUM. | Your technology's lovely. I'll have it.
+f.lucky: That one's got money! I can SMELL it! | Look, he GLITTERS! Get him! Get him gently! Get his POCKETS!
+f.prime: Sorry, cow. You're a commodity.

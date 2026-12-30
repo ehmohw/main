@@ -321,3 +321,11 @@ t.two: Two {other}s! One's the EVIL one! ...You're both being really nice! This 
 o.new: New SUIT! {outfit}! Is it machine washable?! | {outfit}! SPIN! (crash) ...It spins GREAT!
 o.again: Back in {outfit}! The FANS asked for it!
 o.off: The classic! Pink never goes out of... whoop! Laces!
+@vivi
+t.meet: Well, well. Finally. Somebody with TASTE. | Is that me? Who's holding MY copyright?!
+t.re: How much is yours in for? ...Same. Ugh. Same HEELS, too. | Do you still have the penny? ...Yes. Yes, so do I.
+t.frame: I'm FRAMED! Not like last time! | Look at me on a wall. That's where I belong. A foot to the left.
+t.two: Two {other}s? It's a buy-one-get-one!
+o.new: {outfit}! Now you look like you've got a LAWYER! | Ooh, {outfit}! Spin for me. That's up nine points already.
+o.again: {outfit} again? Darling, the poor wear things twice. ...Don't you dare take it off, I like it.
+o.off: Back to basics. It's very... honest.

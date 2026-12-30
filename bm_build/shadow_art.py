@@ -60,6 +60,8 @@ def models():
     m = []
     for i in range(11): z = -4 + i * 2.4; w = (.5, 1.4, 2.5, 3.6, 4.5, 4.9, 4.4, 3.5, 2.4, 1.3, .5)[i]; m += [box((8 - w + (i % 2) * .5, 7.9, z - 1.3), (8 + w - (i % 3) * .4, 8.1, z + 1.3), V), box((8 - w - .5, 7.85, z - 1.2), (8 - w + .3, 8.2, z + 1.2), S, None, 15), box((8 + w - .3, 7.85, z - 1.2), (8 + w + .5, 8.2, z + 1.2), S, None, 15)]
     M['dsh_rift'] = m
+    # (6.5: its arrows: black, barbed, and burning; what it's left with when it can't come near)
+    M['dsh_arrow'] = [box((7.6, 7.6, -4), (8.4, 8.4, 19), V), box((6.6, 7.7, -7), (9.4, 8.3, -3), V), box((7.7, 6.6, -7), (8.3, 9.4, -3), V), box((7.2, 7.2, -10), (8.8, 8.8, -6.6), S, None, 15), box((6.4, 6.4, -6.4), (9.6, 9.6, -4.6), C, None, 12), box((7.5, 7.5, -13), (8.5, 8.5, -10), 'e', None, 15), box((5.8, 7.9, 14), (10.2, 8.1, 20), V), box((7.9, 5.8, 14), (8.1, 10.2, 20), V)]
     # ---- the owner: "the shadow follower should actually look like a drippy, creepy shadowy version of a follower": what runs off it (hung from (8, 8, 8)), and what it's standing in
     M['dsh_drip'] = [box((8 - w, a, 8 - w), (8 + w, b, 8 + w), V, ('y', q, (8, 8, 8))) for w, a, b in ((1.3, 6.4, 8.6), (.85, 3.4, 7), (.5, -.6, 4), (.3, -3, 0), (.75, -5.2, -2.6)) for q in (0, 45)] + [box((7.65, -4.6, 7.0), (8.35, -3.4, 7.4), S, None, 12)]
     m = []; rr = random.Random(9)

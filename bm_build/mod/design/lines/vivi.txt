@@ -1,0 +1,549 @@
+[abode]
+sc.cook: I had a chef. I had three. Now I've got an egg. We're negotiating. | One pinch of salt. Salt was a holiday, when I was small.
+sc.lift: One. Two. A lady carries her own gold, darling. | This is a coin purse, and I can do this all day.
+sz.grow: MORE floor! I don't even need it! That's the best kind! | Now my echo has somewhere to live.
+sz.shrink: You've cut my square footage. I'll remember it so SWEETLY. | Smaller. Warmer. ...I grew up in a boiler closet, you know. I know how to do small.
+[accessories]
+ac.on: It suits me. Everything expensive does. | Is it one of a kind? Say yes. Lie to me.
+[away]
+hm.wake: Mm. That's an early-morning rate, darling. ...Good morning. | I was counting coins. They were jumping over a fence.
+hm.back: You're home! You owe me nine hours of attention. I take installments. | I didn't wait up. I sat facing the door, in the dark, for a different reason.
+aw.1: Darling? My time's worth forty gold a minute. This one's free. | You've gone quiet. That's how I look when I'm about to buy something.
+aw.2: If you're a statue now, I'd like to be told. I collect them. | Blink, sweetie. I can't sign for you. ...Well. I can.
+aw.poke: (she taps your forehead with the end of her parasol. Tick. Tick) | Anybody in? I'd like to make an offer.
+aw.food: Open. It's candied. It's got gold on it. It's got real gold on it. | Eat something. You're an investment.
+aw.throw: (a coin bounces off your nose. She wants it back) | Penny for your thoughts? Not THIS penny. A different one.
+aw.back: There you are! I'd started on your eulogy. It was mostly about me. | Welcome back. I've been so good. Don't count your pockets.
+th.snow: In my CURLS?! That's a set and style, darling! That's going on your bill! | Oh, we're PLAYING? How fun. (the parasol goes click)
+th.egg: Yolk. On velvet. I'm smiling. Look how I'm smiling. | You'll be hearing from me. I'm standing right here, but you'll be HEARING from me.
+th.ice: Free ice! It used to cost me a day's work, that much ice.
+go.web: Get it OFF! I'm not trapped, I'm being DETAINED! | Spider silk's nine gold a yard. ...Leave me here a minute.
+go.sand: It's got my heel. Those are imported, you greedy little floor. | I don't sink, darling. I DIVERSIFY.
+bc.off: All that lovely metal, and nobody's switched it on. It's like looking at me asleep. | I'd have put my name on that. In lights. AS the lights.
+bc.on: A light that goes all the way up. That's what I wanted, when I was small. Exactly that.
+bc.speed: Time is money, and I've just made a FORTUNE! | Try and keep up. My shoes cost more than your legs.
+bc.haste: Tick-tick-tick-tick! That's my heart, darling. It likes this one.
+bc.resist: I've always been hard to hurt. It's nice that it's official.
+bc.jump: Going UP! It's my favorite direction! | (she floats down on the parasol, looking very pleased about it)
+bc.strength: I could always crush a man's hand. Now I needn't take off my glove. | Ooh. I feel like a merger.
+bc.regen: That's ten years of coal dust, gone. Do you know what doctors charge for that? | Mm. Warm. ...Don't look at me when I'm like this, it lowers my price.
+[bake]
+bk.go: I'll supervise. ...Fine. But I'm wearing the gloves. | A bakery threw out its burnt ones at six o'clock. I was always there by five.
+bk.flour: That's a white-powder finish. People pay extra for that.
+bk.egg: Twelve eggs. A dozen. I still count them twice.
+bk.wait: Watching a thing get more valuable. It's my whole personality.
+bk.burnt: Burnt ones were free, darling. I LIKE the burnt ones. Give it here.
+bk.done: Gold leaf on top. Don't argue. It tastes like winning. | One for you. One for me. And one I'm going to hide, because I always do.
+[beds]
+bd.day: Napping at noon! That's real wealth, darling. | Go on. The sheets are silk. I'll put it on your tab. ...I'm teasing. A bit.
+bd.eve: Take the good pillow. I've got six more good pillows. | You know what I love about beds? You can keep things under them.
+bd.late: Can't sleep? Count money. If you haven't any, count mine. | Hush. Listen to my heart. Tick, tick. I used to hate that sound. It's rather good company.
+bd.woke: This had better be a fire or a bargain. | Mmf. Take it. I've slept in a coal scuttle. I can sleep in a chair.
+[belongings]
+paper: An Invoice ~ "For: Being in the same room as me."
+gold_nugget: First Nugget ~ She found it in a drain. She went back every day for a year.
+copper_ingot: Spare Heart Part ~ It turns by itself, a little.
+clock: Somebody's Watch ~ It has somebody else's initials on it. She's never said whose.
+string: Boot Laces ~ Knotted in four places. She could buy the shop.
+glass_bottle: Perfume ~ "Eau de Interest." It's mostly violets.
+[blasts]
+bl.tnt: DEMOLITION! Is it insured? Is it INSURED?! | Behind the parasol, darling. It's rated for cannon.
+bl.boom: Well. That's prime real estate now.
+bl.creep: He threw himself away. What a waste of raw materials. | Four legs, no arms, no assets. Poor little firework.
+bl.hurt: Who did that to you? Give me a name. I only need the name. | You're smoking. Hold still. I won't have my favorite scorched.
+[brew]
+cf.brew: Beans from the far side of the world. I own the far side of the world. | I used to boil the same grounds nine times. NINE. Smell this, darling. This is the FIRST time.
+cf.sip: Mmm. It tastes like not having to get up. | Black. Like my ledger.
+cf.offer: On the house. Don't tell a soul. I've got a reputation. | For you. Two sugars. I noticed. I notice everything.
+cf.jitter: MY HEART'S RUNNING AT DOUBLE TIME! LITERALLY! I CAN HEAR THE GEARS! | I'VE BOUGHT FOUR THINGS SINCE THAT CUP! ONE WAS A BRIDGE!
+cf.crash: ...markets... closed... | (she's asleep, upright, with one hand on her purse)
+al.try: A drop of gold, a drop of ambition. How hard can it be? | If it turns lead into gold I'll be INSUFFERABLE. Stand back.
+al.boom: That's coming out of somebody's wages! ...I'm the only one here.
+[bunks]
+b.good: {other} pays the rent in compliments. I've never had a better tenant. | {other} snores. I tick. It's practically an orchestra.
+b.bad: {other} touched my jar. NOBODY touches my jar. | I've drawn a line down the middle, {other}. My half's the half with the things in it.
+b.claim: This {thing}'s mine. I've had it appraised. | {thing}! Dibs. That's legally binding.
+b.cramped: I've lived nine to a room, and I swore I'd never... it's fine. Scoot OVER. | If one more person moves in, I'm charging admission.
+b.company: Somebody breathing on the other side of the room. I'd forgotten what that was worth.
+l.like: Candles! You can't see the patches by candlelight. ...What patches? | Low light, warm brass. I look like a painting of money.
+l.not: It's as dark as a boiler room. I'd like a lamp. I'd like it NOW, please.
+[carry]
+y.up: Hold me TIGHTER! I'm wearing eleven pounds of jewelry! | Emma, sweetie, if you drop me, I'll be so charming about it. In court.
+y.left: Off she goes. Without a ticket. Without so much as a TOLL. | Fine! I've got a parasol! I can float DOWN any time I like!
+[crafts]
+sp.do: This is my face for negotiations. (THWACK) And this is me closing. | Nothing personal, darling. (thwack) You just look like a landlord.
+tg.do: One coin, dead center. I never miss. I can't afford to. I can, but it's the principle.
+tg.hit: Bullseye! That's what a penny does, thrown by somebody who means it!
+pn.do: It's a portrait. It's of me. I've made me slightly bigger than the building.
+dn.bye: {other}'s closed for business. How rude. How WISE. I'll try that.
+[dangers]
+n.blood: Red skies. The stocks'll be terrible. Bring my parasol, the OTHER one. | They're coming in bulk, darling. Lovely. I get better prices in bulk.
+n.inv: Ships that FLY? And nobody's selling TICKETS? | They want the planet. They haven't even made an OFFER.
+n.dread: I don't like a dark you can't buy a lamp for. Stay by me. That isn't a request. | It's not interested in money. I asked. I don't know what you DO with a thing like that.
+n.lucky: It's raining VALUE! Hold my hat! No! Hold the hat UNDER it! | This is how every night was supposed to be.
+v.dragon: A dragon! With a hoard? ...No HOARD? Then what's she FOR? | All that wing, and she lives on a rock. No ambition.
+v.wither: Three heads and not one idea between them. | Mind the coat! It's SPITTING on the coat!
+v.warden: (she's got one hand flat on her chest, to keep it from ticking) | ...It can hear my heart. Everybody be quiet and let me think.
+v.elder: It put its FACE in my FACE. I hope that it's got good lawyers. | My arms feel like they belong to a poor person.
+v.ravager: It's a horse for people who hate doors. | Bill him for the FENCE!
+v.creaking: It only moves when nobody's checking. I had a bookkeeper like that. | Find what it's got in the bank, darling. Everybody's hiding something in a tree.
+b.deep: No bank, no lamps, no exits. I'd fire whoever built this. Quietly.
+b.soul: They're still reaching for something. I know that look. I had it for years.
+b.basalt: Ash. I scrubbed that off of floors for a copper a day. I can still taste it.
+b.pale: Somebody's repossessed the color.
+b.void: That's a long way to fall. I've climbed further. ...Don't let go, though.
+h.in: Oh, I ADORE a vault. It's my NAME. It's practically a family reunion. | We're not stealing, darling. We're a hostile takeover with a rope.
+h.boss: You must be the owner. I'm Vivienne. I'll be the owner. | Look at that. He came down in person. I'm flattered. (click)
+h.vault: (she's not saying anything. She's got both hands on the gold, and her eyes shut) | Take it all. Take the SHELVES. Shelves have resale value.
+h.win: Profit! PROFIT! Say it with me! Doesn't it make your teeth tingle? | I never felt so clean. I'll never feel this clean again until next week.
+h.fail: That's a write-off. I've had worse. I've had WAY worse. We go again. | I'm not upset. I'm adding their names to a list. It's a very pretty list.
+[days]
+dy.morn: Good morning, darling! I've been up since four. I've bought a street. | I wake up, I check that it's all still there. Then I breathe. Good morning.
+dy.bed: I've locked it. I've checked it. I've checked it again. NOW I can sleep. | Wind me before you go? No, I'm joking. ...It's the little key. On the left.
+dy.rain: Rain on a roof that I OWN. There's no better sound in the world.
+sk.ill: By doze is rudding. It's very expedsive. | I'm not ill, I'm undervalued.
+sk.soup: You brought me soup, and you don't want anything? ...What do you want? ...Nothing? ...Oh. | It's only soup. (she's holding the bowl very close) It's only soup.
+st.story: There was a girl who polished the brass on other people's doors. And one night she pressed her ear up to one, and it was warm in there, and somebody was laughing. She's bought that house. She's bought every house on the street. It's never once sounded like that. | My first company was me, a bucket, and a sign that said "AND ASSOCIATES." The associates were rats. They got shares.
+st.snack: Take the last one. ...I said take it, before I change my mind. | I don't share, as a rule. You're an exception. I've got it written down.
+st.quiet: (she sits by you with her shoes off, and turns a copper coin over and over, and doesn't say what it's worth) | This isn't costing me anything. How odd. It feels like it ought to.
+kn.who: State your business and your net worth! ...Oh, it's YOU. Come in, come in. | A knock! With MANNERS! That's worth a cookie. Just the one.
+kn.barge: I could have been counting! NAKED counting! With no GLOVES on!
+dc.broke: That was a {thing}. It was MINE. I'm not cross. I'm just going to write it down. | You broke my {thing}? Darling. Sweetie. Lamb. RUN.
+dc.back: My {thing}! You put it back. People don't. They really don't, you know.
+[diary]
+di.day: Up: nine percent. Down: nobody I like. | I was charming today. It took four hours, and I got a railroad. | Bought the bakery on Cinder Street. Told them they're to give the burnt ones away, and that if they tell anybody that it was me, I'll have them ruined.
+di.you: I gave {you} a discount. I didn't mean to. It just came out. | {you} asked how I was, and then waited for the answer. I looked for the catch for an hour. There's no catch. I'm furious.
+di.other: {other} can't be bought. I tried three ways. It's so ATTRACTIVE in a person. | Lent {other} my second-best parasol. No interest. I must be sickening for something.
+di.think: What do you give the girl who has everything? She never says. She doesn't know. | If I had it ALL, would I hear it ticking? Or would it stop?
+di.list: ACQUIRE / a mountain / a smaller mountain, to put next to it / whatever Emma's got | THINGS THAT CAN'T BE BOUGHT / (this page is blank. It's been rubbed out a lot)
+di.verse: Copper for the kettle, / silver for the spoon, / gold for the girl / who's going to own the moon.
+di.ps: P.S. I'm not lonely. I'm exclusive. | P.S. The penny's still there. I checked. I checked twice. | P.S. If you're reading this, that's twelve gold.
+[doings]
+a.craft: Handmade! Triple the price. Say it was your grandmother. | Two sticks and a rock, and now it's an ASSET. I love watching you do that. | I built my first machine from a drainpipe. It bit me. I was so proud.
+a.smelt: Ore in, money out. It's the most romantic thing I know. | Mind the heat. I've got the scar to match that one.
+a.anvil: BANG! That's a repair bill! That's somebody else's repair bill! | You'd mend it? You wouldn't just get another? ...No. No, mend it. I like that.
+a.enchant: It's worth nine times as much when it glows. So am I. | Pay in knowledge? That's the only currency I can't get my hands on.
+a.trade: You took his FIRST price?! Sit down. Give me the emerald. Watch. | "Hrmm," he says. "HRMM," I say back. That's how you get forty percent.
+a.brew: Bottle it. Label it. Mark it up. | It'll cure what ails you. Unless it's me.
+a.farm: Dirt that pays DIVIDENDS! | I never saw a vegetable till I was ten. I thought that carrots were a kind of candle.
+[dreams]
+dm.talk: ...sold... sold... to the lady in purple... | ...it's my shift... I'm up... I'm up, ma'am... don't dock me... | ...mine... mine... yours... no... mine...
+dm.mare: I had NOTHING! I had my hands out, and there was... (she's feeling for the purse) ...it's here. It's here. Don't look at me. | The lamps went out, and I was nine, and nobody'd ever heard of me.
+dm.walk: (she's polishing the door handle, fast asleep) ...yes, ma'am... nearly done, ma'am... | (counting) ...forty... forty-one... it's one short... it's always one short...
+[evil]
+ev.see: {other}, sweetie, that's a TERRIBLE plan. Who's your investor? ...I'm not saying no. | Amateur hour, {other}. Where's the contract? You ALWAYS get it in a contract.
+[fiddle]
+fd.bell: Service! ...I've always wanted to ring it from THIS side. | DING! Somebody bring me something! ...It's still fun.
+fd.clock: Tick, tock. We're in time, it and I. We always are. | Is it slow, or am I fast? I'm fast.
+fd.cake: Is that for me? It's for me. I'll have it notarized. | One slice. Then I'll own a SHARE of the cake. Then we'll talk.
+fd.pot: Growth! In a POT! It's a start-up! | There. Now it's got something to be a pot FOR.
+fd.water: Drink up, little one. I expect a return.
+fd.ghast: {name}! Who left you out to dry?! I want a name! Somebody fetch WATER! I'll PAY! | You're so small, {name}. Everybody worth anything started out small.
+fd.note: That's a B flat. I know, because I own a B flat.
+fd.golem: Look at him, polishing away. ...He's got a little rag. I had a little rag. Give him a RAISE.
+fd.statue: He worked till he seized up. Nobody so much as oiled him. (she's getting out her own oilcan)
+fd.egg: One of one. In the entire WORLD. (she's hugging it. She's trying to look like she's not)
+fd.press: I love a button. Somebody, somewhere, has to do something now.
+[fits]
+fx.see: {other}! Is that VELVET? Let me feel it. ...It is. I'm so jealous I could FORECLOSE. | Turn around, {other}. Again. I'll give you forty for it. I'll give you FIFTY.
+[foes]
+f.warden: It hunts by sound, and I'm full of CLOCKWORK, darling. I'll be over there. Farther. | Can it be bribed? Has anybody ASKED?
+f.creaking: Leave the tree. Shoot the tree. I mean the OTHER thing.
+f.enderman: Hands off! He's just picked up part of my VIEW!
+f.creeper: Not near the merchandise!
+f.alien: Tell your admiral that I'll take twenty ships, and I want them in PLUM. | Your technology's lovely. I'll have it.
+f.lucky: That one's got money! I can SMELL it! | Look, he GLITTERS! Get him! Get him gently! Get his POCKETS!
+f.prime: Sorry, cow. You're a commodity.
+[forms]
+x.eth: {other}, you're GLOWING. What's it cost to run? Who do I CALL? | That's not something you can buy, is it, {other}? ...No. I can tell. I always want those the most.
+x.wf: {other}, I know that fire. It's what you burn when you've run out of coal. | Come away from it, {other}. I ran on spite for years. It's cheap, but you should see what it does to the pipes.
+z.eth: (she's stopped talking. She has never, ever wanted anything so much) ...How much?
+z.wf: Somebody's whole grudge, in one stone. I've got one of those. Mine ticks. | It's warm. That's how it gets you.
+z.gem: {gem}! Oh, you BEAUTY. I'm not touching. My hands are behind my back. I've got one eye shut.
+[furnish_own]
+wear leather_chestplate#5a2a5e: The Boardroom Coat ~ There's a pocket in it for every kind of lie.
+wear leather_helmet#3a2418: Her Old Work Cap ~ She says it came with the stand.
+show gold_ingot: The First Bar ~ She sleeps better if she can see it.
+show paper: A Deed ~ It's to a boiler room. She's never let anybody clean it.
+[furnish_own2]
+wear diamond_chestplate+gold/spire: The Takeover Suit ~ Worn once. The company's gone.
+show clock: The Spare Movement ~ It's for her heart. It keeps very good time.
+keep copper_ingot: Wages ~ One week's, from when she was eight. She never picked it up. She went back and bought it.
+[hearts]
+hi: There's my favorite asset! | Darling! You look like you're about to make me RICH! | You called? That's one gold. I'm kidding. (she isn't putting her hand away)
+am: Good MORNING! The sun's up, and I haven't been billed for it!
+night: The night shift. I know it well. I'd rather not say how.
+rain: Up goes the parasol. It does knives, too, but it's awfully good at rain.
+snow: When I was small I hated this. Now I've got a coat, and I STILL hate it. In a COAT.
+hot: Gold's soft in this heat. So am I. Don't take advantage.
+ocean: All that water, and nobody's charging for it. It's INDECENT.
+cave: I smell copper. And iron. And... oh. OH. Bring the big bag.
+nether: The floor's made of money! The PIGS have money! Why has nobody MOVED here?!
+end: An empty market. Location, location, and nothing else.
+cherry: How sweet. How pink. It's like being hit in the face with Emma.
+village: Look at them, all on ONE street. Do you know how EASY that'd be to... good afternoon! What a darling well!
+p.market: Home! Smell it! Somebody's being cheated! | Let me do the talking, let me do the walking, and keep your hand on your purse. Your other hand on mine.
+p.ship: What does a ship like this GO for? Who's their bank? | The seats are all the same. They're not even NUMBERED. How do you know who's winning?
+p.grave: You can't take it with you. I've read all the paperwork. | They all have the same size plot. (she's quiet) They all have the same size plot.
+p.old: Whoever lived here had it ALL. And look. ...Let's go somewhere with a roof. | Somebody's empire. There's a goat in it.
+p.dungeon: Damp, dark, and unlicensed. | Chests, darling. In a room nobody's watching. I may cry.
+p.dread: There's nothing here to want. That's what's wrong with it. | My heart's skipping. It doesn't do that. It's a MACHINE.
+p.deep: (whispering) I'd whisper a price, but I don't think that it's selling.
+p.nether: They built it out of BRICK. Do you know what brick costs down here? | Somebody was powerful here once. I like the ceilings.
+p.ruin: Total loss. I'll send flowers. ...I'll send GOOD ones.
+p.odd: I don't know what it is, but I'd like it in brass. | It's strange, it's useless, and there's just one. I'll take it.
+m.elite: Middle management! | He's got a title. I collect those.
+m.champ: Now THAT'S a somebody. Let me fix my hat.
+m.blood: They've gone all red. So does a ledger, before I get to it.
+r.place: {place}! I meant to buy that. Was it nice because of the place, d'you think? | You took me to {place} and you never asked for a thing. I've still got it down as "pending."
+r.boss: You beat {boss}. I'd bet on you. I'd bet a LOT on you. I bought a hat with it. | {boss}, gone like a bad check. I still think about how you looked. Expensive.
+r.close: You nearly died, and do you know what I thought? I'd have given it all. The whole vault. It scared me to DEATH.
+r.storm: That storm, remember? I had you, a lamp and a dry wall. I've priced it since. I can't get it down to a number.
+low: Don't talk to me. I'm in the red. | (she's got the coin out. She's holding it so tightly that it's left a mark)
+high: I'm so happy that I could buy EVERYONE lunch! ...I said "could." | (she's humming. She's ticking in time to it)
+fr: {other}, sweetie, have you ever thought about working for me? | {other}! What a pretty thing you've got there. Is it nailed down? | I like you, {other}. I don't have you on a list or anything.
+re: You're touching the coat. ...You may go on touching the coat. | (tick, tick, tick-tick-tick) That's nothing. That's the mechanism. | Careful. I bite, and I charge for it.
+food: honey_bottle ; golden_carrot cake golden_apple glow_berries sweet_berries pumpkin_pie ; potato poisonous_potato rotten_flesh dried_kelp
+hint: Something sweet, and gold, that somebody else worked for. It comes in a jar. | What do I like? Think of money, darling. Now make it STICKY.
+picky: Is {other} having that? I'm not hungry. I'd just like it.
+yuck: {other}'s eating BOILED POTATO. I ate that every day for eleven years. I need some air.
+disc: Turn it up! That's what a full vault sounds like!
+biome: badlands savanna desert
+wish: village:people ~ See a village with people in it ~ I'd like to look at a town, darling. Strictly business. I'll wear the big hat. ~ A village. One with a bakery. No reason. ~ There was a girl by the bakery, at the back door. I gave her... never mind what I gave her. ~ You saw nothing. If you tell Emma, I'll have you repossessed.
+wish: high: ~ Stand somewhere high up ~ I want to look DOWN on something. It's good for my skin. ~ Higher. I'd like the people to be ANTS. ~ There it is. All of it. When I was small I could see one chimney. ~ I thought that I'd feel bigger. ...Stay there. That's better.
+wish: bring:honey_bottle ~ Bring her a bottle of honey ~ Do you know what I'd pay for a jar of honey? Neither do I. Nobody's ever just BROUGHT me one. ~ Honey. In a bottle. I'm not begging. I'm placing an order. ~ How much do I... nothing? You're sure? ...Nothing. ~ (she's kept the bottle. It's on the shelf with the gold)
+k: gold_nugget ~ The Other Half of the Deal ~ luck:cave ~ To Whom It May Concern (you): this is the first one I ever found. It was in a drain, and I was eight, and I didn't eat that day either, but I had THIS. I've got a vault now. I've got nine vaults. I find I'd rather that you had it. This isn't a loan. I looked up how to do it and there's a word for it. It's a gift. V. ~ Have you still got it? I'm not asking for it back. I'm asking if you've still GOT it.
+home: bell clock chest barrel ~ whisper ~ wax_on ~ (she's going round the locks. There are nine. She does them in order, then does the first again) | You're HERE! I was about to go looking! For a bargain! Out THERE! Near YOU!
+[hobbies]
+hb: building a clockwork bird | copper_ingot=One Wing, Bent | clock=The Works | feather=The Bird That Sings One Note
+hb.do: This gear drives that gear, and that one drives everybody crazy. | It won't sing. I've offered it double.
+hb.done: {piece}! Made by hand! By MY hand! I'd forgotten that these did anything but point! | {piece}! It's not for sale. ...Listen to me! "Not for SALE"!
+gm.play: I raise you a small island. | You've got such an honest face. How awful for you.
+gm.win: Pay up, darlings! ...It's buttons? We were playing for BUTTONS? Pay UP! | I won! I had four aces! I always bring four aces.
+so.over: I've never been asked to one of these. I've brought my own sheets. And a guard. The guard's a doll. | Do we do hair? I heard that there's hair. I've got a budget.
+wl.hang: {what}. In a gold frame. You'd have used STRING, I expect. | I've hung {what} where the light hits it. That's where the safe was going to go.
+wl.look: {what}. I've had it valued. The man said "sentimental." I had him say it again. | I look at {what} more than I look at the gold. I'm seeing somebody about it.
+[homelife]
+hd.as: gold_block=a gold bar
+hd.tree: More tinsel. MORE. It's not finished till it's a fire hazard! | I used to look at one of these through a window. The window was very clean. I'd cleaned it.
+hd.gift: For you, {other}. It cost the EARTH. I left the price on by accident on purpose. | {other}! Open it! There's no contract in it! There WAS, but I took it out!
+hd.ta: {other}, you bought this for ME? With your own... and it's not even TAX season... (she's gone to look out the window) | It's homemade, {other}? So there's just the one. (she's holding it very carefully) There's just the ONE.
+hd.you: Merry Christmas, darling. I didn't know what you'd like, so I got you a street. ...I got you THIS. The street fell through. | It's wrapped in real gold. You can keep the paper. You can keep all of it. That's how it works, isn't it?
+hd.boo: Boo, darling. I'm {costume}. I'm terribly valuable. Guard me. | Who, me? Vivienne? No, no. {costume}. She sounds FASCINATING, though.
+hd.trick: Trick or treat, {other}! Or a small percentage! | I've been to every house on this street, {other}. I'm thinking of buying it.
+hd.treat: Take one, {other}. ONE. ...Take two. Don't tell the others I've gone soft. | You go door to door and they GIVE it to you, {other}?! Who came UP with this? They're a GENIUS!
+hd.year: To next year! May it belong to ME! | The books are closed! ...I made something else this year, and it's not in the books. It's you lot. Don't clap.
+wd.sun: Look at it. Solid gold, and I can't get to it. Every single night. | It's setting. They never give you a refund.
+wd.mob: There's a {mob} on my lawn. Is it a customer? | {mob}. Loitering. I'll have it towed.
+wd.you: It's {you}. Coming up MY path. How's my hat? | There's {you}! Look bored! Everybody look BORED!
+sg.look: You can't own those. I've had people look into it. | I used to pick one and say that it was mine. I was little. ...It's that one.
+sg.pair: They're all just sitting out there, {other}. Unguarded. | {other}? You can have that one. No, I'm GIVING it to you. Don't make a face.
+ty.do: I did floors for nine years. I'm the best you'll ever see. Lift your FEET. | (she's scrubbing the brass, very fast. She's got a look on. You don't interrupt it)
+ty.say: Darling. {other}. I've seen COAL CELLARS. | {other}, sweetie, I'll pay somebody. I'll pay YOU.
+sk.see: A sock. On a floor. I could have you BOTH evicted. | {other}, one of your socks has defaulted.
+hw.gift: gold_nugget=a gold nugget
+hw.in: {other}! For your new place, {gift}! It's real! You can bite it! | Every house wants {gift} in it, {other}. So it's never the first time that somebody's hungry in it. ...What? I'm being FESTIVE!
+hw.ta: You came to my HOUSE, {other}. With a thing in your hands. And you weren't SELLING. | For me? {other}, put it there. No. There. Where people'll see it.
+bn.play: I'm on the cash register. (ding!) It's an INSTRUMENT. (ding!) | Keep up, darlings! I'm the metronome! I literally can't HELP it!
+bn.done: We could charge for that! We could charge people for US! | I came in on time. Every time. I'd like it noted.
+rg.wait: You're four minutes late. I'm not counting. I'm TICKING. There's a difference. | I kept a chair for you. It's upholstered. I had it upholstered.
+rg.miss: You missed {what}. I'm not hurt. I've had it priced, and it's only a LITTLE hurt. | We had {what}, and I kept looking at the door. For the draft.
+rm.tell: Remember {what}? I should've sold TICKETS. | {what}! I was magnificent. You were there, too.
+rm.no: That is NOT how it went, {other}. I've got receipts. | {other}, I'd remember if I'd screamed. I'd have invoiced somebody.
+[match]
+mt.on: We match! You're branded! In a NICE way! | Now everybody'll know who you belong with. I mean, to. I mean... it's a very pretty hat, isn't it?
+[mirror]
+t.meet: Well, well. Finally. Somebody with TASTE. | Is that me? Who's holding MY copyright?!
+t.re: How much is yours in for? ...Same. Ugh. Same HEELS, too. | Do you still have the penny? ...Yes. Yes, so do I.
+t.frame: I'm FRAMED! Not like last time! | Look at me on a wall. That's where I belong. A foot to the left.
+t.two: Two {other}s? It's a buy-one-get-one!
+o.new: {outfit}! Now you look like you've got a LAWYER! | Ooh, {outfit}! Spin for me. That's up nine points already.
+o.again: {outfit} again? Darling, the poor wear things twice. ...Don't you dare take it off, I like it.
+o.off: Back to basics. It's very... honest.
+[modes]
+c: You can just MAKE it?! Gold? Out of the AIR?! Marry me. BUSINESS marry me. | Unlimited supply. Do you know what that does to a PRICE? You monster. You WONDERFUL monster.
+f: No strings? No balloon? No PATENT? Tell me nobody else has seen! | You FLY, and she flies, and I've got an umbrella. FINE.
+s: And you're down. Welcome back to having to pay for things.
+g: Where'd they... hello? That's not funny. I don't find that... darling? | They've been TAKEN! Somebody took something of MINE! Nobody LEAVE!
+b: You vanished. You were there, and I put out my hand, and you weren't. Don't. Don't do that. | Oh, it's you. I hadn't noticed. (she's got hold of your sleeve)
+m: Last time you left like that, I offered a reward. It was... quite a big reward. Don't ask.
+[nights]
+pf.go: Goose down! At THREE GOLD a pound! Take THAT! | I'm aiming for the FACE, darlings! It's where the value is!
+pf.hit: Sorry, {other}! That's my backhand! It's EXPENSIVE! | {other}! In the TEETH! With SILK!
+pf.win: I win! What do I win? ...I just win? Hm. That's rather nice. | Another hostile takeover!
+gh.tell: There was a machine that they fed with coal, and a girl who fed it. All night, every night. And one night it said, "Is that all you've got?" And she looked in the bucket. And it WAS all that she'd got. So she climbed up, and shut it off, and it's never been warm in that house since. | It comes to the foot of your bed. And it holds out its hand. And it says... "You're OVERDRAWN."
+gh.hear: I'm not frightened. I'm ticking at a normal rate. (she's ticking very fast) | Is it after money? Ask it if it's after MONEY!
+gh.up: I'll take first watch. And second. And I'd like the lamp on. | I counted the doors. Then I counted them again, in case one was new.
+tk.ask: {other}, sweetie. {trick}, and I'll make it worth your while. | A contract, {other}: you {trick}, I hand over the treat. Initial here. Paw's fine.
+tk.good: What TALENT! Who represents you? | You've earned it. That's the only way that I know how to say it.
+tk.not: He's holding out for more. I respect that SO much. | No? Well played. We'll talk again Thursday.
+tk.treat: Wages, {other}. Paid the same day. Always pay them the same day. | There, {other}. Don't tell anybody that I do this for free.
+tk.belly: Oh, {other}. Look at you. No assets at all, and happy as a CLAM. | (she's looked both ways, taken off one glove, and is scratching {other}'s belly)
+[notes]
+n.open: PRIVATE. Trespassers will be charged by the word. (That's six, {you}.) | From the desk of Vivienne Vault. It's a very big desk. You'd love it.
+n.thanks: You gave me {thing}. I went over it for strings. There weren't any. I've gone over it TWICE. | {thing}! In MY room! I keep walking past it, to see if it's still mine.
+n.wish: A lady doesn't beg. A lady leaves a list where you'll find it. {thing}. | Item one: {thing}. Item two: see item one.
+n.egg: (a column of figures. In the margin, very small, a drawing of a loaf of bread) | (somebody's written "MINE" on this page. And then underneath it, "ours?" And then crossed it out. And then written it again) | (a page of signatures. The first few are only an X)
+o.room: I've left nobody guarding my room. I'm in PAIN. | I miss my locks.
+o.thanks: That {thing} you gave me. I haven't put a price on it. I just thought you ought to know.
+o.want: I saw {thing}, and I thought about you buying it for me. It's only a daydream. A detailed one.
+r.treat: There's {thing} in the chest. For YOU. I left it before I could stop myself. | {thing}. It's yours. Quick, take it. TAKE it!
+[outdoors]
+c.cold: Nobody that I know is ever going to be cold again. That's not a kindness, it's a POLICY. | My gears are seizing. Hold my hand. It's for the GEARS. | I hate it. I hate it. I've got fur ON, and I hate it.
+c.hot: I'm melting! I'm fourteen-carat, darling, I'll be a PUDDLE! | Shade costs nothing. (click goes the parasol) This shade cost nine hundred. | You'd be amazed at what I'd pay for a peach.
+c.shore: Buy beach. They're not making any more of it. ...That one's a wave. It IS making more of it. | I'm sunbathing. I'm an asset, APPRECIATING.
+c.near: Whose is that? Is anybody USING it? | I had one of those. I had TWO of those. | It's got good bones, that. I'd put a door on it, and charge.
+[outside]
+ot.go: Come along! Fresh air's the only thing that they give away! | We're going OUT! I've got the hat, I've got the parasol, I've got a flask!
+ot.play: I never learned this one. We had a brick. ...No, the BRICK was the game. | I caught it! It's MINE! ...I've got to throw it BACK? What kind of system IS this?!
+ot.rest: Lying on grass. In the daytime. With nobody shouting. This is it. This is what it was FOR. | That cloud looks like a money bag. They all do. Every one.
+ot.wet: These boots are HANDMADE! ...(splash) ...Oh, hang the boots! | I've never been so undignified! AGAIN!
+ot.sick: I took a day off, and look what it GOT me. (sneeze) | A cold! From FUN! I knew there'd be a fee!
+[paint]
+og.easel: It's a landscape. I've put my name on the hill. And on the sky. | I need gold. Not yellow. If I'd wanted yellow, I'd have asked a child.
+bk.thanks: You kept me a slice, {other}? You could've had it, and you KEPT it? | {other}. It's the corner piece. That's the most valuable piece. Did you KNOW that?
+[pastimes]
+og.marsh: Caramelized! Now it's worth double! | I ate mine plain. Old habit. You never know if there'll be a fire.
+og.skip: A flat stone, and somebody to stand next to. It's shocking how little it costs.
+og.constellations: That's the Big Safe. That's the Little Safe. That's the Man I Ruined. | We couldn't see them where I'm from. Smoke. I thought that people made them UP.
+og.fireflies: They're giving off LIGHT, for FREE, and they don't even want CREDIT. | I caught one. ...I let it go. Did you see? Nobody saw. Good.
+og.kite: Up, up! Higher! It's on MY string! | I had one, out of newspaper. The financial pages. It flew beautifully.
+og.dodge: I don't get hit, darling. I get EVEN. | Not the HAT! Anything but the... right. Who THREW that?
+og.hide: I used to be so good at this. You had to be, on rent day.
+og.castle: It wants a moat, a vault, and a tasteful statue of me. | The tide's taken it. It didn't even give NOTICE.
+og.picnic: There's too much. I always order too much. Go on, all of you, EAT. I like to watch it go.
+og.leaves: Gold! Heaps of it! Just lying AROUND! (whump) | Nobody look at me. I'm having a lovely time.
+[perils]
+k.1: Nobody move. It's keeping accounts. | That's one. I know a warning letter when I hear one.
+k.2: That's the second notice, darling. You don't want the third. | (she's stuffed a glove against her chest, and it's STILL ticking)
+k.3: Final demand. I'm leaving. You're leaving. That's not a suggestion. | I've got a whole vault of things that I can't replace, and I'm looking at one. MOVE.
+k.4: Run! I'll be right behind you! I'll be in FRONT of you! RUN! | It's come to COLLECT!
+d.fall: What a drop! I've seen banks do that! | Next time, borrow the parasol! I'll waive the deposit!
+d.drown: UP! Kick! I did NOT approve this! | You can't be liquid ALL the time, darling! Breathe!
+d.fire: You're on FIRE! Put it OUT! You're not even INSURED! | Roll! In the DIRT! I don't care what it costs, ROLL!
+d.cactus: That plant's got a better lawyer than you have. | Ooh. Pointed. I like it. Not on you.
+d.lava: NO! Get OUT of there! Leave the things! LEAVE THEM! They're only THINGS! | (she's shaking) I've watched things go into a furnace. Don't. Not you.
+[pets]
+pt.new: Who's this? {pet}? Does it do anything? ...It just sits there and is loved? Must be NICE. | {pet} can stay. I'll draw something up. ...Look at its little FEET.
+pt.name: I'm calling you {name}. It's in the will. | {name}! From now on you want for NOTHING. I mean it. Nothing.
+pt.names: Dividend | Penny | Ducat | Mister Moneybags | Farthing | Collateral | Sterling
+pt.day: I've put {name} on the payroll. Vice president. | {name} was on my good chair. I moved to the bad chair.
+pt.gone: I'd have paid anything. You know that? I stood there with my purse open, and {name}... they don't TAKE it. | {name}'s collar's in the vault. The front of the vault. In front of everything.
+[pranks]
+pr.eek: (SHINK! The parasol's all blades) Oh, {other}! It's YOU! I nearly made you into RIBBONS! What fun! | {other}! You've stopped my HEART! ...No, really, give me a second, there's a key.
+pr.frame: Upside down. I'm still the best thing in the room.
+pr.back: "FOR SALE"? {other}! ...What was the ASKING price?
+pr.hey: {other}, sweetie, there's a gold piece by your foot. Oh! Must've been the light. | {other}! Your purse is open! (she's delighted. She's done this to eight people)
+pr.copy: {other}'s being me! Chin higher. Meaner. No, SWEETER. Both! | Mind the voice, {other}. It's trademarked.
+pr.snow: Down my COLLAR, {other}?! I'll buy WINTER and I'll CANCEL it!
+pr.did: Who, me? I was at a board meeting. With a bucket.
+pr.fake: Dear diary, it's {other}. I wish I had a hat like Vivienne's. I cry about it. | {other} here. I hereby leave everything to Vivienne. Signed, {other}. It looks legal to ME.
+pr.cross: This is forgery, {other}! And it's not even GOOD forgery! Come here. I'll show you. | {other}, I'd never write that. I'd have charged for it.
+pr.pay: Paid in full, {other}. With INTEREST. Shake? | We're square, {other}. I hate being square. I'd rather that you owed me.
+jk.off: You're no fun. I had a pulley set up and everything.
+[room_life]
+ac.snack: One for now. One for the drawer. One for the drawer BEHIND the drawer. | It's candied violet. It tastes like a very rich bathroom.
+ac.read: "Chapter One: She Was Poor But Honest." (she's skipped to Chapter Nine) | Reading's the best thing that I ever stole. I sat under a schoolroom window for a winter.
+ac.tea: Real china. You can see your fingers through it. | Tea, darling. Fresh leaves. Not a one of them's been used before.
+ac.fit: One hundred squats. In heels. With a smile. | You think that all this just HAPPENS?
+ac.dance: And turn, and turn, and there's nobody to charge for it. | I learned it through a keyhole. I only know the one half.
+ac.loaf: I'm not lying down. I'm liquidating.
+ac.train: Open. Close. Open. Close. (shink, shink, shink) Isn't it a PRETTY noise? | Sweet face, straight wrist. That's all there is to it.
+ac.fart: That was a gasket. ...It was a GASKET. I'm full of them.
+jk.play: Put it on. I've bought the band. | A song for a nickel. I used to dance to other people's.
+jk.love: This was playing the night that I made my first million! It's STILL playing! I bought the song! | Oh, it's got a WALTZ in it. Somebody ask me. Somebody ask me QUICKLY.
+jk.hate: It sounds like where I'm from. Turn it off. | Who's responsible for this? I'd like to buy it, and then not HAVE it anymore.
+bd.fight: I'll give you ten gold for it, {other}. Twenty. My final offer's a small hotel. | {other}, sweetie, I've slept on a pipe. I've DONE my floor.
+bd.floor: The floor. Well. Hello again. | Don't fuss. I know how. You put your coat UNDER, not over.
+v.same: {other}! You've got my exact {thing}! Mine was more. | We match, {other}. One of us has to sell.
+v.got: A {thing}! Now I've got one, and nobody else has! ...Has anybody else got one? | I've acquired a {thing}. I'd like you all to be a little bit jealous.
+bx.mine: Somebody's put things IN. I've been over it nine times. Nothing's gone. They put things IN.
+sh.ad: Everything on that shelf was hard to get. That's what makes it pretty.
+sn.in: {other}? Yoo-hoo? ...I'm only looking. I've got my hands behind me. | Not in. I'll leave my card. I'll leave nine.
+sn.out: I didn't take a thing! Turn out my pockets! Not THAT one!
+gp.hello: {you}! Sit by me. I've had the seat warmed. | We were just talking about you! It was very profitable!
+gp.tale: ...so I said, "I don't want your factory." And he smiled. And I said, "I'd like you to sweep it." | ...and that, darlings, is how I got the elephant.
+gp.gos: I happen to know that {who} is worth less than they let on. And I like them MORE for it. Isn't that awful? | {who} gave away their lunch. The whole thing. I've been thinking about it all day. Who DOES that?
+[rooms]
+r.move: It's got a door. And I've got the key. There are people who'll never know what that's like. I was one. | How darling! How cozy! Where's the rest of it?
+r.home: You're back! Wipe your feet. Not on the gold rug. The gold rug's for looking at. | I've had the lamps lit since six. Not for you. For the lamps. | Welcome home. ...I like saying that. It's not even my line.
+r.better: Now it's going UP in the world! | You did this? And there's no invoice? I keep looking for the invoice.
+r.top: I've had palaces. I never took my hat off in one. (her hat's on the hook)
+r.bed: I've slept in worse. I've slept in a hatbox. But I'd made up my mind to stop.
+r.light: It's dark as a pocket. And there's nothing in it.
+r.open: There's a wall missing. Anybody could just walk IN. Anybody could just... I can't sleep like that.
+r.fav: Do you know what'd go there? {thing}. I'm not hinting. I'm TELLING you. | It wants {thing}. I'd get it myself, but it's nicer if it's you.
+r.decor: It's a little bare, darling. I know bare. | Something shiny! There! And there! And why not the ceiling?
+r.visit: {other}! I was just passing. In my best hat. With a bottle. | What a sweet little place, {other}. I won't buy it. I'm being polite.
+r.host: Come in, {other}! Sit! Not there, that's an antique! Not there, either! ...Oh, sit ANYWHERE. | {other}! A guest! I've got NINE kinds of cookie! I've been waiting for somebody to have nine kinds of cookie WITH!
+r.steal: Put that back. Sweetly, now. While I'm still smiling. | That's MY {item}. I KNOW where everything is. I know where every single thing IS. | You only had to ask for {item}. ...I'd have said no. But you only had to ASK.
+r.back: My {item}. (she's counted it. It's one thing. She counted it twice) | You brought {item} BACK. Nobody audits you, and you just... brought it back.
+[screen]
+gl.on: Now I can read the small print! I WROTE the small print! | I look like I'm about to turn down your loan. I love it.
+gl.sun: So nobody can see what I'm looking at. (it's your purse) | The future's so bright, I've taken out a patent.
+[sightsee]
+g.up: THAT'S more like it! You look like somebody with a TOWER! | Turn around. Yes. That's a face you'd lend to. | Better armor, better credit!
+g.down: Oh, darling. Have we had a bad quarter? | That's a downgrade. I'm being brave about it.
+g.first: The first thing that's ever really yours. You don't forget it. Stand up straight. | Look at YOU! Self-made!
+g.same: A change of image! The same firm! | New look, same value. High.
+g.bare: No armor? With THESE prices? | You look so... touchable. Put something on.
+g.cold: You're standing in a war in your SHIRT. That's my investment in that shirt! | Get something metal on. NOW. I'm not asking as a friend. ...I'm asking as a friend.
+s.pyramid: He took it ALL with him! And it didn't WORK! It's all still HERE! Get the bag!
+s.jungle: It's overgrown. It's under-managed. I see a hotel.
+s.monument: An underwater mansion, guarded by FISH. That's old money for you.
+s.mansion: Every door I ever stood outside of. (she's fixed her hat) Let's go in the FRONT.
+s.stronghold: A library, a portal and no reception desk. It'll never sell.
+s.city: There's nobody to buy it from. That's the saddest thing that I ever said.
+s.trial: You fight, and it PAYS you? On the spot? In KEYS? I'm never leaving!
+s.fortress: It's got a bridge, it's got a moat of FIRE, and they've let the blazes in. What a waste.
+s.bastion: Pigs who'll drop everything for one gold bar. Finally. My PEOPLE.
+s.endcity: Penthouses! ALL of it's penthouses!
+s.outpost: Four men and a crossbow. That's not a business, that's a hobby. | They've got a banner. I'd have gone with a logo.
+s.wreck: Lost with all hands. (she's got her own hand on the coin) ...And cargo. Let's look at the cargo.
+[tempers]
+scold: That one? That one hadn't got a THING on them. What was it FOR? | I'm wicked, darling. I'm not WASTEFUL.
+oh: Ooh! And there's nobody to bill! | Well. That's one way to settle an account.
+last: I keep a list of people who do that. It's short. They don't stay on it long.
+[ties]
+ti.out: {other} and I aren't on terms. I'd tell you what the terms were, but I'm too upset. | I've closed {other}'s account.
+ti.sorry: {other}. I've drafted this nine times, and my lawyer says not to. I'm sorry. | I was wrong, {other}. There. That's the most expensive thing that I've ever said.
+ti.ok: Account reopened! I've waived the fees! I've waived ALL the fees! | Oh, thank goodness, {other}. I'd bought you a present, and I'd have had to be so cold about it.
+mo.tired: I'm running down. Listen. Tick. ...Tick. | I'll sleep when I'm rich. ...I'm rich. Oh.
+mo.buzz: I can't stop thinking about {what}! I've sketched it! In BRASS! | {what}! I'd pay to see it again! ME! PAY!
+mo.cheer: Who made you sad, {other}? Do they own their house? | {other}, sweetie. Look. (she's put a gold piece in your hand and folded your fingers over it) It doesn't fix it. But it's heavy. It helps.
+mo.ta: You did that for nothing. You did that... for NOTHING. | (she's ticking very quietly) Thank you. I don't have it itemized. Just thank you.
+nw.tell: This is privileged information, {other}: {news}! | {other}! Sit down! You can have this one for free: {news}!
+nw.hear: Get it in WRITING! | And what's THAT worth to somebody?
+nw.you: I hear {news}. I hear everything. I pay for it. | Is it true? {news}? I had ten gold on it.
+nw.fix: That's been marked up. I was there. | It was half that, darling. I know inflation when I hear it.
+ry.eat: {other}, who taught you to do this? What do they WANT? | I've had it at the best tables in the world, {other}. It never tasted like somebody MEANT it.
+ry.wash: You missed a spot. Give it here. I did a thousand a night. | Hot water. All that you want. I'll never get over it.
+pj.do: {other} and I have gone into business. It's a {project}. I'm the money. I'm also, somehow, the hammer. | Fifty-fifty, {other}. ...I've never SAID that before. Fifty-fifty.
+pj.done: The {project}'s done! We'll be RICH, {other}! ...We're not selling it? We're just going to HAVE it? | It says "{other} and Vivienne." I let {other} go first. On the {project}. In ENGRAVING.
+tr.eve: {other}'s birthday is tomorrow. I've got the cake, the band, and a man with a goose. | Not a word to {other}! I've spent a FORTUNE on tomorrow! I've spent a fortune on the SECRET!
+tr.mine: It's my birthday! I picked the date myself. Nobody wrote the real one down. | You all CAME. I didn't even have it in the contract.
+tr.wish: Happy birthday, {other}! I got you something that you can't return! | {other}! Another year, and you've only gone UP!
+tr.chair: That's {other}'s chair. It's not for sale. I checked with myself. | I'm holding {other}'s place. There's a deposit on it. My hat.
+tm.behind: Behind you, darling! (shink) Never mind. | On your LEFT! That's worth a raise! Give ME a raise!
+tm.cover: Hands OFF {other}! I'm not done being annoyed by them! | {other}, get under the parasol! NOW!
+tm.good: {other}, that was a beautiful piece of BUSINESS! | You and me, {other}! We could take over a small country!
+tm.gripe: {other}! You let the one with the POCKETS get away! | I had him, {other}! I had him on a payment PLAN!
+as.hint: Darling, I'd like something. It's not expensive. That's what's so strange about it. | There's a thing I want, and you can't get it in a shop.
+as.stop: Stop a second. Look at it. It doesn't belong to anybody. | Wait. I'd like to stand here, and not buy it.
+as.ta: You just... said yes. No terms. | Thank you, darling. I'll never forget it. I never forget a debt, and this is NICER.
+as.mem: {wish}. It's the only thing in the vault that you can't see. | I went over it again last night, {wish}. It's gone UP.
+[trance]
+w.off: It tried to pay me with my own watch. | I don't take ORDERS. ...What did I sign? Did I SIGN anything?
+w.see: Look at {other}. Somebody could sell {them} ANYTHING. ...I'm only noticing. | {other}'s gone all soft. {They're} not even guarding {their} pockets. Oh, honey.
+[week]
+wk.gift: A schedule! Time's money, and this is what we're spending it on! | I've costed the whole week. Then somebody wrote "fun" on Tuesday, and I don't know what to charge.
+wk.on: It's {what}! I've had invitations ENGRAVED! | {what} tonight! I'd have paid to be asked. I was just... asked.
+sp.say: Cucumber on the eyes, gold on the toes, and NOBODY'S to talk about interest rates. | I used to do this for ladies at two coppers a foot. Sit DOWN, darling. It's my treat.
+mr.in: {other}, sweetie. I'll fetch the broom. I'll fetch MY broom. I still have it. | Has there been a RUN on the place, {other}?
+mr.ow: They left? Because of THAT? That's not mess! That's INVENTORY! | Fine! More cookies for ME! ...That's a lot of cookies.
+[zoomies]
+zo.run: SOMEBODY'S OVERWOUND ME! | CAN'T STOP! MARKET'S OPEN!
+zo.bed: UP! LIKE GOLD! (boing) UP! LIKE RENT! (boing) | I'M BOUNCING BETTER THAN A BAD CHECK!
+zo.puff: I've blown... a spring... it's fine... I've got... a drawer of them... | (tick-tick-tick-tick... tick... tick) There. Market's settled.
+zo.see: Look at {other} GO! Somebody should be selling TICKETS! | {other}! Darling! Mind the CRYSTAL!
+dn.on: Closed for stocktaking. (I'm just tired, darling.) | By appointment only. Nobody's got one.
+dn.you: You've got a KEY, you silly thing. I had it cut in gold.
+sc.teeth: They're all mine. Every one. Do you know how rare that is, on my street? | (she's checking her smile. Sweet. Then the other one. Then sweet)
+sc.clean: Hot water, and it's got ROSES in it, and nobody was in it first. | Behind the ears. Coal gets everywhere. ...There's no coal. There hasn't been for years. Behind the ears.
+sc.hair: Curl. Pin. Curl. Pin. There's eleven, and there's a knife in one of them. | It takes an hour to look like you didn't try. I don't know why anybody'd WANT to.
+sh.cream: Ladies used to have me do THEIRS. This is mine. This is all for me.
+sc.lotion: Soft hands. You'd never know. ...Nobody's ever going to know.
+bl.toss: Out with the {item}! I kept it nine years, in case! | It's only a {item}. I can let it go. I can. Give me a minute.
+[shoes]
+sh.comfy: I've got forty pairs, darling. This is the forty-first. It's called "none." | Eleven years in somebody else's boots. Let a girl have her toes OUT.
+sh.walk: Heels off! Grass! It's like walking on a very cheap carpet! I LOVE it! | I went barefoot because we couldn't afford not to. Now I do it because I WANT to. It's a completely different foot.
+sh.walkend: Shoes on. I've got a reputation, and it's four inches tall. | There. Back to my full height. Nobody mention my full height.
+sh.nether: Heated floors! In EVERY direction! | They're paving with GOLD down here, and I'm going to feel every bit of it.
+sh.end: Bare feet on a new world. I hereby claim it. (she's stamped) | It's dusty. It's empty. It's between my toes. It's MINE.
+sh.farend: Shoes! Before something with purple eyes gets IDEAS! | That's enough. I've seen what they do to blocks.
+sh.snow: I did a winter without any. Let's see if I've still got it. | It's only snow. It can't hurt me. It's got no MONEY.
+sh.coldmid: I'd forgotten. You can't feel them, and then you CAN. | This is a terrible idea, and I'm winning.
+sh.coldend: Never again! I SAID never again! I was NINE! Where are my SOCKS?! | Rub them! Not like that! Like they're worth something!
+sh.dare: Emma, sweetie. Bare feet. Snow. First to squeal buys lunch.
+sh.dared: I never walk away from a bet. I HOP away from it. Afterwards. | You're on. What are the stakes? I need STAKES.
+sh.puddle: I've got nine pairs of dry shoes, so WHO CARES?! (splash) | Splash! That was the good stocking! There's ANOTHER good stocking!
+sh.lush: It gives! It's like standing on a rich person! | Moss. Somebody bottle this. Somebody bottle it for ME.
+sh.spring: Hot water comes out of the GROUND? For NOTHING? Nobody tell anyone. I'll have it fenced by Friday. | Ohhh. Oh, that's obscene. That's better than compound interest.
+sh.wsock: Wet stocking. I'd rather be ROBBED. | (squish) Everybody pretend that you didn't hear that. I'll make it worth your while.
+sh.ssock: I've got a beach in my stocking. I didn't sign for a beach. | Sand! It gets everywhere, it's worth nothing! It's like RELATIVES!
+sh.tmoss: It's softer than my carpets. I'll have the carpets SHOT. | Oh! It's DAMP! Oh. It's nice, though. It's damp and it's NICE.
+sh.thot: Hot, hot, HOT! It's burning my ASSETS! | (she's crossing it on tiptoe, at a sprint, without once losing her smile)
+sh.cold: This floor's like a bank manager! | COLD! I pay for HEATING!
+sh.tcold: There isn't a stone floor in the world that I haven't scrubbed. They're all THIS cold. | Eep! My toes just went into a recession!
+sh.tcarp: Deep pile. I can lose a whole foot in it. That's how you know. | Nobody look. I'm wiggling them.
+sh.shoes: My SHOES! You carried them? You didn't try and sell ONE? | Both of them! Most people would only bring back the left!
+sh.puton: These? They pinch, they cost a fortune, and I look like a DREAM. Next! | Slip it on for me, darling. Yes. JUST like in the story.
+sh.clean: I can see my face in that one. Hello, gorgeous. | You polished them. By HAND. You know, I can always tell.
+sh.new: New shoes! Forty-ONE! | These are the same as my others, but MORE.
+sh.old: Oh! You... I was going to have them bronzed. | My old ones. The heel's worn on the left. That's from standing at counters.
+sh.chase: STOP THAT DOG! He's got SILK! | Get back here, you furry little EMBEZZLER!
+sh.won: Mine! (it's soaking) ...I'd like to sell this. | Recovered! With DAMAGES! Look at the damages!
+sh.open: Leather! I'll have sandals with a gold buckle, and slippers with a gold buckle, and a gold buckle. | Open toes! What's the point of paying for a pedicure if nobody SEES it?
+sh.sock: {socks}. Silk. It was a whole year's wages, once. Now I've got a drawer. | {socks}. If you must know, I've got a coin in the left one. For emergencies.
+sh.bye: Off they come! I'm not picking those up. ...I'm picking those up. | Goodbye, stockings! You've been wonderful support!
+sh.dirty: I have worn the same pair for a week. ONCE. It was called "childhood." | Good heavens. They're standing up by themselves. They'll want a SALARY.
+sh.ta: You picked up my stockings? With your HANDS? ...You're hired. | I've washed other people's all my life. Nobody ever once handed me mine.
+sh.sniff: *sniff* ...Violets. And then not violets. | *sniff* I'm rich! How can I be RICH and smell like THAT?!
+sh.off: Heels off! The beach is no place for leverage! | Sand between my toes! I'll be shaking money out of it for WEEKS!
+sh.sun: Don't stand there, sweetie. You're in my light. I've leased it. | I'm tanning. Evenly. I've got it on a schedule.
+sh.on: Shoes back on. I miss being taller than problems. | There's sand in my heel. It's following me home. They ALL do.
+sh.steal: That's a HAND-LASTED HEEL, you mutt! | Drop it! I'll give you a TREAT! I'll give you a BAKERY!
+sh.back: He's chewed the bow off. It looks... hm. It looks rather CHIC. | You're lucky you're cute. That's how I got away with it, too.
+sh.rack: One little shelf! It's a start! I'll need nine more! | In a row, by price. ...No. By how much I like them. When did I start doing THAT?
+sh.nails: {color}! Ten tiny little status symbols! | {color}. Don't touch, they're wet, they're PERFECT, and they're worth more than your boots.
+sh.long: Look at that. I could sign a contract with that. | (tick, tick, tick) That's not my heart, that's my TOES!
+sh.trim: Short and neat. Like a good threat. | All trimmed. I kept them short for years. You'd catch them on the grates.
+sh.bare: Nothing on them at all. Don't tell the papers. | Plain. How modest. How AWFUL. Somebody get the gold.
+sh.colors: plum #7a2a6a | rose gold #e8a08a | gold leaf #ffc83a | emerald #1a8a5a | oxblood #7a1422 | black and gold #1a1418 #ffc83a | brass and violet #c08a3a #8a4ac0 | gems #b83a8a #-6
+sh.bold: solid gold #ffd24a | black and gold #1a1418 #ffc83a | gems #1a8a5a #-6
+sh.show: Black and gold, alternating. Like a chessboard. I always win at chess, darling, I own the board. | Feast your eyes! That's a week's wages on every TOE!
+sh.own: It's an anklet. It's real. It's got a tiny little lock on it. I've got the tiny little key. | I bought myself gold for my FEET! I've run out of places! Isn't it WONDERFUL?!
+sh.guest: I'll leave my shoes by your door. They're worth more than the door. | Shoes off? In somebody's HOME? ...I was never let past the kitchen, before.
+sh.towel: A place in the sun! I've put my hat on it! That's legally binding! | Reserved. Reserved. That one's reserved, too.
+sh.shade: Shade! I brought my own! It's got knives in it, but it's SHADE! | Perfect. Not a freckle till Thursday.
+sh.likes: yellow | purple | pink
+sh.wade: Ooh! It's trying to get my ANKLE bracelet! | The sea goes in and out, in and out. It's got no idea what it WANTS.
+sh.tracks: Oh no. Who's going to scrub... I know who's going to scrub that. Give me the brush. | Tiny little feet, straight across the marble. It looks like somebody broke IN.
+sh.wipe: Always wipe your feet. You never know whose floor it'll turn out to be. | Wipe, wipe. There. Nobody'd ever guess.
+sh.soak: You want to know what I bought first? A tub. Before the vault. A TUB. | (her eyes are shut, and she's ticking slower than you've ever heard)
+sh.soak_hot: Hotter. HOTTER. I want to be able to feel it from HERE to when I was eight. | Steam that isn't doing any WORK. What a luxury.
+sh.soak_scent: Violets, rose, and a drop of something illegal. | It smells like the lady at number nine. I used to stand near her on PURPOSE.
+sh.towel_dry: Between each one, darling. We're not ANIMALS. | A warm towel. I'd like it known that I nearly cried, and that I didn't.
+sh.pier: Feet over the edge. No meetings. I've told the fish that I'm out. | If I drop a shoe in, that's not littering, that's a RESERVE.
+sh.firewarm: Not too close. I know about fire. ...That's just right. | All my life I've made the fire for somebody else. Scoot over.
+sh.pedi: Give me your foot, darling. I was the best on Cinder Street, and I've never once done it for a friend. | Hold still. I'm doing you in gold. I don't do ANYBODY in gold.
+sh.dye: {color}! Crushed petals! That's how the OLD money does it! | {color}, on me! Look at that! It's gone up in value already!
+sh.finish: They GLEAM! I could signal a SHIP! | A top coat's just insurance, for PRETTY.
+sh.jewel: For my ANKLE? Is it real? ...I don't care if it's real. Oh, I've never SAID that before! | (jingle) Do you hear that? That's the sound of ARRIVING.
+sh.soft: I'm sinking in! Don't rescue me! | It's soft all the way DOWN. I'd have slept on this for a MONTH.
+sh.slime: Ew! Ew! It's... bouncy. Ew. AGAIN. | It won't let go! It wants to KEEP me! I've got good TASTE on me!
+sh.honey: Stuck in HONEY! Finally! A problem that I like! | It's between my toes, it's liquid gold, and it's DELICIOUS. This is my best day.
+sh.pebble: OW! Who left that there? Who OWNS that? | That pebble's going to be GRAVEL by morning.
+sh.slide: Wheeee! Marble floors! THIS is what they're for! | (she's slid the whole length of it, arms out, without a sound. She looks round. She does it again)
+sh.lotion: Mmm. Somebody else is doing it. Somebody else is doing it, and it's for ME. | You've got lovely hands. Have you ever thought of having them insured?
+sh.coldtoes: {other}! Those are ICICLES! Get your own WARM! | Give them here, {other}. Under my coat. I had six in a bed. I know how it's done.
+sh.warm: A warm FLOOR! It's like having a servant who's a FLOOR! | I'm standing on this square until I've had my money's worth.
+sh.sore: Twelve hours in heels. I did it smiling. Now get them OFF me. | My feet hurt like they used to. It's almost funny.
+sh.stub: OW! That's a hundred-year-old TABLE! ...Is the table all right? | My TOE! I want the chair ARRESTED!
+[vistas]
+vs.fire: Look at it eat! And it doesn't even ENJOY it! | I kept one going for nine years. Never once got to sit in front of it.
+vs.lava: It looks just like money, and it'd kill you just as quick. | Mind my hem. That's the real thing. Both of them are.
+vs.sea: From up here you can't even see the coal ships. | It keeps coming in, and it keeps going out. That's called cash flow.
+vs.peak: The top. I always KNEW I'd be at the top. ...It's windy, isn't it? It's awfully quiet. | See that? Down there? I'm TALLER than it!
+vs.mount: Somebody ought to put a hotel on that. I ought to. | It's been there forever, and it's never done a day's work.
+vs.cave: All of that dark, and just the one of me. Listen to me TICK. | You could fit nine vaults in here. I've measured. With my heart.
+vs.falls: There it goes, over the edge, and there's always MORE of it. That's how I'd like it to feel. | I'd have a wheel under that by noon.
+[shadows]
+ds.me: That's my coat! That's my FACE! ...It hasn't got the hat. It's an INFRINGEMENT! | Look at its eyes. That's what they used to say about me. Give me the parasol.
+ds.won: It never even asked what I'd pay. | (she's got one hand on her heart. It's still ticking) Mine. Still mine.
+hu.see: Somebody's put a price on us, darling! Is it HIGH? It had better be HIGH! | You've been hired? By the DAY? Oh, sweetie, no. You always ask for half up front.
+hu.won: I've left them my card. | They were being underpaid. I could tell from the boots. I left them train fare. ...Don't look at me like that.
+[rows]
+tastes: hate | fine | castle | gold_block copper_block clock bell chest purple_wool glowstone jukebox | gold_ingot gold_nugget copper_ingot honey_bottle amethyst_shard glow_berries
+treats: gold_nugget*9 honey_bottle*2 emerald*2 copper_ingot*8 | golden_apple*1 gold_ingot*4 bm:token*1
+furnish: purple_wool purple_carpet yellow_wool gold_block purple_bed clock yellow_banner lantern | gold_ingot clock emerald honey_bottle copper_ingot amethyst_shard | match wanderer aztec bust | wasteland creebet pool

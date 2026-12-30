@@ -347,3 +347,16 @@ sc.hair: Left bun! Right bun! ...They're not even! ...Left bun! | Bow's ON! Suit
 sh.cream: Hero feet work HARD! They hit the ground a LOT!
 sc.lotion: Ooh! It smells like VICTORY! And coconut!
 bl.toss: Farewell, {item}! You served the CITY! | I'm retiring the {item}! There should be a STATUE! ...There shouldn't! It's a wrapper!
+@vivi
+zo.run: SOMEBODY'S OVERWOUND ME! | CAN'T STOP! MARKET'S OPEN!
+zo.bed: UP! LIKE GOLD! (boing) UP! LIKE RENT! (boing) | I'M BOUNCING BETTER THAN A BAD CHECK!
+zo.puff: I've blown... a spring... it's fine... I've got... a drawer of them... | (tick-tick-tick-tick... tick... tick) There. Market's settled.
+zo.see: Look at {other} GO! Somebody should be selling TICKETS! | {other}! Darling! Mind the CRYSTAL!
+dn.on: Closed for stocktaking. (I'm just tired, darling.) | By appointment only. Nobody's got one.
+dn.you: You've got a KEY, you silly thing. I had it cut in gold.
+sc.teeth: They're all mine. Every one. Do you know how rare that is, on my street? | (she's checking her smile. Sweet. Then the other one. Then sweet)
+sc.clean: Hot water, and it's got ROSES in it, and nobody was in it first. | Behind the ears. Coal gets everywhere. ...There's no coal. There hasn't been for years. Behind the ears.
+sc.hair: Curl. Pin. Curl. Pin. There's eleven, and there's a knife in one of them. | It takes an hour to look like you didn't try. I don't know why anybody'd WANT to.
+sh.cream: Ladies used to have me do THEIRS. This is mine. This is all for me.
+sc.lotion: Soft hands. You'd never know. ...Nobody's ever going to know.
+bl.toss: Out with the {item}! I kept it nine years, in case! | It's only a {item}. I can let it go. I can. Give me a minute.

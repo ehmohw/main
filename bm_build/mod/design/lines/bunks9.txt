@@ -1,0 +1,7 @@
+~vivi emma | vivi: This half's mine. | emma: Can I come visit? | vivi: ...There's a door charge. | emma: I've got a button! | vivi: ...Fine. Come in.
++vivi pearlq | pearlq: Did you bring the good chocolates? | vivi: Did you bring the good gossip? | pearlq: Scoot over.
+-vivi bones | vivi: It's eating my BLANKET. | bones: (crunch) | vivi: That's CASHMERE!
++vivi patch | patch: Your ticking's nice! It's like a mouse in a shoe! | vivi: Nobody's ever called it "nice." | patch: Is it keeping you up? | vivi: ...It isn't, tonight.
+-vivi chaos | vivi: Something's swapped all of my gold for cheese. | vivi: ...It's quite GOOD cheese. | vivi: That's not the POINT.
++vivi axiom | axiom: I WILL GUARD THE DOOR. | vivi: All night? What's your rate? | axiom: GOOD NIGHT. | vivi: ...That isn't a rate. | axiom: GOOD NIGHT.
+~vivi leo | vivi: Do you sleep with your eyes OPEN? | leo: Yes. | vivi: So do I. | leo: Good.

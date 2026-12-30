@@ -464,3 +464,15 @@ pr.fake: Dear diary! It's {other}! I wish that I had pink boots! Everybody wishe
 pr.cross: {other}! A FORGERY! I'd have used more exclamation points!!!! | Nice try, {other}. I don't know what a semicolon IS.
 pr.pay: VENGEANCE! It's in the NAME, {other}! It's my LAST name! | We're even, {other}! Back to being FRIENDS! Was that quick? I can't stay mad!
 jk.off: Aw! I was in the middle of my MONTAGE!
+@vivi
+pr.eek: (SHINK! The parasol's all blades) Oh, {other}! It's YOU! I nearly made you into RIBBONS! What fun! | {other}! You've stopped my HEART! ...No, really, give me a second, there's a key.
+pr.frame: Upside down. I'm still the best thing in the room.
+pr.back: "FOR SALE"? {other}! ...What was the ASKING price?
+pr.hey: {other}, sweetie, there's a gold piece by your foot. Oh! Must've been the light. | {other}! Your purse is open! (she's delighted. She's done this to eight people)
+pr.copy: {other}'s being me! Chin higher. Meaner. No, SWEETER. Both! | Mind the voice, {other}. It's trademarked.
+pr.snow: Down my COLLAR, {other}?! I'll buy WINTER and I'll CANCEL it!
+pr.did: Who, me? I was at a board meeting. With a bucket.
+pr.fake: Dear diary, it's {other}. I wish I had a hat like Vivienne's. I cry about it. | {other} here. I hereby leave everything to Vivienne. Signed, {other}. It looks legal to ME.
+pr.cross: This is forgery, {other}! And it's not even GOOD forgery! Come here. I'll show you. | {other}, I'd never write that. I'd have charged for it.
+pr.pay: Paid in full, {other}. With INTEREST. Shake? | We're square, {other}. I hate being square. I'd rather that you owed me.
+jk.off: You're no fun. I had a pulley set up and everything.

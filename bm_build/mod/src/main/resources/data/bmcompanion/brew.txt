@@ -189,3 +189,11 @@ cf.jitter: I CAN HEAR CRIME! I CAN HEAR ALL THE CRIME! | I'VE PATROLLED THE ROOM
 cf.crash: ...the hero... needs... one minute... of... floor... | (she's asleep, mid-pose)
 al.try: This'll be my super serum! It's got glitter in it! | A dash of courage! ...It says "cough syrup." A dash of THAT!
 al.boom: MY ORIGIN STORY! ...No? Nothing? No powers? Just the eyebrows?
+@vivi
+cf.brew: Beans from the far side of the world. I own the far side of the world. | I used to boil the same grounds nine times. NINE. Smell this, darling. This is the FIRST time.
+cf.sip: Mmm. It tastes like not having to get up. | Black. Like my ledger.
+cf.offer: On the house. Don't tell a soul. I've got a reputation. | For you. Two sugars. I noticed. I notice everything.
+cf.jitter: MY HEART'S RUNNING AT DOUBLE TIME! LITERALLY! I CAN HEAR THE GEARS! | I'VE BOUGHT FOUR THINGS SINCE THAT CUP! ONE WAS A BRIDGE!
+cf.crash: ...markets... closed... | (she's asleep, upright, with one hand on her purse)
+al.try: A drop of gold, a drop of ambition. How hard can it be? | If it turns lead into gold I'll be INSUFFERABLE. Stand back.
+al.boom: That's coming out of somebody's wages! ...I'm the only one here.

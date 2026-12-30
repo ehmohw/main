@@ -842,3 +842,24 @@ h.boss: A BOSS! With a boss DOOR! I've dreamed of this! | Stop right there, evil
 h.vault: We're giving it back, right? To the people? ...SOME of it? Most of it! | I tripped, and I've got a crown on! I didn't even TRY!
 h.win: JUSTICE! Was it justice? It FELT like justice! | TEAM POSE! Come on! TEAM POSE! ...You're not posing!
 h.fail: Every hero loses in the middle! It's called ACT TWO! | We'll get them in the SEQUEL!
+@vivi
+n.blood: Red skies. The stocks'll be terrible. Bring my parasol, the OTHER one. | They're coming in bulk, darling. Lovely. I get better prices in bulk.
+n.inv: Ships that FLY? And nobody's selling TICKETS? | They want the planet. They haven't even made an OFFER.
+n.dread: I don't like a dark you can't buy a lamp for. Stay by me. That isn't a request. | It's not interested in money. I asked. I don't know what you DO with a thing like that.
+n.lucky: It's raining VALUE! Hold my hat! No! Hold the hat UNDER it! | This is how every night was supposed to be.
+v.dragon: A dragon! With a hoard? ...No HOARD? Then what's she FOR? | All that wing, and she lives on a rock. No ambition.
+v.wither: Three heads and not one idea between them. | Mind the coat! It's SPITTING on the coat!
+v.warden: (she's got one hand flat on her chest, to keep it from ticking) | ...It can hear my heart. Everybody be quiet and let me think.
+v.elder: It put its FACE in my FACE. I hope that it's got good lawyers. | My arms feel like they belong to a poor person.
+v.ravager: It's a horse for people who hate doors. | Bill him for the FENCE!
+v.creaking: It only moves when nobody's checking. I had a bookkeeper like that. | Find what it's got in the bank, darling. Everybody's hiding something in a tree.
+b.deep: No bank, no lamps, no exits. I'd fire whoever built this. Quietly.
+b.soul: They're still reaching for something. I know that look. I had it for years.
+b.basalt: Ash. I scrubbed that off of floors for a copper a day. I can still taste it.
+b.pale: Somebody's repossessed the color.
+b.void: That's a long way to fall. I've climbed further. ...Don't let go, though.
+h.in: Oh, I ADORE a vault. It's my NAME. It's practically a family reunion. | We're not stealing, darling. We're a hostile takeover with a rope.
+h.boss: You must be the owner. I'm Vivienne. I'll be the owner. | Look at that. He came down in person. I'm flattered. (click)
+h.vault: (she's not saying anything. She's got both hands on the gold, and her eyes shut) | Take it all. Take the SHELVES. Shelves have resale value.
+h.win: Profit! PROFIT! Say it with me! Doesn't it make your teeth tingle? | I never felt so clean. I'll never feel this clean again until next week.
+h.fail: That's a write-off. I've had worse. I've had WAY worse. We go again. | I'm not upset. I'm adding their names to a list. It's a very pretty list.

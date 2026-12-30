@@ -777,3 +777,49 @@ wish: high: ~ Stand somewhere high ~ I need a rooftop! For BROODING! I've never 
 wish: bring:cookie ~ Bring her a cookie ~ Even heroes get... could I have a cookie? It's been a LONG day of justice. ~ Any cookie! Even a broken one! ESPECIALLY a broken one! ~ HALF for you! That's what a partner's FOR! ~ Best team-up EVER.
 k: heart_of_the_sea ~ The Spare Brooch ~ regen:low ~ Dear Citizen. This is my backup heart. It's plastic. I've never needed it, because you're always there. So it should be YOURS. If you're ever in trouble, hold it up and yell. I'll fall over something and be right there. Love, Allie (A.) ~ Is it glowing? It doesn't glow! But is it GLOWING?
 home: door bell banner chest ~ cheer ~ wax_on ~ (she's practicing her landing. There's a cushion where she lands. There's a dent next to the cushion) | Headquarters secure! I checked under the bed! I got stuck!
+
+@vivi
+hi: There's my favorite asset! | Darling! You look like you're about to make me RICH! | You called? That's one gold. I'm kidding. (she isn't putting her hand away)
+am: Good MORNING! The sun's up, and I haven't been billed for it!
+night: The night shift. I know it well. I'd rather not say how.
+rain: Up goes the parasol. It does knives, too, but it's awfully good at rain.
+snow: When I was small I hated this. Now I've got a coat, and I STILL hate it. In a COAT.
+hot: Gold's soft in this heat. So am I. Don't take advantage.
+ocean: All that water, and nobody's charging for it. It's INDECENT.
+cave: I smell copper. And iron. And... oh. OH. Bring the big bag.
+nether: The floor's made of money! The PIGS have money! Why has nobody MOVED here?!
+end: An empty market. Location, location, and nothing else.
+cherry: How sweet. How pink. It's like being hit in the face with Emma.
+village: Look at them, all on ONE street. Do you know how EASY that'd be to... good afternoon! What a darling well!
+p.market: Home! Smell it! Somebody's being cheated! | Let me do the talking, let me do the walking, and keep your hand on your purse. Your other hand on mine.
+p.ship: What does a ship like this GO for? Who's their bank? | The seats are all the same. They're not even NUMBERED. How do you know who's winning?
+p.grave: You can't take it with you. I've read all the paperwork. | They all have the same size plot. (she's quiet) They all have the same size plot.
+p.old: Whoever lived here had it ALL. And look. ...Let's go somewhere with a roof. | Somebody's empire. There's a goat in it.
+p.dungeon: Damp, dark, and unlicensed. | Chests, darling. In a room nobody's watching. I may cry.
+p.dread: There's nothing here to want. That's what's wrong with it. | My heart's skipping. It doesn't do that. It's a MACHINE.
+p.deep: (whispering) I'd whisper a price, but I don't think that it's selling.
+p.nether: They built it out of BRICK. Do you know what brick costs down here? | Somebody was powerful here once. I like the ceilings.
+p.ruin: Total loss. I'll send flowers. ...I'll send GOOD ones.
+p.odd: I don't know what it is, but I'd like it in brass. | It's strange, it's useless, and there's just one. I'll take it.
+m.elite: Middle management! | He's got a title. I collect those.
+m.champ: Now THAT'S a somebody. Let me fix my hat.
+m.blood: They've gone all red. So does a ledger, before I get to it.
+r.place: {place}! I meant to buy that. Was it nice because of the place, d'you think? | You took me to {place} and you never asked for a thing. I've still got it down as "pending."
+r.boss: You beat {boss}. I'd bet on you. I'd bet a LOT on you. I bought a hat with it. | {boss}, gone like a bad check. I still think about how you looked. Expensive.
+r.close: You nearly died, and do you know what I thought? I'd have given it all. The whole vault. It scared me to DEATH.
+r.storm: That storm, remember? I had you, a lamp and a dry wall. I've priced it since. I can't get it down to a number.
+low: Don't talk to me. I'm in the red. | (she's got the coin out. She's holding it so tightly that it's left a mark)
+high: I'm so happy that I could buy EVERYONE lunch! ...I said "could." | (she's humming. She's ticking in time to it)
+fr: {other}, sweetie, have you ever thought about working for me? | {other}! What a pretty thing you've got there. Is it nailed down? | I like you, {other}. I don't have you on a list or anything.
+re: You're touching the coat. ...You may go on touching the coat. | (tick, tick, tick-tick-tick) That's nothing. That's the mechanism. | Careful. I bite, and I charge for it.
+food: honey_bottle ; golden_carrot cake golden_apple glow_berries sweet_berries pumpkin_pie ; potato poisonous_potato rotten_flesh dried_kelp
+hint: Something sweet, and gold, that somebody else worked for. It comes in a jar. | What do I like? Think of money, darling. Now make it STICKY.
+picky: Is {other} having that? I'm not hungry. I'd just like it.
+yuck: {other}'s eating BOILED POTATO. I ate that every day for eleven years. I need some air.
+disc: Turn it up! That's what a full vault sounds like!
+biome: badlands savanna desert
+wish: village:people ~ See a village with people in it ~ I'd like to look at a town, darling. Strictly business. I'll wear the big hat. ~ A village. One with a bakery. No reason. ~ There was a girl by the bakery, at the back door. I gave her... never mind what I gave her. ~ You saw nothing. If you tell Emma, I'll have you repossessed.
+wish: high: ~ Stand somewhere high up ~ I want to look DOWN on something. It's good for my skin. ~ Higher. I'd like the people to be ANTS. ~ There it is. All of it. When I was small I could see one chimney. ~ I thought that I'd feel bigger. ...Stay there. That's better.
+wish: bring:honey_bottle ~ Bring her a bottle of honey ~ Do you know what I'd pay for a jar of honey? Neither do I. Nobody's ever just BROUGHT me one. ~ Honey. In a bottle. I'm not begging. I'm placing an order. ~ How much do I... nothing? You're sure? ...Nothing. ~ (she's kept the bottle. It's on the shelf with the gold)
+k: gold_nugget ~ The Other Half of the Deal ~ luck:cave ~ To Whom It May Concern (you): this is the first one I ever found. It was in a drain, and I was eight, and I didn't eat that day either, but I had THIS. I've got a vault now. I've got nine vaults. I find I'd rather that you had it. This isn't a loan. I looked up how to do it and there's a word for it. It's a gift. V. ~ Have you still got it? I'm not asking for it back. I'm asking if you've still GOT it.
+home: bell clock chest barrel ~ whisper ~ wax_on ~ (she's going round the locks. There are nine. She does them in order, then does the first again) | You're HERE! I was about to go looking! For a bargain! Out THERE! Near YOU!

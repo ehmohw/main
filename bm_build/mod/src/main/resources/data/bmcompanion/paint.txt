@@ -95,3 +95,6 @@ bk.thanks: oh ty {other}. thats like +6 | {other} youre the best. full bar
 @allie
 og.easel: It's ME! Saving a CITY! The city's a square! | I need more RED! For the ACTION LINES!
 bk.thanks: {other}! A tribute from a grateful CITIZEN! It's still WARM! | {other} saved me a slice! YOU'RE the hero!
+@vivi
+og.easel: It's a landscape. I've put my name on the hill. And on the sky. | I need gold. Not yellow. If I'd wanted yellow, I'd have asked a child.
+bk.thanks: You kept me a slice, {other}? You could've had it, and you KEPT it? | {other}. It's the corner piece. That's the most valuable piece. Did you KNOW that?

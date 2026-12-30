@@ -200,3 +200,8 @@ bl.tnt: BOMB! I know this one! Cut the RED... it's ALL red! RUN! | Everyone behi
 bl.boom: Is anybody hurt?! Sound off! ...I'm Allie! I'm fine! My EARS are ringing!
 bl.creep: The Green Hisser strikes again! He doesn't even have a MONOLOGUE! | He blew himself up! That's the worst evil plan I ever SAW!
 bl.hurt: CITIZEN DOWN! Hold still! I've got bandages! They've got HEARTS on them! | You're smoking! Don't worry! I failed first aid TWICE, so I know ALL of it!
+@vivi
+bl.tnt: DEMOLITION! Is it insured? Is it INSURED?! | Behind the parasol, darling. It's rated for cannon.
+bl.boom: Well. That's prime real estate now.
+bl.creep: He threw himself away. What a waste of raw materials. | Four legs, no arms, no assets. Poor little firework.
+bl.hurt: Who did that to you? Give me a name. I only need the name. | You're smoking. Hold still. I won't have my favorite scorched.

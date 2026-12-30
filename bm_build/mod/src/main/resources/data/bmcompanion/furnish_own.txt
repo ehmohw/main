@@ -173,3 +173,8 @@ wear leather_chestplate#fbd8fb: Hero Suit, Mark One ~ It had a zipper. It had a 
 wear leather_helmet#e07ae0: Practice Helmet ~ It's all dents.
 show gold_nugget: Medal of Valor ~ "Free inside!"
 show paper: The Handbook ~ Page one: "Don't panic." Page two is blank.
+@vivi
+wear leather_chestplate#5a2a5e: The Boardroom Coat ~ There's a pocket in it for every kind of lie.
+wear leather_helmet#3a2418: Her Old Work Cap ~ She says it came with the stand.
+show gold_ingot: The First Bar ~ She sleeps better if she can see it.
+show paper: A Deed ~ It's to a boiler room. She's never let anybody clean it.

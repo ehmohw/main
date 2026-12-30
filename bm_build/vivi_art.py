@@ -183,3 +183,21 @@ VIVI = GA.build('vv_', .85, VV, _vivi, {
     '_emerald': dict(coat='#123f34', coat2='#1c5a4a', para='#2a8a6a', hat='#0c2620', band='#f0c84a', stock2='#0f3a2e', boot='#0e2a22', lens='#ff5aa0', pants='#0f3028'),
     '_noir': dict(coat='#1c1a22', coat2='#2c2834', para='#3a3444', hat='#121016', band='#c82a3a', stock2='#1a1820', boot='#141218', lens='#ff3a3a', brass='#b8bcc8', trim='#d8dce8', boot2='#8a8e9a', belt='#8a8e9a', hair=('#2a1a24', '#4a3040', '#8a6a7c'), brow='#2a1a24')},
     dict(coat='#f4e6dc', coat2='#ffffff', para='#f0b8a8', hat='#fff4ec', band='#e88a7a', stock2='#f0c0b0', glove='#ffffff', boot='#f0d8cc', boot2='#e8a890', brass='#e8a08a', trim='#ffd0bc', belt='#e8a08a', lens='#8ae0ff', hair=('#c8a07a', '#f0d8b0', '#fff6e0'), brow='#c8a07a', iris=('#7a4a1a', '#e0a03a', '#ffe49a', '#3a220a'), pants='#e8d0c4'))
+
+
+# ================================================================================================ what she throws about (6.5; life/Heiress)
+def things(rp):
+    """her safe, and her coin: bm:vv_safe, bm:vv_toss"""
+    import json, os
+    F6 = ('up', 'down', 'north', 'south', 'east', 'west'); r = random.Random(7); T_ = f'{rp}/assets/bm/textures/block'; M = f'{rp}/assets/bm/models/item'; I = f'{rp}/assets/bm/items'
+    for k, cs in (('plum', ('#4a1c3a', '#552244', '#5f294d', '#431832')), ('gold', ('#c88a2a', '#e0a53a', '#f4c858', '#b07420')), ('dark', ('#241018', '#2c141e', '#1c0c12', '#341a26'))):
+        im = Image.new('RGBA', (16, 16)); [im.putpixel((x, y), tuple(hexc(r.choice(cs))[:3]) + (255,)) for x in range(16) for y in range(16)]; im.save(f'{T_}/vs_{k}.png')
+    def b(a, c, t, rot=None):
+        e = {'from': list(a), 'to': list(c), 'faces': {f: {'texture': '#' + t, 'uv': [0, 0, 16, 16]} for f in F6}}
+        if rot: e['rotation'] = {'axis': rot[0], 'angle': rot[1], 'origin': list(rot[2])}
+        return e
+    safe = [b((1, 1, 1), (15, 15, 15), 'plum')] + [b((x, y, z), (x + 2.4, y + 2.4, z + 2.4), 'gold') for x in (.4, 13.2) for y in (.4, 13.2) for z in (.4, 13.2)] + [b((2.6, 2.6, .5), (13.4, 13.4, 1.2), 'dark'), b((3.4, 3.4, .1), (12.6, 12.6, .7), 'plum')] + \
+        [b((7.3, 4.6, -.7), (8.7, 11.4, .3), 'gold', ('z', q, (8, 8, 0))) for q in (0, 45, 90, -45)] + [b((6.8, 6.8, -1.1), (9.2, 9.2, .2), 'gold'), b((10.6, 7.2, -.6), (12.0, 8.8, .3), 'gold')] + [b((.6, y, 4), (15.4, y + 1, 12), 'gold') for y in (4, 11)] + [b((3, 0, 3), (5, 1, 5), 'dark'), b((11, 0, 3), (13, 1, 5), 'dark'), b((3, 0, 11), (5, 1, 13), 'dark'), b((11, 0, 11), (13, 1, 13), 'dark')]
+    coin = [b((8 - w, 8 - h, 7.2), (8 + w, 8 + h, 8.8), 'gold') for w, h in ((5, 3), (3, 5), (4.2, 4.2))] + [b((7.2, 5.6, 6.9), (8.8, 10.4, 9.1), 'dark'), b((6.2, 9.0, 6.95), (9.8, 9.8, 9.05), 'dark')]
+    for k, els in (('vv_safe', safe), ('vv_toss', coin)): json.dump({'textures': {'plum': 'bm:block/vs_plum', 'gold': 'bm:block/vs_gold', 'dark': 'bm:block/vs_dark', 'particle': 'bm:block/vs_gold'}, 'elements': els}, open(f'{M}/{k}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, open(f'{I}/{k}.json', 'w'))
+    print('vivi_art.things: 2')

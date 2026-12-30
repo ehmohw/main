@@ -1,0 +1,75 @@
+@any vivi+emma
+vivi: I've got a tower, a railroad and nine vaults. What have YOU got?
+emma: I've got a frog in my pocket!
+vivi: ...What kind of frog?
+@any vivi+emma
+emma: Why do you count us every morning?
+vivi: Inventory.
+emma: That's sweet!
+vivi: It's INVENTORY.
+@any vivi+emma
+vivi: One day, all of this is going to be mine.
+emma: Okay! Can I still come over?
+vivi: ...Yes. Obviously. Wipe your feet.
+@any vivi+celi
+celi: What do you do all day?
+vivi: I win.
+celi: Against who?
+vivi: ...Hm.
+@any vivi+leo
+vivi: Everybody's got a price, soldier. What's yours?
+leo: No.
+vivi: That's not a number.
+leo: No.
+@any vivi+pearl
+pearl: Buy one, get one, for you, one!
+vivi: That's just ONE.
+pearl: Nobody's EVER caught that!
+@any vivi+pearlq
+pearlq: Darling, that HAT.
+vivi: Darling, that CROWN.
+pearlq: Shall we be best friends, or enemies?
+vivi: I've got Thursdays free for either.
+@any vivi+ava
+ava: Have you eaten today, honey?
+vivi: I had a business lunch.
+ava: That isn't what I asked.
+vivi: ...No.
+@any vivi+cecil
+cecil: I can turn this rock into GOLD!
+vivi: Marry me.
+cecil: It turns back at midnight!
+vivi: I want a divorce.
+@any vivi+demo
+vivi: You had a whole kingdom, and you grow TURNIPS?
+demo: They're good turnips.
+vivi: What do they make you?
+demo: Soup.
+@any vivi+allie
+allie: STOP! Have you done a CRIME?!
+vivi: Nobody's ever proved it.
+allie: Oh! Okay! Have a nice day, citizen!
+@any vivi+steve
+vivi: What do you want for the diamonds?
+steve: nothing
+vivi: What do you REALLY want?
+steve: do you have any sticks
+@any vivi+axiom
+axiom: YOU TICK. I HUM. WE COULD BE A BAND.
+vivi: I'd own the band.
+axiom: I WOULD CARRY THE BAND.
+@any vivi+chef
+chef: You've scraped the plate again.
+vivi: It was good.
+chef: There's more, you know. There's always more.
+vivi: You say that. You people always SAY that.
+@any vivi+neighbor
+neighbor: What do you do with it all?
+vivi: I look at it.
+neighbor: I look at the river. It's cheaper, man.
+@any vivi+aristo
+aristo: I was born in a room with a painted ceiling.
+vivi: I painted one of those. I was eleven. I fell off.
+aristo: ...Which one?
+vivi: The one with the swans.
+aristo: I used to talk to those swans.

@@ -1004,3 +1004,17 @@ r.visit: {other}! I'm here on official FRIEND business! | Nice lair, {other}! Wh
 r.host: A GUEST! {other}! Sit in the captain's chair! It's a bucket! | Welcome to HQ, {other}! Do you want the tour? That was it!
 r.steal: A THIEF! In HQ! ...It's YOU?! My own CITIZEN?! | My {item}! It's evidence! It's evidence of me LIKING it! | If you needed {item}, you only had to shine the signal!
 r.back: REDEMPTION ARC! | {item}'s back! I knew you were good! I always read ahead!
+@vivi
+r.move: It's got a door. And I've got the key. There are people who'll never know what that's like. I was one. | How darling! How cozy! Where's the rest of it?
+r.home: You're back! Wipe your feet. Not on the gold rug. The gold rug's for looking at. | I've had the lamps lit since six. Not for you. For the lamps. | Welcome home. ...I like saying that. It's not even my line.
+r.better: Now it's going UP in the world! | You did this? And there's no invoice? I keep looking for the invoice.
+r.top: I've had palaces. I never took my hat off in one. (her hat's on the hook)
+r.bed: I've slept in worse. I've slept in a hatbox. But I'd made up my mind to stop.
+r.light: It's dark as a pocket. And there's nothing in it.
+r.open: There's a wall missing. Anybody could just walk IN. Anybody could just... I can't sleep like that.
+r.fav: Do you know what'd go there? {thing}. I'm not hinting. I'm TELLING you. | It wants {thing}. I'd get it myself, but it's nicer if it's you.
+r.decor: It's a little bare, darling. I know bare. | Something shiny! There! And there! And why not the ceiling?
+r.visit: {other}! I was just passing. In my best hat. With a bottle. | What a sweet little place, {other}. I won't buy it. I'm being polite.
+r.host: Come in, {other}! Sit! Not there, that's an antique! Not there, either! ...Oh, sit ANYWHERE. | {other}! A guest! I've got NINE kinds of cookie! I've been waiting for somebody to have nine kinds of cookie WITH!
+r.steal: Put that back. Sweetly, now. While I'm still smiling. | That's MY {item}. I KNOW where everything is. I know where every single thing IS. | You only had to ask for {item}. ...I'd have said no. But you only had to ASK.
+r.back: My {item}. (she's counted it. It's one thing. She counted it twice) | You brought {item} BACK. Nobody audits you, and you just... brought it back.

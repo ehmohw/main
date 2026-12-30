@@ -28,7 +28,7 @@ public final class Speech {
 
 	/** 3.5r: Whole-word proper-name matchers so followers never speak about another follower as if they're present when they aren't out! */
 	private static final Map<String, Pattern> FOLLOWER_REFS = Map.ofEntries(
-		Map.entry("emma", Pattern.compile("\\bEmma\\b")), Map.entry("emerson", Pattern.compile("\\bEmerson\\b")), Map.entry("axel", Pattern.compile("\\bAxel\\b")), Map.entry("aristo", Pattern.compile("\\bAristocratus\\b|\\bAris\\b")), Map.entry("allie", Pattern.compile("\\bAllie\\b")), Map.entry("steve", Pattern.compile("\\bSteve\\b")), Map.entry("axiom", Pattern.compile("\\bAxiom\\b")), Map.entry("gameboy", Pattern.compile("\\bGameBoy\\b")),
+		Map.entry("emma", Pattern.compile("\\bEmma\\b")), Map.entry("emerson", Pattern.compile("\\bEmerson\\b")), Map.entry("axel", Pattern.compile("\\bAxel\\b")), Map.entry("aristo", Pattern.compile("\\bAristocratus\\b|\\bAris\\b")), Map.entry("vivi", Pattern.compile("\\bVivienne\\b|\\bViv\\b")), Map.entry("allie", Pattern.compile("\\bAllie\\b")), Map.entry("steve", Pattern.compile("\\bSteve\\b")), Map.entry("axiom", Pattern.compile("\\bAxiom\\b")), Map.entry("gameboy", Pattern.compile("\\bGameBoy\\b")),
 		Map.entry("leo", Pattern.compile("\\bLeo\\b")),
 		Map.entry("cecil", Pattern.compile("\\bCecil\\b")),
 		Map.entry("celi", Pattern.compile("\\bCeli\\b")),

@@ -185,3 +185,7 @@ last: gg. youre wrong tho
 scold: UNHAND the citizen! That's my CITIZEN! | You leave them ALONE! I've got a brooch, and I'm not afraid to POINT it!
 oh: Wait, wait! That one's a CIVILIAN! | We don't hurt the little guys! That's the ONE RULE! It's page ONE!
 last: I'm going to rehabilitate you SO hard.
+@vivi
+scold: That one? That one hadn't got a THING on them. What was it FOR? | I'm wicked, darling. I'm not WASTEFUL.
+oh: Ooh! And there's nobody to bill! | Well. That's one way to settle an account.
+last: I keep a list of people who do that. It's short. They don't stay on it long.
