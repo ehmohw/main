@@ -89,7 +89,7 @@ public final class Axiom {
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	static final class At { int still, jam; int markAt = -1, rest; double walked; float spun, face = Float.NaN; Vec3 mark, last; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
+	static final class At { int tapS = -100, rush = -100; boolean inS; int still, jam; int markAt = -1, rest; double walked; float spun, face = Float.NaN; Vec3 mark, last; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
 	// ================================================================ kept
@@ -249,7 +249,7 @@ public final class Axiom {
 		f.setOrderedToSit(false); f.setInSittingPose(false); if (Life.STATES.get(f) instanceof Life.S st) { st.moveTo = null; if (st.lying != 0) return; }
 		Mounts.mark(f, Mounts.ROOF, true); if (!p.startRiding(f, true, true)) return;
 		Life.at(f, "playsound minecraft:block.iron_door.open neutral @a[distance=..16] ~ ~ ~ 0.7 0.7");
-		p.sendOverlayMessage(Component.literal("Riding Axiom. Right-click: rockets (hold: turrets). N: auto turrets. B: his tools. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire" + (knows(p, "vorn") ? ", J for the forcefield" : "") + (knows(p, "dread") ? ", H for the Dread Spin" : "") + ". Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
+		p.sendOverlayMessage(Component.literal("Riding Axiom. Right-click: rockets (hold: turrets). N: auto turrets. B: his tools. Hold jump to charge a leap, jump in the air to fly (double-tap sprint: barrel roll). Left-click to attack, swap hands (F) for the Skyfire" + (knows(p, "vorn") ? ", J for the forcefield" : "") + (knows(p, "dread") ? ", H for the Dread Spin" : "") + ". Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
 	}
 	/** how high the water over (or just under) him comes; -1000: there's none */
 	private static double sea(ServerLevel lv, TamableAnimal f) {
@@ -327,7 +327,7 @@ public final class Axiom {
 			if (a.mantle > 0) { a.mantle--; Vec3 fw = Vec3.atLowerCornerOf(a.wall.getUnitVec3i()); f.setDeltaMovement(fw.x * 0.34, Math.max(f.getDeltaMovement().y, a.mantle > 5 ? 0.42 : -1), fw.z * 0.34); }
 		} else {
 			f.setNoGravity(true); float yaw = p.getYRot(); turnTo(f, yaw, 24);
-			double sp = in.sprint() ? tier >= 3 ? 2.7 : 1.6 : tier >= 3 ? 1.35 : 0.85; Vec3 v = Mounts.push(p, sp); float pitch = p.getXRot(); double y = 0;          // (the owner: "Tier 3 also increases his flight speed (only when a player mounts him) significantly")
+			boolean rush = Life.now < a.rush; double sp = (in.sprint() || rush ? tier >= 3 ? 2.7 : 1.6 : tier >= 3 ? 1.35 : 0.85) * (rush ? 1.3 : 1); Vec3 v = Mounts.push(p, sp); if (rush && v.horizontalDistanceSqr() < .01) { double r0 = Math.toRadians(p.getYRot()); v = new Vec3(-Math.sin(r0) * sp, 0, Math.cos(r0) * sp); } float pitch = p.getXRot(); double y = 0;          // (the owner: "Tier 3 also increases his flight speed (only when a player mounts him) significantly")
 			if (in.forward() && Math.abs(pitch) > 10) { double q = Math.toRadians(pitch); y = -Math.sin(q) * sp; v = v.scale(Math.cos(q)); }                         // (where you look, up and down too)
 			if (of(p).dig && pitch > 62 && !in.jump()) { y = -0.42; v = v.scale(0.2); }                                       // (looking straight down's enough)
 			if (in.jump()) y = Math.max(y, 0.5);
@@ -336,6 +336,8 @@ public final class Axiom {
 			if (in.sprint() && in.forward() && Life.now % 12 == 0) Life.at(f, "playsound minecraft:entity.breeze.wind_burst neutral @a[distance=..24] ~ ~ ~ 0.35 0.6");
 			// something to take hold of, near enough? Jump, twice: and it does. Nothing: over it goes
 			double top = ceiling(lv, f, 3.6); Direction wd = null; for (Direction d : Direction.Plane.HORIZONTAL) if (d == Direction.fromYRot(yaw) || a.way.horizontalDistance() < 0.2) if (wall(lv, f, d, 2.2) >= 0 && tall(lv, f, d)) { wd = d; if (d == Direction.fromYRot(yaw)) break; }
+			// (7.0, the owner: "Let axiom do a forward barrel roll by double-tapping sprint": twice round, going on, and a burst of speed with it)
+			boolean s2 = in.sprint() && !a.inS && Life.now - a.tapS < 9; if (in.sprint() && !a.inS) a.tapS = s2 ? -100 : Life.now; a.inS = in.sprint(); if (s2 && Life.now >= a.trick) { a.rush = Life.now + 24; stunt(p, f, a, "ax_rollf"); }
 			boolean b2 = in.backward() && !a.inB && Life.now - a.tapB < 8; if (in.backward() && !a.inB) a.tapB = b2 ? -100 : Life.now; a.inB = in.backward();
 			// straight down (the owner: "Double-tapping space whilst on Axiom should send him flying straight down. He will activate his boosters before hitting the ground ... if there's hostile enemies nearby, he'll crash hard purposely ... And he can chain it (like a mace with wind burst)")
 			if (a.dive) {
@@ -451,7 +453,7 @@ public final class Axiom {
 		for (TamableAnimal q : who) { if (i++ > 2 || !(Life.STATES.get(q) instanceof Life.S st) || List.of("gem", "chaos").contains(st.r.key)) continue; boolean love = LOVE.contains(st.r.key), leo = st.r.key.equals("leo"), up = a.riders.contains(q); String[] l = st.r.animal() ? DOGS : leo ? new String[] { "Impressive. Hold on.", "Noted. Useful." } : OH.get(what)[love || !up ? 0 : 1]; String w = l[Rooms.rnd(l.length)]; Duo.later(10 + i * 26, () -> { if (!q.isAlive()) return; Life.face(q, st.r, love || !up ? "happy" : leo ? "serious" : "panic", 60); if (!up) Life.gesture(q, "cheer", 30, f.getId()); Life.sayText(st, w, Chatter.Kind.REACT); }); }
 	}
 	static void stunt(ServerPlayer p, TamableAnimal f, At a, String g) {
-		if (Life.now < a.trick) return; a.trick = Life.now + 24; Life.gesture(f, g, g.equals("ax_loop") ? 30 : 20, -1); Life.at(f, "playsound minecraft:entity.breeze.wind_burst neutral @a[distance=..32] ~ ~ ~ 0.8 0.8"); Life.at(f, "playsound minecraft:item.elytra.flying neutral @a[distance=..16] ~ ~ ~ 0.3 1.8");
+		if (Life.now < a.trick) return; a.trick = Life.now + 24; Life.gesture(f, g, g.equals("ax_loop") ? 30 : g.equals("ax_rollf") ? 24 : 20, -1); Life.at(f, "playsound minecraft:entity.breeze.wind_burst neutral @a[distance=..32] ~ ~ ~ 0.8 0.8"); Life.at(f, "playsound minecraft:item.elytra.flying neutral @a[distance=..16] ~ ~ ~ 0.3 1.8");
 		int i = 0; for (TamableAnimal q : List.copyOf(a.riders)) if (Life.STATES.get(q) instanceof Life.S st) {
 			boolean love = LOVE.contains(st.r.key), leo = st.r.key.equals("leo"); Duo.later(8 + i * 14, () -> { if (!q.isAlive()) return; Life.face(q, st.r, love ? "happy" : leo ? "serious" : "panic", 60); Life.particles(q, love ? "minecraft:note" : "minecraft:splash", 4); }); if (i++ == 0 || Life.chance(0.4)) { if (Life.now - st.flown < 500) continue; st.flown = Life.now; String[] l = st.r.animal() ? DOGS : leo ? new String[] { "Warn me next time.", "Noted. Not again." } : love ? WHEE : EEK; String w = l[Rooms.rnd(l.length)]; Duo.later(12 + i * 14, () -> { if (q.isAlive()) Life.sayText(st, w, Chatter.Kind.REACT); }); }
 		}
