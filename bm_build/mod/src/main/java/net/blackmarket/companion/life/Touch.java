@@ -41,6 +41,7 @@ final class Touch {
 		// (3.4l) a mob a player named (bm.named, the pack's) is nobody's foe: nothing a follower does - its bite, its bolt, its
 		// trident in flight - lands on it (the pack's own selectors skip it; this catches the blows that don't go through one)
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, src, amt) -> {
+			if (Axiom.cradled(victim, src)) return false;
 			// (3.7q, the owner: "I can hit followers in their rooms by punching them, please change that so they cant be hurt": whoever's at home, by nobody and nothing)
 			if (victim.entityTags().contains(Rooms.PET) && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
 			if (!victim.entityTags().contains("bm.named")) return true;

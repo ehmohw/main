@@ -275,6 +275,8 @@ if PHASE2:
     import phase277 as R277   # 3.1: the Rat Pack (after every item is registered: it renames the wheel, lists what goes on it)
     import phase278 as R278   # 3.1: collector accounts - the Stone Collector and the Wood Box; the Jar and the Magnet reworked (after phase174)
     import phase301 as R301   # 3.5s: the Gem of Chaos's doll (before the shops copy the dolls)
+    import bonds6 as B6       # 6.5: the new followers' duos and trios, as everyone's are
+    B6.apply()
     import phase297 as R297   # 3.2t: each doll's tooltip names the gift it takes (before the shops copy the dolls)
     R297.lore()
 
@@ -1650,6 +1652,7 @@ def build(out_dir):
         print('3.3c: 26.4\'s lists put to work - %d effects bosses shrug off, %d blocks mobs walk round' % __import__('phase298').generate(sys.modules[__name__]))
         print('3.4a: follower life - %d followers, %d duo and trio scenes, %d lines (the Companion reads bm:life/roster)' % __import__('phase299').generate(sys.modules[__name__]))
         print('3.5s: the Gem of Chaos, the pack\'s half - %d looks at the Tailor\'s, %d bonds' % R301.generate(sys.modules[__name__]))      # (last: after phase282's card, phase290's wheel)
+        print('6.5: %d duos and %d trios for the new followers' % B6.finish(sys.modules[__name__]))
         print('4.4: an operator\'s switches - %d lines ask them' % __import__('phase303').generate(sys.modules[__name__]))      # (/bmcompanion switch)
     useitem.generate(sys.modules[__name__])
     R129.check(sys.modules[__name__])                     # 2.76: no menu button is shadowed by an earlier route

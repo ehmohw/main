@@ -7,3 +7,10 @@
 - [feet] Shoes taken off turn into another pair on the floor; taking them off gets interrupted, and then they move and change by themselves.
 - [feet] The new followers' shoes are too big on their racks, and clip each other.
 - Leo in the cold: the festive tunic, leggings and boots stay, but he should wear some kind of helmet with them (a festive twist is fine). Leo changes later than Emma does (three followers out): everyone should be as quick.
+
+## 6.5: Vivienne Vault, where she's got to
+Done: her model, faces, looks (`vivi_art.py`), her row, kit, item and icon (`fol6.py`), phase312, her lines in `life_lines.py`, entrance and exit (`life_styles.py`), bare feet, polish, anklets, socks and shoes (`shoes_art`: 'vv'; Barefoot, Footwear, SitPose, Outfits, Care), and everybody's duos and trios with hers (`bonds6.py`, in gen_dp).
+She's switched off (`fol5flag.VIVI`) till the rest's in; switch it on for a full build. bonds6 needs her on.
+To do: `mod/design/lines/vivienne.txt` (keys as allie.txt), bunks and talks; phase297, phase299.ROSTER, fidget, match_art, heirloom_art and Bond100, dex.txt, heads.py, pajama_art, open_art.WHO; the maps in life/ that "allie" is in; Newcomers (64 gold ingots on you); her combos (a safe that falls, coins that bounce, a purse: gold makes her stronger);
+Ensemble down to the joint blows; full build, all checks, atlas_fit, a look in game.
+Then: threats for tier 3 followers (asked; ideas given), and Allie has open toes with her own suit only (she's no seasonal outfits).

@@ -38,7 +38,8 @@ public final class SitPose {
 		LIGHTBRINGER = new Rig(1.0f / 16, 1.8f, 13.5f, 13.5f, 5.0f, 25.0f, 5.0f, 19.0f, 5.0f, 13.0f, true, 1.5f, 3.0f, 7, 0, 0, true);
 
 	/** 5.8: and those since (fol6.py's; Allie Avenger first of all, whose shoes are off more than they're on) */
-	public static final Rig ALLIE = new Rig(0.9f / 16, 1.75f, 12, 12.6f, 4.06f, 22.8f, 4.06f, 18.2f, 4.06f, 13.6f, true, 6.2f, 3.8f, 0, 0, 0, false),
+	public static final Rig VIVI = new Rig(0.9f / 16, 1.55f, 12, 12.6f, 3.42f, 22.8f, 3.42f, 18.2f, 3.42f, 13.4f, true, 4.4f, 3.2f, 0, 0, 0, false),          // (6.5)
+		ALLIE = new Rig(0.9f / 16, 1.75f, 12, 12.6f, 4.06f, 22.8f, 4.06f, 18.2f, 4.06f, 13.6f, true, 6.2f, 3.8f, 0, 0, 0, false),
 		EMERSON = new Rig(1.04f / 16, 2.4f, 12, 12.6f, 7.36f, 22.8f, 7.36f, 18.2f, 7.36f, 13.0f, true, 2.4f, 3.8f, 0, 0, 0, false),
 		AXEL = new Rig(0.98f / 16, 1.8f, 12, 12.6f, 4.8f, 22.8f, 4.8f, 18.2f, 4.8f, 13.4f, true, 2.4f, 3.6f, 0, 0, 0, false),
 		ARISTO = new Rig(1.0f / 16, 1.5f, 12, 12.6f, 4.35f, 22.8f, 4.35f, 18.2f, 4.35f, 13.4f, true, 2.2f, 3.0f, 0, 0, 0, false),
@@ -61,6 +62,7 @@ public final class SitPose {
 			case "capshun" -> CAPSHUN;
 			case "ashur" -> ASHUR;
 			case "allie" -> ALLIE;
+			case "vivi" -> VIVI;
 			case "emerson" -> EMERSON;
 			case "axel" -> AXEL;
 			case "aristo" -> ARISTO;

@@ -11,6 +11,7 @@ dust = lambda r, g, b, s=1.0: f'minecraft:dust{{color:[{r},{g},{b}],scale:{s}}}'
 P8 = '@a[distance=..8,gamemode=!spectator]'
 _P = lambda p, n=24, s=0.4, h=0.7, v=0.03: f'{p} ~ ~1 ~ {s} {h} {s} {v} {n}'
 ORDER6 = ('emerson', 'axel', 'gameboy', 'aristo', 'axiom', 'patch', 'allie', 'steve', 'vivi')       # (5.7: Allie Avenger, who comes to look after your first open-air venue; Steve, for whoever asks where he is)
+import fol5flag as _FF; ORDER6 = tuple(w for w in ORDER6 if getattr(_FF, w.upper(), True))      # (one that's switched off isn't there at all)
 PHASE6 = {w: f'phase{304 + i}' for i, w in enumerate(ORDER6)}
 
 

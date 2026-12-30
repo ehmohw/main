@@ -20,7 +20,7 @@ import java.util.UUID;
 final class Care {
 	private Care() {}
 
-	static final Set<String> HER = Set.of("emma", "celi", "ava", "pearlq", "ashur", "keeper", "allie");
+	static final Set<String> HER = Set.of("emma", "celi", "ava", "pearlq", "ashur", "keeper", "allie", "vivi");
 	private static final Set<String> GROWN = Set.of("ava", "pearlq", "keeper", "emma", "celi");   // [feet]
 	static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("hair", 330), Map.entry("blush", 250), Map.entry("lotion", 200), Map.entry("cream", 260), Map.entry("teeth", 262), Map.entry("clean", 330), Map.entry("loo", 330), Map.entry("lift", 326), Map.entry("cook", 300), Map.entry("stretch", 186), Map.entry("yawn", 58));
 	/** who lifts weights, and what (the owner: "they could shoulder press iron ingots, for example") */

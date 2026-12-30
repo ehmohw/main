@@ -2,7 +2,7 @@
 	"required": true,
 	"package": "net.blackmarket.companion.mixin.client",
 	"compatibilityLevel": "JAVA_25",
-	"client": ["DialogScreensMixin", "DialogKeepMixin", "SilentMenuMixin",
+	"client": ["HeadInRockMixin", "DialogScreensMixin", "DialogKeepMixin", "SilentMenuMixin",
 		"SilentChatClickMixin", "MerchantScreenMixin", "ActionBarMixin", "PickBodyMixin", "PickKeyMixin", "DisplayWearMixin", "WingsMixin", "TextLabelMixin", "HideHostMixin", "CarriedPoseMixin",
 		"RiderTurnMixin",
 		"UnseenHostMixin", "CarriedModelMixin", "CarriedHudMixin", "DisplayLifeMixin", "DisplayStateAccess", "ToesMixin", "GuiStateAccess", "TradeOfferAccess", "ScrollableLayoutAccess"],

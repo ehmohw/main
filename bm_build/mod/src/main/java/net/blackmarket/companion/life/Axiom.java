@@ -145,7 +145,7 @@ public final class Axiom {
 		for (Life.S st : List.copyOf(Life.STATES.values())) {
 			if (!st.r.key.equals("axiom") || !st.f.isAlive() || !(st.f.level() instanceof ServerLevel lv) || !(st.f.getOwner() instanceof ServerPlayer p)) continue;
 			At a = at(st.f);
-			boolean up = p.getVehicle() == st.f; adopt(p, st.f, a);
+			boolean up = p.getVehicle() == st.f; adopt(p, st.f, a); stride(st.f, up && a.grip == 0 && !a.fly);
 			if (a.mind.sky) { a.chase = a.land = false; if (a.grip != 0) let(st.f, a); } else if (up) { a.chase = false; steer(p, st.f, lv, a); } else { a.charge = 0; if (a.grip != 0) let(st.f, a); fly(p, st.f, lv, a, st); }
 			boolean jets = a.fly || a.chase || a.land || a.mind.sky; if (!jets && !up && !a.riders.isEmpty()) off(st.f, a);
 			Mounts.mark(st.f, Mounts.ROOF, up || jets || !a.riders.isEmpty()); Mounts.mark(st.f, Grip.WALL, a.grip == 1); Mounts.mark(st.f, Grip.CEIL, a.grip == 2);
@@ -205,6 +205,14 @@ public final class Axiom {
 		Life.at(f, "playsound minecraft:block.iron_door.open neutral @a[distance=..16] ~ ~ ~ 0.7 0.7");
 		p.sendOverlayMessage(Component.literal("Riding Axiom. B: drill. Hold jump to charge a leap, jump in the air to fly. Left-click to attack, swap hands (F) for the Skyfire. Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
 	}
+	private static final net.minecraft.resources.Identifier STRIDE = net.minecraft.resources.Identifier.fromNamespaceAndPath("bmcompanion", "stride");
+	/** 6.4, the owner: "Axiom cannot travel up a wall if there's an incline ... he's basically an ATV": between a step and a wall he'd do neither. Ridden, he strides up two blocks at once (three and a half, as big as he gets); past that it's a wall, and he climbs it */
+	private static void stride(TamableAnimal f, boolean on) {
+		var at = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT); if (at == null) return; double add = Grip.mega(f) ? 2.5 : 1.15; var has = at.getModifier(STRIDE); if (on ? has != null && has.amount() == add : has == null) return;
+		at.removeModifier(STRIDE); if (on) at.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(STRIDE, add, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+	}
+	/** (Steve's ALLOW_DAMAGE, and the client's: your head in the rock as he goes up a cliff is no harm to you) */
+	public static boolean cradled(net.minecraft.world.entity.LivingEntity e, net.minecraft.world.damagesource.DamageSource s) { return s.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) && e.getVehicle() instanceof TamableAnimal f && mine(f); }
 	private static void steer(ServerPlayer p, TamableAnimal f, ServerLevel lv, At a) {
 		var in = p.getLastClientInput(); a.land = false; a.hover = null; undeck(a); boolean press = in.jump() && !a.held, twice = press && Life.now - a.tap < 9; if (press) a.tap = twice ? -100 : Life.now; a.held = in.jump(); a.air = f.onGround() ? 0 : a.air + 1; int tier = tier(p);
 		boolean l2 = in.left() && !a.inL && Life.now - a.tapL < 8, r2 = in.right() && !a.inR && Life.now - a.tapR < 8; if (in.left() && !a.inL) a.tapL = l2 ? -100 : Life.now; if (in.right() && !a.inR) a.tapR = r2 ? -100 : Life.now; a.inL = in.left(); a.inR = in.right();
@@ -290,6 +298,7 @@ public final class Axiom {
 	/** more of a wall than a step */
 	private static boolean tall(ServerLevel lv, TamableAnimal f, Direction d) { double h = f.getBbWidth() * 0.5; int n = 0; for (int i = 0; i < 4; i++) for (double q = 0; q <= 2.2; q += 0.4) if (solid(lv, f.getX() + d.getStepX() * (h + q + 0.05), f.getY() + i + 0.3, f.getZ() + d.getStepZ() * (h + q + 0.05))) { n++; break; } return n >= 3; }
 	private static double ceiling(ServerLevel lv, TamableAnimal f, double most) { double t = f.getY() + f.getBbHeight(); for (double q = 0; q <= most; q += 0.1) if (solid(lv, f.getX(), t + q + 0.02, f.getZ())) return q; return -1; }
+	private static double under(ServerLevel lv, TamableAnimal f, double x, double z, double most) { double t = f.getY() + f.getBbHeight(); for (double q = 0; q < most; q += 0.25) if (solid(lv, f.getX() + x, t + q + 0.02, f.getZ() + z)) return q; return -1; }
 	private static void grab(TamableAnimal f, At a, int g, Direction d) {
 		if (g == 1) { a.wall = d; } a.grip = g; a.fly = a.chase = false; a.charge = 0; a.leap = -1000; a.way = Vec3.ZERO; f.setNoGravity(true); Life.gesture(f, "stop", 0, -1);
 		Life.at(f, "playsound minecraft:block.anvil.land neutral @a[distance=..24] ~ ~ ~ 0.6 0.7"); Life.at(f, "playsound minecraft:item.mace.smash_ground neutral @a[distance=..24] ~ ~ ~ 0.7 0.8"); say(f, a, "GRIP: CONFIRMED.", "WALLS ARE FLOORS THAT GAVE UP. I HAVE NOT.", "DO NOT LOOK DOWN. OR UP. IT DEPENDS.");
@@ -307,7 +316,7 @@ public final class Axiom {
 			v = d.scale(Math.clamp(gap - hold, -0.3, 0.5)).add(left.scale(sd * sp * 0.85)).add(0, fw * sp, 0);
 		} else {
 			if (press) { let(f, a); f.setDeltaMovement(0, -0.3, 0); up(f, a, -0.5); a.way = new Vec3(0, -0.45, 0); return; }
-			double gap = ceiling(lv, f, 3.8 + Grip.ceil(f)), hold = Grip.ceil(f); if (gap < 0) { let(f, a); up(f, a, 0); return; } if (in.shift()) return;
+			double gap = ceiling(lv, f, 3.8 + Grip.ceil(f)), hold = Grip.ceil(f); if (gap < 0) { let(f, a); up(f, a, 0); return; } if (in.shift()) return; double r = f.getBbWidth() * 0.5 + 0.7; for (int i = 0; i < 8; i++) { double c = Math.PI / 4 * i, g2 = under(lv, f, Math.cos(c) * r, Math.sin(c) * r, gap); if (g2 >= 0) gap = Math.min(gap, Math.max(g2, hold * 0.35)); }          // (the owner: "I clip into blocks quite a bit as I walk on the ceiling": the lowest of it all round him, not only over his middle)
 			if (fw != 0 || sd != 0) turnTo(f, p.getYRot(), 12); Vec3 q = Mounts.push(p, sp); v = new Vec3(q.x, Math.clamp(gap - hold, -0.3, 0.6), q.z);
 		}
 		f.setDeltaMovement(v); f.syncVelocity = true; f.needsSync = true;

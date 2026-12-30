@@ -9,41 +9,47 @@ import royal_face as RF
 from gents_art import cloth, locks
 
 
+# (the owner: "Vivienne still doesn't capture the charm that Emma's face does. I want that same charm, but with menace and hatred mixed in": Emma's own plan, dot for dot - round lashes, one great gleam, a light low in the eye, a soft round blush, the smallest mouth -
+#  and what's wrong with it: lids that come down toward the middle, a pupil like the slot for a coin, gold at the bottom where the money goes, and one tooth)
+EYE = {'l': ['L............', '.LL.LLLLL....', '..LLLLLLLLLL.', '..LLWWddddLLL', '.LLWWWWdddmLL', 'L.WWWWWWddmWL', '..WdWWWPPmdW.', '..WmdWPPPdmW.', '..WmmdPPPmmW.', '..WllmPPPllW.', '..WlllPPPlGW.', '...WlllPlGGW.', '...mlllllGm..', '....mllllm...'],
+       'r': ['............L', '....LLLLL.LL.', '.LLLLLLLLLL..', 'LLLWWddddLL..', 'LLWWWWdddmLL.', 'LWWWWWWddmW.L', '.WdWWWPPmdW..', '.WmdWPPPdmW..', '.WmmdPPPmmW..', '.WllmPPPllW..', '.WlllPPPlGW..', '.WlllPlGGW...', '..mlllllGm...', '...mllllm....']}
+MAD = {'l': ['L............', '.LL..........', '..LLLLL......', '..LLLLLLLL...', '.LLWWLLLLLLL.', 'L.WWWWdLLLLLL', '..WWWWdrPdLLL', '..WdWdrPPrdW.', '..WmdrrPPrmW.', '..WmmrrPrrmW.', '..WllmrPrllW.', '...WlllrlGGW.', '...mlllllGm..', '....mllllm...'],
+       'r': ['............L', '..........LL.', '......LLLLL..', '...LLLLLLLL..', '.LLLLLLLWWLL.', 'LLLLLLWWWdW.L', 'LLLdWWrPddW..', '.WdrPWPrdmW..', '.WmrPPrrdmW..', '.WmrrPrrmmW..', '.WllrPrmllW..', '.WGllrllW....', '..mGlllllm...', '...mllllm....']}
+SHUT = {'l': ['.............', '.............', '.............', '.............', '.............', '.............', '.....LLLLL...', '...LLLLLLLL..', '..LL.....LLL.', 'LLL........LL', '.L...........', 'L............', '.............', '.............']}
+
+
 def face(kind, c):
-    """hers: sweet as a cake, and it doesn't reach her eyes; till she's cross, when it does"""
-    im = Image.new('RGBA', (64, 64), hexc(c['skin'])); sk = c['skin_dk']; ink = '#4a1a34'; row = lambda y, x0, x1, col: [put(im, x, y, col) for x in range(x0, x1)]
-    for y in range(8): row(y, 0, 36, sk)
+    """sweet as a cake, and it means you harm"""
+    im = Image.new('RGBA', (64, 64), hexc(c['skin'])); sk = c['skin_dk']; ink = '#3a1026'; D, M, L, P = c['iris']; hd, hm, hl = c['hair']; dot = lambda col, *q: [put(im, x, y, col) for x, y in q]; row = lambda y, x0, x1, col: [put(im, x, y, col) for x in range(x0, x1)]
+    for y in range(9): row(y, 0, 36, sk)
+    K = {'L': ink, 'W': '#ffffff', 'd': D, 'm': M, 'l': L, 'P': P, 'G': '#ffd86a', 'r': '#ff2a4a'}
+    def eye(side, rows, dy=0):
+        x0 = 3 if side == 'l' else 20
+        for y, r in enumerate(rows): [put(im, x0 + x, 11 + y + dy, K[ch]) for x, ch in enumerate(r) if ch != '.']
+    mir = lambda rows: [r[::-1] for r in rows]
+    for x0 in (4, 23): row(26, x0 + 1, x0 + 8, '#f8b0b8'); row(27, x0, x0 + 9, '#f6a4b0'); row(28, x0 + 1, x0 + 8, '#f8b0b8')          # (Emma's blush; she puts hers on)
+    mad = kind in ('pout', 'shout')
     if kind == 'hurt':
-        for cx, m in ((9, 1), (27, -1)):
-            for k in range(5): put(im, cx - m * (4 - k * 2), 14 + k // 2 + (k > 2), ink); row(17, cx - 5, cx + 6, ink); row(18, cx - 4, cx + 5, ink); row(21, cx - 2, cx + 3, mix(sk, '#c84a7a', .4))
-    else:
-        RF._eye(im, 9, 12, c['iris'], False, None if kind in ('happy', 'pout', 'shout') else kind, h=13); RF._eye(im, 27, 12, c['iris'], True, 'blink' if kind == 'happy' else None if kind in ('pout', 'shout') else kind, h=13)
-        for cx, m in ((9, -1), (27, 1)):                                    # (lashes, three to each, swept up and out; and a coin's gleam)
-            if kind == 'happy' and cx == 27: [put(im, cx + m * (5 + i), 17 - i, ink) for i in range(3)]; continue
-            for i in range(3): put(im, cx + m * (6 + i), 12 - i, ink); put(im, cx + m * (6 + i // 2), 15 - i // 2, ink)
-            if kind != 'blink': [put(im, cx + x, y, '#ffe49a') for x, y in ((2, 21), (1, 21), (2, 20))]; put(im, cx - 2, 14, '#ffffff'); put(im, cx - 3, 14, '#ffffff'); put(im, cx - 2, 15, '#ffffff')
-            if kind in ('pout', 'shout'): row(12, cx - 6, cx + 7, ink); [put(im, cx - m * (2 + i), 13 + (i > 2), ink) for i in range(5)]          # (the lid comes down: there it is)
-    for cx, m in ((9, 1), (27, -1)):                                        # (thin, and one up: always)
-        up = -1 if cx == 27 and kind in (None, 'happy') else 0
-        for k in range(8): put(im, cx + m * (k - 4), 7 + up + ((k * 3 // 7) if kind in ('pout', 'shout') else 1 if k in (0, 7) else 0), c['brow'])
-    for cx in (4, 31): [put(im, x, y, '#ffb0c4') for x in range(cx - 2, cx + 3) for y in (24, 25)]
-    put(im, 25, 27, '#3a1424'); put(im, 17, 22, sk); put(im, 18, 22, sk)     # (the beauty mark)
-    if kind is None:
-        for x, y in ((13, 26), (14, 27), (15, 28), (16, 28), (17, 28), (18, 28), (19, 28), (20, 28), (21, 27), (22, 26), (23, 25)): put(im, x, y, ink)
-        put(im, 20, 29, '#ffffff'); row(29, 15, 19, '#d8507a')
-    elif kind == 'happy':
-        row(25, 13, 24, ink); row(26, 14, 23, '#ffffff'); row(27, 14, 23, '#c22a52'); row(28, 16, 21, '#f0789a'); row(29, 16, 21, ink); [put(im, x, y, ink) for x, y in ((13, 26), (23, 26), (14, 27), (22, 27), (15, 28), (21, 28))]; put(im, 21, 27, '#ffffff'); put(im, 15, 27, '#ffffff')
-    elif kind == 'shout':                                                   # (that's a lot of teeth)
-        row(24, 12, 25, ink); row(25, 12, 25, '#ffffff'); row(26, 13, 24, '#8a1236'); row(27, 13, 24, '#8a1236'); row(28, 13, 24, '#ffffff'); row(29, 14, 23, ink); [put(im, x, 26, '#ffffff') for x in (13, 15, 21, 23)]; [put(im, x, 27, '#ffffff') for x in (14, 17, 19, 22)]; put(im, 12, 26, ink); put(im, 24, 26, ink); put(im, 12, 27, ink); put(im, 24, 27, ink)
-    elif kind == 'pout':
-        for x, y in ((14, 28), (15, 27), (16, 27), (17, 27), (18, 27), (19, 27), (20, 27), (21, 28), (22, 29)): put(im, x, y, ink)
-        row(28, 16, 20, '#d8507a')
-    elif kind == 'hurt': [put(im, x, 27 + (x // 2 % 2), ink) for x in range(13, 23)]
-    else: [put(im, x, y, ink) for x, y in ((15, 27), (16, 28), (17, 28), (18, 28), (19, 28), (20, 27))]
-    hd, hm, hl = c['hair']                                                   # (a fringe in two sweeps, parted off to one side)
-    for x in range(36):
-        e = (2.4 + (x - 24) ** 2 / 90 + (1.8 if x > 32 else 0)) if x > 22 else 3.0 + (22 - x) ** 1.35 / 9.5
-        for y in range(int(max(0, min(11, e)))): put(im, x, y, hd if y >= e - 1 else (hm, hl, hm, hd, hm)[(x + y) % 5])
+        for m, cx in ((1, 9), (-1, 27)): dot(ink, *[(cx - m * (4 - k), 15 + k // 1) for k in range(5)], *[(cx - m * (4 - k), 23 - k) for k in range(5)], *[(cx - m * (3 - k), 15 + k) for k in range(4)], *[(cx - m * (3 - k), 23 - k) for k in range(4)])
+    elif kind in ('blink', 'sleepy'): eye('l', SHUT['l'], 2); eye('r', mir(SHUT['l']), 2)
+    elif mad: eye('l', MAD['l']); eye('r', MAD['r'])
+    else: eye('l', EYE['l']); eye('r', mir(SHUT['l'])) if kind == 'happy' else eye('r', EYE['r'])
+    if not mad and kind != 'hurt' and kind != 'blink': dot('#d878a8', (6, 11), (7, 11), (8, 11), (9, 11), (10, 11), (11, 11)); kind == 'happy' or dot('#d878a8', (24, 11), (25, 11), (26, 11), (27, 11), (28, 11), (29, 11))          # (a little color on the lids)
+    b = c['brow']                                                            # (one down, one up: she's pricing you. Both down: she's finished)
+    if mad: dot(b, (5, 8), (6, 8), (7, 9), (8, 9), (9, 10), (10, 10), (11, 11), (12, 11), (13, 12), (30, 8), (29, 8), (28, 9), (27, 9), (26, 10), (25, 10), (24, 11), (23, 11), (22, 12)); dot(sk, (17, 11), (17, 12), (18, 12))
+    elif kind == 'hurt': dot(b, (5, 11), (6, 10), (7, 10), (8, 9), (9, 9), (30, 11), (29, 10), (28, 10), (27, 9), (26, 9))
+    else: dot(b, (5, 8), (6, 8), (7, 8), (8, 8), (9, 9), (10, 9), (11, 10), (30, 8), (29, 7), (28, 6), (27, 6), (26, 6), (25, 6), (24, 7))
+    dot('#5a2a2a', (23, 30)); dot(sk, (17, 25), (18, 25))                    # (the beauty mark)
+    m2 = '#8a1f3a'
+    if kind is None: dot(m2, (14, 28), (15, 29), (16, 29), (17, 29), (18, 29), (19, 28), (20, 27)); dot('#ffffff', (18, 30)); dot('#e0607a', (16, 30), (17, 30))
+    elif kind == 'happy': row(27, 14, 22, m2); row(28, 14, 22, '#c22a52'); row(29, 15, 21, '#f0789a'); row(30, 16, 20, m2); dot(m2, (13, 26), (22, 26), (14, 29), (21, 29)); dot('#ffffff', (15, 28), (20, 28), (20, 29)); dot('#ffffff', *[(x, 27) for x in range(16, 20)])
+    elif kind == 'shout': row(26, 13, 23, m2); row(27, 13, 23, '#ffffff'); row(28, 13, 23, '#5a0a22'); row(29, 14, 22, '#ffffff'); row(30, 15, 21, m2); dot('#ffffff', (14, 28), (21, 28)); dot(m2, (12, 27), (23, 27), (13, 29), (22, 29), (16, 27), (19, 27), (17, 29), (12, 28), (23, 28))
+    elif kind == 'pout': dot(m2, (14, 30), (15, 29), (16, 28), (17, 28), (18, 28), (19, 28), (20, 28), (21, 27)); dot('#ffffff', (19, 29))
+    elif kind == 'hurt': dot(m2, *[(x, 28 + x % 2) for x in range(14, 22)])
+    else: dot(m2, (16, 29), (17, 29), (18, 29), (19, 28), (15, 28))
+    for x in range(36):                                                      # (the fringe: swept to one side, strand by strand, light along the middle of it)
+        e = 8.6 - abs(x - 6) * .3 if x < 21 else 3.9 + (x - 21) ** 1.5 / 13; e = max(2, e + (.6 if x % 5 == 2 else 0)); col = (hm, mix(hm, hd, .5), hm, mix(hm, hl, .35), hm, hd)[x % 6]
+        for y in range(int(e)): put(im, x, y, hd if y >= int(e) - 1 else mix(col, hl, .55) if y in (2, 3) and x % 6 in (0, 2, 3) else col)
     return im
 
 
@@ -94,29 +100,25 @@ def lock(B, m, way, mid, r, z, d, w):
 
 
 def _vivi(R, B):
-    # ================ the head: ringlets, each a coil turned as it falls; a knot behind; the hat, tipped, and what's on it
-    # (the owner: "make Vivienne's hair a bit poofier and put her proportions closer to Emma's": it's up off her head all round, puffs at the temples, a great puffed knot behind, and ringlets as fat as cream horns)
-    B('head', (-5.3, 30.6, -4.5), (5.3, 33.9, 5.2), 'hair'); B('head', (-4.6, 33.4, -3.6), (4.6, 34.7, 4.4), 'hair'); B('head', (-5.2, 24.2, 2.8), (5.2, 31.4, 5.9), 'hair'); B('head', (-5.9, 30.9, -2.6), (5.9, 33.2, 4.0), 'hair')
-    B('head', (-4.95, 31.2, -5.0), (.6, 33.2, -4.2), 'hair', rot=('z', 7, (-2, 32, -4.6))); B('head', (-.2, 31.5, -5.15), (4.95, 33.4, -4.2), 'hair', rot=('z', -7, (2.4, 32, -4.6)))
-    # (the owner: "some long hair that turns into swirls as it goes down on the sides, with a swirly tuft peeking out from her steampunk hat"; then "can you make her hair shorter? And give her a ponytail?": to the jaw, and round; and the rest of it up behind)
+    # ================ the head. The owner: "make Vivienne's hair a bit closer to Emma's but with the curls (she's Emma's \"wario\" remember)": so it IS Emma's, dot for dot (phase57_art) - the cap, the swept fringe, the locks before her ears, the tail high on one side with a bow at its root.
+    #   On the OTHER side. And every end of it, which on Emma flicks up, on her goes round and round
+    H = lambda fr, to, rot=None: B('head', tuple(a + (.4 if k == 1 else 0) for k, a in enumerate(fr)), tuple(a + (.4 if k == 1 else 0) for k, a in enumerate(to)), 'hair', **({} if rot is None else dict(rot=rot)))
+    H((-4.95, 30.6, -4.45), (4.95, 33.5, 4.45)); H((-4.95, 24.1, 3.4), (4.95, 30.8, 4.7)); H((4.5, 24.1, -4.0), (5.25, 30.8, 4.4)); H((-5.25, 24.1, -4.0), (-4.5, 30.8, 4.4)); H((-4.95, 30.6, -4.75), (4.95, 31.7, -4.0)); H((2.8, 30.2, -4.8), (4.95, 30.7, -4.0)); H((-.6, 29.9, -4.9), (2.9, 30.7, -4.0)); H((-3.2, 29.5, -5.05), (-.4, 30.7, -4.0)); H((-5.0, 29.0, -5.15), (-3.0, 30.7, -4.0)); H((.5, 29.2, -4.8), (1.5, 30.0, -4.05))
     for m in (-1, 1):
-        a, b = sorted((m * 4.4, m * 5.7)); B('head', (a, 25.0, -2.4), (b, 31.8, 4.6), 'hair'); a, b = sorted((m * 4.35, m * 5.4)); B('head', (a, 25.0, -4.6), (b, 31.8, -2.4), 'hair', rot=('z', m * 4, (m * 4.7, 31.5, -3.4))); a, b = sorted((m * 5.1, m * 6.3)); B('head', (a, 27.0, -1.9), (b, 31.6, 3.2), 'hair')
-        lock(B, m, [(5.2, 28.5), (5.5, 25.8)], (7.5, 24.2), 2.0, -2.9, .95, 1.3); lock(B, m, [(5.6, 28.0), (6.0, 25.0)], (8.3, 22.9), 2.35, 1.4, 1.2, 1.4)
-    # the ponytail: high, tied with a band and a cog; out, over, down to between the shoulders, and round on itself (seen from the side as well as behind)
-    B('head', (-1.9, 29.6, 5.2), (1.9, 33.2, 7.4), 'band'); cog(B, 'head', 0, 31.4, 7.6, 2.0)
-    for (y0, z0), (y1, z1), w, d in (((32.4, 6.6), (32.2, 9.6), 2.2, 1.9), ((32.6, 9.0), (29.0, 11.4), 2.7, 2.1), ((29.8, 10.9), (24.6, 11.7), 2.9, 2.0), ((25.4, 11.6), (20.8, 10.8), 2.5, 1.7), ((21.4, 10.9), (18.6, 9.9), 1.9, 1.35)):
-        y, z = (y0 + y1) / 2, (z0 + z1) / 2; L = math.hypot(y1 - y0, z1 - z0) / 2 + .4; an = math.degrees(math.atan2(z0 - z1, y0 - y1)); an = an if abs(an) <= 90 else an - 180 * (1 if an > 0 else -1); B('head', (-w, y - L, z - d), (w, y + L, z + d), 'hair', rot=('x', round(an, 2), (0, y, z))); B('head', (-w * .7, y - L * .96, z - d * 1.22), (w * .7, y + L * .96, z + d * 1.22), 'hair', rot=('x', round(an, 2), (0, y, z)))
-    for m in (-1, 1): swirl(B, m * 2.1, 17.2, 2.1, 9.9, 1.15, 1.2, a0=180 if m > 0 else 0, way=m, turns=1.5)
-    hx, hz = 1.9, -.4; tilt = lambda y: dict(rot=('z', -11.25 if False else -22.5, (hx, 33.2, hz)))
-    for r in (0, 45): B('head', (hx - 3.5, 34.35, hz - 3.5), (hx + 3.5, 35.05, hz + 3.5), 'hat', rot=('y', r, (hx, 34.55, hz)))
-    B('head', (hx - 2.3, 34.95, hz - 2.3), (hx + 2.3, 38.75, hz + 2.3), 'hat', shift=False); B('head', (hx - 2.55, 38.55, hz - 2.55), (hx + 2.55, 39.25, hz + 2.55), 'hat'); B('head', (hx - 2.42, 35.05, hz - 2.42), (hx + 2.42, 36.05, hz + 2.42), 'band')
+        a, b = sorted((m * 4.0, m * 5.6)); H((a, 26.2, -4.35), (b, 30.4, -1.4)); lock(B, m, [(5.0, 29.0), (5.2, 27.2)], (6.9, 25.6), 1.75, -2.9, 1.0, 1.2)           # (Emma's locks before the ears: to the jaw, and round)
+    # the tail: high on her right (Emma's is on her left), out, over, down beside her head, and it winds up on itself; a smaller one lets go behind it
+    H((2.2, 31.2, -.9), (4.6, 34.0, 2.2)); H((4.0, 30.4, -.5), (9.4, 33.0, 2.6), ('z', -12, (4.0, 31.8, 1.0))); H((8.6, 28.8, -.2), (10.9, 30.8, 2.3), ('z', 30, (9.4, 29.6, 1.0))); H((6.7, 24.6, -.4), (10.1, 30.8, 2.5)); H((7.0, 22.6, -.2), (9.8, 25.2, 2.3))
+    swirl(B, 9.2, 20.6, 2.75, 1.0, 1.35, 1.3, a0=150, way=1, turns=1.75); swirl(B, 6.4, 22.4, 1.55, 2.2, .9, .9, a0=20, way=-1, turns=1.4)
+    B('head', (2.3, 33.9, -.3), (3.9, 35.3, 1.0), 'heart', light=9); [B('head', (x0, 33.2, -.2), (x1, 36.3, .8), 'band', rot=('z', q, (3.1, 34.6, .3))) for x0, x1, q in ((3.7, 6.4, 10), (-.2, 2.5, -10))]; cog(B, 'head', 3.1, 34.6, -.5, 1.15)                          # (Emma's bow, with a gear in the knot)
+    hx, hz = -2.0, -.2; tilt = lambda y: dict(rot=('z', -11.25 if False else -22.5, (hx, 33.2, hz)))
+    for r in (0, 45): B('head', (hx - 3.5, 33.55, hz - 3.5), (hx + 3.5, 34.25, hz + 3.5), 'hat', rot=('y', r, (hx, 33.75, hz)))
+    B('head', (hx - 2.3, 34.15, hz - 2.3), (hx + 2.3, 37.95, hz + 2.3), 'hat', shift=False); B('head', (hx - 2.55, 37.75, hz - 2.55), (hx + 2.55, 38.45, hz + 2.55), 'hat'); B('head', (hx - 2.42, 34.25, hz - 2.42), (hx + 2.42, 35.25, hz + 2.42), 'band')
     for m in (-1, 1):                                                        # (her goggles, up on the band)
-        for r in (0, 45): B('head', (hx + m * 1.25 - 1.05, 35.95, hz - 3.2), (hx + m * 1.25 + 1.05, 38.05, hz - 2.2), 'brass', rot=('z', r, (hx + m * 1.25, 37.00, hz)))
-        B('head', (hx + m * 1.25 - .65, 36.35, hz - 3.35), (hx + m * 1.25 + .65, 37.65, hz - 3.1), 'lens', light=9)
-    cog(B, 'head', hx - 2.6, 37.15, hz + .8, 1.5, ax='x'); B('head', (hx - 3.3, 37.35, hz + 1.2), (hx - 2.5, 41.95, hz + 2.2), 'para', rot=('z', 22.5, (hx - 2.6, 37.35, hz))); B('head', (hx - 3.2, 37.35, hz + 2.0), (hx - 2.5, 40.55, hz + 2.8), 'band', rot=('z', 22.5, (hx - 2.6, 37.35, hz)))
-    # the tuft: out from under the brim, up, and round on itself
-    swirl(B, -3.7, 36.3, 2.15, -5.0, .8, 1.0, a0=-70, way=-1, turns=1.5); B('head', (-3.6, 33.2, -5.5), (-1.9, 34.6, -4.4), 'hair', rot=('z', 24, (-2.8, 34, -5)))
-    swirl(B, -5.9, 34.0, 1.15, -4.2, .6, .7, a0=-60, way=-1, turns=1.2)
+        for r in (0, 45): B('head', (hx + m * 1.25 - 1.05, 35.15, hz - 3.2), (hx + m * 1.25 + 1.05, 37.25, hz - 2.2), 'brass', rot=('z', r, (hx + m * 1.25, 36.20, hz)))
+        B('head', (hx + m * 1.25 - .65, 35.55, hz - 3.35), (hx + m * 1.25 + .65, 36.85, hz - 3.1), 'lens', light=9)
+    cog(B, 'head', hx - 2.6, 36.35, hz + .8, 1.5, ax='x'); B('head', (hx - 3.3, 36.55, hz + 1.2), (hx - 2.5, 41.15, hz + 2.2), 'para', rot=('z', 22.5, (hx - 2.6, 36.55, hz))); B('head', (hx - 3.2, 36.55, hz + 2.0), (hx - 2.5, 39.75, hz + 2.8), 'band', rot=('z', 22.5, (hx - 2.6, 36.55, hz)))
+    # the tuft: out from under the brim in front, up, and round on itself
+    swirl(B, 1.9, 35.7, 1.75, -5.0, .75, .9, a0=-110, way=1, turns=1.5); B('head', (.3, 33.0, -5.5), (1.8, 34.4, -4.4), 'hair', rot=('z', -24, (1, 34, -5)))
     # ================ the bodice: damask, boned in brass; the window with her heart in it; the collar, and the coin
     B('body', (-2.75, 16.0, -2.3), (2.75, 21.2, -1.8), 'damask'); [B('body', (x - .14, 13.0, -2.45), (x + .14, 21.0, -1.9), 'brass') for x in (-2.35, 2.35)]
     B('body', (-3.25, 21.0, -2.15), (3.25, 22.2, 2.15), 'lace'); B('body', (-2.0, 22.6, -1.9), (2.0, 23.7, 1.9), 'lace'); B('body', (-1.6, 23.4, -1.65), (1.6, 24.4, 1.65), 'band')
