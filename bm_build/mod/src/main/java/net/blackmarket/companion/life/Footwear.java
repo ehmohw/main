@@ -244,6 +244,8 @@ public final class Footwear {
 		final Props.Prop[] dropped = new Props.Prop[2];
 		final Props.Prop[] droppedSocks = new Props.Prop[2];
 		int dropPuffAt;
+		/** 7.4, the owner: "Even better if they could battle with a missing shoe or sock or even barefoot if they got interrupted mid shoe change for battle or if you run off (a gag)": a foot that isn't as the other is */
+		boolean mixed() { return shown != null && foot[0] != null && foot[1] != null && (!shown.equals(foot[0]) || !shown.equals(foot[1])); }
 	}
 	private static final Map<java.util.UUID, FieldSwap> FIELD_SWAPS = new java.util.HashMap<>();
 	static boolean swapping(TamableAnimal f) {
@@ -452,6 +454,7 @@ public final class Footwear {
 			return;
 		}
 		fs.cur = ph;
+		for (int n = 0; n < 2; n++) if (fs.foot[n] != null) { String on = fs.foot[n]; boolean off = on.startsWith("__"); ph.did[n] = switch (ph.kind) { case REMOVE_SHOE -> off; case REMOVE_SOCK -> !off || on.equals("__bare"); case PUT_SOCK -> !off || on.equals("__socks"); default -> on.equals(ph.to); }; }      // (going on with one it was called away from: that foot's been seen to)
 		ph.start = Life.now;
 		fs.swapping = true;
 		st.moveTo = null; st.moveToE = null; st.later = "";
@@ -487,7 +490,7 @@ public final class Footwear {
 		fs.queue.clear();
 		fs.finalTo = target;
 		String from = fs.shown == null ? "" : fs.shown;
-		fs.foot[0] = fs.foot[1] = from;
+		for (int n = 0; n < 2; n++) if (fs.foot[n] == null || !fs.mixed()) fs.foot[n] = from;
 		String legM = Seat.part(f, "legr") instanceof Display.ItemDisplay ld ? Seat.plain(ld) : "";
 		SitPose.Rig rig = SitPose.rig(key, legM);
 		ShoePose.Times tm = ShoePose.times(rig);
@@ -591,9 +594,7 @@ public final class Footwear {
 				clearHands(fs);
 				Life.gesture(f, "stop", 0, -1);
 				if (!Trance.active(f) && st.lying == 0) f.removeTag("bm.lfz");
-				fs.shown = fs.finalTo != null ? fs.finalTo : want;
-				fs.foot[0] = fs.foot[1] = fs.shown;
-				fs.finalTo = null;
+				fs.finalTo = null;                                                    // (what's on each foot stays on each foot: it goes on with it when it's let. What's on the floor is gone)
 				puffProp(lv, fs);
 				return;
 			}
@@ -737,13 +738,16 @@ public final class Footwear {
 			}
 			if (t >= ph.dur) {
 				fs.shown = ph.to;
-				fs.foot[0] = fs.foot[1] = ph.to;
+				for (int n = 0; n < 2; n++) if (ph.kind == PhaseKind.REMOVE_SHOE || fs.foot[n] == null || fs.foot[n].startsWith("__") || !ph.to.startsWith("__")) fs.foot[n] = ph.to;      // (but for the one that's in its new shoe already)
 				startNextPhase(lv, st, fs, who, key);
 			}
 			return;
 		}
-		if (want.equals(fs.shown)) return;
+		boolean mixed = fs.mixed(); if (want.equals(fs.shown) && !mixed) return;
 		if (blocked || Life.busy(st)) return;
+		// (the owner: "Let the outfit change occur first, locking out the shoe change until it's done playing")
+		if (Outfits.pending(f)) return;
+		if (mixed && want.equals(fs.shown)) { String off = fs.foot[0].startsWith("__") ? fs.foot[0] : fs.foot[1]; if (!off.startsWith("__") || want.startsWith("__") && !want.equals(off)) { fs.foot[0] = fs.foot[1] = want; return; } fs.shown = off; }      // (it's to be the old pair after all: the one that's off goes back on)
 		beginFieldSwap(lv, st, fs, who, key, want);
 	}
 	/** Exact footwear/outfit snapshot captured when a field follower is dismissed so they arrive home unchanged and animate any changes later. */

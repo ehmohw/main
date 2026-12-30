@@ -611,6 +611,7 @@ public final class Life {
 	/** a move the follower makes on its own bones (the client's Anim): wave, nod, cheer, sit, nap ... ("stop": back to normal) */
 	public static void gesture(Entity host, String g, int ticks, int other) {
 		if (host.level().getServer() == null) return;
+		if (host instanceof TamableAnimal sh && Footwear.swapping(sh) && !g.startsWith("shoes/") && !g.startsWith("sits/") && !g.startsWith("hide:") && !g.startsWith("show:")) return;                 // (7.4, the owner: "shoe change, with nothing interrupting it except battle". Its own are all "shoes/")
 		if (Duel.joy(g) && host instanceof TamableAnimal jy && jy.getOwner() instanceof ServerPlayer jp && !host.entityTags().contains(Rooms.PET) && jp.level() == host.level() && jp.distanceTo(host) < 40 && !Duel.safe(jp)) return;       // (6.9: not while you're surrounded)
 		if (host instanceof TamableAnimal sg && STATES.get(sg) instanceof S ss && now < ss.singingUntil && !g.equals("dance_sway") && !g.equals("cheer") && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (4.2f: never interrupt a song performance with idle gestures!)
 		if (host instanceof TamableAnimal sl && STATES.get(sl) instanceof S z && (z.lying != 0 || now < z.rising) && !g.startsWith("hide:") && !g.startsWith("show:")) return;      // (asleep, or only just up)

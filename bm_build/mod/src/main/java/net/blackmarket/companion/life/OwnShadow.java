@@ -213,7 +213,7 @@ public final class OwnShadow {
 	// ================================================================ 7.4: a follower like any other
 	/** the owner: "The shadow tether is meant to be a fully-fledged follower". Its host carries a follower's tag and it's in crew.json (mod/menu_data.py), so the HUD, the battle modes, orders, sitting and the pick key are what everybody's are; it's on the Partner Wheel with its Tether on the Rat Pack (row, action: beside the Gem of Chaos's);
 	 *  a front page (Front), a bond (it's kept as theirs are, and each ten levels of it hits a point harder), a room of its own (Rooms, Lodgers), words of a sort (lodgers.txt), and a page in the Dex. It still takes nobody's place */
-	public static final String KEY = "shadow", PET = "bm.zqpet"; public static final int TOGGLE = 100782, MENU = 100783, BACKT = 100784, SHAPE = 100785;
+	public static final String KEY = "shadow", PET = "bm.zqpet"; public static final int TOGGLE = 100790, MENU = 100791, BACKT = 100792, SHAPE = 100793;
 	public static boolean owns(ServerPlayer p) { return has(p) || !of(p).shapes.isEmpty(); }
 	public static boolean out(ServerPlayer p) { return ALL.containsKey(p.getUUID()); }
 	public static void dismiss(ServerPlayer p) { if (ALL.get(p.getUUID()) instanceof Own o) { whisper(o, "sh.home"); gone(o, true); } }

@@ -229,7 +229,11 @@ public final class Outfits {
 		String[] o = switch (there) { case "en" -> new String[] { "vo", "do" }; case "ne" -> new String[] { "bl", "dr" }; default -> null; };
 		if (o == null || d < 64) return there; String x = o[d < 82 ? 0 : 1]; return has(key, x) && Rooms.found(owner, key, x) ? x : there;
 	}
+	private static final Map<TamableAnimal, Integer> SPUN = new WeakHashMap<>();
+	/** (Footwear) it's about to change its clothes, or it's in the middle of it: its shoes come after */
+	static boolean pending(TamableAnimal f) { Want w = WANT.get(f); return TURN.containsKey(f) || Life.now < SPUN.getOrDefault(f, 0) || w != null && Life.now - w.since < 500; }
 	private static void turn(Life.S st, String to) {
+		SPUN.put(st.f, Life.now + 30);
 		TURN.put(st.f, new Turn(Life.now + 9, to));
 		Life.gesture(st.f, "spin", 20, -1); Life.face(st.f, st.r, "happy", 60);
 		Life.at(st.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..12] ~ ~ ~ 0.7 1.2");
@@ -258,7 +262,7 @@ public final class Outfits {
 			Want w = WANT.get(st.f); if (w == null || !w.s.equals(want)) { WANT.put(st.f, new Want(want, Life.now)); continue; }
 			boolean home = st.f.entityTags().contains(Rooms.PET);
 			boolean late = Life.now - w.since > (want.equals(night(st.f.level().getServer(), st.f.level())) ? 200 : 900);                          // (there's always somebody to fight on a Blood Moon: it doesn't wait for ever)
-			if (Life.now - w.since < (home ? 60 : 160) || st.lying != 0 || Life.busy(st) || st.f.getTarget() != null && !late || Barefoot.posed(st.f) || Life.hovering(st.f)) continue;      // (a corner of another biome isn't a change of season)
+			if (Life.now - w.since < (home ? 60 : 160) || st.lying != 0 || Life.busy(st) || st.f.getTarget() != null && !late || Footwear.swapping(st.f) || Barefoot.posed(st.f) || Life.hovering(st.f)) continue;      // (a corner of another biome isn't a change of season)
 			if (home && Rooms.LIVE.values().stream().anyMatch(l -> l.host == st.f && !l.task.isEmpty() && !Outside.out(l)) || !home && Rooms.fieldImmersive(owner, st.r.key) && !late && moving(st)) continue;
 			WANT.remove(st.f); turn(st, want);
 		}
