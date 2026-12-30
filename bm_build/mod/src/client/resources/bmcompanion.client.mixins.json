@@ -4,7 +4,7 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": ["GunsMixin", "HeadInRockMixin", "DialogScreensMixin", "DialogKeepMixin", "SilentMenuMixin",
 		"SilentChatClickMixin", "MerchantScreenMixin", "ActionBarMixin", "PickBodyMixin", "PickKeyMixin", "DisplayWearMixin", "WingsMixin", "TextLabelMixin", "HideHostMixin", "CarriedPoseMixin",
-		"RiderTurnMixin",
+		"RiderTurnMixin", "FrameMixin",
 		"UnseenHostMixin", "CarriedModelMixin", "CarriedHudMixin", "DisplayLifeMixin", "DisplayStateAccess", "ToesMixin", "GuiStateAccess", "TradeOfferAccess", "ScrollableLayoutAccess"],
 	"injectors": { "defaultRequire": 1 }
 }

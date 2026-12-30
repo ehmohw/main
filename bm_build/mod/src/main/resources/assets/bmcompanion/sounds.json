@@ -96,5 +96,29 @@
     "stream": true
    }
   ]
+ },
+ "night.blood": {
+  "sounds": [
+   {
+    "name": "bmcompanion:night/blood",
+    "stream": true
+   }
+  ]
+ },
+ "night.lucky": {
+  "sounds": [
+   {
+    "name": "bmcompanion:night/lucky",
+    "stream": true
+   }
+  ]
+ },
+ "night.invasion": {
+  "sounds": [
+   {
+    "name": "bmcompanion:night/invasion",
+    "stream": true
+   }
+  ]
  }
 }

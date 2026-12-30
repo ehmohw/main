@@ -110,12 +110,12 @@ public final class Bubbles {
 		mc.level.playLocalSound(e.getX(), e.getY() + e.getBbHeight(), e.getZ(), se, SoundSource.NEUTRAL, (w.each ? 0.32f : 0.6f) * (QUIET.contains(host) ? 0.3f : 1), p, false);
 	}
 
+	/** (FrameMixin) each frame, with or without a HUD (F1): whatever's being played, note by note */
+	public static void frame() { var mc = Minecraft.getInstance(); Stage.play(mc); NightMusic.run(mc); if (mc.level == null || mc.player == null) return; Hums.play(mc); Chiptune.play(mc); }
 	/** the HUD layer: each bubble at its follower's head */
 	public static void draw(GuiGraphicsExtractor g) {
 		var mc = Minecraft.getInstance();
 		if (mc.level == null || mc.player == null) { if (mc.level == null) { LINES.clear(); Hums.clear(); Chiptune.clear(); } return; }
-		Hums.play(mc);
-		Chiptune.play(mc);
 		LifeSettings.read();
 		long now = System.currentTimeMillis();
 		LINES.values().removeIf(l -> now - l.at > l.life() || mc.level.getEntity(l.host) == null);

@@ -106,6 +106,9 @@ public final class VenueMenu {
 			if (v.kind() == VenueData.Type.CENTERPIECE) {
 				btns.add(btn("Celebrate", 0xFF9AC8, "Everyone who's here gathers round and cheers.", 190, with(v.id, Centerpiece::celebrate)));
 			}
+			if (v.kind() == VenueData.Type.STAGE) {
+				btns.add(btn("Concerts", 0xD89CFF, "Emma and the Gems, live: start a show, or choose who plays.", 190, with(v.id, net.blackmarket.companion.life.Concert::page)));
+			}
 			if (v.kind().isShop()) {
 				btns.add(btn("Buy something", 0x8AE08A, "Building and food supplies, for Tokens, Medallions or Trophies.", 190, with(v.id, VenueMenu::openShop)));
 			}

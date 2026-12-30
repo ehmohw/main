@@ -1,0 +1,145 @@
+# 6.6: concerts (life/Concert). The three who play: cs.hello, cs.next (between songs), cs.last (that was the last one... unless), cs.flower (one's been thrown), cs.encore, cs.bye. Everybody: cs.watch (halfway through a song), cs.more (they want another)
+@emma
+cs.hello: Hi, everybody! Oh wow, you all CAME! | Okay. Deep breath. Hello! This one's for you! | Is this thing on? There isn't a thing. HELLO!
+cs.next: You're so NICE! Okay, okay, next one! | I messed up a tiny bit in the middle. Did you hear it? Don't tell me! | This next one makes me want to spin. So I might!
+cs.flower: Is that for ME?! I'm keeping it forever! | A flower! On a STAGE! I've made it!
+cs.last: That was our last one! ...Unless? | And that's the show! Thank you! ...I could stay a LITTLE longer.
+cs.encore: You want MORE?! Okay! Okay! ONE more! | They're still clapping! We have to! We HAVE to!
+cs.bye: Best night EVER. Get home safe, everybody! | Thank you, {you}! My face hurts from smiling!
+cs.watch: They're so GOOD! I'm not crying, it's the lights! | I know this one! I know ALL of this one!
+cs.more: One more! One more! ONE MORE!
+@gem
+cs.hello: \(^o^)/ (it's drawn a poster. Everybody's on it, even the front row.) | (^_^)/ (a tiny curtain draws itself, and opens)
+cs.next: (^o^) (it's drawn a big number, and an arrow: NEXT!) | (~_^) (it tunes up by turning six colors in a row)
+cs.flower: (*o*) (it's put the flower in its hat. It's drawn the hat first.) | (^3^) (it's drawn the flower a friend)
+cs.last: (o_o) (it's drawn THE END. Then a question mark.) | (^_~) (the curtain's nearly shut. Somebody's peeking round it.)
+cs.encore: \(*o*)/ (THE END has been crossed out, twice!) | O_O !!! (it's drawn an exclamation mark as big as itself)
+cs.bye: (^_^)/~~ (it's drawn a moon, and everybody walking home under it) | (^3^) (a paper heart for each and every seat)
+cs.watch: (^_^)~ (it's drawing the music as it goes by) | (*_*) (it's gone the color of the chorus)
+cs.more: \(^o^)/ (a sign: MORE! It's drawn the sign more signs.)
+@chaos
+cs.hello: (the lights go down by themselves. There weren't any lights.) | (bows, before anyone has clapped)
+cs.next: (holds up two fingers' worth of silence, then drops it) | (every shadow in the audience leans in)
+cs.flower: (the flower lands. It lands again, slower.) | (turns the flower once, and it's in bloom twice over)
+cs.last: (the last note stays where it was left) | (closes a curtain nobody hung)
+cs.encore: (the last note, still there, starts to hum) | (opens the curtain nobody hung)
+cs.bye: (bows. Its shadow takes a second one.) | (one by one, the stars it borrowed go back)
+cs.watch: (keeps time with something that isn't the beat, and is right) | (drifts up a little at the high part)
+cs.more: (the applause it's making sounds like a much bigger crowd)
+@celi
+cs.watch: Okay, that's actually really good. | Don't look at me. My foot's doing that by itself.
+cs.more: Hey! Nobody said you could stop!
+@leo
+cs.watch: Good song. | They practiced. It shows.
+cs.more: One more. Please.
+@cecil
+cs.watch: YO! Who taught them THAT?! | I could do that! ...I could NOT do that!
+cs.more: EN-CORE! EN-CORE! I'll be hoarse tomorrow! Worth it!
+@kw
+cs.watch: How exposed they must feel, up there. And still they sing. | Everyone here is thinking of somebody. I can hear it under the music.
+cs.more: Don't go quiet now. I was so nearly moved.
+@demo
+cs.watch: Hm. That's played from the heart. | I've sat through worse, in finer halls.
+cs.more: Another. If you've the breath.
+@apo
+cs.watch: They sing as though nothing was ever broken. Good. | I'd forgotten that a crowd could sound like this.
+cs.more: Once more. I ask it gently.
+@pearl
+cs.watch: Oh, that takes me right back! | Would you listen to those two go!
+cs.more: Aw, one more for the road!
+@tul
+cs.watch: HA! Now THAT is a marching tune! | Stout lungs, the lot of them!
+cs.more: AGAIN! I command it! ...Kindly!
+@omega
+cs.watch: A king could get used to this. | Splendid. I'm nodding. That's high praise.
+cs.more: More! By royal request!
+@fishy
+cs.watch: I say, what a simply marvelous turn! | My bowl's rippling in time. Do look!
+cs.more: Bravo! Once more, if you'd be so kind!
+@dennis
+cs.watch: Good sound off that stage. Boards are doing their job. | Now that's tight as a dovetail.
+cs.more: Don't pack up yet! One more!
+@pistachio
+cs.watch: Oh, how perfectly lovely! | I shall be humming this one all week, I'm afraid.
+cs.more: Encore! Oh, do say you will!
+@ashur
+cs.watch: The ground's listening too. I can feel it. | That one sounds like rain coming.
+cs.more: Don't stop. The night's still warm.
+@chef
+cs.watch: Mmm! This song has SEASONING! | A little sweet, a little salt. Perfect!
+cs.more: Seconds! We want SECONDS!
+@neighbor
+cs.watch: Beautiful phrasing. Do you hear how they breathe together? | A touch behind the beat. On purpose. Clever!
+cs.more: One more! Take it from the top!
+@ava
+cs.watch: That's my girl's favorite part, right there. | I've danced to finer orchestras and liked it less.
+cs.more: Oh, you can't leave us there! Another!
+@pearlq
+cs.watch: How wonderfully they've come along. | I'm trying to be dignified. It's very difficult.
+cs.more: By order of the Queen! One more! ...Please?
+@bloo
+cs.watch: (sways, all of him, a beat after everybody else) | Bloo like! Bloo LIKE!
+cs.more: Again! Again! Again!
+@bender
+cs.watch: (his tail's keeping time. On everybody.) | (WOOF! ...He's singing! He's in the BAND!)
+cs.more: (WOOF! WOOF! WOOF! That's dog for encore!)
+@bones
+cs.watch: (rattles along, very nearly in time) | (wags so hard that something comes loose)
+cs.more: (clack! Clack! CLACK! He's applauding with his ribs!)
+@capshun
+cs.watch: (his cap's bobbing up and down to the beat) | (holds up a tiny light and waves it)
+cs.more: (jumps up and down till his cap falls off)
+@kettle
+cs.watch: The music's going right through my lid! | I'm whistling it! Can you hear me whistling it?!
+cs.more: More more more more MORE!
+@henry
+cs.watch: (one ear's turned to the stage. The other one's asleep.) | (purring, at last, in the right key)
+cs.more: (one loud, clear and very bossy MROW)
+@nia
+cs.watch: (sits very straight, like it's church) | (her tail tip's conducting)
+cs.more: (stares at the stage till it does something else)
+@lightbringer
+cs.watch: And there was song, and it was good. | I know choirs who would weep at this. They weep easily, but still.
+cs.more: Sing again. Heaven's got its ear to the floor.
+@sovereign
+cs.watch: MY FOOT IS TAPPING. I DID NOT ORDER IT TO. | THIS IS BETTER THAN SCREAMING. I HAVE COMPARED THEM.
+cs.more: AGAIN! THE NIGHT WILL WAIT. I HAVE TOLD IT TO.
+@glitch
+cs.watch: now playing: track_02 (live) (real) | the crowd noise isn't a sample?? wild
+cs.more: [REPLAY?] > YES   > YES
+@gdoodle
+cs.watch: (HONK! ...right on the beat. By accident.) | (flaps in slow motion, like it's a sad movie)
+cs.more: (HONK! HONK! HONK! It's the loudest one here!)
+@keeper
+cs.watch: Every note right where it belongs. It's like good stitching. | Oh, my feet want to dance. Hush, feet.
+cs.more: Just one more, dears! I'm not nearly done with this row!
+@vexis
+cs.watch: Assessment: morale is up. Including mine. Strike that. | We had one song aboard ship. It was an alarm.
+cs.more: Repeat that. That's an order. It's a request.
+@emerson
+cs.watch: That's my Emma up there on a stage! Or her friends. I'm proud either way! | Ah, a town with music in it. That's a town.
+cs.more: One more! Come on, everybody, on your feet!
+@axel
+cs.watch: That bass line's got some torque! | Okay, who's running sound? They're good.
+cs.more: Nope! Not done! Rev it up again!
+@gameboy
+cs.watch: Bonus stage! BONUS STAGE! | That's the good level music! The one you don't turn down!
+cs.more: Continue? 9... 8... YES!
+@aristo
+cs.watch: I had a box at the opera, once. The view's better here. | Quite good. I may have said so out loud.
+cs.more: Encore! Yes, that was me. Never mind who.
+@axiom
+cs.watch: ACOUSTIC EVENT: PLEASANT. TURRETS SWAYING. | RHYTHM LOCK ACQUIRED.
+cs.more: REPEAT. REPEAT. REPEAT.
+@patch
+cs.watch: One of my spoons is ringing. I think it knows this one. | It's all bits, and it fits together! Like me!
+cs.more: One more! I'll hold all my pieces still!
+@steve
+cs.watch: ok this kinda slaps | better than disc 13 ngl
+cs.more: one more one more one more
+@allie
+cs.watch: Now THAT'S what I fight for! Nights like this! | Somebody give that band a cape!
+cs.more: The people have spoken! Encore!
+@vivi
+cs.watch: I could've booked them. I could've OWNED this. Shh, I like this bit. | Free admission. I don't understand it. It's lovely. I don't understand it.
+cs.more: Again! I'll pay! I've never said that before!

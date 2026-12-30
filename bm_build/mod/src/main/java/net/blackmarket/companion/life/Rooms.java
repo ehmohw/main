@@ -889,6 +889,7 @@ public final class Rooms {
 			st.flags = (f.isInSittingPose() ? 1 : 0) | (f.isPassenger() ? 2 : 0) | (st.lying != 0 ? 4 | (st.lying == 1 ? 128 : 256) | (Life.now < st.already ? 512 : 0) : 0) | ((l.sat || st != null && st.sat.startsWith("sits/sat")) && l.perch != null && !Life.STILL_LEGS.contains(l.r.key) ? 1024 : 0) | (f.isNoAi() ? 32 : 0) | (Life.steady(st) || Care.on(st) ? 4 : 0);
 			if (st.lookUntil < Life.now) st.lookId = -1;
 		}
+		if (Concert.has(l)) return;                                                                 // (6.6: up on a stage, or watching)
 		// (on its way home: Trips)
 		if (l.homing && (st == null || l.visiting != null || f.entityTags().contains(Trance.TAG))) { l.homing = false; Trips.forget(l); }
 		if (l.homing) {

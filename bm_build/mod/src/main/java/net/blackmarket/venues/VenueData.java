@@ -129,6 +129,8 @@ public final class VenueData {
 		public long lastShiftDay = -1;
 		public long lastBellDay = -1;
 		public long lastGatherDay = -1;
+		/** (a stage) which of the three sit it out (a bit each), and whether they never play unless they're asked: life/Concert */
+		public int sitOut = 0; public boolean noShows = false;
 		public List<String> features = new ArrayList<>();
 		public List<String> staff = new ArrayList<>();
 		/** followerKey -> set of weekday indices (0..6). Hard cap: 3 total days/week per follower across all stations! */

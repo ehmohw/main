@@ -16,5 +16,6 @@ public final class BattleMusic extends AbstractTickableSoundInstance {
 		if (!on) { if (live) now.out = true; return; } if (live && !now.out) { now.told = System.currentTimeMillis(); return; } if (live) { now.out = false; now.told = System.currentTimeMillis(); return; }
 		if (now != null && System.currentTimeMillis() - now.told < 900) return; mc.getMusicManager().stopPlaying(); now = new BattleMusic(); mc.getSoundManager().play(now);
 	}
+	static boolean on() { return now != null && !now.isStopped() && Minecraft.getInstance().getSoundManager().isActive(now); }
 	@Override public void tick() { if (Minecraft.getInstance().level == null) { stop(); return; } if (System.currentTimeMillis() - told > 3500) out = true; volume = out ? volume - .03f : Math.min(.85f, volume + .05f); if (volume <= 0) { volume = 0; stop(); } }
 }
