@@ -157,7 +157,7 @@ public final class Shadows {
 	}
 	/** and now it's a fight: the whole of its entrance, every time */
 	private static boolean begin(ServerLevel lv, Sh x) {
-		Vec3 at = x.host.position(); Mob h = x.host; ServerPlayer p = x.p; Life.S st = x.first; int tier = x.tier; x.wait = false; Duel.with(x.p, true); h.addTag("bm.dread"); h.removeTag(Duel.IDLE); h.removeTag("bm.named"); h.setPermanentlyInvulnerable(true); x.born = Life.now; x.blow = Life.now + 40; x.lunge = Life.now + 120; x.maw = Life.now + 300; x.hold = Math.max(x.hold, Life.now + 300); x.busy = Life.now + COMES; if (x.rift != null) { x.rift.discard(); x.rift = null; } dim(lv, at);
+		Vec3 at = x.host.position(); Mob h = x.host; ServerPlayer p = x.p; Life.S st = x.first; int tier = x.tier; x.wait = false; Duel.with(x.p); h.addTag("bm.dread"); h.removeTag(Duel.IDLE); h.removeTag("bm.named"); h.setPermanentlyInvulnerable(true); x.born = Life.now; x.blow = Life.now + 40; x.lunge = Life.now + 120; x.maw = Life.now + 300; x.hold = Math.max(x.hold, Life.now + 300); x.busy = Life.now + COMES; if (x.rift != null) { x.rift.discard(); x.rift = null; } dim(lv, at);
 		// its champions: a skeleton and a zombie; and a third by the third honor
 		String[] who = { "zombie", "skeleton" }; for (int i = 0; i < 2; i++) { int q = i; Vec3 c = at; Duo.later(COMES + 6 + i * 12, () -> { if (x.host.isAlive()) crew(lv, x, who[q], c.add(Math.cos(q * 2.1) * 2.4, 0, Math.sin(q * 2.1) * 2.4)); }); }
 		Vec3 at0 = at; Display.ItemDisplay rift = show(lv, at.add(0, .06, 0), "dsh_rift", .2f, 0); for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i, () -> size(rift, .2f + q * .16f)); } for (int i = 0; i < 12; i++) { int q = i; Duo.later(50 + i, () -> size(rift, 2.1f - q * .17f)); } Duo.later(64, rift::discard);
@@ -260,7 +260,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		if (x.dying > 0) { goes(lv, x, Life.now - x.dying); return; }
 		if (age <= COMES) { comes(lv, x, age); return; }
 		// (6.5b, the owner: "their own tense battle music that kicks in when they first see/target you (not simply when you're near them)": up out of the ground, after one of yours or you, and it can see you)
-		if (!x.seen && h.getTarget() != null && x.p.isAlive() && h.distanceTo(x.p) < 32 && h.hasLineOfSight(x.p)) { x.seen = true; x.bar.addPlayer(x.p); music(lv, x, true); } if (x.seen && Life.now % 20 == 0) music(lv, x, true); if (Life.now % 20 == 0) Duel.with(x.p, false);
+		if (!x.seen && h.getTarget() != null && x.p.isAlive() && h.distanceTo(x.p) < 32 && h.hasLineOfSight(x.p)) { x.seen = true; x.bar.addPlayer(x.p); music(lv, x, true); } if (x.seen && Life.now % 20 == 0) music(lv, x, true);
 		if (!x.raging && x.rageAt == 0 && h.getHealth() <= h.getMaxHealth() * .5f) worse(x); if (x.rageAt > 0 && !x.raging) { worsens(lv, x, Life.now - x.rageAt); return; }
 		if (x.raging) for (ServerPlayer q : lv.players()) if (q.distanceTo(h) < Duel.RING) Duel.nullify(q, "it", 0xE04060);      // (till it's down, or you're away)
 		if (Life.now % 150 == 0) snd(lv, h.position(), "dread", 1.3, x.raging ? 1.12 : 1);

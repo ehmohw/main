@@ -171,16 +171,17 @@ final class Duel {
 	}
 	/**
 	 * 7.0, the owner: "grant massive bond EXP when slaying Elite Vorn & Dread Shadows. Enough to level up a follower immediately. This adds a fun way to get that lvl 100 goal. The XP granted will have to by dynamic": as much as the level that each of them's on is wide, so it's one whole level, whichever it is, and what they'd got toward the next is kept.
-	 * For everybody who was in it with you, and that's whoever fell in it, too.
+	 * "Only the followers u went into a dread shadow/elite vorn fight with at the beginning get the XP. No swapping mid-fight to get easy levels for multiple followers": who's there is taken down once, as it begins (and that's whoever fell in it, too). Anybody who came in later gets the usual, and no more.
 	 */
 	private static final Map<UUID, java.util.Set<String>> WITH = new HashMap<>();
-	static void with(ServerPlayer p, boolean fresh) { java.util.Set<String> s = WITH.computeIfAbsent(p.getUUID(), k -> new java.util.LinkedHashSet<>()); if (fresh) s.clear(); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64) s.add(st.r.key); if (ChaosGem.isOut(p)) s.add("chaos"); }
+	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64) s.add(st.r.key); if (ChaosGem.isOut(p)) s.add("chaos"); }
 	static void honors(ServerPlayer p) {
 		java.util.Set<String> s = WITH.remove(p.getUUID()); if (s == null || s.isEmpty() || p.isRemoved()) return; net.minecraft.network.chat.MutableComponent out = Component.literal("Bond level up! ").withColor(0xFFE066); int n = 0;
 		for (String k : s) {
 			Bonds.Memo m = Bonds.of(p.getUUID(), k); int l = Roster.bondLevel(m.pts); if (l + 1 >= Roster.bondAt.length) continue; int more = Math.max(1, Roster.bondAt[l + 1] - Roster.bondAt[l]); if (Roster.bondLevel(m.pts + more) <= l) more = Roster.bondAt[l + 1] - m.pts; Life.S st = null; for (Life.S q : Life.crew(p)) if (q.r.key.equals(k)) st = q;
 			if (st != null) Memory.gain(st, more); else Bonds.gain(p.getUUID(), k, more); String who = k.equals("chaos") ? "The Gem of Chaos" : Roster.get(k) == null ? k : Roster.get(k).name; int col = k.equals("chaos") ? 0xC084FC : Roster.get(k) == null ? 0xFFFFFF : Roster.get(k).col; out.append(Component.literal((n++ == 0 ? "" : ", ") + who + " ").withColor(col)).append(Component.literal("" + Roster.bondLevel(m.pts)).withColor(0xFFFFFF));
 		}
+		for (Life.S q : Life.crew(p)) if (!s.contains(q.r.key) && q.f.isAlive() && q.f.distanceTo(p) < 48) Memory.gain(q, 6);
 		if (n > 0) { p.sendSystemMessage(out); Life.at(p, "playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.8 0.9"); }
 	}
 	/** 7.0, the owner: "need a victory tune for if u defeat one.. And a negative music tune if u flee after starting a battle, indicating there's no spawn cooldown": once, to whoever was in it; the victory one waits until what plays as it falls has nearly gone */
