@@ -85,7 +85,7 @@ public final class Concert {
 
 	// ================================================================ who comes
 	private static Act act(TamableAnimal f, String key, Rooms.Live l) { Act a = new Act(); a.f = f; a.key = key; a.name = key.equals("chaos") ? "the Gem of Chaos" : key.equals("gem") ? "the Gem of Creativity" : Townsfolk.name(key); a.l = l; a.star = STARS.contains(key); return a; }
-	private static boolean able(TamableAnimal f, Vec3 c) { return f != null && !f.isRemoved() && f.isAlive() && f.getTarget() == null && f.position().distanceTo(c) < NEAR && !in(f) && !f.entityTags().contains(Trance.TAG) && !f.isPassenger() && !f.isVehicle(); }
+	private static boolean able(TamableAnimal f, Vec3 c) { return f != null && !f.isRemoved() && f.isAlive() && f.getTarget() == null && f.position().distanceTo(c) < NEAR && !in(f) && !f.entityTags().contains(Trance.TAG) && !f.isPassenger() && !Axiom.ridden(f); }
 	private static boolean sits(VenueData.Venue v, String key) { return (v.sitOut & 1 << STARS.indexOf(key)) != 0; }
 	/** everybody who could: the players first */
 	private static void who(Show x) {

@@ -352,7 +352,7 @@ final class Town {
 	private static boolean say(ServerPlayer p, Life.S st, String s, String face) { st.lookId = p.getId(); st.lookUntil = Life.now + 80; return s != null && Words.say(p, st.f, s, Chatter.Kind.IDLE, face, ""); }
 
 	// ------------------------------------------------------------------------------------------------ /bmcompanion town
-	static final List<String> THINGS = List.of("concert", "shadowsun", "shadowhands", "shadowstorm", "shadow", "hunt", "quirks", "status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "pajamas", "arms", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "thanks", "bday", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "outside", "catch", "frisbee", "jumprope", "outread", "outnap", "clouds", "puddles", "easel", "paintmess", "flourmess", "giveround", "buddies", "buddiestag", "buddiesball", "buddiesdance", "buddiesparade", "buddiesshow", "buddiespeekaboo", "bakecake", "bakecookies", "valentine", "yoga", "laps", "garden", "picnic", "kite", "hide", "dodge", "fireflies", "marsh", "constellations", "tales", "boats", "storm", "snowfight", "snowman", "skate", "castle", "shells", "petals", "leaves", "duel", "dig", "forage", "skip", "busk", "sweep", "dust", "cleanwin", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
+	static final List<String> THINGS = List.of("concert", "flayer", "voice", "splicer", "eliteorb", "elitetoy", "eliteown", "dna", "essence", "shadowsun", "shadowhands", "shadowstorm", "shadow", "hunt", "quirks", "status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "pajamas", "arms", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "thanks", "bday", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "outside", "catch", "frisbee", "jumprope", "outread", "outnap", "clouds", "puddles", "easel", "paintmess", "flourmess", "giveround", "buddies", "buddiestag", "buddiesball", "buddiesdance", "buddiesparade", "buddiesshow", "buddiespeekaboo", "bakecake", "bakecookies", "valentine", "yoga", "laps", "garden", "picnic", "kite", "hide", "dodge", "fireflies", "marsh", "constellations", "tales", "boats", "storm", "snowfight", "snowman", "skate", "castle", "shells", "petals", "leaves", "duel", "dig", "forage", "skip", "busk", "sweep", "dust", "cleanwin", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
 	static String now(ServerPlayer p, String what) {
 		UUID id = p.getUUID(); House h = of(id); ServerLevel lv = (ServerLevel) p.level(); long day = Ties.today();
 		List<Life.S> all = Ties.about(p, 16); all.removeIf(s -> !Hearts.known(s.r.key));
@@ -374,6 +374,14 @@ final class Town {
 			case "pets" -> Tricks.choose(lv, home, Tricks.KINDS.get(Rooms.rnd(Tricks.KINDS.size())));
 			case "gifts", "trick", "band", "pillow", "ghost" -> { Rooms.Live big = what.equals("band") ? home.stream().filter(l -> idle(l) && Band.room(lv, l)).findFirst().orElse(null) : biggest(home); yield big != null && gather(lv, big, what, what.equals("gifts") ? 5 : 3); }
 			case "countdown" -> { Rooms.Live big = biggest(home); h.did.remove("newyear"); yield big != null && gather(lv, big, "newyear", 5); }
+			case "flayer" -> Elites.now(p, "fl");
+			case "voice" -> Elites.now(p, "vo");
+			case "splicer" -> Elites.now(p, "sp");
+			case "eliteorb" -> Elites.force(p, 4);
+			case "elitetoy" -> Elites.force(p, 6);
+			case "eliteown" -> Elites.force(p, 5);
+			case "dna" -> { Life.give(p, OwnElite.dna(9)); yield true; }
+			case "essence" -> { Life.give(p, OwnShadow.essence(9)); yield true; }
 			case "shadowsun" -> Shadows.force(p, 4);
 			case "shadowhands" -> Shadows.force(p, 9);
 			case "shadowstorm" -> Shadows.force(p, 10);

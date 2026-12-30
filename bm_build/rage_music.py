@@ -1,7 +1,7 @@
 """6.7: WHEN IT GETS WORSE. The owner: "Dread shadow fights should transition into a phase 2 (with desperate violin and electric guitar riffs, and more chaotic piano keys). Same for elite vorn (though with Vorn armada motifs)"; "Menacing, they have their own boss bar and intense alien music".
   rage     a Dread Shadow's second half: 184, in D. Guitars, a violin that knows it's losing, a piano nobody's holding on to; and the Undercrown's motif (S, tools/sovereign_music.py), at last on top of all of it.
-  vorn     an Elite of the Vorn: 160, the Armada's own speed and key. Its sequencer, the hive's CALL (D A Eb), the Admiral's theme (V), the Link: all out of tools/armada_music.py and vexis_music.py.
-  vorn2    and enraged: 180. V on guitars and violin, the brood's tune gone wrong on the piano, the choir hammering.
+  vorn     an Elite of the Vorn, which is a suit with somebody small in it: 132, in Gb. Feet, pistons, a bass with a mouth; MECH, which is the machine's; TOY, which is his.
+  vorn2    and enraged: 174, all of that on guitars, violin and a piano, with the drums cut to pieces; and he's enjoying it more than ever.
 `python3 rage_music.py <folder> [which]`; shadow_art.apply makes any that isn't there."""
 import os, subprocess, sys, wave
 import numpy as np
@@ -129,69 +129,114 @@ def _seq(s, bar, i, g, cut, q=1.0, hi=0):
 def _low(s, bar, i, g): [s.put(bass(('D1', 'Bb0', 'Eb1', 'A0')[i % 4], n * s.S * .95), s.b(bar, k), g, 0, .02) for k, n in ((0, 3), (3, 3), (6, 4), (10, 2), (12, 4))]
 CH = (('D3', 'Ab3', 'D4', 'F4'), ('Bb2', 'F3', 'Bb3', 'D4'), ('Eb3', 'Bb3', 'Eb4', 'Gb4'), ('A2', 'Eb3', 'A3', 'Db4'))
 
+# ---- the suits' own. The owner, of the first ones (which were the Armada's tunes, put together differently): "the elite vorn themes just sound like another vexis battle theme... The dread shadow has its own theme with undercrown motifs mixed in. So it's unique and menacing." So: Gb, not D; feet and pistons, not a sequencer;
+# a tune that belongs to the machine (MECH: a half step up, a tritone, and back down in half steps, like something being wound) and one that belongs to whoever's driving it (TOY: he's having a lovely time). The hive's Call goes by once, underneath, if you're listening for it.
+MECH = mel('Gb3:3 G3:1 Db4:2 C4:2 A3:3 Bb3:1 Gb3:4 Gb3:3 G3:1 E4:2 Eb4:2 Db4:1 C4:1 Bb3:1 A3:1 Gb3:4')
+TOY = mel('Db6:.5 Db6:.5 E6:.5 Db6:.5 C6:1 A5:1 Bb5:.5 Bb5:.5 Db6:.5 Bb5:.5 A5:1 Gb5:1 A5:.5 C6:.5 Eb6:.5 E6:.5 G6:1 Eb6:1 Db6:.5 C6:.5 Bb5:.5 A5:.5 Gb5:2')
+@once
+def growl(note, n, rate, wide):                                                      # (a bass with a mouth: it opens and shuts, so many times to the note)
+    t = ar(n); f = hz(note); x = _saw(f, n, (-.008, -.003, .002, .007), 90) + .8 * np.sign(np.sin(2 * np.pi * f * .5 * t)); m = .5 - .5 * np.cos(2 * np.pi * rate * t / n); o = np.zeros(len(t))
+    for i, (lo, hi) in enumerate(((90, 260), (260, 620), (620, 1300), (1300, 2600 + wide * 1200))): o += band(x, lo, hi) * np.clip(m * 4.2 - i * .9 + (.9 if i == 0 else 0), 0, 1) * (1, 1.5, 1.7, 1.3)[i]
+    return edge(np.tanh((o + .5 * np.sin(2 * np.pi * f * t)) * 1.9), .006, .04)
+@once
+def stomp(k): return edge(env(tone(1.0, 105 * k, 30, shape=.35), .001, .19) * 1.7 + env(low(noise(1.0, 71), 700) * 3, .001, .05) + sum(np.sin(2 * np.pi * 173 * k * q * ar(1.0) + q) * np.exp(-ar(1.0) / d) for q, d in ((1, .12), (2.41, .09), (3.9, .07), (6.2, .03))) * .35, .001, .2)
+@once
+def steam(n): return edge(band(noise(n, 72), 2600, 11000) * np.exp(-ar(n) / (n * .4)), .02, .05)
+@once
+def cog(k): t = ar(.16); return env(sum(np.sin(2 * np.pi * 760 * k * q * t) for q in (1, 1.53, 2.77, 4.1)) * .4 + band(noise(.16, 73), 2000, 9000) * .5, .001, .018)
+@once
+def toy(note):                                                                       # (a music box, that's been dropped)
+    f = hz(note) * 1.006; t = ar(1.2); return edge(sum(g * np.sin(2 * np.pi * f * k * (1 + .004 * np.sin(2 * np.pi * 7 * t)) * t) * np.exp(-t / d) for k, g, d in ((1, 1, .28), (2.92, .5, .09), (5.7, .25, .04))) + .1 * band(noise(1.2, 74), 3000, 9000) * np.exp(-t / .006), .001, .1)
+@once
+def vox(note, n, v):                                                                 # (what the suit says, through whatever it says it through)
+    f = hz(note); t = ar(n); x = np.sign(np.sin(2 * np.pi * f * t)) + _saw(f * 1.005, n, (-.004, .004), 75); a, b, c = ((760, 1150, 2600), (400, 850, 2400), (320, 2100, 2900), (520, 980, 2500))[v]; o = band(x, a * .82, a * 1.2) * 1.6 + band(x, b * .88, b * 1.14) * 1.2 + band(x, c * .92, c * 1.1) * .7 + low(x, 180) * .4; return edge(np.tanh(o * 1.6), .008, .03) * (1 + .5 * np.sin(2 * np.pi * 47 * t))
+GR = ('Gb1:3:2 Gb1:3:3 -:2 Gb1:2:1 A1:2:2 G1:4:4', 'Gb1:3:2 Gb1:3:3 -:2 C2:2:2 Bb1:2:2 A1:4:1', 'E1:3:2 E1:3:3 -:2 E1:2:1 G1:2:2 F1:4:4', 'Gb1:3:2 Gb1:3:3 -:2 Db2:2:2 C2:2:2 A1:4:6')
+def _groove(s, b, i, g, wide=0):
+    q = 0
+    for w in GR[i % 4].split():
+        p = w.split(':'); n = int(p[1])
+        if p[0] != '-': s.put(growl(p[0], n * s.S * .96, int(p[2]), wide), s.b(b, q), g, 0, .05)
+        q += n
+def _feet(s, b, g, more=0):                                                          # (one foot; and the other one; and everything that has to move for that to happen)
+    s.put(stomp(1.0), s.b(b), g, -.15, .3); s.put(stomp(.88), s.b(b, 8), g, .15, .3); s.put(steam(s.S * 3), s.b(b, 5), g * .22, -.6, .4); s.put(steam(s.S * 3), s.b(b, 13), g * .22, .6, .4)
+    for k in range(0, 16, 2 if more else 4): s.put(cog(1 if k % 8 else .8), s.b(b, k), g * .16, (-.5, .5)[k // 2 % 2], .2)
+    if more: [s.put(plate(), s.b(b, k), g * .26, (.6, -.6)[k // 8], .3) for k in (4, 12)]; [s.put(kick(), s.b(b, k), g * .8, 0, .03) for k in (0, 3, 8, 11, 14)]; [s.put(snare(), s.b(b, k), g * .75, 0, .25) for k in (4, 12)]
+def _toy(s, bar, g, k=1.0, o=0, off=0, wet=.5, pan=.4): s.line(bar, TOY, lambda w, n: toy(w), g, k, o, pan, wet, off=off)
+
 def vorn():
-    s = Song(160, 64)
-    s.hit(0, .8); s.put(alarm(s.Q * 16), 0, .055, .6, .5); s.line(0, CALL, lambda w, n: hive(w, n), .42, 2, -1, 0, .6); s.line(2, CALL, lambda w, n, f: ther(w, n, f), .16, 1, 0, .4, .6, glide=True)
-    for i in range(4): _seq(s, i, 0, .10 + .05 * i, 300 + 260 * i); [s.put(plate(), s.b(i, k), .16, .5, .4) for k in (0, 6, 12)]; i >= 2 and [s.put(taiko(.8), s.b(i, k), .5, 0, .3) for k in (0, 3, 6, 8, 11, 14)]
-    s.put(slide('D2', 'D5', s.Q * 4, 9), s.b(3), .12, 0, .5)
-    for i in range(8):                                                                # it's seen you: the machine
-        b = 4 + i; _seq(s, b, i // 2 % 4 if i >= 4 else 0, .28, 900 + 160 * i); _low(s, b, i // 2 % 4 if i >= 4 else 0, .36); s.beat(b, 'gate'); [s.put(taiko(k_), s.b(b, k), .5, (-.4, .4)[k % 2], .3) for k, k_ in ((0, .8), (6, 1), (11, 1.2))]; i % 4 == 0 and s.hit(b); [s.put(plate(), s.b(b, k), .20, -.5, .35) for k in (4, 12)]
-        for k in (3, 6, 14) if i % 2 else (10, 12): s.put(stab(CH[i // 2 % 4 if i >= 4 else 0], s.S * 2.2), s.b(b, k), .17, .3, .35)
-        if i % 4 == 3: s.fill(b); s.put(zap(1.0), s.b(b, 12), .2, .6, .4); s.put(zap(.7), s.b(b, 14), .2, -.6, .4)
-    for i in range(8):                                                                # the Admiral's own tune, on horns
-        b = 12 + i; h = (0, 0, 1, 3, 0, 2, 1, 3)[i]; _seq(s, b, h, .24, 1300, 1, .7); _low(s, b, h, .38); s.beat(b, 'run'); i % 4 == 0 and s.hit(b); i % 4 == 3 and s.fill(b); [s.put(plate(), s.b(b, k), .16, .5, .3) for k in (4, 12)]
-    s.line(12, V, lambda w, n: brass(w, n, 1.5), .40, 1, 0, -.15, .35); s.line(12, V, lambda w, n: brass(w, n, 1.2), .28, 1, -1, .2, .3)
-    for i in range(8):                                                                # the vats: something turning over, and the theremin
-        b = 20 + i; s.beat(b, 'half'); s.put(bass('D1' if i % 4 < 2 else 'Eb1', s.Q * 3.8), s.b(b), .42, 0, .05); [s.put(acid(('D3', 'Ab3', 'Eb3', 'A2')[(k * 3 + i) % 4], s.S * 1.4, 420 + 90 * ((k * 5) % 7), 1.6), s.b(b, k), .20, .7 * np.sin(k), .5) for k in range(0, 16, 1 if i >= 4 else 2)]; i % 2 == 0 and s.hit(b, .35); [s.put(chug(('D2', 'Ab2', 'D3'), s.S * 5, True), s.b(b, k), .20, p, .1) for k in (0, 8) for p in (-.6, .6)]
-    s.line(20, BROOD, lambda w, n, f: ther(w, n, f), .24, 1, 0, .15, .6, glide=True); s.line(20, BROOD, lambda w, n: hive(w, n), .26, 1, -1, -.2, .6)
-    for i in range(8):
-        b = 28 + i; _seq(s, b, i // 2, .24 + .01 * i, 1200 + 200 * i, 1.2, .4 + .1 * i); _low(s, b, i // 2, .36); s.beat(b, 'run' if i < 6 else 'blast'); s.riff(b, ('D2!3 D2 D2 Ab2!3 D2 D2 Eb2!2 D2!2 F2!2', 'Bb1!3 Bb1 Bb1 E2!3 Bb1 Bb1 B1!2 Bb1!2 Db2!2', 'Eb2!3 Eb2 Eb2 A2!3 Eb2 Eb2 E2!2 Eb2!2 Gb2!2', 'A1!3 A1 A1 Eb2!3 A1 A1 Bb1!2 A1!2 Db2!2')[i // 2], .17); i % 4 == 0 and s.hit(b); i % 4 == 3 and s.fill(b)
-        if i % 2 == 0: s.line(b, CALL, lambda w, n: hive(w, n), .34, 1, -1, 0, .5)
-    for i in range(16):                                                               # the whole fleet
-        b = 36 + i; h = (0, 0, 1, 3, 0, 2, 1, 3)[i % 8]; _seq(s, b, h, .20, 1800, 1, .9); _low(s, b, h, .40); s.beat(b, 'run' if i < 8 else 'blast'); i % 2 == 0 and s.hit(b, .42); i % 4 == 3 and s.fill(b)
-        for k in (0, 6, 10): s.put(stab(CH[h], s.S * 3), s.b(b, k), .13, (-.4, .4)[k % 4 // 2], .3)
-        if i >= 8: [s.put(chant(w, s.S * 2.4, 1), s.b(b, k), .24, p, .4) for k in (0, 4, 8) for w, p in (('D3', -.3), ('A3', .3))]               # (COMPLY)
-        i in (3, 7, 11, 15) and [s.put(zap(1.2 - j * .15), s.b(b, 8 + j * 2), .16, (-.7, .7)[j % 2], .4) for j in range(4)]
-    for b0 in (36, 44): s.line(b0, V, lambda w, n: brass(w, n, 1.7), .32, 1, 0, -.2, .35); s.line(b0, V, lambda w, n: hive(w, n), .28, 1, 0, .25, .5); s.line(b0, V, lambda w, n, f: ther(w, n, f), .15, 1, 1, .1, .5, glide=True)
-    for i in range(8):                                                                # the Link: it would like you to stop, and be part of something
-        b = 52 + i; s.beat(b, 'half' if i < 4 else 'gate'); _seq(s, b, (0, 0, 2, 3)[i // 2], .22, 700 + 200 * i, 1.4); _low(s, b, (0, 0, 2, 3)[i // 2], .40); i % 2 == 0 and s.hit(b, .4); [s.put(plate(), s.b(b, k), .2, (-.6, .6)[k % 8 // 4], .4) for k in (2, 6, 10, 14)]
-    s.line(52, LINK, lambda w, n: hive(w, n), .42, 1, -1, 0, .6); s.line(52, LINK, lambda w, n, f: ther(w, n, f), .20, 1, 0, .3, .6, glide=True)
-    for i in range(4): b = 60 + i; _seq(s, b, 0, .26 - .03 * i, 1500 - 300 * i); s.beat(b, 'gate') if i < 3 else s.fill(b, 0); [s.put(stab(CH[0], s.S * 1.6), s.b(b, k), .20, 0, .35) for k in ((0, 3, 6, 10, 12), (0, 3, 6, 10, 14), (0, 3, 6, 10, 12, 13, 14, 15), (0,))[i]]
-    s.put(alarm(s.Q * 6), s.b(62), .05, -.6, .5); s.hit(60, .5)
-    return s.out(1.9, 5600, .45, ((56, 1.0, -6), (180, .7, -2), (600, 1.0, 3), (1800, 1.0, 2), (9000, 1.0, -4)), .80)
+    s = Song(132, 56)
+    for i in range(4): s.put(stomp(1.0), s.b(i), .30 + .14 * i, -.2, .6 - .1 * i); s.put(stomp(.88), s.b(i, 8), .34 + .14 * i, .2, .6 - .1 * i); s.put(steam(s.S * 4), s.b(i, 12), .10 + .02 * i, .6, .5); s.put(boom(), s.b(i), .12 + .06 * i, 0, .4)
+    _toy(s, 1, .16, wet=.9, pan=.7); s.put(growl('Gb1', s.Q * 4, 7, 1), s.b(3), .34, 0, .1); s.fill(3, 12)
+    for i in range(8):                                                               # it's walking. It isn't walking fast
+        b = 4 + i; _feet(s, b, .66, i >= 4); _groove(s, b, i, .44, i >= 4); i % 4 == 0 and s.hit(b, .4)
+        for k, v in ((0, 0), (3, 1), (6, 2)) if i % 4 == 1 else ((8, 3), (10, 0), (12, 1), (14, 1)) if i % 4 == 3 else (): s.put(vox('Gb3' if k != 6 else 'A3', s.S * 2.4, v), s.b(b, k), .28, (-.4, .4)[k % 4 // 2], .35)
+    for i in range(8):                                                               # what it is
+        b = 12 + i; _feet(s, b, .64, 1); _groove(s, b, i, .32); i % 4 == 0 and s.hit(b, .5); i == 7 and s.fill(b)
+    s.line(12, MECH, lambda w, n: brass(w, n, 1.7), .42, 1, 0, -.2, .3); s.line(12, MECH, lambda w, n: chug((semi(w, -12), semi(w, -5), w), n, True), .22, 1, 0, -.5, .1); s.line(12, MECH, lambda w, n: chug((semi(w, -12), semi(w, -5), w), n * .99, True), .22, 1, 0, .5, .1); s.line(12, MECH, lambda w, n: brass(w, n, 1.2), .30, 1, -1, .2, .3)
+    for i in range(8):                                                               # who it is
+        b = 20 + i; [s.put(cog(1.2 if k % 4 else .7), s.b(b, k), .17, .7 * np.sin(k), .4) for k in range(0, 16, 2)]; s.put(growl('Gb1' if i % 4 < 2 else 'E1', s.Q * 3.9, (3, 5, 4, 9)[i % 4], 1), s.b(b), .34, 0, .08); i % 2 == 1 and s.put(stomp(.8), s.b(b, 12), .5, 0, .4); i % 4 == 0 and s.hit(b, .35)
+        if i >= 4: [s.put(strg('Gb4' if k % 2 else 'G4', s.S * .9, .8), s.b(b, k), .05 + .012 * i, (.6, -.6)[k % 2], .4) for k in range(16)]
+    _toy(s, 20, .40); _toy(s, 24, .40, off=1); s.line(24, TOY, lambda w, n: vox(semi(w, -24), min(n, .6) * .9, 1), .20, 1, 0, -.4, .4, off=1)
+    for i in range(8):                                                               # sevens and nines: it's got its stride, and it isn't yours
+        b = 28 + i; i % 4 == 0 and s.hit(b, .5); i == 7 and s.fill(b, 4)
+        for k in (0, 3, 6, 10, 12) if i % 2 == 0 else (2, 5, 8, 11, 14): s.put(stomp(1.0 if k % 2 else .9), s.b(b, k), .52, (k % 3 - 1) * .3, .2); s.put(chug(('Gb1', 'Db2', 'Gb2') if i % 4 < 2 else ('E1', 'B1', 'E2') if i % 4 == 2 else ('A1', 'Eb2', 'A2'), s.S * 2.2, True), s.b(b, k), .22, -.55, .06); s.put(chug(('Gb1', 'C2', 'Gb2') if i % 4 < 2 else ('E1', 'Bb1', 'E2') if i % 4 == 2 else ('A1', 'E2', 'A2'), s.S * 2.2, True), s.b(b, k), .22, .55, .06)
+        [s.put(snare(), s.b(b, k), .44, 0, .25) for k in (4, 12)]; [s.put(cog(1.0), s.b(b, k), .14, .5, .2) for k in range(0, 16, 1 if i >= 4 else 2)]; [s.put(growl('Gb1', s.S * 1.9, 1, 1), s.b(b, k), .26, 0, .04) for k in (0, 6, 12)]
+    s.line(28, MECH, lambda w, n: strg(up(w), n, .9), .34, .5, 0, .5, .35); s.line(30, MECH, lambda w, n: strg(up(w), n, .9), .34, .5, 0, -.5, .35, off=-5); s.line(32, MECH, lambda w, n: strg(up(w), n, .9), .36, .5, 0, .5, .35); s.line(32, MECH, lambda w, n: brass(w, n, 1.5), .30, .5, 0, 0, .3)
+    for i in range(16):                                                              # and there's nothing you can do about either of them
+        b = 36 + i; _feet(s, b, .60, 1); _groove(s, b, i, .30, 1); i % 2 == 0 and s.hit(b, .42); i % 4 == 3 and s.fill(b); [s.put(chant(w, s.S * 3, v), s.b(b, k), .24, p, .4) for k, v in ((0, 1), (6, 0), (10, 2)) for w, p in (('Gb2', -.4), ('Db3', .4), ('Gb3', 0))]
+        if i >= 8: [s.put(acid(('Gb3', 'A3', 'C4', 'Db4', 'G4', 'Gb4', 'C4', 'A3')[k % 8], s.S * .9, 1500 + 200 * (k % 5), 1.3), s.b(b, k), .11, (.7, -.7)[k % 2], .3) for k in range(16)]
+    for b0 in (36, 44): s.line(b0, MECH, lambda w, n: brass(w, n, 1.8), .36, 1, 0, -.2, .35); s.line(b0, MECH, lambda w, n: voices(up(w), n), .34, 1, 0, .2, .5); s.line(b0, MECH, lambda w, n: chug((semi(w, -12), semi(w, -5), w), n, True), .20, 1, 0, .5, .08); s.line(b0, MECH, lambda w, n: chug((semi(w, -12), semi(w, -5), w), n * .99, True), .20, 1, 0, -.5, .08)
+    # (the owner: "The elite vorn songs are missing the therumin": it sings what the machine sings, high and all in one breath; and by itself, what the little one hums, slowed right down)
+    s.line(20, mel('Db5:4 E5:2 Eb5:2 C5:3 A4:1 Bb4:4 Db5:2 G5:4 Gb5:2 Eb5:2 E5:2 Db5:4'), lambda w, n, f: ther(w, n, f), .30, 1, 0, -.35, .7, glide=True); s.line(28, MECH, lambda w, n, f: ther(up(w, 2), n, f), .22, 1, 0, .2, .6, glide=True)
+    for b0, g in ((36, .24), (44, .30)): s.line(b0, MECH, lambda w, n, f: ther(up(w, 2), n, f), g, 1, 0, (-.4, .4)[b0 > 40], .55, glide=True)
+    s.line(44, mel('Db6:4 C6:2 A5:2 Bb5:6 A5:2 Gb5:4 G5:2 E6:2 Eb6:4 Db6:4'), lambda w, n, f: ther(w, n, f), .16, 1, 0, .6, .7, glide=True); s.put(ther('Gb5', s.Q * 7, 'Gb3'), s.b(2), .20, .5, .8); s.put(ther('Gb4', s.Q * 7, 'E6'), s.b(54), .20, -.5, .8)
+    _toy(s, 44, .26, 1.0, 0, 0, .4, .6); _toy(s, 48, .28, 1.0, 0, 0, .4, -.6); s.line(48, CALL, lambda w, n: hive(w, n), .16, 2, -1, -.3, .7, off=4)
+    for i in range(4): b = 52 + i; _feet(s, b, .62 - .06 * i, i < 2); _groove(s, b, i, .30 - .05 * i, 1)
+    _toy(s, 53, .20, wet=.8); s.put(slide('Gb2', 'C5', s.Q * 4, 12), s.b(55), .10, 0, .5)
+    return s.out(1.7, 5600, .40, ((55, 1.0, -5), (170, .7, -2), (650, 1.0, 3), (1900, 1.0, 3), (9000, 1.0, -4)), .82)
 
-
+BREAK = ((0, 0), (4, 1), (6, 0), (7, 1), (10, 0), (12, 1), (15, 1)), ((0, 0), (2, 0), (4, 1), (7, 1), (9, 1), (10, 0), (12, 1), (14, 1))
 def vorn2():
-    s = Song(180, 64); A = 'D2 D2 D2!2 D2 Ab2!2 D2 D2 D2!2 Eb2 D2 F2!2'; A2 = 'D2 D2 D2!2 D2 A2!2 D2 Bb2!2 A2!2 Ab2!2'; R = (A, 'Bb1 Bb1 Bb1!2 Bb1 E2!2 Bb1 Bb1 Bb1!2 B1 Bb1 Db2!2', 'Eb2 Eb2 Eb2!2 Eb2 A2!2 Eb2 Eb2 Eb2!2 E2 Eb2 Gb2!2', 'A1 A1 A1!2 A1 Eb2!2 A1 A1 A1!2 Bb1 A1 Db2!2'); P = (0, 0, 1, 3, 0, 2, 1, 3)
-    s.hit(0, .9); s.put(alarm(s.Q * 16), 0, .07, -.5, .4)
-    for i in range(4): s.riff(i, A if i % 2 == 0 else A2, .27, .75); _seq(s, i, 0, .14, 1500); i >= 2 and s.beat(i, 'gate'); s.fists(i, (0, 7, 14), 'D2', .18)
-    s.line(0, CALL, lambda w, n: hive(w, n), .44, 1, -1, 0, .5); s.line(2, CALL, lambda w, n, f: lead(w, n, f, 2), .26, 1, -1, .2, .4, glide=True); s.fill(3)
-    for i in range(8):                                                                # the Admiral's tune, on a violin, in a hurry
-        b = 4 + i; s.riff(b, R[P[i]], .23); _seq(s, b, P[i], .12, 2000, 1, .8); s.beat(b, 'run'); i % 4 == 0 and s.hit(b); i % 4 == 3 and s.fill(b); i % 2 and s.mad(b, .15)
-    s.line(4, V, lambda w, n, f: bow(w, n, f, .8), .40, 1, 1, .15, .4, glide=True); s.line(4, V, lambda w, n: brass(w, n, 1.4), .20, 1, 0, -.2, .3)
-    for i in range(8):                                                                # the brood's, on a piano that's got too many hands
-        b = 12 + i; s.riff(b, R[(0, 2, 0, 3)[i % 4]], .22); s.beat(b, 'trip' if i % 2 else 'run'); s.mad(b, .27, 4, 7, 32 if i % 2 == 0 else 48, ('D F Ab A Eb', 'Eb Gb A Bb E', 'D F Ab A Eb', 'A Db Eb G Bb')[i % 4]); i % 4 == 0 and s.hit(b); i % 4 == 3 and s.fill(b); [s.put(zap(1.1), s.b(b, k), .13, (-.7, .7)[k // 8], .4) for k in (6, 14)]
-    s.line(12, BROOD, lambda w, n: piano(w, n, 1.0), .40, 1, 0, .1, .4); s.line(12, BROOD, lambda w, n: hive(w, n), .32, 1, -1, 0, .5)
-    for i in range(8):                                                                # the Link, at half the speed; the guitar bends every note of it
-        b = 20 + i; s.riff(b, 'D2!6 D2 D2 Ab2!4 G2!2 Eb2!2' if i % 2 == 0 else 'Bb1!6 Bb1 Bb1 A1!4 Eb2!4', .27); s.beat(b, 'half'); i % 2 == 0 and s.hit(b, .45); [s.put(plate(), s.b(b, k), .22, .5, .4) for k in (4, 12)]; _seq(s, b, 0, .09, 900, 1.8)
-    s.line(20, LINK, lambda w, n, f: lead(w, n, f, 3), .27, 1, 0, -.2, .45, glide=True); s.line(20, LINK, lambda w, n: hive(w, n), .40, 1, -1, .1, .55); s.line(22, mel('A5:2 Bb5:1 A5:1 Ab5:2 A5:1 F5:1 Eb6:3 D6:1 Db6:2 D6:2 F6:2 Eb6:1 D6:1 Bb5:2 A5:2'), lambda w, n, f: bow(w, n, f, 1.0), .27, 1, 0, .4, .45, glide=True)
+    s = Song(174, 72)
+    def brk(b, i, g):
+        for k, w in BREAK[i % 2]: s.put(snare() if w else kick(), s.b(b, k), g * (1 if k in (0, 4, 10, 12) else .55), .1 * (w - .5), .15)
+        for k in range(16): s.put(hat(k % 8 == 6), s.b(b, k), g * (.32 if k % 4 == 0 else .20), (.5, -.4)[k % 2], .05)
+        s.put(stomp(1.0), s.b(b), g * .62, 0, .2); s.put(stomp(.88), s.b(b, 8), g * .5, 0, .2)
+    R = ('Gb1 Gb1 Gb1!2 Gb1 G1!2 Gb1 Gb1 C2!3 A1!2 Gb1 Gb1', 'Gb1 Gb1 Gb1!2 Gb1 Bb1!2 A1 G1 Gb1!3 E1!2 Gb1 Gb1', 'E1 E1 E1!2 E1 F1!2 E1 E1 Bb1!3 G1!2 E1 E1', 'A1 A1 A1!2 A1 Bb1!2 A1 A1 Eb2!3 Db2!2 C2 Bb1')
+    s.hit(0, .9)
+    for i in range(4): s.riff(i, R[i], .28, .75); s.put(stomp(1.0), s.b(i), .7, 0, .3); s.put(stomp(.88), s.b(i, 8), .7, 0, .3); s.fists(i, (0, 6, 11), 'Gb2', .18)
+    _toy(s, 0, .26, 1.0, 0, 0, .5); s.fill(3, 4)
+    for i in range(8): b = 4 + i; brk(b, i, .62); s.riff(b, R[i % 4], .20); _groove(s, b, i, .24, 1); i % 4 == 0 and s.hit(b); i % 4 == 3 and s.fill(b, 10); i % 2 and s.mad(b, .13, chord='Gb A C Db Eb G')
+    s.line(4, MECH, lambda w, n, f: lead(w, n, f, 2), .30, 1, 0, -.25, .3, glide=True); s.line(4, MECH, lambda w, n: brass(w, n, 1.6), .24, 1, 0, .2, .3)
+    for i in range(8): b = 12 + i; brk(b, i + 1, .60); s.riff(b, R[(i + 2) % 4], .20); s.mad(b, .24, 4, 7, 32 if i % 2 == 0 else 48, 'Gb A C Db Eb G' if i % 4 < 2 else 'E G Bb B Db F'); i % 4 == 0 and s.hit(b); i % 4 == 3 and s.fill(b, 10)
+    s.line(12, mel('Gb5:2 G5:1 Gb5:.5 E5:.5 Db6:3 C6:.5 Bb5:.5 A5:2 C6:1 Eb6:1 E6:3 Eb6:1 Db6:1.5 C6:.5 A5:1 G5:1 Gb5:2 A5:1 C6:1 G6:3 Gb6:1 E6:1 Eb6:1 Db6:2'), lambda w, n, f: bow(w, n, f, .95), .40, 1, 0, .2, .42, glide=True)
+    for i in range(8):                                                               # (half as fast: it's got hold of you, and he's humming)
+        b = 20 + i; i % 2 == 0 and s.hit(b, .5); s.put(stomp(1.0), s.b(b), .8, 0, .3); s.put(snare(), s.b(b, 8), .7, 0, .4); s.put(stomp(.8), s.b(b, 14), .5, .2, .3); s.put(growl(('Gb1', 'Gb1', 'E1', 'A1')[i % 4], s.Q * 3.9, (4, 6, 3, 12)[i % 4], 1), s.b(b), .40, 0, .06); [s.put(chug((r, semi(r, 7), up(r)), s.S * 7, True), s.b(b, k), .20, p, .1) for r in (('Gb1', 'Gb1', 'E1', 'A1')[i % 4],) for k in (0, 8) for p in (-.6, .6)]; [s.put(cog(1.1), s.b(b, k), .15, .6 * np.sin(k), .3) for k in range(0, 16, 2)]
+    _toy(s, 20, .42, 1.0, 0, 0, .55, .3); _toy(s, 24, .42, 1.0, 0, 1, .55, -.3); s.line(20, MECH, lambda w, n: voices(w, n), .36, 1, 0, 0, .6); s.line(24, mel('Db6:3 C6:1 E6:3 Eb6:1 G6:2 Gb6:1 E6:1 Db6:2 C6:2'), lambda w, n, f: bow(w, n, f, 1.0), .28, 1, 0, .4, .5, glide=True)
+    s.line(20, mel('Gb5:3 G5:1 Db6:4 C6:3 A5:1 Bb5:4 Gb5:2 E6:3 Eb6:1 Db6:2 C6:2 A5:2 Gb5:4'), lambda w, n, f: ther(w, n, f), .32, 1, 0, -.3, .65, glide=True); s.line(12, MECH, lambda w, n, f: ther(up(w, 2), n, f), .20, 1, 0, -.4, .5, glide=True); s.put(ther('Gb6', s.Q * 15, 'Gb4'), s.b(0), .16, .5, .7)
     for i in range(8):
-        b = 28 + i; w = ('D3', 'Eb3', 'E3', 'F3', 'Gb3', 'G3', 'Ab3', 'A3')[i]; s.beat(b, 'gate' if i < 4 else 'blast'); s.mad(b, .10 + .022 * i); i % 2 == 0 and s.hit(b, .36 + .03 * i); i == 7 and s.fill(b, 0)
-        for k in range(16): s.put(chug((semi(w, -12), semi(w, -6)), s.S * .9, True), s.b(b, k), .10 + .012 * i, (-.6, .6)[k % 2], .08); s.put(acid(up(w, 1 + k % 3), s.S * .9, 1200 + 250 * i, 1.4), s.b(b, k), .10 + .01 * i, (.6, -.6)[k % 2], .3)
-        s.put(bow(up(w, 2), s.Q * 4, semi(up(w, 2), -3), 1.0), s.b(b), .18 + .02 * i, 0, .5); i % 2 == 0 and [s.put(chant(x, s.S * 3, 1), s.b(b, k), .24, p, .4) for k in (0, 4, 8) for x, p in (('D3', -.3), ('Ab3', .3))]
-    for i in range(16):                                                               # all of them, and it's still one voice
-        b = 36 + i; h = P[i % 8]; s.riff(b, R[h], .20); _seq(s, b, h, .11, 2200, 1, 1.0); s.beat(b, 'run' if i < 8 else 'blast'); s.mad(b, .13 if i < 8 else .19, 4, 7, 32, ('D F A Eb Ab', 'Bb D F Ab E', 'Eb Gb Bb D A', 'A Db E G Eb')[h]); i % 2 == 0 and s.hit(b, .42); i % 4 == 3 and s.fill(b)
-    for b0 in (36, 44): s.line(b0, V, lambda w, n, f: lead(w, n, f, 2), .27, 1, 0, -.3, .3, glide=True); s.line(b0, V, lambda w, n: brass(w, n, 1.7), .24, 1, 0, .1, .35); s.line(b0, V, lambda w, n: hive(w, n), .27, 1, 0, .3, .5); s.line(b0, V, lambda w, n, f: bow(w, n, f, 1.0), .24 + .06 * (b0 > 40), 1, 1, .35, .4, glide=True)
-    for i in range(8):
-        b = 52 + i; s.riff(b, R[(0, 2, 0, 3)[i % 4]], .23); s.beat(b, 'run' if i < 4 else 'blast'); i % 2 == 0 and s.hit(b, .4); i == 7 and s.fill(b, 4); L = ('D5 A5 Eb6 D6 A5 Ab5 A5 Bb5 A5 F5 E5 Eb5 D5 F5 Ab5 A5', 'Eb6 D6 Db6 D6 Bb5 A5 Ab5 A5 F5 Ab5 G5 Eb5 F5 E5 Eb5 Db5')[i % 2].split()
+        b = 28 + i; w = ('Gb2', 'G2', 'Ab2', 'A2', 'Bb2', 'B2', 'C3', 'Db3')[i]; brk(b, i, .40 + .03 * i) if i < 5 else s.beat(b, 'blast'); s.mad(b, .10 + .022 * i, chord='Gb A C Db Eb G'); i % 2 == 0 and s.hit(b, .36 + .03 * i); i == 7 and s.fill(b, 0); s.put(bow(up(w, 3), s.Q * 4, semi(up(w, 3), -3), 1.0), s.b(b), .18 + .02 * i, 0, .5)
+        for k in range(16): s.put(chug((semi(w, -12), semi(w, -6), w), s.S * .9, True), s.b(b, k), .10 + .011 * i, (-.6, .6)[k % 2], .06)
+        [s.put(vox(up(w), s.S * 2.4, v), s.b(b, k), .24, (-.4, .4)[v % 2], .3) for k, v in ((0, 0), (4, 1), (8, 2), (12, 3))]
+    for b0, off in ((36, 0), (44, 0), (52, 1)):                                      # (everything; and then everything, up a notch)
+        for i in range(8): b = b0 + i; brk(b, i, .62); s.riff(b, ' '.join(q if q == '-' else semi(q.split('!')[0], off) + (('!' + q.split('!')[1]) if '!' in q else '') for q in R[i % 4].split()), .19); s.mad(b, .13 if b0 == 36 else .18, 4, 7, 32, ' '.join(semi(q + '4', off)[:-1] for q in 'Gb A C Db Eb G'.split())); i % 2 == 0 and s.hit(b, .42); i % 4 == 3 and s.fill(b, 10); b0 >= 44 and [s.put(chant(semi(w, off), s.S * 3, v), s.b(b, k), .22, p, .4) for k, v in ((0, 1), (6, 0), (10, 2)) for w, p in (('Gb2', -.4), ('Db3', .4))]
+        s.line(b0, MECH, lambda w, n, f: lead(w, n, f, 2), .30, 1, 0, -.3, .28, off=off, glide=True); s.line(b0, MECH, lambda w, n: brass(w, n, 1.8), .26, 1, 0, .1, .3, off=off); s.line(b0, MECH, lambda w, n: voices(up(w), n), .27, 1, 0, .3, .5, off=off); b0 >= 44 and s.line(b0, MECH, lambda w, n, f: bow(up(w), n, f, 1.0), .30, 1, 1, .35, .4, off=off + 3, glide=True)
+        s.line(b0, MECH, lambda w, n, f: ther(up(w, 2), n, f), .22 + .04 * (b0 >= 44), 1, 0, .45, .5, off=off, glide=True)
+        b0 >= 44 and (_toy(s, b0, .24, 1.0, 0, off, .35, .7), _toy(s, b0 + 4, .24, 1.0, 0, off, .35, -.7))
+    # (the owner: "the armada vorn motif can be a bit stronger in phase 2, just not overpowering": the Call, that you can hear now; and the first half of the Admiral's own tune, low in the horns and up in the theremin, under theirs)
+    s.line(20, CALL, lambda w, n: hive(w, n), .26, 2, -1, .4, .65, off=4); s.line(44, CALL, lambda w, n: hive(w, n), .24, 1, -1, -.4, .6, off=4); s.line(56, CALL, lambda w, n: hive(w, n), .28, 2, -1, -.3, .65, off=5)
+    for b0, off, g in ((40, 4, .20), (48, 4, .25), (64, 4, .22)): s.line(b0, V, lambda w, n: brass(w, n, 1.5), g, 1, -1, .35, .35, off=off, till=16); s.line(b0, V, lambda w, n, f: ther(w, n, f), g * .55, 1, 1, -.5, .6, off=off, till=16, glide=True)
+    for i in range(8):                                                               # guitar, violin, guitar, violin, and him
+        b = 60 + i; brk(b, i, .60) if i < 6 else s.beat(b, 'blast'); s.riff(b, R[i % 4], .19); i % 2 == 0 and s.hit(b, .4); i == 7 and s.fill(b, 4); L = ('Gb5 A5 C6 Db6 Eb6 Db6 C6 A5 G5 Bb5 Db6 E6 Eb6 C6 A5 Gb5', 'E6 Eb6 Db6 C6 Bb5 A5 G5 Gb5 A5 C6 Eb6 G6 Gb6 Eb6 C6 A5')[i % 2].split()
         for k, w in enumerate(L):
             if i in (0, 1, 4, 6, 7): s.put(lead(semi(w, -12), s.S * 1.05, semi(L[k - 1], -12) if k else '', 1), s.b(b, k), .25, -.35, .3)
             if i in (2, 3, 5, 6, 7): s.put(bow(w, s.S * 1.05, L[k - 1] if k else '', 1.0), s.b(b, k), .32, .35, .35)
     for i in range(4):
-        b = 60 + i
-        for k in ((0, 3, 6, 10, 12, 14), (0, 3, 6, 8, 9, 10, 11), (0, 3, 6, 10, 12, 14), (0,))[i]: [s.put(chug(('D2', x, 'D3'), s.S * 1.8, True), s.b(b, k), .29, p, .1) for x, p in (('A2', -.5), ('Ab2', .5))]; s.put(kick(), s.b(b, k), .8, 0, .05); s.put(plate(), s.b(b, k), .3, 0, .3); s.fists(b, (k,), 'D2', .18); s.put(hive('D4' if k % 4 else 'Eb4', s.S * 2.2), s.b(b, k), .30, 0, .5)
-    s.put(ther('Eb6', s.Q * 3.6, 'D5'), s.b(63, 1), .24, 0, .6); s.mad(63, .15, 3, 6, 40); s.hit(60, .6)
-    return s.out(1.7, 5400, .42, ((57, 1.0, -6), (200, .7, -3), (600, 1.0, 3), (1700, 1.0, 2), (3200, .8, -1), (9000, 1.0, -5)), .82)
+        b = 68 + i
+        for k in ((0, 3, 6, 10, 12, 14), (0, 3, 6, 8, 9, 10, 11), (0, 3, 6, 10, 12, 14), (0,))[i]: [s.put(chug(('Gb1', x, 'Gb2'), s.S * 1.8, True), s.b(b, k), .28, p, .1) for x, p in (('Db2', -.5), ('C2', .5))]; s.put(stomp(1.0), s.b(b, k), .7, 0, .15); s.put(plate(), s.b(b, k), .25, 0, .3); s.fists(b, (k,), 'Gb2', .16); s.put(vox('Gb3', s.S * 1.9, k % 4), s.b(b, k), .26, 0, .3)
+    s.line(60, mel('Gb5:4 C6:4 A5:4 Eb6:4 Db6:6 G6:2 Gb6:8'), lambda w, n, f: ther(w, n, f), .24, 1, 0, 0, .6, glide=True); s.put(ther('Gb4', s.Q * 6, 'G6'), s.b(70, 8), .22, 0, .7)
+    _toy(s, 71, .30, .5, 0, 0, .7); s.hit(68, .6)
+    return s.out(1.5, 5600, .38, ((57, 1.0, -6), (190, .7, -3), (620, 1.0, 3), (1800, 1.0, 2), (3200, .8, -1), (9000, 1.0, -5)), .82)
 
 
 ALL = {'rage': ('shadow/rage', rage), 'vorn': ('vorn/battle', vorn), 'vorn2': ('vorn/rage', vorn2)}

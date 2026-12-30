@@ -89,7 +89,7 @@ public final class Axiom {
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	static final class At { int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
+	static final class At { int still, jam; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
 	// ================================================================ kept
@@ -134,6 +134,9 @@ public final class Axiom {
 		p.sendSystemMessage(Component.literal("Axiom learned " + o.name() + ". ").withColor(o.col()).append(Component.literal(o.tells() + ".").withColor(0xC8C8C8)));
 		if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, "ASSAY COMPLETE. " + o.name().toUpperCase(java.util.Locale.ROOT) + ": UNDERSTOOD. " + of(p).learned.size() + " OF " + ORES.size() + ".", Chatter.Kind.ANSWER);
 	}
+	/** (Elites) he can't move for so long, and nothing on him fires for so long */
+	static void jam(TamableAnimal f, int still, int guns) { At a = at(f); a.still = Life.now + still; a.jam = Life.now + guns; a.trig = false; f.getNavigation().stop(); }
+	static boolean jammed(TamableAnimal f) { At a = ALL.get(f); return a != null && Life.now < a.jam; }
 	static At at(TamableAnimal f) { return ALL.computeIfAbsent(f, k -> new At()); }
 
 	// ================================================================ each tick
@@ -246,6 +249,7 @@ public final class Axiom {
 	/** (Steve's ALLOW_DAMAGE, and the client's: your head in the rock as he goes up a cliff is no harm to you) */
 	public static boolean cradled(net.minecraft.world.entity.LivingEntity e, net.minecraft.world.damagesource.DamageSource s) { return s.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) && e.getVehicle() instanceof TamableAnimal f && mine(f); }
 	private static void steer(ServerPlayer p, TamableAnimal f, ServerLevel lv, At a) {
+		if (Life.now < a.still) { f.setDeltaMovement(0, a.fly || a.grip != 0 ? 0 : Math.min(0, f.getDeltaMovement().y), 0); f.getNavigation().stop(); return; }
 		var in = p.getLastClientInput(); a.land = false; a.hover = null; undeck(a); boolean press = in.jump() && !a.held, twice = press && Life.now - a.tap < 9; if (press) a.tap = twice ? -100 : Life.now; a.held = in.jump(); a.air = f.onGround() ? 0 : a.air + 1; int tier = tier(p);
 		boolean l2 = in.left() && !a.inL && Life.now - a.tapL < 8, r2 = in.right() && !a.inR && Life.now - a.tapR < 8; if (in.left() && !a.inL) a.tapL = l2 ? -100 : Life.now; if (in.right() && !a.inR) a.tapR = r2 ? -100 : Life.now; a.inL = in.left(); a.inR = in.right();
 		f.getNavigation().stop(); f.setOrderedToSit(false); f.setInSittingPose(false); f.resetFallDistance(); p.resetFallDistance();

@@ -15,7 +15,7 @@ import org.joml.Vector3f;
 final class Limbs {
 	private static final int N = 7;
 	private static final class Arm { final Display.ItemDisplay[] d = new Display.ItemDisplay[N]; Vec3 tip = Vec3.ZERO, from, to; int at = -1000, wind, hold; float out; boolean sweep; double ang; int stab = -1; }
-	private final Arm[] arms; private final String seg, end; private final float thick; private final int seed = Rooms.rnd(1000); float grown; boolean limp; private int next;
+	private final Arm[] arms; private final String seg, end; private final float thick; private final int seed = Rooms.rnd(1000); float grown; boolean limp; Vec3 pull; private int next;
 	Limbs(int n, String seg, String end, float thick) { arms = new Arm[n]; for (int i = 0; i < n; i++) arms[i] = new Arm(); this.seg = seg; this.end = end; this.thick = thick; }
 	void gone() { for (Arm a : arms) for (Display q : a.d) if (q != null) q.discard(); }
 	/** the next that isn't busy: down on that spot, wind ticks from now */
@@ -32,6 +32,7 @@ final class Limbs {
 				if (a.sweep) { double u = Math.clamp((k - a.wind) / (double) a.hold, 0, 1), an = a.ang + u * Math.PI * 2; Vec3 q = at.add(Math.cos(an) * 5, .3, Math.sin(an) * 5); tip = k < a.wind ? a.from.lerp(q, ease(k / (double) a.wind)) : k < a.wind + a.hold ? q : q.lerp(rest, (k - a.wind - a.hold) / 8.0); }
 				else { Vec3 up = a.to.add(0, tall * .9 + 1.6, 0).lerp(root, .35); int drop = Math.min(4, a.wind); tip = k < a.wind - drop ? a.from.lerp(up, ease(k / (double) Math.max(1, a.wind - drop))) : k < a.wind ? up.lerp(a.to, (k - a.wind + drop + 1) / (double) drop) : k < a.wind + a.hold ? a.to : a.to.lerp(rest, (k - a.wind - a.hold) / 8.0); }
 			} else tip = a.tip == Vec3.ZERO ? root : a.tip.lerp(rest, .22);
+			if (pull != null) tip = a.tip == Vec3.ZERO ? root : a.tip.lerp(pull, .34);
 			a.tip = tip; Vec3 e = root.lerp(tip, grown); Vec3 c1 = root.add(sx * side * .55 * big - fx * .55 * big, limp ? .1 : .75 * big, sz * side * .55 * big - fz * .55 * big), c2 = e.add(root.subtract(e).multiply(.25, 0, .25)).add(0, limp ? .2 : k < a.wind + a.hold && !a.sweep ? 1.5 * big : .35 * big, 0);
 			Vec3 was = root; for (int j = 0; j < N; j++) {
 				double u = (j + 1) / (double) N; Vec3 p = bez(root, c1, c2, e, u), v = p.subtract(was); double len = Math.max(.05, v.length()); Vec3 m = was.add(v.scale(.5)); Display.ItemDisplay q = a.d[j]; boolean last = j == N - 1;

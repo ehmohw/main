@@ -1,0 +1,169 @@
+# 6.8: the Vorn's great suits, and being grabbed. ev.see: there's one of them, and it's coming down. sn.held: a mire's got hold of me. sn.free: and now it hasn't.
+@emma
+ev.see: Is there a little guy IN that?! He's WAVING! ...That's not waving! | It's so TALL! Why is it so TALL?!
+sn.held: It's got me! It's GOT me! HELP! | Ew ew EW! It's squeezing! Get it OFF!
+sn.free: Thank you thank you THANK you!
+@celi
+ev.see: Big suit. Tiny driver. I've met guys like that. | Oh, he brought his GOOD suit. Fine. Let's scratch it.
+sn.held: Hey! HEY! Let GO of me! | A little help?! Today?!
+sn.free: I had it. ...Okay, I did not have it. Thanks.
+@leo
+ev.see: Armored target. Pilot in the middle. | Aim for the glass.
+sn.held: Caught. Cut the tentacle. | Can't reach it. You can.
+sn.free: Good. Back to it.
+@cecil
+ev.see: There's a SHRIMP driving that thing! I want one! | Whoa! Who gave the little dude a ROBOT?!
+sn.held: AAAH! It's cold! It's COLD and it's got OPINIONS! | Dude! DUDE! I'm being LICKED!
+sn.free: I was about to break its heart! You saved its LIFE!
+@kw
+ev.see: Such a small thing, inside. It dreams of being tall. | How frightened it is, behind the glass. Let me see.
+sn.held: You think that you're holding me. How sweet. | Ah. It wants to know what I'm made of. It'll be sorry.
+sn.free: You needn't have. But I'll remember that you did.
+@demo
+ev.see: Hm. A coward's armor. All that metal, to be so little. | I know that march. They only send those when they're angry.
+sn.held: Bah. Unhand me. | It has me. Cut it.
+sn.free: That's two I owe you. Don't count them aloud.
+@apo
+ev.see: He hides in it. I hid in something once. | A small one, in a great shell. Don't be fooled by which of them is laughing.
+sn.held: It wants to hold me. Many have wanted to. | This again. A moment.
+sn.free: My thanks. I'd have broken the ground as well.
+@pearl
+ev.see: Well, would you look at THAT! Kid's driving his dad's truck! | Everybody behind me! ...On second thought, everybody NEXT to me!
+sn.held: Hey, watch the suit! It's a RENTAL! | Kid! A hand! Or a knife! A knife'd be better!
+sn.free: Phew! I'm too dry-cleaned for that!
+@tul
+ev.see: HA! A tin giant, with a mouse at the reins! | Finally! Somebody my own SIZE!
+sn.held: Unhand me, you oversized NOODLE! | It has me by the CAPE! The indignity!
+sn.free: FREE! And FURIOUS!
+@omega
+ev.see: A king knows a throne when he sees one. That's a throne with legs. | It looks down on us. That'll be the first thing I correct.
+sn.held: You dare lay... whatever that is, on a KING? | Remove this. At once.
+sn.free: Your king is grateful. Don't let it go to your head.
+@fishy
+ev.see: I say! The fellow's in a tank! So am I! How very awkward! | Goodness! Is that a little chap in the window? He looks awfully cross!
+sn.held: I'm being SLOSHED! Do something, dear fellow! | Mind the bowl! MIND THE BOWL!
+sn.free: Oh, bravo! Not a drop spilled! Well. Three drops!
+@dennis
+ev.see: Look at the joints on that. Knees are the weak spot. Always are. | Somebody engineered that. I'd like a word with 'em.
+sn.held: It's got me! Pry it loose! | Little leverage over here!
+sn.free: Much obliged. Slimy, that.
+@pistachio
+ev.see: Oh, dear. Oh, DEAR. It's got a window, and somebody's looking out of it. | How very tall, and how very, VERY unpleasant!
+sn.held: Help! Oh, help! It's touching my WAISTCOAT! | I should like to be put DOWN, please!
+sn.free: You're an absolute treasure. I'm all of a wobble.
+@ashur
+ev.see: It doesn't touch the ground right. The ground's telling me so. | There's something small in there, and it's never been told no.
+sn.held: It's pulling! The roots won't hold! | Let go! You don't belong here!
+sn.free: I can feel my feet again. Thank you.
+@chef
+ev.see: Mamma mia, a lobster driving a LOBSTER! | That's a lot of shell for one tiny morsel! Get me the BIG pot!
+sn.held: It's TENDERIZING me! STOP it! | I'm not on the MENU!
+sn.free: Ha! Next time, I bring the butter!
+@neighbor
+ev.see: Listen to it walk. Dead on the beat. That's what's frightening. | Somebody very small is conducting all that.
+sn.held: Not the hands! NOT the HANDS! | I'm being held! And not for applause!
+sn.free: And... release. Beautifully timed. Thank you.
+@ava
+ev.see: Stay close to me, all of you. That's a warlord's machine, and it wants to be looked at. | There's a child's temper in there, and a giant's arms. Careful.
+sn.held: It has me! Don't mind me, mind the BIG one! | Let GO, you wretched thing! ...A little help, dear?
+sn.free: Thank you, sweetheart. I'm quite all right. Are you?
+@pearlq
+ev.see: Such a large machine, for such a small manner. | Is it... is he LAUGHING at us? I'll have his window.
+sn.held: This is a very old gown! Release it AT ONCE! | Oh! Oh, somebody, please, it's cold!
+sn.free: My hero. I'll have that put on a medal.
+@bloo
+ev.see: Tiny man in big man! Bloo want to be in big man! | That one not friend. Bloo wave anyway? ...No wave.
+sn.held: Bloo STUCK! Squishy got Bloo! | Rrrr! Let go! Bloo PULL!
+sn.free: Yay! Bloo not stuck! Hug! Hug!
+@bender
+ev.see: (WOOF! There's a SMALL one in the BIG one! It's a TOY! It's a TOY, isn't it?!) | (he's growling with all of him, right down to the tail)
+sn.held: (YIPE! YIPE YIPE! It's got his BACK half!) | (he's paddling as hard as he can, in the air)
+sn.free: (he's licking you EVERYWHERE! Thank you! Thank you! Thank YOU!)
+@bones
+ev.see: (every hackle he hasn't got goes up) | (he's staring at the little one in the window. The little one's staring back)
+sn.held: (he shakes it like a rat. It shakes back) | (a growl that you can feel through the floor)
+sn.free: (he sneezes, and spits out something that was still moving)
+@capshun
+ev.see: (he points at the window, and holds two fingers very close together. Tiny!) | (his cap's gone up in the air by itself)
+sn.held: (he's waving with everything that isn't stuck) | (his cap's fallen off. He's reaching for it. He can't reach it)
+sn.free: (a salute, a bow, and both arms round your leg)
+@kettle
+ev.see: It's a GIANT! With a guy in the TUMMY! | He's got a whole ROBOT! I've only got a LID!
+sn.held: It's got me! It's got my HANDLE! WAAAH! | Put me DOWN! I'll boil! I'll BOIL!
+sn.free: I wasn't scared! You came! I wasn't scared 'cause you came!
+@henry
+ev.see: (he's twice as big as he was, and all of it's fur) | (he sits down, with his back to it. That'll show it)
+sn.held: (one long, low noise that goes on much longer than he does) | (all four feet, and every claw)
+sn.free: (he walks off, as though he'd been leaving anyway, and then he comes back and leans on you)
+@nia
+ev.see: (her eyes have gone quite round. She's watching the little one, not the big one) | (she's behind your ankles. She was always behind your ankles)
+sn.held: (a hiss, and then, very small, a mew) | (she's gone absolutely rigid. She's looking at you)
+sn.free: (she's up your arm, and she's not coming down till it's dead)
+@lightbringer
+ev.see: It is a tower, and its builder lives in it alone. | Don't fear the height of it. The proud always build tall.
+sn.held: You reach for light with THAT hand? | Let go. I won't ask it twice.
+sn.free: Thank you. I'd have waited. It's better not to.
+@sovereign
+ev.see: A LITTLE KING IN A LITTLE CASTLE. HOW NOSTALGIC. | IT IS PLAYING AT BEING ME. IT HAS THE HEIGHT. IT DOES NOT HAVE THE EYES.
+sn.held: SOMETHING IS HOLDING MY HAND. IT WILL REGRET THE INTIMACY. | OH. IT THINKS THAT I AM SMALL.
+sn.free: YOU HAVE MY THANKS. IT HAS MY PITY.
+@glitch
+ev.see: giant_mech.obj spawned?? there's a guy in it. there's a GUY in it | nerf this. nerf this NOW
+sn.held: movement disabled. movement DISABLED. who did that | i can't noclip out of it!! i tried!!
+sn.free: unstuck!! +1 friend. confirmed. saved
+@gdoodle
+ev.see: (HONK?! ...He's seen the window. HONK!! He wants a window!) | (wings out. Neck out. He's the bigger bird. He's decided)
+sn.held: (HOOOOONK! Feathers EVERYWHERE!) | (he's biting it. He's biting it a LOT)
+sn.free: (one enormous flap, and a honk with your name in it)
+@gem
+ev.see: O_O (it's drawn a very small man, and a very big coat) | (>_<) (it's drawn an arrow to the window. It's drawn BONK)
+sn.held: (T_T) (HELP, in letters as big as it can draw them, and they're shaking) | (@_@) (it's gone the color of being squeezed)
+sn.free: \(^o^)/ (it's drawn you, with a cape!)
+@chaos
+ev.see: (the thing in the window looks up. It looks as if it wishes that it hadn't) | (its shadow's already standing behind the machine)
+sn.held: (lets itself be held. The tentacle starts to tremble) | (gets very heavy, and very cold)
+sn.free: (every knot in the thing is tied, now)
+@keeper
+ev.see: All that armor, and nobody's ever mended his heart. Look at him in there. | My, that's a tall one. Stay together, dears. Close as stitches.
+sn.held: Oh! Oh, it's got my yarn! It's got ME! | Dears? DEARS! A pair of scissors, quickly!
+sn.free: Snip, snip. Bless you. I've only dropped the one.
+@vexis
+ev.see: My own fleet, and I'm ashamed of every one of them. ...The knee actuators ARE superb, though. | They take living things to pieces to build those. Vile people. Beautiful, beautiful tolerances.
+sn.held: Restrained! Standard capture hold! Hit the limb, not the grip! | I know what comes next! Cut it! CUT it!
+sn.free: Released. Good. I'm never going back to one of those labs.
+@emerson
+ev.see: Lord, that's a big fella. And there's a little one in him. Everybody stick with me! | I've seen siege towers with better manners!
+sn.held: It's got hold of me! Look after the others FIRST! | Whoa, there! WHOA!
+sn.free: Good arm on you! Thank you, friend.
+@axel
+ev.see: That is a MECH! That's a real MECH! I hate that it's so COOL! | Look at that linkage! ...No! Bad! Bad robot!
+sn.held: It's got my leg! It's got BOTH my legs! | Whoa whoa whoa! Not a drill!
+sn.free: You're a legend! I'm all goopy!
+@gameboy
+ev.see: NEW CHALLENGER! He's got a cockpit! No fair! I AM a cockpit! | Final boss music! That's FINAL boss music!
+sn.held: Mash the buttons! MASH THE BUTTONS! | I'm grabbed! GRABBED! Press anything!
+sn.free: COMBO BREAKER! Woo!
+@aristo
+ev.see: Somebody very small has come into a great deal of money. | How vulgar. How LARGE. How very much closer it's getting.
+sn.held: I am being HANDLED! | This is silk! This is... would somebody PLEASE?
+sn.free: You needn't mention how that sounded. Thank you. Truly.
+@axiom
+ev.see: COMPARABLE UNIT. INFERIOR LEGS. | ONE PILOT DETECTED. HE IS NOT WEARING A SEAT BELT.
+sn.held: LIMB SEIZED. SEIZING IT BACK. | RESTRAINT REJECTED. PLEASE WAIT.
+sn.free: ASSISTANCE LOGGED. ASSISTANCE APPRECIATED.
+@patch
+ev.see: It's all brand-new parts! Not one of them's ever been fixed! | There's somebody in there! Hello! ...He doesn't want to be friends!
+sn.held: It's pulling my patches! They'll come OFF! | Ow! Ow! That bit's only GLUED!
+sn.free: All my pieces are still here! You're the best glue!
+@steve
+ev.see: bro is piloting a GUNDAM | ok who let the villager have a mech
+sn.held: yo it got me. it GOT me | cant move cant move cant MOVE
+sn.free: clutch!! ty ty ty
+@allie
+ev.see: Okay! Giant evil robot! This is what we TRAINED for! | Somebody's compensating! LOUDLY!
+sn.held: Gotcha moment! I'm got! I'm very GOT! | Heroes need help too! That's the whole POINT!
+sn.free: And THAT'S teamwork! High five! Ew. Slime five!
+@vivi
+ev.see: What did that COST? Who's his backer? I want his BACKER! | He's five inches tall and he's got a better machine than me. I'll end him.
+sn.held: Unhand me! I'm INSURED! | My SPRING! It's got me by the SPRING!
+sn.free: I'd tip you. I'd actually tip you. That's how frightened I was.

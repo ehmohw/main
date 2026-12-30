@@ -82,7 +82,7 @@ class CFG:
     snd = staticmethod(snd)
     # (the Overworld outside an invasion, and the Nether, are never its: one found there melts; a tame one is its owner's)
     SEC_EXTRA = [f'execute unless entity @s[tag=bm.bxtame] if dimension minecraft:the_nether run return run function bm:{PFX}/melt',
-                 f'execute unless entity @s[tag=bm.bxtame] if dimension minecraft:overworld unless score #inv bm.bm matches 1 run return run function bm:{PFX}/melt']
+                 f'execute unless entity @s[tag=bm.bxtame] unless entity @s[tag=bm.velkeep] if dimension minecraft:overworld unless score #inv bm.bm matches 1 run return run function bm:{PFX}/melt']
     TICK_EXTRA = [f'execute if score @s bm.ms matches 9 run function bm:{PFX}/s/beam',
                   *[f'execute if score @s bm.ms matches {r} unless entity @s[tag=bm.bxhalf] unless entity @s[tag=bm.bxtame] if score #h bm.rng matches ..{FLOOR + HP // 2} '
                     f'run function bm:{PFX}/brood' for r in ('2..5', '8')]]
@@ -281,7 +281,7 @@ def generate(G):
     fn(f'{P}/inv/drop', ['execute if block ~ ~-1 ~ #minecraft:replaceable run return 0', 'execute unless block ~ ~ ~ #minecraft:air run return 0',
                          'execute if predicate bm:p255/in_box run return 0', f'function bm:{P}/beam_hi',
                          'tag @e[type=minecraft:husk,tag=bm.bmire,distance=..14,sort=nearest,limit=1] add bm.bxinv', 'scoreboard players set #bxok bm.rng 1'])
-    G.FUNCS['p32/inv/end'].append(f'execute as @e[type=minecraft:husk,tag=bm.bmire,tag=!bm.bxtame] at @s if dimension minecraft:overworld run function bm:{P}/melt')
+    G.FUNCS['p32/inv/end'].append(f'execute as @e[type=minecraft:husk,tag=bm.bmire,tag=!bm.bxtame,tag=!bm.velkeep] at @s if dimension minecraft:overworld run function bm:{P}/melt')
 
     # ================================================================== the Armada: the Bio-Wave's finale, and the rare one aboard
     import p2.armadacfg as AC

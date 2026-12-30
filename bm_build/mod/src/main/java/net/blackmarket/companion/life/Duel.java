@@ -30,20 +30,67 @@ final class Duel {
 	static final double RING = 48;
 	/** (body/Hush) */
 	static boolean still(ServerLevel lv, BlockPos at) {
-		if (Shadows.at(lv, at, RING)) return true;
+		if (Shadows.at(lv, at, RING) || Elites.at(lv, at, RING)) return true;
 		for (Entity e : Present.watched("bm.salboss")) if (e.level() == lv && e.distanceToSqr(at.getX(), at.getY(), at.getZ()) < RING * RING) return true;
 		return false;
 	}
-	static void init() { Present.watch("bm.salboss"); }
+	static void init() {
+		Present.watch("bm.salboss");
+		// (the owner: "Life-leeching weapons and passives won't work on Elite Vorn or Dread Shadows": whatever a blow at one of them gives you back, you haven't got it. However it's given: an enchantment, the pack's own, a set)
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, base, took, blocked) -> { if ((e.entityTags().contains(Shadows.HOST) || e.entityTags().contains(Elites.HOST)) && src.getEntity() instanceof ServerPlayer p) DRY.computeIfAbsent(p.getUUID(), k -> new float[] { 0, p.getHealth(), p.getAbsorptionAmount() })[0] = Life.now + 3; });
+	}
+	/** {till when, what they had the tick before, and over and above that} */
+	private static final Map<UUID, float[]> DRY = new HashMap<>();
+	private static void dry(ServerPlayer p) {
+		float[] d = DRY.get(p.getUUID()); if (d == null) { if (Shadows.on(p) || Elites.on(p) || Life.now % 10 == 0 && still((ServerLevel) p.level(), p.blockPosition())) DRY.put(p.getUUID(), new float[] { 0, p.getHealth(), p.getAbsorptionAmount() }); return; }
+		if (Life.now <= d[0] && p.isAlive()) { if (p.getHealth() > d[1] && d[1] > 0) p.setHealth(d[1]); if (p.getAbsorptionAmount() > d[2]) p.setAbsorptionAmount(d[2]); } else if (Life.now % 100 == 0 && !still((ServerLevel) p.level(), p.blockPosition())) { DRY.remove(p.getUUID()); return; }
+		d[1] = p.getHealth(); d[2] = p.getAbsorptionAmount();
+	}
+
+	// ================================================================ when one may come at all
+	/**
+	 * The owner: "add some guards and protections. No more than 1 can spawn in a 5-10 min interval. If one is defeated, another can't spawn until the next night. 2-3 max on invasion or blood moon nights. And they can't spawn during another active boss or simultaneously." Both kinds go through here, and it's kept with the world (Town.House.did).
+	 */
+	static boolean may(ServerPlayer p) {
+		if (!(p.level() instanceof ServerLevel lv) || Shadows.on(p) || Elites.on(p) || still(lv, p.blockPosition())) return false; for (ServerPlayer q : lv.players()) if (q != p && q.distanceTo(p) < 128 && (Shadows.on(q) || Elites.on(q))) return false;
+		if (Hunters.on(p) || boss(lv, p)) return false; MinecraftServer s = lv.getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s); if (now < h.did.getOrDefault("duel.next", 0L)) return false;
+		String w = Nightfall.which(s); if (w.equals("blood") || w.equals("invasion")) { long night = now / 24000L; return h.did.getOrDefault("duel.night", -1L) != night || h.did.getOrDefault("duel.count", 0L) < 2 + night * 7 % 2; }
+		return now >= h.did.getOrDefault("duel.won", 0L);
+	}
+	/** by the world's own clock, that sleeping moves on and nothing sets back */
+	private static long clock(MinecraftServer s) { return s.overworld().getDefaultClockTime(); }
+	/** somebody else's fight: the pack's bosses, the great vanilla ones, and anything with a name over it and that much health */
+	private static boolean boss(ServerLevel lv, ServerPlayer p) { return !lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(96), m -> m.isAlive() && (m.entityTags().contains("bm.boss") || m.entityTags().contains("bm.vboss") || m.entityTags().contains("bm.salboss") || m instanceof net.minecraft.world.entity.boss.wither.WitherBoss || m instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon || m instanceof net.minecraft.world.entity.monster.warden.Warden || m instanceof net.minecraft.world.entity.monster.ElderGuardian) && !(m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame())).isEmpty(); }
+	/** one's come */
+	static void came(ServerPlayer p) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), night = now / 24000L; h.did.put("duel.next", now + 6000 + Rooms.rnd(6000)); h.did.put("duel.count", h.did.getOrDefault("duel.night", -1L) == night ? h.did.getOrDefault("duel.count", 0L) + 1 : 1L); h.did.put("duel.night", night); Town.touch(); }
+	/** and been beaten: that's the last, till it's dark again tomorrow. (And five to ten minutes from now, whatever sort of night it is) */
+	static void won(ServerPlayer p) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), t = now % 24000L, dusk = now - t + 13000 + (t >= 13000 ? 24000 : 0); h.did.put("duel.won", dusk); h.did.put("duel.next", Math.max(h.did.getOrDefault("duel.next", 0L), now + 6000 + Rooms.rnd(6000))); Town.touch(); }
+
+	// ================================================================ how hard
+	/** the owner: "should pose a challenge even for a decked out player with three active, tier 3 followers": everybody who's with you counts, by how far they've been honored */
+	static double health(ServerPlayer p, double base, double each) { int n = 0; for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 40) n += 1 + Shadows.tier(p, st.r.key); return base + each * Math.min(12, n); }
+	/** how much it can be hurt in a second. More than that, all at once, and most of it's wasted: the time for that's when it's open. By what it had, not by who did what: some of what's done to it never asks (Shadows.one) */
+	static final class Hide {
+		private final float[] was = new float[20]; private int at = -1; private float last = -1;
+		/** (a parry's its own reward) */
+		void skip(LivingEntity h) { last = h.getHealth(); }
+		void each(LivingEntity h, boolean open) { float now = h.getHealth(); if (last < 0) last = now; at = (at + 1) % 20; was[at] = Math.max(0, last - now); float sum = 0; for (float f : was) sum += f; float cap = h.getMaxHealth() * (open ? .034f : .013f); if (sum > cap && was[at] > 0) { float over = Math.min(was[at], sum - cap), back = over * .72f; h.setHealth(Math.min(h.getMaxHealth(), now + back)); was[at] -= back; } last = h.getHealth(); }
+	}
+	/** a blow of theirs: to one of yours, so much and a share of all it has; to you, as anything would, but that some of it goes past whatever you've got on (bm:sunder) */
+	static void hit(ServerLevel lv, net.minecraft.world.entity.Mob by, LivingEntity t, double n) {
+		t.setInvulnerableTime(0); if (t instanceof net.minecraft.world.entity.TamableAnimal && net.blackmarket.companion.Followers.isPackFollower(t)) { t.hurtServer(lv, lv.damageSources().indirectMagic(by, by), (float) (n * 1.35 + Math.min(18, t.getMaxHealth() * .04))); return; }
+		t.hurtServer(lv, by.damageSources().mobAttack(by), (float) (n * .7)); if (!t.isAlive()) return; t.setInvulnerableTime(0); t.hurtServer(lv, lv.damageSources().source(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "sunder")), by, by), (float) (n * .32));
+	}
 
 	// ---------------- who's swung, and when
 	private static final Map<UUID, float[]> ARM = new HashMap<>();
 	private static final class Said { int at, told; }
 	private static final Map<UUID, Said> NUL = new HashMap<>();
-	static void stopping() { ARM.clear(); NUL.clear(); }
+	static void stopping() { DRY.clear(); ARM.clear(); NUL.clear(); }
 	/** (Life, every tick, before the fights) */
 	static void tick(MinecraftServer s) {
-		for (ServerPlayer p : s.getPlayerList().getPlayers()) { float[] a = ARM.computeIfAbsent(p.getUUID(), k -> new float[] { 0, -1000, 0 }); float w = p.isSwinging() ? p.getSwingAnimation(1f) : 0; boolean sw = p.isSwinging(), bl = p.isBlocking(); if (sw && (a[0] <= 0 || w < a[0] - .01f) || bl && a[2] == 0) a[1] = Life.now; a[0] = sw ? Math.max(.001f, w) : 0; a[2] = bl ? 1 : 0; }
+		Nulls.tick(s);
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) { float[] a = ARM.computeIfAbsent(p.getUUID(), k -> new float[] { 0, -1000, 0 }); float w = p.isSwinging() ? p.getSwingAnimation(1f) : 0; boolean sw = p.isSwinging(), bl = p.isBlocking(); if (sw && (a[0] <= 0 || w < a[0] - .01f) || bl && a[2] == 0) a[1] = Life.now; a[0] = sw ? Math.max(.001f, w) : 0; a[2] = bl ? 1 : 0; dry(p); }
 		NUL.entrySet().removeIf(e -> Life.now - e.getValue().at > 30);
 	}
 	/** it's struck at whatever's coming, this moment or the last couple, and it was looking that way */

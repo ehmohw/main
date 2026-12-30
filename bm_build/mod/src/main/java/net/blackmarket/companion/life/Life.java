@@ -107,7 +107,7 @@ public final class Life {
 	 *  animation let go, the bonds saved. */
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
-		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Shadows.stopping(); Duel.stopping(); Hunters.stopping(); OwnShadow.stopping(); Dragging.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Pocket.stopping(); HeroFlight.stopping(); AxiomFight.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
+		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Shadows.stopping(); Elites.stopping(); OwnElite.stopping(); Snare.stopping(); Duel.stopping(); Hunters.stopping(); OwnShadow.stopping(); Dragging.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Pocket.stopping(); HeroFlight.stopping(); AxiomFight.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
 		Seat.stopping();   // [skirts]
 		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping();
 		Arms.save();
@@ -161,12 +161,12 @@ public final class Life {
 		Reactions.init();
 		Hearts.init();
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(s -> Quips.tick());       // (3.6y: whose words they were)
-		Touch.init(); OwnShadow.init(); Shadows.init(); Duel.init(); Dragging.init();
+		Touch.init(); OwnShadow.init(); Shadows.init(); Duel.init(); Elites.init(); OwnElite.init(); Dragging.init();
 		EmmaAxe.init();
 		GearCombos.init();
 		Barefoot.init();   // [feet]
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
-		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); Pocket.run(); GameFight.run(); Heiress.run(); Duel.tick(sv); Shadows.tick(sv); Hunters.tick(sv); OwnShadow.tick(sv); Dragging.tick(sv); HeroFlight.run(); try { Duo.run(); Zoomies.run(); Outside.run(); Concert.run(); Museum.run(sv); Steve.run(); Heirlooms.tick(sv); Smudge.run(); Axiom.run(); Buddies.run(); Baking.saved(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); Pocket.run(); GameFight.run(); Heiress.run(); Duel.tick(sv); Shadows.tick(sv); Elites.tick(sv); OwnElite.tick(sv); Hunters.tick(sv); OwnShadow.tick(sv); Dragging.tick(sv); HeroFlight.run(); try { Duo.run(); Zoomies.run(); Outside.run(); Concert.run(); Museum.run(sv); Steve.run(); Heirlooms.tick(sv); Smudge.run(); Axiom.run(); Buddies.run(); Baking.saved(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Town::load);
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 7) try { Town.tick(sv); Quiet.tick(sv); Brew.tick(sv); Match.tick(sv); Newcomers.tick(sv); if (now % 40 < 20) { Nightfall.tick(sv); Concert.tick(sv); } for (ServerPlayer q : sv.getPlayerList().getPlayers()) Zoomies.tick(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } });
 		ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready() && now % 20 == 13) try { Headroom.tick(); Outdoors.tide(sv); Dreams.tick(); Pranks.tick(sv); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: headroom", x); } });
@@ -243,7 +243,7 @@ public final class Life {
 			Outdoors.run(p, fight);
 			Sights.night(p);
 			if (now % 10 == 0) { boolean war = p.tickCount - p.getLastHurtByMobTimestamp() < 100 || p.tickCount - p.getLastHurtMobTimestamp() < 100; Blasts.tick(p); Away.tick(p, war); Bits.tick(p, war); }
-			if (now % 20 == 0) { net.blackmarket.companion.body.HeistSize.tick(p); if (p.level() instanceof ServerLevel here && !pp.sleeping) { Shadows.look(here.getServer(), p); Hunters.look(here.getServer(), p); Dangers.tick(here, p, crew, fight); Dress.tick(p, crew, fight); Quirks.tick(p, crew, fight); Ensemble.tick(p, crew); Outdoors.tick(here, p, pp, crew, fight); Haunts.tick(here, p, pp, crew, fight); Vistas.tick(here, p, pp, crew, fight); Forms.tick(here, p, crew, fight); Rooms.abroad(p, crew, fight); Gear.tick(here, p, crew, fight); Perils.tick(p); Opinions.tick(here, p, fight); Homecoming.tick(here, p, crew, fight); Doubles.tick(here, p, crew, fight); Wardrobe.tick(p, crew, fight); Doings.tick(p, crew, fight); Temper.tick(here, p, fight); } }
+			if (now % 20 == 0) { net.blackmarket.companion.body.HeistSize.tick(p); if (p.level() instanceof ServerLevel here && !pp.sleeping) { Shadows.look(here.getServer(), p); Elites.look(here.getServer(), p); Hunters.look(here.getServer(), p); Dangers.tick(here, p, crew, fight); Dress.tick(p, crew, fight); Quirks.tick(p, crew, fight); Ensemble.tick(p, crew); Outdoors.tick(here, p, pp, crew, fight); Haunts.tick(here, p, pp, crew, fight); Vistas.tick(here, p, pp, crew, fight); Forms.tick(here, p, crew, fight); Rooms.abroad(p, crew, fight); Gear.tick(here, p, crew, fight); Perils.tick(p); Opinions.tick(here, p, fight); Homecoming.tick(here, p, crew, fight); Doubles.tick(here, p, crew, fight); Wardrobe.tick(p, crew, fight); Doings.tick(p, crew, fight); Temper.tick(here, p, fight); } }
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
 		}

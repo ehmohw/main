@@ -33,6 +33,7 @@ public final class Switches {
 		ALL.put("voidstorms", new S("Void Storms", "The End's storms, when gravity heaves (rare, and a minute long)", "#sw_storm", "#vst", "bm:p200/vst/end"));
 		ALL.put("dreadshadows", new S("Dread Shadows", "Dread Shadows, in hard mode: dark copies of your strongest followers", "#sw_shadow", null, null));
 		ALL.put("hunters", new S("Hunters", "Hunters, in hard mode: they come for followers with all three honors", "#sw_hunt", null, null));
+		ALL.put("elitevorn", new S("Elite Vorn", "The Vorn's great suits: on Invasion Nights, round crashed ships, and under Dreadnoughts", "#sw_elite", null, null));
 		ALL.put("axiomtools", new S("Axiom's Leveler and Pump", "Axiom's tier 3 tools: the leveler (flattens a road) and the pump (removes water and lava)", "#sw_axiom", null, null));
 		ALL.put("hardmode", new S("Hard Mode", "Hard mode, whoever has beaten the Hollow King", "#hard", null, null));
 	}

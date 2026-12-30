@@ -97,7 +97,7 @@ ds.slain: There, now. That thread's been cut clean off. No more unraveling. | Oh
 ev.slain: Such long arms, and nobody to hold. Well, it's over now. | I've dropped nine stitches. NINE! Let's all sit down.
 @vexis
 ds.slain: Threat erased. By an unknown ally. I'd like to salute it. | I don't believe in that sort of light. I'm revising that.
-ev.slain: I trained with that one's kind. They'd have made me one. I'm glad I ran. | It heard my name, at the end. It said the old one. It was wrong.
+ev.slain: He laughed at people for a living. Good riddance. ...Could somebody save me the shoulder joints? | It wouldn't raise a hand to me. It still thinks that I give the orders. Here's one: never again.
 @emerson
 ds.slain: Is everybody whole? Emma? ...Everybody's whole. Thank God. | I've buried that sort of thing before. I've never seen it LIFTED away.
 ev.slain: Big bully. That's all it was, under all that. Well done, everyone. | I'd like to get you all home. I'd like that a great deal.

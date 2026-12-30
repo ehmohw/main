@@ -184,5 +184,70 @@
   "sounds": [
    "bmcompanion:shadow/holy"
   ]
+ },
+ "vorn.drop": {
+  "sounds": [
+   "bmcompanion:vorn/drop"
+  ]
+ },
+ "vorn.roar": {
+  "sounds": [
+   "bmcompanion:vorn/roar"
+  ]
+ },
+ "vorn.laugh": {
+  "sounds": [
+   "bmcompanion:vorn/laugh"
+  ]
+ },
+ "vorn.chitter": {
+  "sounds": [
+   "bmcompanion:vorn/chitter"
+  ]
+ },
+ "vorn.cut": {
+  "sounds": [
+   "bmcompanion:vorn/cut"
+  ]
+ },
+ "vorn.bolt": {
+  "sounds": [
+   "bmcompanion:vorn/bolt"
+  ]
+ },
+ "vorn.charge": {
+  "sounds": [
+   "bmcompanion:vorn/charge"
+  ]
+ },
+ "vorn.blast": {
+  "sounds": [
+   "bmcompanion:vorn/blast"
+  ]
+ },
+ "vorn.grab": {
+  "sounds": [
+   "bmcompanion:vorn/grab"
+  ]
+ },
+ "vorn.step": {
+  "sounds": [
+   "bmcompanion:vorn/step"
+  ]
+ },
+ "vorn.turn": {
+  "sounds": [
+   "bmcompanion:vorn/turn"
+  ]
+ },
+ "vorn.fall": {
+  "sounds": [
+   "bmcompanion:vorn/fall"
+  ]
+ },
+ "vorn.hum": {
+  "sounds": [
+   "bmcompanion:vorn/hum"
+  ]
  }
 }
