@@ -36,6 +36,8 @@ def textures(A):
     for d, (pale, lit, h) in D.items():
         q = one(B('skiff_green_hull')); out[f'{d}_plate'] = tint(q, None, .6, 1.04, pale, .55); out[f'{d}_deck'] = tint(one(B('skiff_green_deck')), None, .6, .92, pale, .35); out[f'{d}_trim'] = tint(one(B('skiff_gold_hull')), h if d != 'sun' else None, .75, 1.0)
         out[f'{d}_dome'] = one(B('skiff_green_dome')); out[f'{d}_belly'] = tint(one(B('skiff_belly')), None, 1, 1.25, pale, .2); out[f'{d}_lamp'] = tint(one(B('vx_glow_l')), h, .8, 1.1); out[f'{d}_core'] = tint(one(B('vx_reactor')), h, .85, 1.05); out[f'{d}_mark'] = tint(one(B('vx_patch')), h, .9, 1)
+    import regrid
+    for k in out: out[k] = regrid.down(out[k], max(8, out[k].width // 2)) if out[k].width >= 32 else out[k]                      # (7.1: as coarse as the pack's other Vorn)
     for k, im in out.items(): im.save(A + f'textures/block/ufo_{k}.png')
     return out
 
@@ -52,21 +54,20 @@ class Ship:
         if t in GLOW: e['light_emission'] = 15; e['shade'] = False
         s.e.append(e); return s
     def disc(s, r, y0, y1, t, c=(8, 8), rz=None, k=1.0):
-        """round, or nearly: four strips across each other"""
-        rz = rz or r; q = .4142
-        s.box((c[0] - r, y0, c[1] - rz * q), (c[0] + r, y1, c[1] + rz * q), t, None, k); s.box((c[0] - r * q, y0, c[1] - rz), (c[0] + r * q, y1, c[1] + rz), t, None, k)
-        if abs(r - rz) < .01:
-            for a in (45, -45): s.box((c[0] - r, y0, c[1] - r * q), (c[0] + r, y1, c[1] + r * q), t, ('y', a, [c[0], (y0 + y1) / 2, c[1]]), k)
-        else: s.box((c[0] - r * .78, y0, c[1] - rz * .78), (c[0] + r * .78, y1, c[1] + rz * .78), t, None, k)
+        """a square with its corners stepped (7.1, the owner: "I'd go ahead and rework all the UFO variants to look less curvy"; it was sixteen-sided, near enough). A small one's a block"""
+        rz = rz or r; B = lambda x, z: s.box((c[0] - x, y0, c[1] - z), (c[0] + x, y1, c[1] + z), t, None, k); r, rz = r * .97, rz * .97
+        if r < 5: return B(r * .86, rz * .86)
+        B(r, rz * .64); B(r * .64, rz)
+        if r > 7: B(r * .84, rz * .84)
         return s
     def ring(s, r, w, y0, y1, t, n=8, turn=0, k=1.0, gap=0):
-        """hollow: n (8) sides"""
-        side = r * .4142 * (1 - gap)
-        for i in range(8):
-            if n == 4 and i % 2: continue
-            a = i * 45 + turn; o = [8, (y0 + y1) / 2, 8]; m = a % 90; m = m - 90 if m > 45 else m; qd = round((a - m) / 90) % 4
-            ends = {0: ((8 - side, y0, 8 - r), (8 + side, y1, 8 - r + w)), 1: ((8 - r, y0, 8 - side), (8 - r + w, y1, 8 + side)), 2: ((8 - side, y0, 8 + r - w), (8 + side, y1, 8 + r)), 3: ((8 + r - w, y0, 8 - side), (8 + r, y1, 8 + side))}[qd]
-            s.box(*ends, t, ('y', m, o) if abs(m) > .01 else None, k)
+        """hollow: four sides, the corners stepped in"""
+        q = r * .97; a, c = q * .62 * (1 - gap), q * .82
+        for sg in (-1, 1):
+            f = lambda v: 8 + sg * v
+            s.box((8 - a, y0, f(q - w)), (8 + a, y1, f(q)), t, None, k); s.box((f(q - w), y0, 8 - a), (f(q), y1, 8 + a), t, None, k)
+            if not gap:
+                for sx in (-1, 1): s.box((8 + sx * (c - w), y0, f(c - w)), (8 + sx * (c + .4), y1, f(q - w * .4)), t, None, k); s.box((8 + sx * (a - .2), y0, f(c - w * .2)), (8 + sx * (c + .2), y1, f(q - w * .1)), t, None, k); s.box((8 + sx * (c - w * .2), y0, f(a - .2)), (8 + sx * (q - w * .1), y1, f(c + .2)), t, None, k)
         return s
     def both(s, a, b, t, rot=None, k=1.0):
         """and the same on the other side"""

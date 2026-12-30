@@ -146,6 +146,7 @@ public final class Axiom {
 		Kept k = of(p); String now = paint(k); var g = new net.blackmarket.companion.ui.Page("Axiom's Wardrobe", 0x4A92E0).text("Both of his forms wear the same skin. His abilities work in all of them.");
 		String[][] all = { { "", "Rusted Autumn", "Orange and brown, as the Autumn Kingdom left him.", "" }, { "blue", "Kingdom Blue", "Blue steel, as he was made.", "Bring Axiom to the Underwater Kingdom to unlock this." }, { "dread", "Dread", "Black and red, with the dark in its seams.", "Give Axiom a Shadow Essence to unlock this and the Dread Spin." }, { "vorn", "Vorn", "Violet, black and green.", "Give Axiom Vorn DNA to unlock this and the Vorn Forcefield." } }; int[] col = { 0xD2702A, 0x4A92E0, 0xD01838, 0x5CFF70 }; List<String> can = paints(k);
 		for (int i = 0; i < all.length; i++) { String[] a = all[i]; boolean ok = can.contains(a[0]); g.button((a[0].equals(now) ? "\u2714 " : "") + a[1] + (ok ? "" : " (locked)"), ok ? col[i] : 0x808080, ok ? a[2] : a[3], q -> { Kept o = of(q); if (!paints(o).contains(a[0])) { q.sendOverlayMessage(Component.literal(a[3]).withColor(0xE8D8B0)); } else { o.paint = a[0].isEmpty() ? null : a[0]; dirty = true; save(); for (Life.S st : Life.crew(q)) if (st.r.key.equals("axiom")) { Life.particles(st.f, "minecraft:electric_spark", 24); Life.at(st.f, "playsound minecraft:item.dye.use neutral @a[distance=..20] ~ ~ ~ 1 0.8"); } } wardrobe(q); }); }
+		boolean old = Classic.on(p, "axiom"); g.button("Look: " + (old ? "Classic" : "New"), 0xFFFFFF, "New: chunkier pixels. Classic: how he used to look. Works with every skin.", q -> Classic.turn(q, "axiom", !old));
 		g.button("Plating, aura & accessories", 0xE8C8F0, "Plating colors (they show on Rusted Autumn), particles, accessories and more.", q -> { more = true; try { if (!Dresser.instead(q, "axiom")) q.level().getServer().getCommands().performPrefixedCommand(q.level().getServer().createCommandSourceStack().withSuppressedOutput(), "execute as " + q.getStringUUID() + " at @s run function bm:p119/plain/axiom"); } finally { more = false; } });
 		g.show(p, 2);
 	}
@@ -531,9 +532,9 @@ public final class Axiom {
 	}
 	/** its legs and its shard, for the air (jet_art.py's), or its own */
 	private static void shape(TamableAnimal f, boolean jets, boolean flat, String drill) {
-		var b = net.blackmarket.companion.body.Bodies.of(f); if (b == null) return; String coat = null; for (var d : b.parts) if (d instanceof Display.ItemDisplay i && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier q && q.getPath().matches("q[mx]_body.*")) coat = q.getPath().substring(7);        // (6.5: a tool's in whatever paint he is)
+		var b = net.blackmarket.companion.body.Bodies.of(f); if (b == null) return; String coat = null; for (var d : b.parts) if (d instanceof Display.ItemDisplay i && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier q && Classic.plain(q.getPath()).matches("q[mx]_body.*")) coat = Classic.plain(q.getPath()).substring(7);        // (6.5: a tool's in whatever paint he is)
 		for (var d : b.parts) {
-			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p0 = m.getPath(), p = p0.replaceFirst("^qx_", "qm_"), to = p;
+			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p0 = Classic.plain(m.getPath()), p = p0.replaceFirst("^qx_", "qm_"), to = p;
 			if (p.startsWith("qm_shin") || p.startsWith("qj_shin")) to = (jets ? "qj" : "qm") + p.substring(2); else if (p.startsWith("qm_core") || p.startsWith("qj_core")) to = (flat ? "qj" : "qm") + p.substring(2);
 			else if (p.startsWith("qm_orbs") || p.startsWith("qj_drill")) { String sk = p.replaceFirst("^(qm_orbs|qj_drill_[a-z]+)", ""); if (coat != null && Seat.has("qj_drill_boat" + coat)) sk = coat; to = drill.isEmpty() ? "qm_orbs" + sk : "qj_drill_" + drill + sk; }
 			if (!to.equals(p)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
@@ -544,7 +545,7 @@ public final class Axiom {
 		for (Life.S st : Life.STATES.values()) {
 			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean mega = Grip.mega(st.f);
 			for (var d : b.parts) {
-				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = m.getPath(); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_")) continue; String b0 = p.replaceFirst("^qx_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
+				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_")) continue; String b0 = p.replaceFirst("^qx_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
 				if (!coat.equals("_rust")) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
 			}
 		}
@@ -596,7 +597,7 @@ public final class Axiom {
 	/** its eyes, in an ore's color ("": its own again): the head's model, whatever plating it has on */
 	static void eyes(TamableAnimal f, String ore) {
 		Display.ItemDisplay h = Seat.part(f, "head"); if (h == null) return;
-		ItemStack it = h.getSlot(0).get(); Identifier m = it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getPath().matches("q[mx]_head.*")) return; String h0 = m.getPath().replaceFirst("^qx_", "qm_");
+		ItemStack it = h.getSlot(0).get(); Identifier m = it.get(DataComponents.ITEM_MODEL); if (m == null || !Classic.plain(m.getPath()).matches("q[mx]_head.*")) return; String h0 = Classic.plain(m.getPath()).replaceFirst("^qx_", "qm_");
 		String to = h0.replaceFirst("^qm_head(_x[a-z]+)?", ore.isEmpty() ? "qm_head" : "qm_head_x" + ore); if (to.equals(h0)) return;
 		ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); h.getSlot(0).set(c);
 	}

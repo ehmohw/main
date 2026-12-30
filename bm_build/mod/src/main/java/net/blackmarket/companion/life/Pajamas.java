@@ -188,7 +188,7 @@ public final class Pajamas {
 		for (Life.S st : Life.STATES.values()) if (OWN.contains(st.r.key) && st.f.level() == level && !st.f.isRemoved() && Seat.part(st.f, "head") instanceof Display.ItemDisplay h) {      // (the Chef's and the queens': the rest are HomeWear's)
 			var id = ((ItemDisplayAccess) h).bm$item().get(DataComponents.ITEM_MODEL); boolean off = hatless(st.f);
 			if (id == null || !id.getNamespace().equals("bm")) continue;
-			String m = id.getPath();
+			String m = Classic.plain(id.getPath());
 			if (off && Seat.has("relax_" + m)) ((ItemDisplayAccess) h).bm$set(Seat.as(h, "relax_" + m)); else if (!off && m.startsWith("relax_")) ((ItemDisplayAccess) h).bm$set(Seat.as(h, m.substring(6)));
 		}
 		TURN.entrySet().removeIf(e -> {

@@ -64,8 +64,10 @@ def ooze(t, lit, seed, tall=20):
     for _ in range(3): q = r.uniform(2, tall * .6); m.append(box((8 - 3.6, q, 7.5), (8 + 3.6, q + .7, 8.5), lit, ('y', r.choice((0, 45, 22.5)), (8, 8, 8)), 11))
     return m
 def limb(t, lit):
-    """a length of tentacle, down z, and its end: it's as long as it's drawn (life/Limbs)"""
-    return [box((8 - 2.2, 8 - 2.2, 0), (8 + 2.2, 8 + 2.2, 16), t, ('z', q, (8, 8, 8))) for q in (0, 45)] + [box((8 - 2.7, 8 - 2.7, 5.5), (8 + 2.7, 8 + 2.7, 9.5), t), box((8 - .45, 5.1, 1), (8 + .45, 5.7, 5), lit, None, 11), box((8 - .45, 5.1, 10.5), (8 + .45, 5.7, 14), lit, None, 11)], [box((8 - 2.2, 8 - 2.2, 8), (8 + 2.2, 8 + 2.2, 16), t, ('z', q, (8, 8, 8))) for q in (0, 45)] + [box((8 - 1.5, 8 - 1.5, 1), (8 + 1.5, 8 + 1.5, 9), t, ('z', q, (8, 8, 8))) for q in (0, 45)] + [box((8 - .8, 8 - .8, -7), (8 + .8, 8 + .8, 2), lit, None, 13)] + [box((8 + sx * 1.6 - .4, 8 + sy * 1.6 - .4, 6), (8 + sx * 1.6 + .4, 8 + sy * 1.6 + .4, 11), lit, ('y' if sx else 'x', (22.5 if sx > 0 or sy < 0 else -22.5), (8, 8, 10)), 9) for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    """a length of tentacle, down z, and its end: it's as long as it's drawn (life/Limbs). 7.1, the owner: "rework ... the tentacles on Dread Shadows": square, in blocks that step, a red eye of light down the belly of it (they were eight-sided)"""
+    a = [box((5.6, 5.6, 0), (10.4, 10.4, 16), t), box((5, 5, 3), (11, 11, 7), t), box((5, 5, 11), (11, 11, 15), t), box((7, 4.7, 4), (9, 5.2, 6), lit, None, 11), box((7, 4.7, 12), (9, 5.2, 14), lit, None, 11)]
+    b = [box((5.6, 5.6, 9), (10.4, 10.4, 16), t), box((5, 5, 11), (11, 11, 15), t), box((6.2, 6.2, 3), (9.8, 9.8, 9.4), t), box((7, 7, -2), (9, 9, 3.4), t), box((7.4, 7.4, -7), (8.6, 8.6, -1.6), lit, None, 13), box((7, 4.7, 12), (9, 5.2, 14), lit, None, 11), box((7.4, 5.9, 5), (8.6, 6.4, 7), lit, None, 11)]
+    return a, b
 def hand(t, lit):
     """an open hand, reaching down -z, all fingers"""
     m = [box((5.2, 6.9, 7), (10.8, 9.1, 13), t), box((6.6, 7.1, 12.4), (9.4, 8.9, 20), t), box((7.1, 7.4, 19), (8.9, 8.6, 28), t), box((6.4, 6.6, 8), (9.6, 7.0, 11.4), lit, None, 12)]

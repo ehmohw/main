@@ -1071,6 +1071,7 @@ if __name__ == '__main__':
     import gemini43; gemini43.apply(OUTROOT + '/BlackMarket_RP')     # 4.4: what was only ever drawn into the jar (4.0 - 4.3o)
     import vivi_art; vivi_art.things(OUTROOT + '/BlackMarket_RP')       # (6.5) Vivienne's safe, and her coin
     import touchup; print(touchup.apply(OUTROOT + '/BlackMarket_RP'))     # (7.1) the Chef's hairline, the Statue's ghost
+    import minecrafty; print(minecrafty.apply(OUTROOT + '/BlackMarket_RP'))     # (7.1) the blocky ones, and one size of pixel to everybody
     import shadow_art; shadow_art.apply(OUTROOT + '/BlackMarket_RP', os.path.dirname(os.path.abspath(__file__)) + '/mod/src/main/resources/assets/bmcompanion')     # (6.5) Dread Shadows: after everybody else's models, since it takes their shapes
     import elite_art; elite_art.apply(OUTROOT + '/BlackMarket_RP', os.path.dirname(os.path.abspath(__file__)) + '/mod/src/main/resources')     # (6.8) the Elite Vorn
     import cakes_art; cakes_art.apply(OUTROOT + '/BlackMarket_RP')     # (6.9) the Cake's costumes

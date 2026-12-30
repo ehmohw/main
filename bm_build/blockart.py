@@ -31,6 +31,11 @@ class Skin:
             for y in range(hh):
                 for x in range(w):
                     if x % 12 == 11 or y % 10 == 9: L[y][x] -= 1
+        if p == 'moss':                                    # (hanging in ragged layers)
+            for x in range(w):
+                y = -r.randrange(4)
+                while y < hh:
+                    n = r.choice((4, 5, 6, 7)); [add(x, y + i, (1.1 if i == 0 else .4 if i < 2 else 0 if i < n - 2 else -.6 if i < n - 1 else -1.4)) for i in range(n)]; y += n
         if p == 'crystal':
             for y in range(hh):
                 for x in range(w): L[y][x] += 1.4 if x == w // 3 else -.9 if x > w * .6 else .3 if (x + y) % 5 == 0 else 0
