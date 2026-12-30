@@ -68,6 +68,7 @@ def man_eye(im, cx, y, iris, flip, kind, tall=7, lid=0, w=12, iw=5):
 
 def face(kind, c):
     """the family's face (royal_face), a man's: a firmer brow, no blush to speak of, his hair over the top of it; a beard if he has one"""
+    if c.get('facefn'): return c['facefn'](kind, c)                 # (Allie's: allie_art)
     im = Image.new('RGBA', (64, 64), hexc(c['skin'])); sk = c['skin_dk']
     for y in range(8):
         for x in range(36): put(im, x, y, sk)

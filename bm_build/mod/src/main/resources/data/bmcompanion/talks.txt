@@ -1088,11 +1088,11 @@ kettle: LIDS! LIDS! LIDS!
 ava: You've come undone at the shoulder, dear. May I?
 patch: You're SEWING me! Nobody ever SEWED me! It's always GLUE!
 ava: There. A proper stitch. It's got a little anchor on it.
-@home emerson+emma+ava
+@any emerson+emma+ava
 emma: We're all here. At the same time. In one ROOM.
 ava: So we are.
 emerson: Nobody move. I want to look at it.
-@home aristo+pistachio
+@any aristo+pistachio
 aristo: You there! ...I mean. Pistachio. Good morning. Sit down, would you? I'll pour.
 pistachio: Sir, I... YOU'LL pour?
 aristo: I've been practicing on a plant.
