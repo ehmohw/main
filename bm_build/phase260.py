@@ -392,7 +392,7 @@ def generate(G):
         sw_state = []                                          # (3.1o) (slot, score) - a switch whose score is known shows its state
         for c, mm, b, s in prox:
             R = router(c, mm)
-            b = b.replace('text:"Appearance: Female"', 'text:"Appearance: $(r_lhf)"')          # (6.2, the owner: "would be more helpful is Lightbringer's menu said Appearance: Male or Appearance: Female")
+            b = re.sub(r'label:\{text:"Appearance: Female"([^{}]*)\}', lambda m_: 'label:[{text:"Appearance: "%s},"@@RAW:r_lhf@@"]' % m_.group(1), b, count=1)          # (6.2, the owner: "would be more helpful is Lightbringer's menu said Appearance: Male or Appearance: Female")
             obj = switch_obj(R, c)
             b2 = re.sub(r'label:\{text:"([^"]*?)on / off"([^{}]*)\}', lambda m_: 'label:[{text:"%s"%s},"@@RAW:r_s%d@@"]' % (m_.group(1), m_.group(2), s), b, count=1) if obj else b
             if b2 != b:
@@ -409,7 +409,7 @@ def generate(G):
         # the page: the wardrobe's own state (its labels read it), then ours
         st = lambda key, comp: f'data modify storage bm:ui wd.{key} set value {snbt(comp)}'
         opn = [f'function bm:p99/wdst/{w}'] if w in P99.BASE else ['data remove storage bm:ui wd']
-        if w == 'lightbringer': opn += ['data modify storage bm:ui wd.r_lhf set value "Female"', 'execute if score @s bm.lhform matches 1 run data modify storage bm:ui wd.r_lhf set value "Male"']
+        if w == 'lightbringer': opn += ['data modify storage bm:ui wd.r_lhf set value {text:"Female",color:"white",italic:false,bold:true}', 'execute if score @s bm.lhform matches 1 run data modify storage bm:ui wd.r_lhf set value {text:"Male",color:"white",italic:false,bold:true}']
         report['switches showing their state'] = report.get('switches showing their state', 0) + len(sw_state)
         for s_n, obj in sw_state:
             on_if = f'unless entity @s[tag={obj[1]}]' if isinstance(obj, tuple) else f'if score @s {obj} matches 1..'
