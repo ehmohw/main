@@ -71,7 +71,7 @@ public final class OwnShadow {
 			List<Cut> l = new java.util.ArrayList<>(); Quaternionf back = new Quaternionf().rotationY(st.f.yBodyRot * (float) Math.PI / 180); for (Display d : b.parts) if (d instanceof Display.ItemDisplay i && !d.isRemoved() && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier id && !Shadows.twin(id.getPath()).isEmpty()) {
 				Transformation x = DisplayAccess.bm$transformation(d.getEntityData()); if (x.scale().x() < .05f) continue; Quaternionf own = new Quaternionf().rotationY(-d.getYRot() * (float) Math.PI / 180); Vec3 q = d.position().subtract(st.f.position()); Vector3f t = own.transform(new Vector3f(x.translation())).add((float) q.x, (float) q.y, (float) q.z); back.transform(t); Quaternionf a = new Quaternionf(back).mul(own).mul(new Quaternionf(x.leftRotation())); Quaternionf z = new Quaternionf(x.rightRotation());
 				Cut c = new Cut(); c.m = id.getPath(); c.d = i.getItemTransform().name(); c.t = new float[] { t.x, t.y, t.z }; c.l = new float[] { a.x, a.y, a.z, a.w }; c.r = new float[] { z.x, z.y, z.z, z.w }; c.s = new float[] { x.scale().x(), x.scale().y(), x.scale().z() }; l.add(c); }
-			if (l.size() < 4 || l.size() > 45) continue; of(p).forms.put(k, l); save(); if (has(p)) p.sendSystemMessage(Component.literal("Your shadow has seen " + label(k) + ". It could stand like that.").withColor(0xE04060).withStyle(q -> q.withItalic(true)));
+			if (l.size() < 4 || l.size() > 45) continue; of(p).forms.put(k, l); save(); if (has(p)) p.sendSystemMessage(Component.literal("The Shadow has seen " + label(k) + ". It could stand like that.").withColor(0xE04060).withStyle(q -> q.withItalic(true)));
 		}
 	}
 	private static boolean has(ServerPlayer p) { if (packed(p)) return true; for (int i = 0; i < p.getInventory().getContainerSize(); i++) if ("shadow_tether".equals(ChaosGem.bmId(p.getInventory().getItem(i)))) return true; return false; }
@@ -89,28 +89,34 @@ public final class OwnShadow {
 
 	/** what runs off a shadow, and what it stands in (the enemy's too: life/Shadows) */
 	static final class Drips {
+		boolean pure;                                                                          // (7.5)
 		private final List<Display.ItemDisplay> d = new java.util.ArrayList<>(); private Display.ItemDisplay pool; private final int seed = Rooms.rnd(1000); private float wide = .2f;
 		void each(ServerLevel lv, Vec3 at, float yaw, double tall, boolean going) {
-			if (pool == null || pool.isRemoved()) { pool = Shadows.show(lv, at.add(0, .03, 0), "dsh_pool", .2f, seed % 360); ((DisplayAccess) pool).bm$setInterpolation(6); d.clear(); for (int i = 0; i < OFF.length; i++) d.add(Shadows.show(lv, at, "dsh_drip", .01f, 0)); }
+			if (pool == null || pool.isRemoved()) { pool = Shadows.show(lv, at.add(0, .03, 0), pure ? "dsp__pool" : "dsh_pool", .2f, seed % 360); ((DisplayAccess) pool).bm$setInterpolation(6); d.clear(); for (int i = 0; i < OFF.length; i++) d.add(Shadows.show(lv, at, pure ? "dsp__drip" : "dsh_drip", .01f, 0)); }
 			wide += ((going ? .55f : .95f) * (float) Math.max(.6, tall / 1.9) - wide) * .08f; pool.setPos(at.x, at.y + .03, at.z); if (Life.now % 5 == 0) Shadows.turn(pool, wide * (1 + .06f * (float) Math.sin(Life.now * .11)), new Quaternionf().rotateY(Life.now * .012f)); double r = Math.toRadians(yaw), c = Math.cos(r), s = Math.sin(r);
 			for (int i = 0; i < d.size(); i++) { Display.ItemDisplay q = d.get(i); if (q.isRemoved()) continue; double[] o = OFF[i]; double x = o[0] * tall * .5, z = o[2] * tall * .5, y = o[1] * tall; float t = ((Life.now + seed + i * 37) % (46 + i * 9)) / (46f + i * 9), len = t < .82f ? .15f + t * 1.15f : Math.max(.05f, 1.1f - (t - .82f) * 6), k = (.42f + (i % 3) * .1f) * (float) Math.max(.7, tall / 1.9);
 				q.setPos(at.x + c * x - s * z, at.y + y, at.z + s * x + c * z); if (Life.now % 2 == 0) { DisplayAccess a = (DisplayAccess) q; a.bm$setTransformation(new Transformation(new Vector3f(0, -.02f, 0), new Quaternionf(), new Vector3f(k * (1.1f - len * .3f), k * len * 1.5f, k * (1.1f - len * .3f)), new Quaternionf())); a.bm$setInterpolation(2); a.bm$setInterpolationDelay(0); }
-				if (t >= .82f && t < .84f) lv.sendParticles(ParticleTypes.SQUID_INK, q.getX(), q.getY() - k * .6, q.getZ(), 1, .03, .02, .03, .01); }
-			if (going && Life.now % 9 == 0) { Display.ItemDisplay left = Shadows.show(lv, at.add(0, .02, 0), "dsh_pool", .3f, Rooms.rnd(360)); for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i * 3, () -> { if (q == 12) left.discard(); else Shadows.size(left, .3f * (1 - q / 12f)); }); } }                  // (it leaves some of itself behind, and that goes)
+				if (t >= .82f && t < .84f) lv.sendParticles(pure ? new DustParticleOptions(0xFFF6E2, .7f) : ParticleTypes.SQUID_INK, q.getX(), q.getY() - k * .6, q.getZ(), 1, .03, .02, .03, .01); }
+			if (going && Life.now % 9 == 0) { Display.ItemDisplay left = Shadows.show(lv, at.add(0, .02, 0), pure ? "dsp__pool" : "dsh_pool", .3f, Rooms.rnd(360)); for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i * 3, () -> { if (q == 12) left.discard(); else Shadows.size(left, .3f * (1 - q / 12f)); }); } }                  // (it leaves some of itself behind, and that goes)
 		}
 		void gone() { for (Display q : d) q.discard(); if (pool != null) pool.discard(); d.clear(); pool = null; }
 		private static final double[][] OFF = { { .34, .5, 0 }, { -.34, .46, .02 }, { .14, .36, .16 }, { -.16, .33, -.14 }, { .04, .7, -.2 }, { -.12, .84, .14 }, { .2, .6, .16 }, { .42, .3, .1 }, { -.4, .26, -.06 }, { .1, .8, .17 }, { -.24, .58, .15 }, { .02, .27, .2 } };
 	}
 	/** a shape, stood up and walked about: yours, and any Dread Shadow that's come as somebody who isn't here */
 	static final class Puppet {
-		Display.ItemDisplay[] d; Display.ItemDisplay eyes; Shape h; final Drips drip = new Drips(); final Belly belly = new Belly(); float phase, amp, swing, big = 1, loom = 1; boolean down; Vec3 was; int body = -1; String key;
-		Puppet(ServerLevel lv, ServerPlayer p, String key, Vec3 at) {
+		Display.ItemDisplay[] d; Display.ItemDisplay eyes, halo; Shape h; final Drips drip = new Drips(); final Belly belly = new Belly(); float phase, amp, swing, big = 1, loom = 1; boolean down; Vec3 was; int body = -1; String key;
+		final boolean pure;
+		Puppet(ServerLevel lv, ServerPlayer p, String key, Vec3 at) { this(lv, p, key, at, false); }
+		/** pure: the Shadow, purified (dsp_: shadow_art.pure) */
+		Puppet(ServerLevel lv, ServerPlayer p, String key, Vec3 at, boolean pure) {
+			this.pure = pure; drip.pure = pure;
 			this.key = key; h = shape(p, key); was = at; int c = key.indexOf(':'); loom = h.real ? 1.05f : LOOM.getOrDefault(c < 0 ? key : key.substring(0, c), 1f); big = .3f; d = new Display.ItemDisplay[h.bits.size()];
-			for (int i = 0; i < d.length; i++) { Bit b = h.bits.get(i); String tw = Shadows.twin(b.model); d[i] = Shadows.show(lv, at, tw.isEmpty() ? "dsh_drip" : tw, 1, 0); if (tw.isEmpty()) d[i].setItemStack(ItemStack.EMPTY); d[i].setItemTransform(b.d); ((DisplayAccess) d[i]).bm$setBrightness(new net.minecraft.util.Brightness(0, 0)); if (body < 0 && Belly.of(b.model) != null) body = i; }
-			if (h.eyes != null) { eyes = Shadows.show(lv, at, "dsh_eyes_" + h.eyes, 1, 0); eyes.setItemTransform(h.bits.get(h.head).d); }
+			for (int i = 0; i < d.length; i++) { Bit b = h.bits.get(i); String tw = Shadows.twin(b.model); if (pure) tw = tw.replaceFirst("^dsk_", "dsp_"); d[i] = Shadows.show(lv, at, tw.isEmpty() ? "dsh_drip" : tw, 1, 0); if (tw.isEmpty()) d[i].setItemStack(ItemStack.EMPTY); d[i].setItemTransform(b.d); ((DisplayAccess) d[i]).bm$setBrightness(pure ? new net.minecraft.util.Brightness(13, 15) : new net.minecraft.util.Brightness(0, 0)); if (body < 0 && Belly.of(b.model) != null) body = i; }
+			if (pure) halo = Shadows.show(lv, at, "dsp__halo", .01f, 0);
+			if (h.eyes != null) { eyes = Shadows.show(lv, at, (pure ? "dsp_eyes_" : "dsh_eyes_") + h.eyes, 1, 0); eyes.setItemTransform(h.bits.get(h.head).d); }
 		}
-		void gone() { for (Display q : d) if (q != null) q.discard(); if (eyes != null) eyes.discard(); drip.gone(); belly.gone(); }
-		boolean toothy() { return body >= 0; }
+		void gone() { for (Display q : d) if (q != null) q.discard(); if (eyes != null) eyes.discard(); if (halo != null) halo.discard(); drip.gone(); belly.gone(); }
+		boolean toothy() { return body >= 0 && !pure; }
 		double tall() { return h.tall * big; }
 		/** bodyRot: which way it's turned; look: where its head is, from that; hit: is it striking? */
 		void each(ServerLevel lv, Vec3 at, float bodyRot, float look, boolean hit) {
@@ -127,6 +133,10 @@ public final class OwnShadow {
 					if (n.startsWith("head") || n.startsWith("hat") || n.startsWith("jaw") || n.startsWith("eyes")) { Quaternionf s = new Quaternionf().rotateY(-look).rotateX(-slump * .6f).rotateZ(.14f * (float) Math.sin(Life.now * .023)); Vector3f o = h.bits.get(h.head).t; q = s.transform(new Vector3f(q).sub(o)).add(o); l = s.mul(l); }
 					q = bend.transform(new Vector3f(q).sub(hips)).add(hips); l = new Quaternionf(bend).mul(l); }
 				q.mul(big).add(0, lift, 0); turn.transform(q); Transformation x = new Transformation(q, new Quaternionf(turn).mul(l), new Vector3f(b.s).mul(big), new Quaternionf(b.r)); if (i == h.head) head = x; if (i == body) trunk = x; e.setPos(at.x, at.y, at.z); put(e, x);
+			}
+			if (halo != null && head != null && !halo.isRemoved()) {                                     // (over its head, level, and very slowly up and down)
+				Vector3f c = new Vector3f(head.translation()), z = new Vector3f(head.scale()); float up = Math.abs(z.y) * .74f + .06f * big + .025f * (float) Math.sin(Life.now * .06), w = Math.clamp(Math.abs(z.x) * .62f, .22f, 1.5f); halo.setPos(at.x, at.y, at.z);
+				put(halo, new Transformation(c.add(0, up, 0), new Quaternionf().rotateY(-bodyRot * D).rotateX(.1f), new Vector3f(w, w, w), new Quaternionf()));
 			}
 			if (eyes != null && head != null) { eyes.setPos(at.x, at.y, at.z); put(eyes, head); } if (body >= 0 && trunk != null) belly.each(lv, d[body], h.bits.get(body).model); drip.each(lv, at, bodyRot, h.tall * big, moving);
 		}
@@ -162,7 +172,7 @@ public final class OwnShadow {
 		CompoundTag t = new CompoundTag(); t.putString("bm", id); it.set(DataComponents.CUSTOM_DATA, CustomData.of(t)); return it;
 	}
 	static ItemStack essence(int n) { return thing("shadow_essence", "Shadow Essence", 0xC03050, n, "What's left of a Dread Shadow. It's looking at you.", "Nine of them, used in the dark: your own shadow gets up."); }
-	static ItemStack tether() { ItemStack it = thing("shadow_tether", "Shadow Tether", 0xE04060, 1, "Yours, wound on a spindle.", "Use: call your shadow, or let it go.", "Sneak + use: whose shape it takes, and whether it fights."); it.set(DataComponents.MAX_STACK_SIZE, 1); return it; }
+	static ItemStack tether() { ItemStack it = thing("shadow_tether", "Shadow Tether", 0xE04060, 1, "Yours, wound on a spindle.", "Use: call the Shadow, or let it go.", "Sneak + use: whose shape it takes, and whether it fights."); it.set(DataComponents.MAX_STACK_SIZE, 1); return it; }
 
 	static void init() {
 		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
@@ -173,7 +183,7 @@ public final class OwnShadow {
 			toggle(p); return InteractionResult.SUCCESS;
 		});
 	}
-	private static final class Known { java.util.LinkedHashSet<String> shapes = new java.util.LinkedHashSet<>(); String now = "emma"; boolean calm, packed; Map<String, List<Cut>> forms = new HashMap<>(); }
+	private static final class Known { java.util.LinkedHashSet<String> shapes = new java.util.LinkedHashSet<>(); String now = "emma"; boolean calm, packed, pure, bright; Map<String, List<Cut>> forms = new HashMap<>(); }
 	private static Map<String, Known> known = new HashMap<>(); private static MinecraftServer from; private static java.nio.file.Path file;
 	private static Known of(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer(); if (from != s) { from = s; known = new HashMap<>(); file = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data").resolve("bmcompanion_shadows.json"); try { if (java.nio.file.Files.exists(file)) { Map<String, Known> k = new com.google.gson.Gson().fromJson(java.nio.file.Files.readString(file), new com.google.gson.reflect.TypeToken<Map<String, Known>>() {}.getType()); if (k != null) known = k; } } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: bmcompanion_shadows.json", e); } }
@@ -190,11 +200,11 @@ public final class OwnShadow {
 	/** called, or let go: what using it does */
 	private static void toggle(ServerPlayer p) {
 		if (ALL.get(p.getUUID()) instanceof Own o) { gone(o, true); return; } int back = BACK.getOrDefault(p.getUUID(), 0);
-		if (Life.now < back) { p.sendOverlayMessage(Component.literal("It's still gathering itself: " + (back - Life.now + 19) / 20 + "s").withColor(0xE04060)); return; } Duo.later(1, () -> { if (!out(p) && !p.isRemoved() && room(p)) call(p); });         // (a tick on: inside a command, what the pack's asked is only answered once that's over)
+		if (Life.now < back) { p.sendOverlayMessage(Component.literal("It's still gathering itself: " + (back - Life.now + 19) / 20 + "s").withColor(0xE04060)); return; } Duo.later(1, () -> { if (!out(p) && !p.isRemoved() && room(p)) { shiny(p); call(p); } });         // (a tick on: inside a command, what the pack's asked is only answered once that's over)
 	}
 	private static void switchOn(ServerPlayer p, net.blackmarket.companion.ui.Page g) { boolean out = ALL.containsKey(p.getUUID()); g.button(out ? "Send away" : "Call", out ? 0xB0B0B0 : 0x8AE08A, out ? "Click to let it go." : "Click to call it to you.", q -> { boolean was = out(q); toggle(q); Duo.later(3, () -> { if (was || out(q)) page(q); }); }); }
 	private static void page(ServerPlayer p) {
-		Known k = of(p); var g = new net.blackmarket.companion.ui.Page("Your Shadow's Shapes", 0xE04060).text("It takes the shape of anybody you've had with you, and of any form it's seen them in.", 0xC8B0B8); switchOn(p, g); g.button("It: " + (k.calm ? "only walks with you" : "fights"), k.calm ? 0xB0B0B0 : 0xFF7A8A, "Click to change it.", q -> { k.calm = !k.calm; save(); page(q); });
+		Known k = of(p); var g = new net.blackmarket.companion.ui.Page("The Shadow's Shapes", 0xE04060).text("It takes the shape of anybody you've had with you, and of any form it's seen them in.", 0xC8B0B8); switchOn(p, g); if (k.pure) g.button("Purified: " + (k.bright ? "On" : "Off"), k.bright ? 0x8AD0FF : 0xB0B0B0, k.bright ? "It's at peace, and the others are drawn to it. Click for its dark form." : "Click for its purified form.", q -> { bright(q, !of(q).bright); page(q); }); g.button("It: " + (k.calm ? "only walks with you" : "fights"), k.calm ? 0xB0B0B0 : 0xFF7A8A, "Click to change it.", q -> { k.calm = !k.calm; save(); page(q); });
 		for (String w : could(p)) { String n = label(w); g.button((w.equals(k.now) ? "✔ " : "") + n, w.equals(k.now) ? 0xFFD0D8 : net.blackmarket.companion.body.Crew.named(w.replaceFirst(":.*", "")) instanceof net.blackmarket.companion.body.Crew.Info i ? i.color() : 0xA08A92, "Click to give it this shape.", q -> { k.now = w; save(); if (ALL.get(q.getUUID()) instanceof Own o) { gone(o, true); call(q); } page(q); }); } g.show(p, 2);
 	}
 	private static void rite(ServerPlayer p, ItemStack it) {
@@ -205,8 +215,8 @@ public final class OwnShadow {
 	}
 	private static void call(ServerPlayer p) {
 		ServerLevel lv = p.level(); if (ALL.containsKey(p.getUUID()) || shape("emma") == null) return; Wolf w = EntityTypes.WOLF.create(lv, EntitySpawnReason.EVENT); if (w == null) return; double r = Math.toRadians(p.getYRot()); Vec3 at = p.position().add(Math.sin(r) * 1.4, 0, -Math.cos(r) * 1.4); if (!lv.noCollision(w, w.getDimensions(w.getPose()).makeBoundingBox(at))) at = p.position(); w.setPos(at.x, at.y, at.z); w.setYRot(p.getYRot());
-		w.addTag(HOST); w.addTag(PET); w.addTag("bm.seen"); w.addTag("bm.ally"); w.addTag("bm.named"); w.tame(p); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal("Your Shadow").withColor(0xE04060)); Shadows.set(w, Attributes.MAX_HEALTH, 160); w.setHealth(160); Shadows.set(w, Attributes.ATTACK_DAMAGE, 14); Shadows.set(w, Attributes.MOVEMENT_SPEED, .36); Shadows.set(w, Attributes.ARMOR, 10); Shadows.set(w, Attributes.FOLLOW_RANGE, 32); Shadows.set(w, Attributes.STEP_HEIGHT, 1.1); lv.addFreshEntity(w);
-		int pid = ChaosGem.score(p.level().getServer(), p, "bm.pid"); if (pid > 0) ChaosGem.setScore(p.level().getServer(), w, "bm.pid", pid); Own o = new Own(); o.p = p; o.w = w; o.bond = level(p) / 10; String k = of(p).now; if (!could(p).contains(k)) k = "emma"; int c = k.indexOf(':'); o.form = c < 0 ? "" : k.substring(c + 1); o.u = new Puppet(lv, p, k, at); ALL.put(p.getUUID(), o); Duo.later(24, () -> { if (ALL.containsValue(o)) whisper(o, "sh.call"); }); double hp = 160 + (o.u.loom > 1.2f ? 60 : 0) + o.power() * 15; Shadows.set(w, Attributes.MAX_HEALTH, hp); w.setHealth((float) hp);
+		w.addTag(HOST); w.addTag(PET); w.addTag("bm.seen"); w.addTag("bm.ally"); w.addTag("bm.named"); w.tame(p); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal("The Shadow").withColor(0xE04060)); Shadows.set(w, Attributes.MAX_HEALTH, 160); w.setHealth(160); Shadows.set(w, Attributes.ATTACK_DAMAGE, 14); Shadows.set(w, Attributes.MOVEMENT_SPEED, .36); Shadows.set(w, Attributes.ARMOR, 10); Shadows.set(w, Attributes.FOLLOW_RANGE, 32); Shadows.set(w, Attributes.STEP_HEIGHT, 1.1); lv.addFreshEntity(w);
+		int pid = ChaosGem.score(p.level().getServer(), p, "bm.pid"); if (pid > 0) ChaosGem.setScore(p.level().getServer(), w, "bm.pid", pid); Own o = new Own(); o.p = p; o.w = w; o.bond = level(p) / 10; String k = of(p).now; if (!could(p).contains(k)) k = "emma"; int c = k.indexOf(':'); o.form = c < 0 ? "" : k.substring(c + 1); o.u = new Puppet(lv, p, k, at, of(p).bright); ALL.put(p.getUUID(), o); Duo.later(24, () -> { if (ALL.containsValue(o)) whisper(o, "sh.call"); }); double hp = 160 + (o.u.loom > 1.2f ? 60 : 0) + o.power() * 15; Shadows.set(w, Attributes.MAX_HEALTH, hp); w.setHealth((float) hp);
 		Shadows.snd(lv, at, "rise", 1, 1.4); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + .6, at.z, 26, .3, .6, .3, .02);
 	}
 	private static void gone(Own o, boolean seen) { ALL.remove(o.p.getUUID()); if (seen && o.w.level() instanceof ServerLevel lv) { lv.sendParticles(ParticleTypes.LARGE_SMOKE, o.w.getX(), o.w.getY() + .9, o.w.getZ(), 30, .25, .6, .25, .02); Shadows.snd(lv, o.w.position(), "whisper", 1, .9); } o.u.gone(); if (!o.w.isRemoved()) o.w.discard(); }
@@ -224,16 +234,16 @@ public final class OwnShadow {
 	private static CompoundTag button(String t, String col, String tip, int code) { CompoundTag b = new CompoundTag(), l = new CompoundTag(), a = new CompoundTag(), q = new CompoundTag(); l.putString("text", t); l.putString("color", col); l.putBoolean("italic", false); a.putString("command", "/trigger bm.act set " + code); q.putString("text", tip); b.put("label", l); b.put("action", a); b.put("tooltip", q); return b; }
 	/** (ChaosGem.appendPartnerRow) its row on the wheel and the Partners page */
 	public static void row(ServerPlayer p, net.minecraft.nbt.ListTag acts) {
-		if (!has(p)) return; boolean o = out(p); acts.add(button(o ? "Send Your Shadow home" : "Call Your Shadow", o ? "#c8c8c8" : "#e04060", o ? "It lies down again" : "Call it to you", TOGGLE)); acts.add(button("\u2699 Menu", "white", "Your shadow's own menu", MENU)); if (packed(p)) acts.add(button("Take the item back", "gray", "Takes the Shadow Tether off the wheel", BACKT));
+		if (!has(p)) return; boolean o = out(p); acts.add(button(o ? "Send The Shadow home" : "Call The Shadow", o ? "#c8c8c8" : "#e04060", o ? "It lies down again" : "Call it to you", TOGGLE)); acts.add(button("\u2699 Menu", "white", "The Shadow's own menu", MENU)); if (packed(p)) acts.add(button("Take the item back", "gray", "Takes the Shadow Tether off the wheel", BACKT));
 	}
 	private static int level(ServerPlayer p) { return Roster.bondLevel(Bonds.of(p.getUUID(), KEY).pts); }
 	public static String bond(ServerPlayer p) { String w = Ensemble.line(KEY); return "Bond " + level(p) + " of 100. Every 10 levels, it hits harder. It takes the shape of anybody you've had with you. Fights well with: " + w + "."; }
-	private static void closer(Own o, int n) { ServerPlayer p = o.p; int a = level(p); Bonds.gain(p.getUUID(), KEY, n); Bonds.touch(); int b = level(p); if (b > a) { p.sendSystemMessage(Component.literal("Your bond with your shadow is now level " + b + ".").withColor(0xE04060)); whisper(o, "sh.bond"); } }
+	private static void closer(Own o, int n) { ServerPlayer p = o.p; int a = level(p); Bonds.gain(p.getUUID(), KEY, n); Bonds.touch(); int b = level(p); if (b > a) { p.sendSystemMessage(Component.literal("Your bond with the Shadow is now level " + b + ".").withColor(0xE04060)); whisper(o, "sh.bond"); } }
 	private static final Map<UUID, Integer> SAID = new HashMap<>();
 	private static boolean whisper(Own o, String key) { boolean s = Words.say(o.p, o.w, Dangers.word(KEY, key), key.equals("sh.idle") ? Chatter.Kind.IDLE : Chatter.Kind.REACT, "", ""); if (s) SAID.put(o.p.getUUID(), Life.now); return s; }
 	/** (once a second) */
 	private static void follower(Own o, boolean lit) {
-		ServerPlayer p = o.p; int m = Math.clamp(ChaosGem.score(p.level().getServer(), p, "bm.fmode"), 0, 2); ChaosGem.setScore(p.level().getServer(), o.w, "bm.fmode", m); o.mode = m; if (Life.now % 1200 < 20) closer(o, 6);
+		glad(o); ServerPlayer p = o.p; int m = Math.clamp(ChaosGem.score(p.level().getServer(), p, "bm.fmode"), 0, 2); ChaosGem.setScore(p.level().getServer(), o.w, "bm.fmode", m); o.mode = m; if (Life.now % 1200 < 20) closer(o, 6);
 		LivingEntity t = o.w.getTarget(); if (o.prey != null && !o.prey.isAlive()) { closer(o, 4); if (Rooms.rnd(4) == 0) whisper(o, "sh.kill"); } o.prey = t; if (Life.now - SAID.getOrDefault(p.getUUID(), -9999) < 1200 || Chatter.hushed(p)) return;
 		if (p.getHealth() < p.getMaxHealth() * .3f) whisper(o, "sh.low"); else if (t == null && Rooms.rnd(60) == 0) whisper(o, lit && Rooms.rnd(2) == 0 ? "sh.lit" : "sh.idle");
 	}
@@ -241,8 +251,8 @@ public final class OwnShadow {
 	/** (Rooms.in) at home: a body that's nobody's, wearing the shape you last had it in */
 	static Wolf roomHost(ServerLevel lv, String owner, Vec3 at, float yaw) {
 		ServerPlayer p = null; for (ServerPlayer q : lv.getServer().getPlayerList().getPlayers()) if (q.getStringUUID().equals(owner)) p = q; if (p == null || shape("emma") == null) return null; Wolf w = EntityTypes.WOLF.create(lv, EntitySpawnReason.EVENT); if (w == null) return null; w.setPos(at.x, at.y, at.z); w.setYRot(yaw);
-		for (String t : new String[] { PET, "bm.ffpet", "bm.rmpet", "bm.named", "bm.seen" }) w.addTag(t); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.setTame(true, false); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal("Your Shadow").withColor(0xE04060)); if (!lv.addFreshEntity(w)) return null;
-		String k = of(p).now; if (!could(p).contains(k)) k = "emma"; OWNER.put(w, p.getUUID()); HOMES.put(w, new Puppet(lv, p, k, at)); return w;
+		for (String t : new String[] { PET, "bm.ffpet", "bm.rmpet", "bm.named", "bm.seen" }) w.addTag(t); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.setTame(true, false); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal("The Shadow").withColor(0xE04060)); if (!lv.addFreshEntity(w)) return null;
+		String k = of(p).now; if (!could(p).contains(k)) k = "emma"; OWNER.put(w, p.getUUID()); HOMES.put(w, new Puppet(lv, p, k, at, of(p).bright)); return w;
 	}
 
 	/** whose click it is: nobody's. (A tamed wolf sits when it's clicked) */
@@ -253,7 +263,27 @@ public final class OwnShadow {
 	/** (Shade) somebody else's shape, for now; null: its own again */
 	static void reshape(Wolf w, String key) {
 		if (!(HOMES.get(w) instanceof Puppet u) || !(w.level() instanceof ServerLevel lv)) return; ServerPlayer p = null; if (OWNER.get(w) instanceof UUID id) p = lv.getServer().getPlayerList().getPlayer(id); if (p == null) return;
-		String k = key == null ? of(p).now : key; if (key == null && !could(p).contains(k) || shape(p, k) == null) k = "emma"; if (k.equals(u.key)) return; Puppet n = new Puppet(lv, p, k, w.position()); n.down = false; u.gone(); HOMES.put(w, n);
+		String k = key == null ? of(p).now : key; if (key == null && !could(p).contains(k) || shape(p, k) == null) k = "emma"; if (k.equals(u.key) && u.pure == of(p).bright) return; Puppet n = new Puppet(lv, p, k, w.position(), of(p).bright); n.down = false; u.gone(); HOMES.put(w, n);
+	}
+	/** 7.5, the owner: "The shadow's shiny is its purified version, which followers actually recognize and prefer". One call in a hundred, as anybody's shiny is (shiny.SHINY_ODDS), and it's yours from then on: a button on its page */
+	private static void shiny(ServerPlayer p) {
+		Known k = of(p); if (k.pure || Rooms.rnd(100) != 0) return; purify(p);
+	}
+	static void purify(ServerPlayer p) {
+		Known k = of(p); boolean first = !k.pure; k.pure = true; bright(p, true); if (!first) return;
+		p.sendSystemMessage(Component.literal("The Shadow comes up pale and warm, and full of small lights. It's purified! ").withColor(0xFFE9AE).append(Component.literal("You can switch between its two forms on its Shapes page.").withColor(0xAAAAAA))); Life.at(p, "playsound minecraft:block.amethyst_block.resonate player @s ~ ~ ~ 1 1.3");
+	}
+	private static void bright(ServerPlayer p, boolean on) {
+		of(p).bright = on; save(); if (ALL.get(p.getUUID()) instanceof Own o && o.u.pure != on && o.w.level() instanceof ServerLevel lv) { Puppet n = new Puppet(lv, p, o.u.key, o.w.position(), on); o.u.gone(); o.u = n; Shadows.snd(lv, o.w.position(), "whisper", 1, on ? 1.5f : .9f); }
+		for (Wolf w : List.copyOf(HOMES.keySet())) if (p.getUUID().equals(OWNER.get(w))) reshape(w, HOMES.get(w).key);
+	}
+	/** is it the kind one? (Shade, Ensemble) */
+	static boolean pure(Wolf w) { if (HOMES.get(w) instanceof Puppet u) return u.pure; for (Own o : ALL.values()) if (o.w == w) return o.u.pure; return false; }
+	private static final Map<UUID, Map<String, Long>> GLAD = new HashMap<>();
+	/** (follower) purified, and out with them: each of yours knows who it is, once a day, when there's a moment */
+	private static void glad(Own o) {
+		if (!o.u.pure || Life.now % 100 >= 20 || Rooms.rnd(4) != 0 || !Chatter.quiet(o.p)) return; long day = Ties.today(); var said = GLAD.computeIfAbsent(o.p.getUUID(), k -> new HashMap<>());
+		for (Life.S st : Life.crew(o.p)) if (st.f.distanceTo(o.w) < 10 && st.lying == 0 && Life.free(st) && said.getOrDefault(st.r.key, -1L) != day && Dangers.has(st.r.key, "sw.pure")) { if (!Words.say(o.p, st.f, Dangers.word(st.r.key, "sw.pure"), Chatter.Kind.REACT, "happy", "")) return; said.put(st.r.key, day); st.lookId = o.w.getId(); st.lookUntil = Life.now + 100; Life.particles(st.f, "minecraft:heart", 2); Shade.closer(o.p, o.p.getUUID(), st.r.key, 6); return; }
 	}
 	private static final Map<Wolf, UUID> OWNER = new java.util.WeakHashMap<>();
 	/** (Ensemble) the one that's out with you */
@@ -271,19 +301,20 @@ public final class OwnShadow {
 		if (Life.now % 100 == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) try { study(p); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: what your shadow saw", e); }
 		for (var e : List.copyOf(HOMES.entrySet())) { Wolf w = e.getKey(); if (w.isRemoved() || !w.isAlive()) { e.getValue().gone(); HOMES.remove(w); } else if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); }
 		for (Own o : List.copyOf(ALL.values())) {
-			if (o.p.isRemoved() || o.p.hasDisconnected()) { gone(o, false); continue; } if (!o.w.isAlive() || o.w.isRemoved()) { BACK.put(o.p.getUUID(), Life.now + 3600); if (o.w.level() instanceof ServerLevel lv) Shadows.snd(lv, o.w.position(), "die", 1.2, 1.3); o.p.sendOverlayMessage(Component.literal("Your shadow's put out. Three minutes.").withColor(0xE04060)); gone(o, false); continue; }
+			if (o.p.isRemoved() || o.p.hasDisconnected()) { gone(o, false); continue; } if (!o.w.isAlive() || o.w.isRemoved()) { BACK.put(o.p.getUUID(), Life.now + 3600); if (o.w.level() instanceof ServerLevel lv) Shadows.snd(lv, o.w.position(), "die", 1.2, 1.3); o.p.sendOverlayMessage(Component.literal("The Shadow's put out. Three minutes.").withColor(0xE04060)); gone(o, false); continue; }
 			if (o.w.level() != o.p.level() || o.w.distanceTo(o.p) > 40) { ServerPlayer p = o.p; gone(o, false); if (p.isAlive() && !p.isSpectator() && (!p.level().dimension().identifier().toString().equals("bm:gutter") || room(p))) call(p); continue; }
-			ServerLevel lv = (ServerLevel) o.w.level(); Wolf w = o.w; if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); boolean lit = lv.getMaxLocalRawBrightness(w.blockPosition()) > 11; if (Life.now % 20 == 0) { double hard = 14 + o.power() + (o.u.loom > 1.2f ? 2 : 0); Shadows.set(w, Attributes.ATTACK_DAMAGE, lit ? hard * .5 : hard); Shadows.set(w, Attributes.MOVEMENT_SPEED, lit ? .31 : .36); if (!lit && w.getHealth() < w.getMaxHealth()) w.heal(2); }
+			ServerLevel lv = (ServerLevel) o.w.level(); Wolf w = o.w; if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); boolean lit = !o.u.pure && lv.getMaxLocalRawBrightness(w.blockPosition()) > 11;               // (purified, it isn't afraid of the light)
+			 if (Life.now % 20 == 0) { double hard = 14 + o.power() + (o.u.loom > 1.2f ? 2 : 0); Shadows.set(w, Attributes.ATTACK_DAMAGE, lit ? hard * .5 : hard); Shadows.set(w, Attributes.MOVEMENT_SPEED, lit ? .31 : .36); if (!lit && w.getHealth() < w.getMaxHealth()) w.heal(2); }
 			if (Life.now % 20 == 0) follower(o, lit); boolean calm = of(o.p).calm || o.mode == 2 || w.isOrderedToSit(); LivingEntity t = w.getTarget(); if (calm && t != null) { w.setTarget(null); t = null; } if (t != null && Foes.spared(t, o.p)) { w.setTarget(null); t = null; }
 			if (!calm && t == null && Life.now % 10 == 0) { LivingEntity a = o.p.getLastHurtMob() != null && Life.now % 200 < 160 ? o.p.getLastHurtMob() : null; if (a == null) for (net.minecraft.world.entity.Mob m : lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, o.p.getBoundingBox().inflate(14), m -> m.isAlive() && (m.getTarget() == o.p || o.mode == 0 && net.blackmarket.companion.gear.Kit.hostile(m) || m.getTarget() instanceof net.minecraft.world.entity.TamableAnimal ally && ally.getOwner() == o.p) && !Foes.spared(m, o.p))) { a = m; break; } if (a != null && a.isAlive() && a.distanceTo(w) < 20 && !Foes.spared(a, o.p)) w.setTarget(a); }
 			if (t != null && Life.now >= o.maw && t.distanceTo(w) < 4.5 && o.u.toothy() && !lit) { o.maw = Life.now + 600 + Rooms.rnd(500); o.u.belly.open(lv, w.position()); } if (o.u.belly.on()) { LivingEntity prey = t; w.getNavigation().stop(); o.u.belly.pull(w, prey, n -> { prey.setInvulnerableTime(0); prey.hurtServer(lv, lv.damageSources().mobAttack(w), (float) n); w.heal((float) n * .3f); }, 32 + o.power() * 2); }
 			if (t != null && !o.u.belly.on() && Life.now >= o.lance && t.distanceTo(w) < 18 && w.hasLineOfSight(t)) { lance(lv, o, t, lit); if (o.power() > 0 && !lit) { LivingEntity q = t; Duo.later(6, () -> { if (q.isAlive() && ALL.containsValue(o)) lance(lv, o, q, false); }); } }
-			if (Life.now % 3 == 0) { lv.sendParticles(ParticleTypes.SMOKE, w.getX(), w.getY() + .05, w.getZ(), 1, .2, .02, .2, .005); }
+			if (o.u.pure) { if (Life.now % 9 == 0) lv.sendParticles(new DustParticleOptions(Rooms.rnd(3) == 0 ? 0xFFFFFF : Rooms.rnd(2) == 0 ? 0xFFE9AE : 0xBFDCFA, .6f), w.getX(), w.getY() + o.u.tall() * (.2 + Rooms.rnd(80) / 100.0), w.getZ(), 1, .35, .1, .35, 0); } else if (Life.now % 3 == 0) { lv.sendParticles(ParticleTypes.SMOKE, w.getX(), w.getY() + .05, w.getZ(), 1, .2, .02, .2, .005); }
 		}
 	}
 	private static void lance(ServerLevel lv, Own o, LivingEntity t, boolean lit) {
-		o.lance = Life.now + 90 + Rooms.rnd(50); Vec3 a = o.w.position().add(0, 2.5, 0); Display.ItemDisplay d = Shadows.show(lv, a, "dsh_lance", .1f, 0); Shadows.snd(lv, a, "draw", .8, 1.2); for (int i = 1; i <= 10; i++) { int q = i; Duo.later(i, () -> { if (t.isAlive()) Shadows.turn(d, q * .08f, Shadows.aim(t.position().add(0, t.getBbHeight() * .5, 0).subtract(d.position()))); }); }
-		Duo.later(12, () -> { if (!t.isAlive() || t.level() != lv) { d.discard(); return; } Shadows.snd(lv, a, "lance", .9, 1.1); Vec3 b = t.position().add(0, t.getBbHeight() * .5, 0); for (int i = 1; i <= 6; i++) { double u = i / 6.0; Duo.later(i, () -> { Vec3 v = a.lerp(b, u); d.setPos(v.x, v.y, v.z); lv.sendParticles(new DustParticleOptions(0xFF1028, 1f), v.x, v.y, v.z, 3, .05, .05, .05, 0); }); } Duo.later(7, () -> { if (t.isAlive() && !Foes.spared(t, o.p)) { t.setInvulnerableTime(0); t.hurtServer(lv, lv.damageSources().mobAttack(o.w), lit ? 7 : 14); } d.discard(); }); });
+		o.lance = Life.now + 90 + Rooms.rnd(50); Vec3 a = o.w.position().add(0, 2.5, 0); Display.ItemDisplay d = Shadows.show(lv, a, o.u.pure ? "dsp__lance" : "dsh_lance", .1f, 0); Shadows.snd(lv, a, "draw", .8, 1.2); for (int i = 1; i <= 10; i++) { int q = i; Duo.later(i, () -> { if (t.isAlive()) Shadows.turn(d, q * .08f, Shadows.aim(t.position().add(0, t.getBbHeight() * .5, 0).subtract(d.position()))); }); }
+		Duo.later(12, () -> { if (!t.isAlive() || t.level() != lv) { d.discard(); return; } Shadows.snd(lv, a, "lance", .9, 1.1); Vec3 b = t.position().add(0, t.getBbHeight() * .5, 0); for (int i = 1; i <= 6; i++) { double u = i / 6.0; Duo.later(i, () -> { Vec3 v = a.lerp(b, u); d.setPos(v.x, v.y, v.z); lv.sendParticles(new DustParticleOptions(o.u.pure ? 0xFFE9AE : 0xFF1028, 1f), v.x, v.y, v.z, 3, .05, .05, .05, 0); }); } Duo.later(7, () -> { if (t.isAlive() && !Foes.spared(t, o.p)) { t.setInvulnerableTime(0); t.hurtServer(lv, lv.damageSources().mobAttack(o.w), lit ? 7 : 14); } d.discard(); }); });
 	}
 
 	/** (body/Glue.beforeSend) you, a third of a second ago */

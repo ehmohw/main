@@ -40,7 +40,7 @@ def followers():
         for n in names:
             out[n] = {'key': w, 'color': col}
     for n in ('The Gem of Chaos', 'Gem of Chaos'): out[n] = {'key': 'chaos', 'color': '#d848ff'}      # (3.5s: the mod's own follower, not in WHO; its head is in src/client/resources)
-    out['Your Shadow'] = {'key': 'shadow', 'color': '#e04060'}
+    out['The Shadow'] = {'key': 'shadow', 'color': '#e04060'}
     return out
 
 
@@ -81,7 +81,7 @@ def main():
     # (3.2r: the crew - each follower's host tag, for the mod's follower HUD and commands: crew.json, main side)
     crew = [{'key': w, 'name': r[0], 'color': r[2], 'tag': r[4], 'call': r[5] if len(r) > 5 else '', 'home': r[6] if len(r) > 6 else '', 'charge': CHARGE.get(w, [])} for w, r in P125.WHO.items() if len(r) > 4]
     crew.append({'key': 'chaos', 'name': 'The Gem of Chaos', 'color': '#d848ff', 'tag': 'bm.cxpet', 'charge': [['bm.cx_ch', '']]})      # (3.5s: the mod's own)
-    crew.append({'key': 'shadow', 'name': 'Your Shadow', 'color': '#e04060', 'tag': 'bm.zqpet', 'charge': []})      # (7.4: the mod's own: life/OwnShadow)
+    crew.append({'key': 'shadow', 'name': 'The Shadow', 'color': '#e04060', 'tag': 'bm.zqpet', 'charge': []})      # (7.4: the mod's own: life/OwnShadow)
     json.dump({'crew': crew}, open('mod/gen_main/data/bmcompanion/crew.json', 'w'), indent=0)
     print(f'menu data: {len(fo)} follower names ({len({v["key"] for v in fo.values()})} followers), {len(it)} items, {n} heads'
           + (f'; no head for: {", ".join(missing)}' if missing else ''))

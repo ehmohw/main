@@ -34,7 +34,7 @@ final class Shade {
 	/** fonder of each other; said once, when they're close */
 	static void closer(ServerPlayer p, java.util.UUID owner, String key, int n) {
 		Bonds.Memo m = Bonds.of(owner, Hearts.pair(OwnShadow.KEY, key)); int was = m.pts; m.pts += n; Bonds.touch();
-		if (p != null && was < Hearts.CLOSE && m.pts >= Hearts.CLOSE) p.sendSystemMessage(Component.literal("Your shadow and " + Ties.name(key) + " are close friends now.").withColor(0xFFB0D8));
+		if (p != null && was < Hearts.CLOSE && m.pts >= Hearts.CLOSE) p.sendSystemMessage(Component.literal("The Shadow and " + Ties.name(key) + " are close friends now.").withColor(0xFFB0D8));
 	}
 	private static ServerPlayer by(ServerLevel lv, Vec3 at) { ServerPlayer b = null; for (ServerPlayer p : lv.players()) if (!p.isSpectator() && p.position().distanceTo(at) < 16 && (b == null || p.distanceToSqr(at) < b.distanceToSqr(at))) b = p; return b; }
 
@@ -50,7 +50,7 @@ final class Shade {
 		boolean gone = dread || o.to.host == null || o.to.host.isRemoved() || !o.to.host.isAlive() || o.to.host.level() != lv || !(Life.STATES.get(o.to.host) instanceof Life.S x) || x.lying != 0 || o.to.visiting != null; if (gone || t > STAY) { home(lv, l, o, !gone); return true; }
 		var f = o.to.host; ServerPlayer p = by(lv, f.position()); Life.S st = Life.STATES.get(f); double d = w.distanceTo(f);
 		if (d > 9) { Vec3 at = behind(o.to); w.teleportTo(at.x, at.y, at.z); } else if (d > 2.1 && o.show == 0) w.getNavigation().moveTo(f, 1.0);
-		if (!o.said && t > 24) { o.said = true; int fond = fond(l, o.to.r.key); if (p != null) { String key = fond >= Hearts.FRIENDS && Dangers.has(o.to.r.key, "sw.fond") ? "sw.fond" : "sw.come"; Words.say(p, f, Dangers.word(o.to.r.key, key), Chatter.Kind.REACT, "happy", Life.busy(st) ? "" : "wave"); } }
+		if (!o.said && t > 24) { o.said = true; int fond = fond(l, o.to.r.key); if (p != null) { String key = OwnShadow.pure(w) && Dangers.has(o.to.r.key, "sw.pure") ? "sw.pure" : fond >= Hearts.FRIENDS && Dangers.has(o.to.r.key, "sw.fond") ? "sw.fond" : "sw.come"; Words.say(p, f, Dangers.word(o.to.r.key, key), Chatter.Kind.REACT, "happy", Life.busy(st) ? "" : "wave"); if (OwnShadow.pure(w)) Life.particles(f, "minecraft:heart", 3); } }
 		if (!o.told && t > 150) { o.told = true; if (p != null) Words.say(p, w, Dangers.word(OwnShadow.KEY, "sh.copy"), Chatter.Kind.IDLE, "", ""); }
 		if (o.show == 0 && t > 300 && t < STAY - 260) { List<Rooms.Live> in = watching(lv, o.to); if (in.size() >= 2) { o.show = Life.now; if (p != null) Words.say(p, w, Dangers.word(OwnShadow.KEY, "sh.show"), Chatter.Kind.REACT, "", ""); for (Rooms.Live i : in) closer(p, java.util.UUID.fromString(l.r.owner), i.r.key, 3); } }
 		if (o.show != 0 && Life.now - o.show < 220) {                                              // (a wolf, a ship, everybody, one after another)
@@ -74,7 +74,7 @@ final class Shade {
 		return true;
 	}
 	private static void home(ServerLevel lv, Rooms.Live l, Out o, boolean well) {
-		o.stage = 2; Wolf w = o.w; ServerPlayer own = null; for (ServerPlayer p : lv.players()) if (p.getStringUUID().equals(l.r.owner)) own = p; ServerPlayer p = own; if (well) closer(own, java.util.UUID.fromString(l.r.owner), o.to.r.key, 8); OwnShadow.sink(w, true);
+		o.stage = 2; Wolf w = o.w; ServerPlayer own = null; for (ServerPlayer p : lv.players()) if (p.getStringUUID().equals(l.r.owner)) own = p; ServerPlayer p = own; if (well) closer(own, java.util.UUID.fromString(l.r.owner), o.to.r.key, OwnShadow.pure(w) ? 16 : 8);          // (they'd sooner have it like this) OwnShadow.sink(w, true);
 		Duo.later(22, () -> { ON.remove(l, o); if (w.isRemoved() || l.host != w) return; Vec3 at = Rooms.spot(l); w.teleportTo(at.x, at.y, at.z); OwnShadow.reshape(w, null); OwnShadow.sink(w, false); if (well && by(lv, at) instanceof ServerPlayer n) Duo.later(40, () -> { if (!w.isRemoved()) Words.say(n, w, Dangers.word(OwnShadow.KEY, "sh.back"), Chatter.Kind.IDLE, "", ""); }); });
 	}
 }

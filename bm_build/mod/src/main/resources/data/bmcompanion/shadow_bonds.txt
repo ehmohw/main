@@ -2,7 +2,7 @@
 @emma
 who: shadow emma
 name: She Waved First
-desc: Your shadow and Emma - nobody had ever waved at it before
+desc: The Shadow and Emma - nobody had ever waved at it before
 fx: speed regen
 look: #e04060 #ffa0d8 whirl 11 block.amethyst_block.chime
 meet: emma: Hi! You look like {you}, but melty! | shadow: (it looks behind it, to see who she's waving at) | emma: YOU, silly!
@@ -10,7 +10,7 @@ talk: emma: Wanna do bunny ears? Hold your hands up! / shadow: (it does the bunn
 @celi
 who: shadow celi
 name: After Hours
-desc: Your shadow and Celi - neither of them slept at the right time
+desc: The Shadow and Celi - neither of them slept at the right time
 fx: speed2
 look: #e04060 #6aa0ff cross 12 entity.player.attack.sweep
 meet: celi: You're standing on my shadow. | shadow: (it steps off. It nods to it) | celi: ...Okay. You've got manners.
@@ -18,7 +18,7 @@ talk: celi: You ever sleep? / shadow: ...only when the light's straight up. | sh
 @ava
 who: shadow ava
 name: Long Shadows
-desc: Your shadow and Queen Ava - she set a place for it
+desc: The Shadow and Queen Ava - she set a place for it
 fx: regen resist
 look: #e04060 #ffe08a wave 10 block.bubble_column.whirlpool_inside
 meet: ava: Oh! There's two of you. Are you both eating? | shadow: ...nobody's asked. | ava: Well, I'm asking.
@@ -26,7 +26,7 @@ talk: ava: Stand up straight, honey. You're slouching up the wall. / shadow: (it
 @leo
 who: shadow leo
 name: Two Guards
-desc: Your shadow and Leo - one in front, one behind
+desc: The Shadow and Leo - one in front, one behind
 fx: resist strength
 look: #e04060 #b8c4d0 cross 12 item.shield.block
 meet: leo: You take the back. | shadow: ...I am the back. | leo: Good.
@@ -34,7 +34,7 @@ talk: leo: Quiet tonight. / shadow: (it's quieter) | shadow: (it's standing exac
 @cecil
 who: shadow cecil
 name: Light Reading, Dark Arts
-desc: Your shadow and Cecil - he has a book about it, and it's read the book
+desc: The Shadow and Cecil - he has a book about it, and it's read the book
 fx: luck speed
 look: #e04060 #8a5af0 burst 11 entity.illusioner.cast_spell
 meet: cecil: A living shadow! I read about you! Chapter nine! | shadow: ...chapter nine's wrong. | cecil: That's what chapter TEN said!
@@ -42,7 +42,7 @@ talk: cecil: Does it tickle if I read a book on top of you? / shadow: ...only th
 @bender
 who: shadow bender
 name: Caught It
-desc: Your shadow and Bender - he's been chasing one of these all his life
+desc: The Shadow and Bender - he's been chasing one of these all his life
 fx: speed strength
 look: #e04060 #e0a860 whirl 10 entity.wolf.growl
 meet: bender: (he's found a shadow that runs BACK) | shadow: (it runs) | bender: (BEST. DAY. EVER.)
@@ -50,7 +50,7 @@ talk: bender: (he pounces on it. He's got it! He's lifted his paw. It's under th
 @capshun
 who: shadow capshun
 name: Foreshadowing
-desc: Your shadow and Mr. Capshun - he did warn everybody
+desc: The Shadow and Mr. Capshun - he did warn everybody
 fx: luck haste
 look: #e04060 #f0f0f0 cross 10 item.book.page_turn
 meet: capshun: "And then the shadow stood up, which nobody had planned for." | shadow: ...I had. | capshun: "It had also learned to interrupt."
@@ -58,7 +58,7 @@ talk: capshun: "He had only one shadow. He'd been drawn with it." / shadow: ...I
 @henry
 who: shadow henry
 name: Same Wall, Same Time
-desc: Your shadow and Henry - they stare at it together
+desc: The Shadow and Henry - they stare at it together
 fx: speed luck
 look: #e04060 #c8b8a8 cross 10 entity.cat.hiss
 meet: henry: (Henry's always been able to see it. He didn't like to say) | shadow: ...he never told. | henry: (slow blink)
@@ -66,7 +66,7 @@ talk: henry: (he's staring at an empty corner) / shadow: (it's staring at it too
 @nia
 who: shadow nia
 name: Warm Spot, Cool Spot
-desc: Your shadow and Nia - it moves over, so that she's in the sun
+desc: The Shadow and Nia - it moves over, so that she's in the sun
 fx: regen speed
 look: #e04060 #b8a8d8 whirl 9 entity.cat.purr
 meet: nia: (Nia sits down on it. She turns around twice) | shadow: (nobody move) | nia: (purring)
@@ -74,7 +74,7 @@ talk: shadow: (it's moved over, so that the sun gets to her) / nia: (one ear say
 @kw
 who: shadow kw
 name: What Hatred Leaves
-desc: Your shadow and KillerWatt - he can see what it's ashamed of, and there's nothing there
+desc: The Shadow and KillerWatt - he can see what it's ashamed of, and there's nothing there
 fx: strength2
 look: #e04060 #ffe84a cross 14 entity.lightning_bolt.impact
 meet: kw: A small dark thing, that loves the one it follows. How do you bear it? | shadow: ...I don't bear it. It holds me up. | kw: I'd like that explained to me, one day.
@@ -82,7 +82,7 @@ talk: kw: You could take their place. It'd be so easy. / shadow: ...and then who
 @sovereign
 who: shadow sovereign
 name: A Loose Thread
-desc: Your shadow and the Bound Sovereign - a scrap of the dark that got away
+desc: The Shadow and the Bound Sovereign - a scrap of the dark that got away
 fx: strength resist
 look: #e04060 #ff2060 quake 14 entity.warden.sonic_charge
 meet: sovereign: YOU WERE A PIECE OF ME. | shadow: ...I was never. I was a piece of {them}. | sovereign: THEN YOU WERE LUCKIER THAN MY PIECES.
@@ -90,7 +90,7 @@ talk: sovereign: DO YOU MISS BEING PART OF THE NIGHT. / shadow: ...it never knew
 @lightbringer
 who: shadow lightbringer
 name: Where the Light Stops
-desc: Your shadow and the Lightbringer - neither of them's there without the other
+desc: The Shadow and the Lightbringer - neither of them's there without the other
 fx: regen2
 look: #e04060 #fff0b0 burst 13 block.beacon.power_select
 meet: lightbringer: Don't be afraid. I'm only bright. | shadow: (it's very sharp at the edges, next to her) | lightbringer: See? I make you clearer. That's all.
@@ -98,7 +98,7 @@ talk: lightbringer: They told me that shadows were the enemy. I never saw one st
 @gem
 who: shadow gem
 name: Cut-Outs
-desc: Your shadow and the Gem of Creativity - it colored it in
+desc: The Shadow and the Gem of Creativity - it colored it in
 fx: haste luck
 look: #e04060 #ff7ac8 burst 10 block.amethyst_block.chime
 meet: gem: O_O !! | shadow: (it's being drawn on. It's holding still for it) | gem: :D (it's given it a hat)
@@ -106,7 +106,7 @@ talk: gem: ^_^ (it's drawn a flower for it. It's drawn the flower's shadow, too)
 @chaos
 who: shadow chaos
 name: Cracks and Corners
-desc: Your shadow and the Gem of Chaos - it fits in every one of them
+desc: The Shadow and the Gem of Chaos - it fits in every one of them
 fx: strength luck
 look: #e04060 #b04ae0 burst 14 block.amethyst_cluster.break
 meet: shadow: (it looks up at the spire) | chaos: (a crack opens in it, about the size of a shadow) | shadow: (it fits)
@@ -114,7 +114,7 @@ talk: chaos: (it turns, and all of its nine shadows turn the wrong way) / shadow
 @apo
 who: shadow apo
 name: Old Company
-desc: Your shadow and Apophiss - he used to have a whole kingdom of them
+desc: The Shadow and Apophiss - he used to have a whole kingdom of them
 fx: resist regen
 look: #e04060 #8ae0a0 wave 12 entity.ender_dragon.flap
 meet: apo: I once commanded shadows. You weren't among them. | shadow: ...we heard about you. | apo: I imagine that you did. I'm sorry for all of it.
@@ -122,7 +122,7 @@ talk: apo: You follow because you want to? / shadow: ...yes. / apo: Then you're 
 @axiom
 who: shadow axiom
 name: Large and Quiet
-desc: Your shadow and Axiom - he's the only one it can hide behind
+desc: The Shadow and Axiom - he's the only one it can hide behind
 fx: resist haste
 look: #e04060 #4a92e0 quake 13 item.mace.smash_ground
 meet: axiom: UNKNOWN UNIT ATTACHED TO FRIEND. DETACH. | shadow: ...can't. | axiom: UNDERSTOOD. TWO FRIENDS.
@@ -130,7 +130,7 @@ talk: axiom: YOU HAVE NO ARMOR. / shadow: ...nobody's ever hit me. / axiom: ADDI
 @demo
 who: shadow demo
 name: The Scythe's Side
-desc: Your shadow and Democratus - he knows what a grudge looks like, and it isn't one
+desc: The Shadow and Democratus - he knows what a grudge looks like, and it isn't one
 fx: strength speed
 look: #e04060 #9a6ae0 cross 13 entity.player.attack.sweep
 meet: demo: I had something dark follow me for years. It wasn't as polite. | shadow: ...it wasn't yours. You made it carry things. | demo: ...That's fair.
@@ -138,7 +138,7 @@ talk: demo: You going to stand there while I work? / shadow: (it's got the shado
 @vivi
 who: shadow vivi
 name: Shady Business
-desc: Your shadow and Vivienne Vault - she's put it on the payroll
+desc: The Shadow and Vivienne Vault - she's put it on the payroll
 fx: luck haste
 look: #e04060 #ffc84a whirl 12 block.vault.activate
 meet: vivi: A worker who's never late, never eats, and can't be seen leaving! Darling, NAME your price! | shadow: ...what would I put it in? | vivi: I LOVE this one!
@@ -146,7 +146,7 @@ talk: vivi: Follow that man and tell me what he pays for copper. / shadow: ...I 
 @t_dark
 who: shadow kw sovereign
 name: What the Dark Kept
-desc: Walk with your shadow, KillerWatt and the Bound Sovereign at once
+desc: Walk with the Shadow, KillerWatt and the Bound Sovereign at once
 fx: strength2 resist
 look: #e04060 #ff2060 quake 20 entity.warden.sonic_boom
 meet: sovereign: THREE THINGS THE DARK MADE. | kw: And not one of us went back to it. How disappointed it must be. | shadow: ...good.
@@ -154,7 +154,7 @@ talk: kw: I was hate, and you were hunger. What was the little one? / sovereign:
 @t_light
 who: shadow lightbringer fract
 name: Light, Glass and Shade
-desc: Walk with your shadow, the Lightbringer and Fractured Light at once
+desc: Walk with the Shadow, the Lightbringer and Fractured Light at once
 fx: regen2 speed
 look: #fff0b0 #a8c8ff burst 19 block.amethyst_block.resonate
 meet: lightbringer: Stand here. And you, there. Now look at the floor. | fract: (every color it's got goes across the floor) | shadow: ...I'm blue. I've never been blue.
@@ -162,7 +162,7 @@ talk: shadow: (it's got a red hand, and a gold hand) / fract: (it turns, very sl
 @t_cats
 who: shadow henry nia
 name: Three After Midnight
-desc: Walk with your shadow, Henry and Nia at once
+desc: Walk with the Shadow, Henry and Nia at once
 fx: speed2 luck
 look: #c8b8a8 #b8a8d8 cross 17 entity.cat.hiss
 meet: henry: (he's called a meeting. It's on the roof. It's three in the morning) | nia: (she's brought a moth) | shadow: (it's taking the notes)
@@ -170,7 +170,7 @@ talk: nia: (she runs the length of nothing, at top speed) / henry: (so does he) 
 @t_family
 who: shadow emma ava
 name: One Extra in the Picture
-desc: Walk with your shadow, Emma and Queen Ava at once
+desc: Walk with the Shadow, Emma and Queen Ava at once
 fx: regen resist
 look: #ffa0d8 #ffe08a wave 18 block.bell.use
 meet: ava: Everybody in close, for the picture. You too, sweetheart. | shadow: ...me? | emma: She means YOU! Get IN here! Squish up!

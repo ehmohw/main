@@ -1,133 +1,177 @@
-# 7.4c: your shadow's come up out of the floor in their room, wearing them (life/Shade). sw.come: while they hardly know it; sw.fond: once they're friends
+# 7.4c: your shadow's come up out of the floor in their room, wearing them (life/Shade). sw.come: while they hardly know it; sw.fond: once they're friends; sw.pure: it's purified, and they know it at once
 @emma
 sw.come: AAH! ...Oh! Oh, it's you! You're wearing ME! Do I really stand like that? | There's a girl on my floor, and she's got my ponytail! HI!
 sw.fond: You're back! Quick, do the twirl! We'll do it at the same time! | I left the lamp low for you! It's cozier for you like that, right?
+sw.pure: There you ARE! That's who I was waving at the whole time! | You're SPARKLING! Come here, come here, spin with me!
 @celi
 sw.come: If you're going to be me, scowl properly. | Knock next time. On the floor, or whatever it is you do.
 sw.fond: Oh, good, it's me. I was hoping for somebody sensible. | Pull up a corner. I wasn't sleeping either.
+sw.pure: Oh. It's you in there. ...Hi. | You look like the sky back home, on a good night. I like this one.
 @leo
 sw.come: Halt. ...Oh. Mine. | Through the floor. Noted.
 sw.fond: Your guard's better today. | Good. Second pair of eyes.
+sw.pure: I know you. At ease. | Better. Stay like that.
 @cecil
 sw.come: Whoa! Is that my hood?! Is my hood that TALL?! | I didn't summon you! I'm ninety percent sure I didn't summon you!
 sw.fond: There's my better half! Well, my flatter half! | Come in, come in! I saved you the page with the pictures!
+sw.pure: You did it! No spell, no potion! You just got BETTER! | I KNEW there was a nice one in there! Chapter ten! I'm writing chapter ten!
 @kw
 sw.come: How curious. I'm looking at myself, and it isn't angry. | Take the shape, if you like. Be careful of what it remembers.
 sw.fond: You wear me more kindly than I do. | I dimmed a little, so that you'd stay longer.
+sw.pure: So that's what was under it. I'd hoped, for my own sake. | You put it down. All of it. ...Would you show me how?
 @demo
 sw.come: That what I look like from behind? Need a haircut. | I've had a dark thing wear my face before. You're standing nicer.
 sw.fond: Evening. Mind the boots by the door. ...You haven't got feet, have you. | Good, you're here. Hold the other end of this.
+sw.pure: Well, look at you. Didn't think a thing like that washed out. | You've got a good face, now I can see it. Sit down, if you like.
 @apo
 sw.come: Oh! You've got every coil. Even the one that I sit on. | I know what comes up out of floors, as a rule. You're a pleasant change.
 sw.fond: Welcome, small dark one. I left you the long wall. | You wear my wings as if they'd never frightened anybody. Thank you.
+sw.pure: Ah. I know that light. Somebody forgave you, too. | Welcome back, little one. It's quieter on this side, isn't it?
 @tul
 sw.come: A ghost, haunted. Well, that's the wrong way round. | I haven't cast one of you in three hundred years. Come here, let me look!
 sw.fond: There he is! The handsomest shadow a dead man ever borrowed! | Sit, sit. You weigh what I weigh.
+sw.pure: By all the drowned, you're BEAUTIFUL! Like the sea lit up at night! | I've sailed through water that color. It always meant good luck.
 @omega
 sw.come: So I still have a shadow. I'd wondered. | You rose up very well. Most of them groan.
 sw.fond: Come and be tall with me for a while. | We say nothing to each other beautifully.
+sw.pure: There. You've been laid to rest, and you're still here. It's what I'd have wished for you. | Your light doesn't hurt to look at. Few do that for me.
 @fishy
 sw.come: Good heavens! I'm on the carpet! I'm ALL OVER the carpet! | I say, you've even done the bowl! Splendid work!
 sw.fond: Ah, my dear fellow! Do come up! I'd offer you a chair, but you're on it! | Punctual as ever! One can tell the time by you! Quite literally!
+sw.pure: I say! You're the very color of a good tank! Splendid! | My dear fellow, you're GLOWING! It's most becoming!
 @dennis
 sw.come: Whit the...! That's MY beard! | Ye've come up through solid floor. As a miner, I'm insulted.
 sw.fond: Och, it's yersel'. Well, it's mysel'. | Sit ye doon, ye flat wee man. There's a fire on.
+sw.pure: Och, ye're like sapphire! The good stuff, frae deep doon! | There's the wee soul. I kent ye were in there.
 @pistachio
 sw.come: Oh! Begging your pardon, sir, I didn't hear the floor. | I believe you're wearing my waistcoat, sir. It's ever so well pressed.
 sw.fond: Your usual corner's been dusted, sir. | Shall I take your coat, sir? Ah. It's my coat. Very good, sir.
+sw.pure: Oh, how lovely you look, sir! All polished up! | I hardly like to dust you, sir. You twinkle so.
 @ashur
 sw.come: Huh! I MAKE shadows! I've never MET one! | Ha! My flames look so cool in black!
 sw.fond: You're here! Watch, I'll flicker, and you dance! | Don't scoot back! I turned it down for you!
+sw.pure: Blue flame! That's the HOTTEST kind, and you're so COOL! | You're all lit up from the inside! Welcome to the club!
 @chef
 sw.come: Who has let a SECOND chef in?! In MY kitchen?! | You have my hat! And my belly! Bravo, it's a very good belly!
 sw.fond: Ah, my shade! Stand THERE! The butter goes in the shade! | You're too thin! You're FLAT! We must feed you!
+sw.pure: Bravo! You look like the sugar when it is spun! | Such a sweet face! I always say it: a little sparkle on top!
 @neighbor
 sw.come: Well, hello. You came in right on the rest. | That's me, all right. You even slouch in tune.
 sw.fond: There you are. I've been playing it a little slower, so that you could find the way. | Stay for the low part. It's really about you.
+sw.pure: There it is. You've gone up to the major key. | I've been playing that color for years. Nice to finally meet it.
 @ava
 sw.come: Oh my goodness! ...I'm so sorry, honey. You startled me. Are you cold? | Is that my hair? It really is that long, isn't it?
 sw.fond: Come in, sweetheart. You don't have to come through the floor, you know. | I put a stool by the wall. That's yours, now.
+sw.pure: Oh, sweetheart. Look how light you are! Come here, let me see you. | I knew that smile was in there. I'd know it anywhere.
 @pearlq
 sw.come: An impostor QUEEN! Oh, she's gorgeous! Look at her! | Up through the planks! That's how the best stories start!
 sw.fond: Darling! Do my dramatic turn! ...PERFECT! | My favorite rogue! Come and lurk where I can see you!
+sw.pure: You're a TREASURE! An actual, sparkling TREASURE! | Darling, that BLUSH! I'm going to be sick with jealousy!
 @bloo
 sw.come: Two Bloos. | You come out of ground. Bloo did that also, once.
 sw.fond: Shadow back. Good. | Sit. Bloo is big. Lots of shade.
+sw.pure: Same blue as Bloo! | Shadow is happy. Bloo sees. Bloo is happy too.
 @bender
 sw.come: (there's a DOG on the floor! He sniffs it. It's HIM!) | (he growls. It growls. He wags. It wags!)
 sw.fond: (his whole back half's wagging. So's the shadow's) | (he's brought it his second-best bone)
+sw.pure: (he knows that smell! It's his FRIEND! He's bringing it every stick there is) | (he's leaning his whole weight on it, eyes shut)
 @bones
 sw.come: (he does a loop. The floor does a loop. He's astonished) | (he pokes it with his nose. It pokes him back)
 sw.fond: (he goes round and round, and it goes round and round. It's a race. It's always a tie) | (he settles down right on top of it, like a rug)
+sw.pure: (he does three loops round it, and lands with his chin on its feet) | (his tail goes, very softly, like it's a secret)
 @capshun
 sw.come: "He'd been drawn twice. Somebody had pressed too hard." | "There was a smudge on the floor. The smudge bowed."
 sw.fond: "His second outline had come to call, and he was glad of it." | "He had left it some room in the margin."
+sw.pure: "And underneath all of that ink, it turned out, somebody had been smiling." | "He asked whether he might borrow the blue."
 @kettle
 sw.come: Who's THAT?! That's ME! I'm on the FLOOR! | You're all dark! Did your water run out?
 sw.fond: Shadow, shadow! Do the spout! Do the SPOUT! | I made it steamy! Now you've got a cloud!
+sw.pure: You're the PRETTY one! You were hiding in the other one! | You've got stars in you! Can I count them? One! Two! ...LOTS!
 @henry
 sw.come: (he's looked at the other Henry. The other Henry's less handsome. It's allowed) | (he sits down on its tail, to see)
 sw.fond: (he shuts one eye. It shuts the other one) | (he's gone to sleep. It has to, now)
+sw.pure: (Henry sits down next to it, on purpose, where people can see) | (he's rubbing his cheek on it. He'll deny this)
 @nia
 sw.come: (she's gone straight up in the air. So has it) | (she's peeking at it from behind a cushion. It's peeking back)
 sw.fond: (she's washing its ear. It's the floor. She doesn't mind) | (she pounces! It lets her)
+sw.pure: (she's found the sparkles, and she's chasing them, and it's laughing without a sound) | (she's gone straight to sleep on it. It's the good kind of glow)
 @lightbringer
 sw.come: I don't have a shadow, as a rule. How lovely. Is that what I'm like? | Come up slowly. I'll turn myself down.
 sw.fond: There you are. I'd left one corner dark, in case. | It's nice, to be followed by someone kind.
+sw.pure: There you are! I've been leaving a light on for you all this time. | It's still a shadow, you know. It's only stopped being afraid of me.
 @sovereign
 sw.come: THERE IS A CROWN ON THE FLOOR. IT IS MINE. IT IS SMALLER THAN I REMEMBER. | YOU ROSE. I DID NOT CALL YOU. I AM... PLEASED.
 sw.fond: SIT WITH ME. I WILL NOT ORDER IT. I AM ASKING. | YOU CAME BACK. THEY NEVER USED TO COME BACK.
+sw.pure: YOU PUT IT DOWN. I DID NOT KNOW THAT IT COULD BE PUT DOWN. | STAY NEAR ME, LITTLE LIGHT. I AM LEARNING IT FROM YOU.
 @glitch
 sw.come: "DUPL1C4T3 US3R F0UND. K33P B0TH? ...K33P B0TH." | "R3ND3R 3RR0R 0N FL00R. W41T. TH3 3RR0R'S W4V1NG."
 sw.fond: "SH4D0W QU4L1TY: ULTR4." | "W3LC0M3 B4CK! 1 L3FT 4 L1GHT 0FF F0R Y0U!"
+sw.pure: "3RR0R F1X3D! N0B0DY F1X3D 1T! 1T F1X3D 1TS3LF!" | "N3W SK1N UNL0CK3D! 1T'S TH3 B3ST 0N3! 1'M N0T 3V3N J34L0US!"
 @gdoodle
 sw.come: (HONK! There's a goose on the floor! She's never seen a finer one!) | (she pecks it. It pecks her. This is war. This is friendship)
 sw.fond: (she's marching. It's marching. It's a parade!) | (a soft little honk, just for it)
+sw.pure: (HONK! She's put a feather on it. It's been promoted) | (she's tucked a wing over it. The rest of you may look, but not touch)
 @gem
 sw.come: O_O (it's drawn an arrow at the floor. It's drawn six question marks) | :o (it's tracing round the edge of it, very carefully)
 sw.fond: \o/ (it's got the black crayon out. It saved it for this) | ^_^ (it's drawn the two of them holding hands)
+sw.pure: *o* (it's dropped every color but blue, and it's drawing as fast as it can) | <3 (it's drawn the smile first, and then everybody round it)
 @pearl
 sw.come: Hey! HEY! That's my likeness! There's a FEE for that! | Two of me! Think of the HOURS we could keep!
 sw.fond: There's my partner! You mind the floor, I'll mind the till! | Siddown, siddown! No charge for shadows! TODAY!
+sw.pure: Now THAT'S a front window! Stand there, kid! No, smile! SMILE! Beautiful! | You clean up REAL nice! And I ain't even gonna charge ya for sayin' it!
 @emerson
 sw.come: Easy, there. Up you come. ...That's quite a beard you've borrowed. | I used to talk to mine, on the island. It never came up to say hello.
 sw.fond: Evening, old friend. The good chair's free. | You kept me company when there wasn't anybody. Well, one of you did. Sit.
+sw.pure: There it is. Same blue as the water, the morning I came home. | I'm glad for you. It takes a long while to get out from under a thing like that.
 @axel
 sw.come: Am I that SHORT?! ...You could've made me taller! | A shadow! In my castle! Wait, this is my room! A shadow in my ROOM!
 sw.fond: You made the crown bigger! I SAW that! Thank you! | Sir Shadow! Report! ...That's a very good report!
+sw.pure: You look like a KNIGHT now! A knight of the SKY! | Kneel! I'm knighting you! ...You don't have to kneel, you're already my height!
 @gameboy
 sw.come: PLAYER TWO HAS JOINED! PLAYER TWO IS ME! | MIRROR MATCH! READY... ACTUALLY, NO! HELLO!
 sw.fond: CONTINUE? YES! YES! ALWAYS YES! | MY SCREEN HAS FOUR SHADES! YOU ARE THE BEST ONE!
+sw.pure: TRUE ENDING UNLOCKED! TRUE ENDING UNLOCKED! | YOU HAVE MORE COLORS THAN I DO! I AM SO PROUD OF YOU!
 @aristo
 sw.come: I don't recall sending for a copy. | One does knock. Even through a floor.
 sw.fond: Ah. You. Do sit. Not on the good rug. ...Oh, very well, on the good rug. | You're the only guest I've had who doesn't touch things.
+sw.pure: Well! One might almost take you for one of the family. The nice side. | That's a very good blue. I should know. ...Sit wherever you like.
 @axiom
 sw.come: IDENTICAL UNIT DETECTED. IT IS FLAT. DO YOU NEED ASSISTANCE. | YOU HAVE COPIED MY RIVETS. ALL OF THEM. THANK YOU FOR COUNTING.
 sw.fond: MY SHADOW HAS ARRIVED. SQUAD: COMPLETE. | FLOOR: CLEARED OF OBSTACLES. FOR YOU.
+sw.pure: FRIEND CONFIRMED. FRIEND WAS ALWAYS CONFIRMED. FRIEND IS NOW ALSO SHINY. | BLUE. GOOD COLOR. MY COLOR. WE MATCH.
 @patch
 sw.come: You're me, without any of the patches! What holds you TOGETHER? | Did you come out of the crack? I didn't get to that one yet!
 sw.fond: I left that crack open for you! It's your door! | Hold still, there's a thread loose on your edge! ...There!
+sw.pure: All your cracks closed up! By THEMSELVES! That's the BEST way! | You're a mended one! I can always tell a mended one!
 @allie
 sw.come: My EVIL TWIN! ...Are you evil? You don't seem evil! | Halt, shadowy double! ...Nice cape, though!
 sw.fond: Sidekick! You're right on time! Pose with me! | Same cape, same boots! We're a FRANCHISE!
+sw.pure: A REDEMPTION ARC! I LOVE a redemption arc! | You're not a sidekick anymore! You're a HERO! Get in the POSE!
 @steve
 sw.come: oh. two of me | did you dig up through there. respect
 sw.fond: hey. was gonna put a torch there. didnt | sit. got room
+sw.pure: nice. diamond | hey its you. knew it was you
 @vivi
 sw.come: Darling, there can only BE one of me! ...Turn round. Hm. I look FABULOUS. | Who let that in without an appointment?!
 sw.fond: My silent partner! The best kind! | I had the lamps moved for you. It cost me a FORTUNE. You're welcome.
+sw.pure: Darling, you're positively SAPPHIRE! What's that worth?! ...No. No, don't tell me. | You gave all that up, and you look HAPPY. How dare you. Come and sit by me.
 @fract
 sw.come: (it's looking for which piece of it went missing. It's all there. It's on the floor, as well) | (it shines on it, to see through it. It can't. It's fascinated)
 sw.fond: (it's put a little of every color round the edges of it) | (it tilts, and it tilts, and the two of them turn together)
+sw.pure: (it's opened as wide as it goes. It's never seen that blue in anybody else) | (a hundred small lights go across it, and a hundred come back)
 @galax
 sw.come: Ooooh! (a me with the stars off!) | Bwuh? (you're under me!)
 sw.fond: Wheee! Agaaa! (do the spin again!) | Mmmm. (you're nice and dark. My stars show up)
+sw.pure: STAAAAR! (you're made of the same stuff as me!) | Awoooo! (hug! hug! hug!)
 @vexis
 sw.come: A decoy. A good one. I didn't deploy it. | It came through the deck. Check the seals. ...Oh. It's {their} shadow.
 sw.fond: You copy me better than my own clones did. And you ask first. | Stand down. It's only my reflection's quieter brother.
+sw.pure: No tremor in it. No hunger. ...I didn't think that anyone could come back from that. | At ease. You've nothing to prove to me, looking like that.
 @keeper
 sw.come: You're made of the same thread as {them}. I can see the knot. | Oh! You've brought me my own outline. What a thoughtful thing.
 sw.fond: Come and sit in the lamp's elbow. I kept your place. | Your thread's gotten thicker, you know. I count it every time.
+sw.pure: Oh, look at your thread! It was gold under there, the whole time. | There's the one I kept a place for. Come and sit.
 @zib
 sw.come: Intruder! ...Intruder has my helmet. Stand down, everyone who is me. | You came up through the floor. That is excellent infiltration!
 sw.fond: My squadmate from the floor! At ease! | Eleven of us, and now there is always one more shadow. I like that.
+sw.pure: Friendly! Friendly! I would know you in any color! | You look like home, from orbit. I forgot how blue it was.

@@ -92,7 +92,7 @@ final class Ensemble {
 
 	/** (Hearts.page) who it's good with, of these */
 	static String line(String key) { StringBuilder b = new StringBuilder(); for (Act x : ALL) if (x.who.contains(key)) { if (!b.isEmpty()) b.append(", "); boolean f = true; for (String w : x.who) if (!w.equals(key)) { b.append(f ? "" : " and ").append(name(w)); f = false; } } return b.toString(); }
-	private static String name(String k) { return k.equals("chaos") ? "The Gem of Chaos" : k.equals("shadow") ? "Your Shadow" : Roster.get(k) == null ? k : Roster.get(k).name; }
+	private static String name(String k) { return k.equals("chaos") ? "The Gem of Chaos" : k.equals("shadow") ? "The Shadow" : Roster.get(k) == null ? k : Roster.get(k).name; }
 
 	/** (Life, once a second, for each of you) */
 	static void tick(ServerPlayer p, List<Life.S> crew) {

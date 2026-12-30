@@ -45,9 +45,9 @@ public final class Front {
 	static void shadow(ServerPlayer p) { if (Crew.named("shadow") instanceof Crew.Info i) page(p, i); }
 	static void page(ServerPlayer p, Crew.Info i) {
 		if (i.key().equals("shadow")) {
-			WHO.put(p.getUUID(), i.key()); var g = new net.blackmarket.companion.ui.Page("Your Shadow", i.color()).text(OwnShadow.bond(p)); boolean out = OwnShadow.out(p);
-			g.button(out ? "Send home" : "Call", out ? 0xD0A8A8 : 0x8AE08A, out ? "Your shadow lies down again." : "Call your shadow to you.", q -> { OwnShadow.action(q, OwnShadow.TOGGLE); Duo.later(3, () -> { if (OwnShadow.out(q)) shadow(q); }); });
-			g.button("Shapes", 0xE04060, "Whose shape it takes, and whether it fights.", q -> OwnShadow.open(q)); if (room(p, "shadow") != null) g.button("Room", 0xB8E0A0, "Open your shadow's room menu.", q -> { if (room(q, "shadow") instanceof Rooms.Room r && Rooms.idOf(r) instanceof String id) Rooms.page(q, id, r); });
+			WHO.put(p.getUUID(), i.key()); var g = new net.blackmarket.companion.ui.Page("The Shadow", i.color()).text(OwnShadow.bond(p)); boolean out = OwnShadow.out(p);
+			g.button(out ? "Send home" : "Call", out ? 0xD0A8A8 : 0x8AE08A, out ? "The Shadow lies down again." : "Call the Shadow to you.", q -> { OwnShadow.action(q, OwnShadow.TOGGLE); Duo.later(3, () -> { if (OwnShadow.out(q)) shadow(q); }); });
+			g.button("Shapes", 0xE04060, "Whose shape it takes, and whether it fights.", q -> OwnShadow.open(q)); if (room(p, "shadow") != null) g.button("Room", 0xB8E0A0, "Open the Shadow's room menu.", q -> { if (room(q, "shadow") instanceof Rooms.Room r && Rooms.idOf(r) instanceof String id) Rooms.page(q, id, r); });
 			g.show(p, 2); return;
 		}
 		WHO.put(p.getUUID(), i.key()); List<ActionButton> a = new ArrayList<>(); String name = i.key().equals("steve") ? Steve.known(p.getStringUUID()) : i.name();

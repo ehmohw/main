@@ -276,9 +276,9 @@ def shadow_files():
     """7.4c: your shadow (life/OwnShadow) takes one of your three places, the owner said: counted, on the full-house card, and asked for with it (77's its code there; the mod does the sending home and the calling). And an achievement for each of its duos and trios.
     -> ({function: lines to go on its end, or a whole new one}, {advancement: json})"""
     import phase282 as P282
-    H = 'type=minecraft:wolf,tag=bm.zqpet,tag=!bm.ffpet'; N, C = 'Your Shadow', '#e04060'; j = lambda o: json.dumps(o, ensure_ascii=False)
+    H = 'type=minecraft:wolf,tag=bm.zqpet,tag=!bm.ffpet'; N, C = 'The Shadow', '#e04060'; j = lambda o: json.dumps(o, ensure_ascii=False)
     who = [T('You already have three followers with you. To call ', 'white'), T(N, C, bold=True), T(', send one of them home:', 'white')]
-    b = P28.btn([T('Send ', 'gray'), T(N, C, bold=True), T(' home', 'gray')], 100794, width=240, tooltip=T('Your shadow lies down again, and the one you called comes.', 'gray'))
+    b = P28.btn([T('Send ', 'gray'), T(N, C, bold=True), T(' home', 'gray')], 100794, width=240, tooltip=T('The Shadow lies down again, and the one you called comes.', 'gray'))
     fns = {'p58/count': [f'execute as @e[{H}] on owner if entity @s[tag=bm.fcme] run scoreboard players add #fc bm.rng 1'],
            'p98/count': [f'execute as @e[{H}] if score @s bm.pid = #me bm.pid run scoreboard players add #fc bm.rng 1'],
            'p282/rows': [f'execute as @e[{H}] if score @s bm.pid = #me bm.pid run data modify storage bm:ui fh.acts append value {j(b)}'],

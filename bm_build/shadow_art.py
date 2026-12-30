@@ -30,10 +30,22 @@ def tex():
     t = Image.new('RGBA', (16, 16)); rr = random.Random(31)       # (teeth: in pixels, like everything else)
     for x in range(16):
         for y in range(16): t.putpixel((x, y), tuple(hexc(('#b8ac94', '#a89a82', '#978872', '#c6bba4')[rr.choice((0, 0, 1, 1, 2, 3))])[:3]) + (255,))
+    pu = {k_: Image.new('RGBA', (16, 16)) for k_ in ('dsh_pseam', 'dsh_peye', 'dsh_pblush', 'dsh_psmile', 'dsh_pvoid', 'dsh_phalo')}; rr = random.Random(77)                          # (7.5: purified)
+    for x in range(16):
+        for y in range(16):
+            d = abs(x - 7.5) / 7.5; pu['dsh_pseam'].putpixel((x, y), tuple(hexc(mix('#bfe6ff', '#3a94ee', min(1, d * 1.3)))[:3]) + (255,)); pu['dsh_phalo'].putpixel((x, y), tuple(hexc(mix('#fffbe8', '#ffe9ae', (x % 4) / 3))[:3]) + (118,)); pu['dsh_peye'].putpixel((x, y), (255, 255, 255, 255)); pu['dsh_pblush'].putpixel((x, y), (255, 196, 208, 255)); pu['dsh_psmile'].putpixel((x, y), (222, 176, 190, 255)); pu['dsh_pvoid'].putpixel((x, y), tuple(hexc(mix('#fff6e2', '#dcecff', rr.random()))[:3]) + (225,))
+    cream = lambda x, y: (lambda a, b: mix(mix('#fefcf8', '#fff0c4', max(0, min(1, (a - .45) * 2.2))), '#d4e7fc', max(0, min(1, (b - .45) * 2.2))))(math.sin((x + 6 * math.sin(y * math.tau / 32)) * math.tau / 32 + y * math.tau / 32), math.sin((x + 6 * math.sin(y * math.tau / 32 + .9)) * math.tau / 32 + y * math.tau / 32 + 3.3)); base = [[cream(x, y) for x in range(32)] for y in range(32)]; stars = [(rr.randrange(32), rr.randrange(32), rr.randrange(8)) for _ in range(26)]; sk = Image.new('RGBA', (32, 256))       # (its skin. The owner: "pastel white with creamy swirls of yellow and blue, still slightly translucent"; and small things in it that catch the light, one after another)
+    for fr in range(8):
+        for y in range(32):
+            for x in range(32): sk.putpixel((x, fr * 32 + y), tuple(hexc(base[y][x])[:3]) + (214,))
+        for x, y, ph in stars:
+            on = min((fr - ph) % 8, (ph - fr) % 8)
+            if on < 3: sk.putpixel((x, fr * 32 + y), tuple(hexc(('#ffffff', '#fffdf4', '#f4fbff')[on])[:3]) + (240,))
+    pu['dsh_pure'] = sk
     ho = {}                                                                 # (light: the heart of it, and two veils round that)
     for hk, a, b, al in (('dsh_holy', '#ffffff', '#fff2c0', 255), ('dsh_holy1', '#fff6d0', '#ffe08a', 120), ('dsh_holy2', '#ffe9a8', '#ffd060', 52)):
         ho[hk] = Image.new('RGBA', (16, 16)); [ho[hk].putpixel((x, y), tuple(hexc(mix(a, b, .5 + .5 * math.sin(x * 1.7 + (y % 4) * .3)))[:3]) + (al,)) for x in range(16) for y in range(16)]
-    return {**ho, 'dsh_blaze': blaze(('#ff5a4a', '#e01024', '#8a0a1c', '#3a0412', '#14020a', '#08020a'), 5), 'dsh_tooth': t, 'dsh_skin': k, 'dsh_void': v, 'dsh_seam': s, 'dsh_fire': c, 'dsh_eye': e, **q}
+    return {**ho, **pu, 'dsh_blaze': blaze(('#ff5a4a', '#e01024', '#8a0a1c', '#3a0412', '#14020a', '#08020a'), 5), 'dsh_tooth': t, 'dsh_skin': k, 'dsh_void': v, 'dsh_seam': s, 'dsh_fire': c, 'dsh_eye': e, **q}
 
 
 F6 = ('north', 'south', 'east', 'west', 'up', 'down')
@@ -167,6 +179,19 @@ def eyes(p):
     return m
 
 
+# (the owner: "Remove the smile on any follower that doesn't have the ability to smile (so pets, robots, etc)": those with a mouth to do it with)
+SMILES = ('av', 'casual_av', 'as', 'au', 'ce', 'cec2', 'cf', 'cg', 'dm', 'dw', 'ee', 'ek', 'em', 'emkw', 'hr', 'kb', 'kt', 'lb', 'le', 'relax_le', 'mz', 'nb', 'pq', 'pt', 'sv', 'tu', 'vv', 'al')
+def happy(p, smile=True):
+    """7.5: purified. The owner: "a light blush on its cheeks, and an ever so faint smile", and, once the eyes had been turned over: "Don't let the eyes change orientation, actually. It looks angry now. But a smile with the same rotation makes it look repentant": its own two eyes, just as they slope, blue; a blush under each; and a smile that's hardly there"""
+    x, y, z, w = p[:4]; m = []; k = w / 4.5; f = lambda v: max(-16, min(32, round(v, 3))); B = lambda a, b, t, rot=None, light=0: m.append(box((f(a[0]), f(a[1]), f(a[2])), (f(b[0]), f(b[1]), f(b[2])), t, rot, light))
+    for s in (-1, 1):
+        cx = x + s * w * .5; o = ('z', -s * 20, (f(cx), f(y), f(z)))
+        B((cx - 1.0 * k, y - .46 * k, z - .75 * k), (cx + 1.0 * k, y + .46 * k, z - .3 * k), 'ps', o, 15); B((cx - .42 * k, y - .26 * k, z - .85 * k), (cx + .42 * k, y + .26 * k, z - .4 * k), 'pe', o, 15)
+        B((cx - .75 * k + s * .35 * k, y - 1.62 * k, z - .5 * k), (cx + .75 * k + s * .35 * k, y - 1.0 * k, z - .2 * k), 'pb', None, 7)
+    for a, b, h in () if not smile else ((-.95, -.55, -1.72), (-.6, .6, -1.95), (.55, .95, -1.72)): B((x + a * k, y + h * k, z - .5 * k), (x + b * k, y + (h + .24) * k, z - .22 * k), 'pm', None, 9)
+    return m
+
+
 ESS = ['.....a......', '....aba.....', '....aba.....', '...abcba....', '..abccdba...', '..abcddcba..', '.abcrrrrcba.', '.abrrwwrrba.', '.abcrrrrcba.', '..abcddcba..', '...abbbba...', '....aaaa....']
 TET = ['...gggggg...', '..gyyyyyyg..', '...gggggg...', '....abba....', '...abccba...', '..abcrrcba..', '..abrwwrba..', '...abccba...', '....abba....', '...gggggg...', '..gyyyyyyg..', '...gggggg...']
 COL = {'a': '#0a060e', 'b': '#2a1230', 'c': '#4a2050', 'd': '#7a3a6a', 'r': '#e01a34', 'w': '#ffd8d0', 'g': '#5a4a5e', 'y': '#a890ac'}
@@ -226,18 +251,33 @@ def sounds():
     return A
 
 
+def pure(rp, here):
+    """7.5: the Shadow purified: every dark part's twin (dsp_<part>: the dark one, in the other skin), its drips, its pool and its lance, and the faces"""
+    M = f'{rp}/assets/bm/models/item'; I = f'{rp}/assets/bm/items'; jd = lambda o, f: json.dump(o, open(f, 'w'), separators=(',', ':')); n = 0; item = lambda k: jd({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, f'{I}/{k}.json')
+    for q in sorted(os.listdir(M)):
+        if q.startswith('dsk_'): k = q[4:-5]; jd({'parent': f'bm:item/dsk_{k}', 'textures': {'k': 'bm:block/dsh_pure', 'particle': 'bm:block/dsh_pure'}}, f'{M}/dsp_{k}.json'); item('dsp_' + k); n += 1
+    for k in ('drip', 'pool', 'lance'): jd({'parent': f'bm:item/dsh_{k}', 'textures': {'v': 'bm:block/dsh_pvoid', 's': 'bm:block/dsh_pseam', 'particle': 'bm:block/dsh_pvoid'}}, f'{M}/dsp__{k}.json'); item('dsp__' + k); n += 1
+    # ("perhaps also add a faint halo above its head": a square ring of light, the corners off it, that you can see through)
+    o_, i_ = 7, 5.4; H = [box((8 - 4.4, 7.7, 8 + a), (8 + 4.4, 8.3, 8 + b), 'h', None, 15) for a, b in ((-o_, -i_), (i_, o_))] + [box((8 + a, 7.7, 8 - 4.4), (8 + b, 8.3, 8 + 4.4), 'h', None, 15) for a, b in ((-o_, -i_), (i_, o_))] + [box((8 + sx * 5.2 - .95, 7.7, 8 + sz * 5.2 - .95), (8 + sx * 5.2 + .95, 8.3, 8 + sz * 5.2 + .95), 'h', None, 15) for sx in (-1, 1) for sz in (-1, 1)]
+    jd({'textures': {'h': 'bm:block/dsh_phalo', 'particle': 'bm:block/dsh_phalo'}, 'elements': H}, f'{M}/dsp__halo.json'); item('dsp__halo'); n += 1
+    ev = {**json.load(open(here + '/mod/src/main/resources/data/bmcompanion/eyes.json')), **MORE_EYES}; tx = {'ps': 'bm:block/dsh_pseam', 'pe': 'bm:block/dsh_peye', 'pb': 'bm:block/dsh_pblush', 'pm': 'bm:block/dsh_psmile', 'particle': 'bm:block/dsh_pseam'}
+    for h, v in ev.items(): jd({'textures': tx, 'elements': happy(v, __import__('re').sub(r'_(head|eyes).*', '', h) in SMILES)}, f'{M}/dsp_eyes_{h}.json'); item('dsp_eyes_' + h); n += 1
+    return n
+
+
 def apply(rp, assets):
     """rp: the resource pack; assets: the mod's own (its sounds)"""
     T = f'{rp}/assets/bm/textures/block'; M = f'{rp}/assets/bm/models/item'; I = f'{rp}/assets/bm/items'; n = 0; jd = lambda o, f: json.dump(o, open(f, 'w'), separators=(',', ':'))
     for k, im in tex().items():
         im.save(f'{T}/{k}.png')
-        if im.height > im.width: jd({'animation': {'frametime': 2}}, f'{T}/{k}.png.mcmeta')
+        if im.height > im.width: jd({'animation': {'frametime': 2 if k != 'dsh_pure' else 5}}, f'{T}/{k}.png.mcmeta')
     tx = {'v': 'bm:block/dsh_void', 's': 'bm:block/dsh_seam', 'c': 'bm:block/dsh_fire', 'e': 'bm:block/dsh_eye', 'y': 'bm:block/ax_y', 'b': 'bm:block/ax_b', 'k': 'bm:block/ax_k', 'g': 'bm:block/ax_g', 't': 'bm:block/dsh_tooth', 'f': 'bm:block/dsh_blaze', 'h': 'bm:block/dsh_holy', 'i': 'bm:block/dsh_holy1', 'j': 'bm:block/dsh_holy2', 'particle': 'bm:block/dsh_void'}; ms = models()
     here = os.path.dirname(os.path.abspath(__file__)); ms.update({'dsh_eyes_' + k: eyes(v) for k, v in json.load(open(here + '/mod/src/main/resources/data/bmcompanion/eyes.json')).items()})
     for h, v in MORE_EYES.items(): ms['dsh_eyes_' + h] = eyes(v)
     for b, v in bellies(rp, here).items(): ms.update({f'dsh_gut{i}_{b}': gut(v, i) for i in (1, 2, 3)})
     for k, els in ms.items(): use = {f['texture'][1:] for e in els for f in e['faces'].values()}; jd({'textures': {a: b for a, b in tx.items() if a in use or a == 'particle'}, 'elements': els}, f'{M}/{k}.json'); jd({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, f'{I}/{k}.json'); n += 1
     for k, m in skins(rp, here).items(): jd(m, f'{M}/{k}.json'); jd({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, f'{I}/{k}.json'); n += 1
+    n += pure(rp, here)
     os.makedirs(f'{rp}/assets/bm/textures/item', exist_ok=True)
     for k, rows in (('shadow_essence', ESS), ('shadow_tether', TET)):
         im = Image.new('RGBA', (16, 16)); [put(im, 2 + x, 2 + y, COL[ch]) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch != '.']; im.save(f'{rp}/assets/bm/textures/item/{k}.png'); jd({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'bm:item/{k}'}}, f'{M}/{k}.json'); jd({'model': {'type': 'minecraft:model', 'model': f'bm:item/{k}'}}, f'{I}/{k}.json'); n += 1
