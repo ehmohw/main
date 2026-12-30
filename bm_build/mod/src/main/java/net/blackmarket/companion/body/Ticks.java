@@ -46,6 +46,14 @@ public final class Ticks {
 
 	// a score holder: null is the entity itself (@s)
 	static final class Cond { int k; boolean neg; ScoreHolder h, h2; String o, o2, cmp; Integer lo, hi; Double d; String[] tags, nots; }
+	/** 7.0: what's being run, and since when: if one line of the clock takes longer than three seconds, the log says which it was (nothing else would: the server's only seen to stop) */
+	private static volatile String doing = ""; private static volatile long since, count; private static volatile boolean in; private static Thread watch;
+	private static void watch() {
+		if (watch != null) return; watch = new Thread(() -> { long told = 0; while (true) { try { Thread.sleep(1000); } catch (InterruptedException e) { return; } long n = System.nanoTime(); if (in && n - since > 3_000_000_000L && n - told > 5_000_000_000L) { told = n; net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: this tick of the clock has been going for {} s: {} functions so far, and just now {}", (n - since) / 1_000_000_000L, count, doing); } } }, "Black Market clock watch"); watch.setDaemon(true); watch.start();
+	}
+	private static void go(CommandFunction<CommandSourceStack> fn, CommandSourceStack src) {
+		doing = fn.id() + " as " + (src.getEntity() == null ? "nobody" : src.getTextName()); count++; ServerFunctionManager.execute(fn, src);
+	}
 	static final class Act { int k; ScoreHolder h, h2; String o, o2, op; int n; boolean add; String tag; String[] tags, nots; CommandFunction<CommandSourceStack> fn; Prog prog; Sel sel; }
 	static final class Line { Cond[] c; Act a; }
 	static final class Prog { String id; Line[] lines; CommandFunction<CommandSourceStack> pack; }
@@ -190,12 +198,12 @@ public final class Ticks {
 		sb = s.getScoreboard(); srv = s;
 		base = s.getFunctions().getGameLoopSender();
 		packAll = Glue.flag(s, "#tickpack");
-		int t = s.getTickCount();
+		int t = s.getTickCount(); watch(); since = System.nanoTime(); count = 0; in = true; try {
 		for (Group g : groups) {
 			if (Math.floorMod(t - g.phase, g.every) != 0) continue;
 			running = true; try { run(g.prog, null, base); }
 			catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the clock's {} failed", g.n, ex); } finally { running = false; }
-		}
+		} } finally { in = false; }
 	}
 
 	static final class Fail extends RuntimeException { Fail() { super(null, null, false, false); } }
@@ -318,16 +326,16 @@ public final class Ticks {
 			case OTAG -> {
 				if (e instanceof OwnableEntity oe && oe.getOwner() instanceof Entity w) { if (a.add) w.addTag(a.tag); else w.removeTag(a.tag); }
 			}
-			case FN, RAW -> ServerFunctionManager.execute(a.fn, src);
+			case FN, RAW -> go(a.fn, src);
 			case RAWR -> {
 				Objective o = obj("bm.mod");
 				set(FTR, o, 0);
-				ServerFunctionManager.execute(a.fn, src);
+				go(a.fn, src);
 				Integer v = get(FTR, o);
 				return v != null && v == 1;
 			}
 			case RET -> { return true; }
-			case RETFN -> { ServerFunctionManager.execute(a.fn, src); return true; }
+			case RETFN -> { go(a.fn, src); return true; }
 			case STAG -> set(who(a.h, e), obj(a.o), Keep.tagged(e, a.tags, a.nots) ? 1 : 0);
 			case SGET -> { Integer v = get(who(a.h2, e), obj(a.o2)); set(who(a.h, e), obj(a.o), v == null ? 0 : v); }
 			case PROG -> run(a.prog.lines, e, src);
