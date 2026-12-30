@@ -52,6 +52,7 @@ public final class Anim {
 	 */
 	static Display.RenderState raw(Integer id) { var l = Minecraft.getInstance().level; return id != null && l != null && l.getEntity(id) instanceof Display d ? ((net.blackmarket.companion.mixin.client.DisplayStateAccess) d).bm$raw() : null; }
 	static final float D = (float) Math.PI / 180f;
+	private static final java.util.Set<String> PLANT = java.util.Set.of("lean", "hug", "laugh", "tilt", "lunge");
 	// 4.1t: Complete per-follower right-hand weapon/tool audit from roster.json (spear, wrench, tool, staff, baton, firer, fxh, axe, mace)
 	private static final String[] HELD = { "trident", "scythe", "gun", "ladle", "weapon", "spear", "wrench", "tool", "staff", "baton", "firer", "fxh", "axe", "mace" };      // (in the right hand)
 	private static final String[] HELD_LEFT = { "harpoon", "firel" };      // (in the left hand)
@@ -74,6 +75,7 @@ public final class Anim {
 		boolean lying = s != null && s.lying();
 		// (3.7g: a body that's posed here from the ground up, whatever the pack's at - but for a gesture or a scene, bent below as ever)
 		if (!lying && (s == null || s.g.isEmpty()) && ClientLife.BODIES.get(host) instanceof ClientLife.Body gb && Gait.WHO.contains(gb.key) && !gb.role(d.getId()).isEmpty()) return Gait.wrap(d, host, rs);
+		if (!lying && (s == null || s.g.isEmpty()) && ClientLife.BODIES.get(host) instanceof ClientLife.Body ab && ab.key.equals("axiom") && !ab.role(d.getId()).isEmpty()) return Stomp.wrap(d, host, rs);
 		if (s != null && !lying && (s.flags & 32) != 0) return rs;      // (the pack's own moment: it poses them itself)
 		// (3.4v, the owner: "look what happens to Emma's model after performing an idle animation ... it was so clean prior to
 		//  porting to the mod" / "look what happened when I sat her down" / "it's actually the worst it's ever been now". The pack
@@ -317,6 +319,7 @@ public final class Anim {
 		boolean biped = who.kind.equals("biped");
 		for (String r = role; r != null && !r.isEmpty() && chain.size() < 12; r = who.parent.get(r)) {
 			chain.add(r);
+			if (PLANT.contains(s.g) && m.sitAmt < 0.1f && (who.legs.contains(r) || who.front.contains(r) || who.back.contains(r) || r.startsWith("leg") || r.startsWith("shin"))) break;        // (6.0, the owner: "adjust Axiom so his feet don't clip into the ground when pet? I'd rather his legs/body pivot ... Same for all followers")
 			if (biped && who.legs.contains(r) || r.startsWith("foot") && m.slip.containsKey(r)) break;        // (a biped's legs stay planted when its body bows)   // [feet] was: if (biped && who.legs.contains(r)) break;        // (a biped's legs stay planted when its body bows)
 		}
 		Matrix4f w = new Matrix4f(m.g);

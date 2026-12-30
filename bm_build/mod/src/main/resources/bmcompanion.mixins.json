@@ -81,7 +81,8 @@
 		"FishingHookAccess",
 		"Bond100CraftMixin",
 		"Bond100AnvilMixin",
-		"Bond100ItemEntityMixin"
+		"Bond100ItemEntityMixin",
+		"SeatMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

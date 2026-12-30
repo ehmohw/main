@@ -37,6 +37,7 @@ final class Touch {
 		//  every follower's body is one; Emma's is a cat, and a blow that lands also sets your wolves on her (their own "attack what
 		//  my owner attacks"). Your own follower - any of the pack's - doesn't take your blow at all,
 		//  so nothing is hurt and nobody is set on it. A follower that isn't yours is left as it was.)
+		Mounts.init();
 		// (3.4l) a mob a player named (bm.named, the pack's) is nobody's foe: nothing a follower does - its bite, its bolt, its
 		// trident in flight - lands on it (the pack's own selectors skip it; this catches the blows that don't go through one)
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, src, amt) -> {

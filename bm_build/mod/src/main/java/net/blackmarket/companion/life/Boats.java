@@ -54,7 +54,7 @@ final class Boats {
 		STATES.clear();
 	}
 
-	private static boolean fitsInBoat(Life.S st) {
+	static boolean fitsInBoat(Life.S st) {
 		if (st == null || !st.f.isAlive() || st.f.isRemoved()) return false;
 		if (st.lying != 0 || st.f.isOrderedToSit() || st.f.getTarget() != null || Trance.active(st.f) || Footwear.swapping(st.f) || Barefoot.posed(st.f)) return false;
 		String k = st.r.kind;

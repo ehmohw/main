@@ -58,7 +58,7 @@ item('kw_effigy', TOTEM, 'Storm Effigy', YEL, ['A little iron figure that hums w
      model='minecraft:lightning_rod', glint=True, stack=4, cat='magic', comps=hold('none'), tier=2)
 HOLD['kw_effigy'] = 'bm:p79/effigy'
 item('kw_spark', TOTEM, "KillerWatt's Spark", GRN, ['The Dread Eldritch: Democratus\'s hatred, given', 'form by Apophiss. It answers to you now.', ('Use: KillerWatt comes as a follower', 'blue'),
-                                                   ('(use again: to you; beside him: ride him;', 'blue'), ('sneak + use: home). Riding: Thunder Leap.', 'blue'),
+                                                   ('(use again: to you; sneak + left-click him: ride;', 'blue'), ('sneak + use: home). Riding: Thunder Leap.', 'blue'),
                                                    ('Give him a gem: his element. The Ethereal', 'blue'), ('Gem: his Ethereal Form - and he flies.', 'blue'),
                                                    ('If he falls: 5 minutes.', 'gray')],
      model='bm:kw_spark', glint=True, stack=1, cat='magic', comps=hold('none'), tier=3)
@@ -419,14 +419,13 @@ def generate(G):
                      f'{mine} run tag @s add bm.kxsel2',
                      'execute on vehicle if entity @s[tag=bm.kxsel2] at @s run return run function bm:p79/pet/rleap',
                      'execute if entity @e[type=minecraft:wolf,tag=bm.kxsel2] if predicate bm:p20/sneaking run function bm:p79/pet/home',
-                     'execute if entity @e[type=minecraft:wolf,tag=bm.kxsel2,distance=..3.5] unless predicate bm:p20/sneaking run function bm:p79/pet/mount',
-                     'execute if entity @e[type=minecraft:wolf,tag=bm.kxsel2] unless entity @e[type=minecraft:wolf,tag=bm.kxsel2,distance=..3.5] unless predicate bm:p20/sneaking run function bm:p79/pet/recall',
+                     'execute if entity @e[type=minecraft:wolf,tag=bm.kxsel2] unless predicate bm:p20/sneaking run function bm:p79/pet/recall',
                      'execute unless entity @e[type=minecraft:wolf,tag=bm.kxsel2] unless predicate bm:p20/sneaking run function bm:p79/pet/try',
                      'execute unless entity @e[type=minecraft:wolf,tag=bm.kxsel2] if predicate bm:p20/sneaking run ' + say("KillerWatt isn't with you. (Use the Spark to call him.)"),
                      'tag @e[type=minecraft:wolf,tag=bm.kxsel2] remove bm.kxsel2'])
     fn('p79/pet/recall', ['tp @e[type=minecraft:wolf,tag=bm.kxsel2,limit=1] @s', 'data modify entity @e[type=minecraft:wolf,tag=bm.kxsel2,limit=1] Sitting set value 0b',
                           'particle minecraft:electric_spark ~ ~1.5 ~ 0.6 1 0.6 0.3 40', 'playsound minecraft:entity.lightning_bolt.impact neutral @a[distance=..16] ~ ~ ~ 0.4 1.8',
-                          say('KillerWatt crackles over to you. (Use the Spark beside him to climb on.)', GRN)])
+                          say('KillerWatt crackles over to you. (Sneak + left-click him to climb on.)', GRN)])
     fn('p79/pet/mount', ['ride @s mount @e[type=minecraft:wolf,tag=bm.kxsel2,limit=1]', 'playsound minecraft:entity.lightning_bolt.impact neutral @a[distance=..16] ~ ~ ~ 0.3 2',
                          'particle minecraft:electric_spark ~ ~1 ~ 0.6 0.6 0.6 0.2 30',
                          title('@s', 'actionbar', [T('On his back. ', GRN, bold=True), T('Walk to stride; jump to hop; walls - he climbs them. The Spark: THUNDER LEAP. ', 'gray'),

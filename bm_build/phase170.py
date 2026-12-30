@@ -202,6 +202,7 @@ def generate(G):
                         'scoreboard players operation #vx bm.rng += #vz bm.rng',
                         'execute if score #vx bm.rng matches 30000.. run return run scoreboard players set #st bm.rng 2',
                         'execute if score #vx bm.rng matches 500.. run return run scoreboard players set #st bm.rng 1',
+                        'execute if entity @s[tag=bm.omrd] run return run scoreboard players set #st bm.rng 1',       # (6.0: you're on his shoulder)
                         'scoreboard players set #st bm.rng 0'])
     tick.append(f'execute as @e[type=minecraft:wolf,tag={pet}] at @s run function bm:{pfx}/tick')
     idle_fight = f'unless score @s {S("x")} matches 1.. unless data entity @s {{Sitting:1b}}'

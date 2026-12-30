@@ -1,0 +1,111 @@
+package net.blackmarket.companion.life;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import net.blackmarket.companion.body.Crew;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Interaction;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * 6.0: GETTING ON. The owner: "Allow me to shift left click to mount him instead. Do this for KillerWatt, Omega, and Apophiss as well", and "The 3 Kaiju followers ought to have the same shift left click mount functionality. Same for Bones". The game lets you off whatever you're on
+ * while sneak's held, so you're up as you let go of it. What each of them does with you up there is its own (the pack's, or Axiom's); King Omega had no ride till now: he takes you on his shoulder.
+ */
+public final class Mounts {
+	private Mounts() {}
+	/** the pack's own ride: the tag it looks for, and the function */
+	private record How(String tag, String fn) {}
+	private static final Map<String, How> PACK = Map.of("bm.kxpet", new How("bm.kxsel2", "bm:p79/pet/mount"), "bm.appet", new How("bm.apsel2", "bm:p131/ride_ask"), "bm.bjpet", new How("", "bm:p196/ride_ask"),
+		"bm.rypet", new How("", "bm:p272/ride"), "bm.tlpet", new How("", "bm:p273/ride"), "bm.twpet", new How("", "bm:p274/ride"));
+	private record Up(TamableAnimal f, int till) {}
+	private static final Map<UUID, Up> WAIT = new HashMap<>();
+	/** (on its SCALE, and next to nothing: the client's told of it, and so knows where you sit: mixin/SeatMixin) */
+	public static final Identifier SHOULDER = Identifier.fromNamespaceAndPath("bm", "omega_seat"), ROOF = Identifier.fromNamespaceAndPath("bm", "axiom_seat");
+	static void mark(TamableAnimal f, Identifier id, boolean on) {
+		var a = f.getAttribute(Attributes.SCALE); if (a == null || a.hasModifier(id) == on) return;
+		if (on) a.addTransientModifier(new AttributeModifier(id, 0.0001, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); else a.removeModifier(id);
+	}
+	static void stopping() { WAIT.clear(); }
+
+	static boolean can(TamableAnimal f) { for (String t : f.entityTags()) if (PACK.containsKey(t) || t.equals("bm.ompet")) return true; return Crewed.key(f).equals("axiom"); }
+	static void init() {
+		AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
+			if (level.isClientSide() || !player.isShiftKeyDown() || !(player instanceof ServerPlayer p) || p.isSpectator() || p.isPassenger()) return InteractionResult.PASS;
+			Entity e = target instanceof Interaction i ? Axiom.deckOf(i) instanceof TamableAnimal d ? d : Touch.owner(i, p) : target;
+			if (!(e instanceof TamableAnimal f) || !f.isAlive() || f.getOwner() != p || f.entityTags().contains(Rooms.PET) || f.entityTags().contains("bm.ffpet") || !can(f)) return InteractionResult.PASS;
+			WAIT.put(p.getUUID(), new Up(f, Life.now + 100)); p.sendOverlayMessage(Component.literal("Let go of sneak to climb on.").withColor(0xE8D8B0));
+			return InteractionResult.SUCCESS;
+		});
+	}
+	/** (Axiom.run: each tick, before it's sent) */
+	static void run(MinecraftServer s) {
+		if (!WAIT.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			Up u = WAIT.get(p.getUUID()); if (u == null) continue;
+			if (Life.now > u.till || !u.f.isAlive() || u.f.level() != p.level() || p.distanceTo(u.f) > 12 || p.isPassenger()) { WAIT.remove(p.getUUID()); continue; }
+			if (p.isShiftKeyDown()) continue;
+			WAIT.remove(p.getUUID()); up(s, p, u.f);
+		}
+		for (Life.S st : java.util.List.copyOf(Life.STATES.values())) if (st.r.key.equals("omega") && st.f.isAlive() && st.f.level() instanceof ServerLevel) omega(st.f);
+	}
+	private static void up(MinecraftServer s, ServerPlayer p, TamableAnimal f) {
+		if (Life.STATES.get(f) instanceof Life.S st) { if (st.lying != 0) { Life.up(st); Life.end(st); st.noSleepUntil = Life.now + 600; } st.moveTo = null; }
+		if (Crewed.key(f).equals("axiom")) { Axiom.ride(p, f); return; }
+		if (f.entityTags().contains("bm.ompet")) { shoulder(p, f); return; }
+		for (var h : PACK.entrySet()) if (f.entityTags().contains(h.getKey())) {
+			if (!h.getValue().tag.isEmpty()) f.addTag(h.getValue().tag);
+			s.getCommands().performPrefixedCommand(p.createCommandSourceStack().withSuppressedOutput().withMaximumPermission(net.minecraft.server.permissions.LevelBasedPermissionSet.GAMEMASTER), "function " + h.getValue().fn);
+			if (!h.getValue().tag.isEmpty()) f.removeTag(h.getValue().tag); return;
+		}
+	}
+
+	// ================================================================ King Omega's shoulder
+	private static void shoulder(ServerPlayer p, TamableAnimal f) {
+		if (f.entityTags().contains("bm.omcz")) { if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, "My shoulder? At this size I could offer you a hat rack. Let me have my height back first.", Chatter.Kind.ANSWER); return; }
+		f.setOrderedToSit(false); f.setInSittingPose(false); mark(f, SHOULDER, true); if (!p.startRiding(f, true, true)) { mark(f, SHOULDER, false); return; }
+		f.addTag("bm.omrd"); p.sendOverlayMessage(Component.literal("On his shoulder. Walk to steer, sprint to hurry, jump, sneak to get off.").withColor(0x9FB4FF));
+		Life.at(f, "playsound minecraft:block.beacon.ambient neutral @a[distance=..16] ~ ~ ~ 0.8 0.7");
+		if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, new String[] { "Up you come. Mind the crown.", "I used to carry my brother like this. He steered with my ears.", "Tell me where. The dead are in no hurry, but you may be." }[Rooms.rnd(3)], Chatter.Kind.ANSWER);
+	}
+	private static final Map<TamableAnimal, Vec3> ON = new java.util.WeakHashMap<>();
+	private static void omega(TamableAnimal f) {
+		ServerPlayer p = null; for (Entity e : f.getPassengers()) if (e instanceof ServerPlayer q) p = q;
+		if (p == null) {
+			if (!f.entityTags().contains("bm.omrd")) return; f.removeTag("bm.omrd"); mark(f, SHOULDER, false); f.setDeltaMovement(0, f.getDeltaMovement().y, 0); ON.remove(f);
+			if (f.getOwner() instanceof ServerPlayer q && q.level() == f.level() && q.distanceTo(f) < 9 && !q.isPassenger()) { double r = Math.toRadians(f.yBodyRot); q.connection.teleport(f.getX() - Math.cos(r) * 1.6, f.getY() + 0.05, f.getZ() - Math.sin(r) * 1.6, q.getYRot(), q.getXRot()); q.resetFallDistance(); }     // (set down, not dropped)
+			return;
+		}
+		steer(p, f, 0.34, 0.56, 0.62);
+	}
+	/** where you look is where it goes. @return how it's pushed, along the ground */
+	static Vec3 steer(ServerPlayer p, TamableAnimal f, double walk, double run, double leap) {
+		var in = p.getLastClientInput(); f.getNavigation().stop(); f.setOrderedToSit(false); f.setInSittingPose(false); f.resetFallDistance(); p.resetFallDistance();
+		float yaw = p.getYRot(); f.setYRot(yaw); f.yBodyRot = yaw; f.setYHeadRot(yaw); f.yRotO = yaw;
+		Vec3 v = push(p, in.sprint() ? run : walk); double y = f.getDeltaMovement().y; if (in.jump() && f.onGround()) y = leap; if (f.isInWater()) y = in.jump() ? 0.2 : -0.08;
+		f.setDeltaMovement(v.x, y, v.z); f.syncVelocity = true; f.needsSync = true; return v;
+	}
+	static Vec3 push(ServerPlayer p, double sp) {
+		var in = p.getLastClientInput(); double z = (in.forward() ? 1 : 0) - (in.backward() ? 0.6 : 0), x = (in.left() ? 0.7 : 0) - (in.right() ? 0.7 : 0), r = Math.toRadians(p.getYRot());
+		Vec3 v = new Vec3(-Math.sin(r) * z + Math.cos(r) * x, 0, Math.cos(r) * z + Math.sin(r) * x); return v.lengthSqr() > 1e-4 ? v.normalize().scale(sp * (z < 0 ? 0.6 : 1)) : Vec3.ZERO;
+	}
+	/** (mixin/SeatMixin, both sides) where whoever's on one of these sits, from its feet; null: as the game has it */
+	public static Vec3 seat(Entity f, Entity rider) {
+		if (!(f instanceof TamableAnimal t) || rider instanceof Interaction) return null; var a = t.getAttribute(Attributes.SCALE); if (a == null) return null;
+		double x, y, z;
+		if (a.hasModifier(SHOULDER)) { double k = a.getValue() / 2.8; x = -1.42 * k; y = 5.0 * k; z = 0.35 * k; }
+		else if (a.hasModifier(ROOF)) {
+			double k = a.getBaseValue() / 1.925; int i = 0; if (rider instanceof TamableAnimal) { for (Entity e : f.getPassengers()) { if (e == rider) break; if (e instanceof TamableAnimal) i++; } x = (i == 0 ? -0.62 : 0.62) * k; y = 1.92 * k + rider.getVehicleAttachmentPoint(f).y; z = -0.55 * k; } else { x = 0; y = 1.98 * k; z = 0.32 * k; }
+		} else return null;
+		double r = Math.toRadians(t.getYRot()), c = Math.cos(r), s = Math.sin(r); return new Vec3(c * x - s * z, y, s * x + c * z);
+	}
+}

@@ -107,7 +107,7 @@ public final class Life {
 	 *  animation let go, the bonds saved. */
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
-		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
+		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
 		Seat.stopping();   // [skirts]
 		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping();
 		Arms.save();
@@ -353,6 +353,7 @@ public final class Life {
 		S st = STATES.get(f);
 		if (st == null) return false;
 		if (Barefoot.posed(f)) return true;   // [feet]
+		if (Axiom.aloft(f)) return true;
 		return !st.sat.isEmpty() && now < st.satEnds || st.lying != 0 || st.moveTo == null && (st.act.equals("shore") || st.act.equals("drift") || st.act.equals("duo") || st.act.equals("zoom") || st.act.equals("lounge") || st.act.equals("haunt") || st.act.equals("dance"));
 	}
 	static boolean free(S st) { return now >= st.rising && st.act.isEmpty() && !st.f.entityTags().contains(Trance.TAG) && !busy(st) && st.f.getTarget() == null; }

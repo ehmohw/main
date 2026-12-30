@@ -232,6 +232,7 @@ def build(C, G, abilities, encounter):
                        for p in A.PARTS if not (hasattr(A, 'HIDDEN') and A.HIDDEN(p, A.POSES['idle_a']))] + [f'function bm:{pfx}/pose/idle_a'])
     fn(f'{pfx}/state', [f'execute if score @s {S("sl")} matches 1.. run return run scoreboard players set #st bm.rng 6',
                         f'execute if score @s {S("x")} matches 1.. run return run scoreboard players operation #st bm.rng = @s {S("a")}',
+                        *(['execute if entity @s[tag=bm.xjet] run return run scoreboard players set #st bm.rng 1'] if C.W == 'axiom' else []),      # (6.0: in the air: the client poses it, life/Stomp)
                         # (2.96c: phase234 - riding Bender (16; he seats them), curled up with him at night (17))
                         'execute if entity @s[tag=bm.rdr] run return run scoreboard players set #st bm.rng 16',
                         'execute if entity @s[tag=bm.cdl] run return run scoreboard players set #st bm.rng 17',

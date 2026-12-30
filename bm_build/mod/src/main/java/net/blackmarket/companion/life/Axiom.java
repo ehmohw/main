@@ -1,5 +1,6 @@
 package net.blackmarket.companion.life;
 
+import net.blackmarket.companion.body.Crew;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
@@ -58,7 +59,10 @@ import java.util.UUID;
  * 5.6: AXIOM'S WORKS. The owner: "It can be given different smelted ores/minerals to unlock new attacks based off of those items. Its eyes change colors to match the attack it's about to use", "I wanna be able to ride Axiom (who can break 3x3 walls and suck in
  * ores/ingots/minerals/stone into a dedicated storage bin for you (in his UI)."
  *   Ores: right-click it with one, and it's learned that one's blow for good (ORES). In a fight, every few seconds, its eyes go that color; most of a second later, the blow.
- *   Riding: right-click it with the Guardian Key in your hand, or the button. Walk to walk it, sprint to run it, jump to jump, sneak to get off.
+ *   Riding: sneak + left-click it (Mounts), or the button. Walk to walk it, sprint to run it, jump to jump, sneak to get off.
+ *   6.0, FLYING. The owner: "Axiom can fly. The 4 legs can morph into jet boosters. He's a fast flyer, too. And he works as a portable platform (like a happy ghast) if you dismount in mid-air", "He can fly fast enough to follower you at max elytra speed ... If he starts falling behind,
+ *   he'll boost forward ... He will allow 2 followers (of appropriate size) to mount him so they can fly with you". Ridden: jump again (or keep it held) in the air. Off him up there, he hangs where he is, flat, with a deck to stand on (an interaction the game takes for solid: SeatMixin), till you've
+ *   stepped off. Not ridden: he goes up when you do (an elytra, or flying), and along the ground too if you've left him far behind. His legs are other models up there (jet_art.py), and all of how he moves is the client's (life/Stomp).
  *   Digging (off till it's turned on): ridden into a wall, it goes through it three by three, by the same rules as your own pickaxe: nothing guarded, nothing that holds things, nothing that can't be broken.
  *   The bin: 54 slots, kept by player, whether Axiom's out or not. What it picks up off the ground near it: nothing, ores and metals, or stone as well.
  * Its page is behind "Axiom's works" on its front page (Front; codes 100390-100399, through Rooms.action). Kept in bmcompanion_axiom.json.
@@ -84,7 +88,7 @@ public final class Axiom {
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	private static final class At { int next, blow = -1, over, dug; String ore = ""; boolean full; LivingEntity on; }
+	private static final class At { int next, blow = -1, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; LivingEntity on; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
 	// ================================================================ kept
@@ -99,7 +103,7 @@ public final class Axiom {
 		try { Files.createDirectories(file.getParent()); Path t = file.resolveSibling(file.getFileName() + ".tmp"); Files.writeString(t, GSON.toJson(data)); Files.move(t, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE); dirty = false; }
 		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: Axiom's bin didn't save", e); }
 	}
-	static void stopping() { save(); BIN.clear(); ALL.clear(); from = null; }
+	static void stopping() { for (var e : ALL.entrySet()) { undeck(e.getValue()); off(e.getKey(), e.getValue()); e.getKey().setNoGravity(false); } save(); BIN.clear(); ALL.clear(); from = null; }
 	private static Kept of(ServerPlayer p) { load(); return data.computeIfAbsent(p.getStringUUID(), k -> new Kept()); }
 	private static SimpleContainer bin(ServerPlayer p) {
 		load(); return BIN.computeIfAbsent(p.getUUID(), u -> { SimpleContainer c = new SimpleContainer(54) { @Override public void setChanged() { super.setChanged(); dirty = true; } }; Bags.read(from, of(p).bin, c); return c; });
@@ -112,7 +116,6 @@ public final class Axiom {
 			Entity e = target instanceof net.minecraft.world.entity.Interaction i ? Touch.owner(i, p) : target;
 			if (!(e instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) return InteractionResult.PASS;
 			ItemStack held = p.getMainHandItem(); String bm = ChaosGem.bmId(held);
-			if ("guardian_key".equals(bm)) { ride(p, f); return InteractionResult.SUCCESS; }
 			if (bm != null || held.isEmpty()) return InteractionResult.PASS;
 			String id = BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
 			for (var o : ORES.entrySet()) if (o.getValue().items().contains(id) && !of(p).learned.contains(o.getKey())) { learn(p, f, o.getKey(), held); return InteractionResult.SUCCESS; }
@@ -131,38 +134,123 @@ public final class Axiom {
 	// ================================================================ each tick
 	/** (Life, each tick, before it's sent) */
 	static void run() {
+		if (Life.server != null) Mounts.run(Life.server);
+		ALL.entrySet().removeIf(e -> { if (e.getKey().isAlive() && !e.getKey().isRemoved()) return false; undeck(e.getValue()); off(e.getKey(), e.getValue()); return true; });
 		if (Life.now % 600 == 0) save();
 		for (Life.S st : List.copyOf(Life.STATES.values())) {
 			if (!st.r.key.equals("axiom") || !st.f.isAlive() || !(st.f.level() instanceof ServerLevel lv) || !(st.f.getOwner() instanceof ServerPlayer p)) continue;
 			At a = at(st.f);
-			boolean up = p.getVehicle() == st.f; seat(st.f, up); if (up) steer(p, st.f, lv, a);
+			boolean up = p.getVehicle() == st.f; if (up) { a.chase = false; steer(p, st.f, lv, a); } else fly(p, st.f, lv, a, st);
+			boolean jets = a.fly || a.chase || a.land; Mounts.mark(st.f, Mounts.ROOF, up || jets || !a.riders.isEmpty()); shape(st.f, jets, up || jets);
+			if (jets != st.f.entityTags().contains("bm.xjet")) { if (jets) st.f.addTag("bm.xjet"); else { st.f.removeTag("bm.xjet"); st.f.setNoGravity(false); off(st.f, a); } }
+			if (jets && Life.now % 20 == 0) { board(p, st.f, a); Life.at(st.f, "playsound minecraft:block.blastfurnace.fire_crackle neutral @a[distance=..24] ~ ~ ~ 1 0.6"); }
 			if (Life.now % 4 == 0) take(p, st.f, lv, a);
 			fight(p, st.f, lv, a);
 		}
 	}
-	private static final Identifier SEAT = Identifier.fromNamespaceAndPath("bm", "axiom_seat");
-	/** (its host is a wolf's size, and you'd sit inside it: taller while you're up there, so that you're on its roof) */
-	private static void seat(TamableAnimal f, boolean up) {
-		var a = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); if (a == null || a.hasModifier(SEAT) == up) return;
-		if (up) a.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SEAT, 0.68, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); else a.removeModifier(SEAT);
-	}
 	static boolean ridden(Entity f) { for (Entity e : f.getPassengers()) if (e instanceof ServerPlayer) return true; return false; }
-	private static void ride(ServerPlayer p, TamableAnimal f) {
+	static void ride(ServerPlayer p, TamableAnimal f) {
 		if (p.getVehicle() == f) { p.stopRiding(); return; }
-		if (p.isPassenger() || f.distanceTo(p) > 8) { p.sendOverlayMessage(Component.literal("Stand closer to Axiom.").withColor(0x8AD4F8)); return; }
+		At a = at(f); undeck(a); a.hover = null; a.land = false; if (a.chase) { a.chase = false; a.fly = true; a.flew = Life.now; }
+		if (p.isPassenger() || f.distanceTo(p) > 12) { p.sendOverlayMessage(Component.literal("Stand closer to Axiom.").withColor(0x8AD4F8)); return; }
 		f.setOrderedToSit(false); f.setInSittingPose(false); if (Life.STATES.get(f) instanceof Life.S st) { st.moveTo = null; if (st.lying != 0) return; }
-		if (!p.startRiding(f, true, true)) return;
+		Mounts.mark(f, Mounts.ROOF, true); if (!p.startRiding(f, true, true)) return;
 		Life.at(f, "playsound minecraft:block.iron_door.open neutral @a[distance=..16] ~ ~ ~ 0.7 0.7");
-		p.sendOverlayMessage(Component.literal("Riding Axiom. Walk to steer, sprint to run, jump, sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
+		p.sendOverlayMessage(Component.literal("Riding Axiom. Walk to steer, sprint to run. Jump twice, or hold it, to fly. Sneak to get off." + (of(p).dig ? " Digging: On" : "")).withColor(0x8AD4F8));
 	}
 	private static void steer(ServerPlayer p, TamableAnimal f, ServerLevel lv, At a) {
-		var in = p.getLastClientInput(); f.getNavigation().stop(); f.setOrderedToSit(false); f.setInSittingPose(false); f.resetFallDistance(); p.resetFallDistance();
-		float yaw = p.getYRot(); f.setYRot(yaw); f.yBodyRot = yaw; f.setYHeadRot(yaw); f.yRotO = yaw;
-		double z = (in.forward() ? 1 : 0) - (in.backward() ? 0.6 : 0), x = (in.left() ? 0.7 : 0) - (in.right() ? 0.7 : 0), sp = in.sprint() ? 0.42 : 0.27; double r = Math.toRadians(yaw);
-		Vec3 v = new Vec3(-Math.sin(r) * z + Math.cos(r) * x, 0, Math.cos(r) * z + Math.sin(r) * x); if (v.lengthSqr() > 1e-4) v = v.normalize().scale(sp * (z < 0 ? 0.6 : 1));
-		double y = f.getDeltaMovement().y; if (in.jump() && f.onGround()) y = 0.62; if (f.isInWater()) y = in.jump() ? 0.2 : -0.08;
-		f.setDeltaMovement(v.x, y, v.z); f.syncVelocity = true; f.needsSync = true;
+		var in = p.getLastClientInput(); a.land = false; a.hover = null; undeck(a); boolean press = in.jump() && !a.held; a.held = in.jump(); a.air = f.onGround() ? 0 : a.air + 1;
+		if (!a.fly) {
+			Mounts.steer(p, f, 0.27, 0.42, 0.62);
+			if (!f.isInWater() && a.air >= 2 && press || a.air >= 7 && in.jump()) up(f, a, 0.5);
+		} else {
+			f.getNavigation().stop(); f.setOrderedToSit(false); f.setInSittingPose(false); f.resetFallDistance(); p.resetFallDistance(); f.setNoGravity(true);
+			float yaw = p.getYRot(); f.setYRot(yaw); f.yBodyRot = yaw; f.setYHeadRot(yaw); f.yRotO = yaw;
+			double sp = in.sprint() ? 1.6 : 0.85; Vec3 v = Mounts.push(p, sp); float pitch = p.getXRot(); double y = 0;
+			if (in.forward() && Math.abs(pitch) > 10) { double q = Math.toRadians(pitch); y = -Math.sin(q) * sp; v = v.scale(Math.cos(q)); }                         // (where you look, up and down too)
+			if (in.jump()) y = Math.max(y, 0.5);
+			a.way = a.way.lerp(new Vec3(v.x, y, v.z), v.lengthSqr() + y * y < 0.01 ? 0.22 : 0.16); f.setDeltaMovement(a.way); f.syncVelocity = true; f.needsSync = true;
+			if (in.sprint() && in.forward() && Life.now % 12 == 0) Life.at(f, "playsound minecraft:entity.breeze.wind_burst neutral @a[distance=..24] ~ ~ ~ 0.35 0.6");
+			if (f.onGround() && Life.now - a.flew > 14 && !in.jump()) down(f, a);
+		}
 		if (in.forward() && of(p).dig && Life.now >= a.dug) dig(p, f, lv, a);
+	}
+
+	// ================================================================ in the air
+	/** up there, one way or another: nothing's to fetch it down */
+	public static boolean aloft(Entity f) { At a = f instanceof TamableAnimal t ? ALL.get(t) : null; return a != null && (a.fly || a.chase || a.land); }
+	private static void say(TamableAnimal f, At a, String... l) { if (Life.now - a.said < 900 && a.said > 0 || !(Life.STATES.get(f) instanceof Life.S st)) return; a.said = Life.now; Life.sayText(st, l[Rooms.rnd(l.length)], Chatter.Kind.ANSWER); }
+	private static void up(TamableAnimal f, At a, double y) {
+		a.fly = true; a.flew = Life.now; a.way = f.getDeltaMovement().multiply(1, 0, 1).add(0, y, 0); f.setNoGravity(true); f.setDeltaMovement(a.way); boom(f);
+		say(f, a, "LEGS: STOWED. BOOSTERS: LIT.", "PERMISSION TO LEAVE THE GROUND: GRANTED, BY ME.", "GRAVITY HAS BEEN NOTIFIED.", "HOLD ON. THAT WAS A WARNING, AND ALSO ADVICE.");
+	}
+	private static void boom(TamableAnimal f) { Life.at(f, "playsound minecraft:block.piston.extend neutral @a[distance=..24] ~ ~ ~ 1 0.5"); Life.at(f, "playsound minecraft:entity.firework_rocket.launch neutral @a[distance=..32] ~ ~ ~ 1 0.5"); Life.at(f, "particle minecraft:campfire_cosy_smoke ~ ~0.2 ~ 1.1 0.1 1.1 0.03 14"); Life.at(f, "particle minecraft:cloud ~ ~0.2 ~ 1.0 0.1 1.0 0.12 24"); }
+	private static void down(TamableAnimal f, At a) {
+		a.fly = a.chase = a.land = false; a.hover = null; a.way = Vec3.ZERO; undeck(a); f.setNoGravity(false); f.resetFallDistance();
+		Life.at(f, "playsound minecraft:block.anvil.land neutral @a[distance=..24] ~ ~ ~ 0.5 0.5"); Life.at(f, "particle minecraft:cloud ~ ~0.1 ~ 1.2 0.05 1.2 0.06 24");
+	}
+	private static double size(TamableAnimal f) { return f.entityTags().contains("bm.xjcz") ? 0.572 : 1; }
+	private static void undeck(At a) { if (a.deck != null) { a.deck.discard(); a.deck = null; } }
+	/** the follower whose back this is */
+	static TamableAnimal deckOf(net.minecraft.world.entity.Interaction i) { for (var e : ALL.entrySet()) if (e.getValue().deck == i) return e.getKey(); return null; }
+	private static void still(TamableAnimal f) { f.getNavigation().stop(); f.setNoGravity(true); f.resetFallDistance(); }
+
+	/** nobody up: hanging there for you to stand on, coming down, or keeping up with you */
+	private static void fly(ServerPlayer p, TamableAnimal f, ServerLevel lv, At a, Life.S st) {
+		Vec3 at = p.position(), v = a.was == null || a.was.distanceToSqr(at) > 100 ? Vec3.ZERO : at.subtract(a.was); a.was = at; double k = size(f);
+		if (a.fly) {
+			if (a.hover == null) {                                                               // (you've just got off, up here)
+				a.hover = f.position(); a.yaw = f.getYRot(); a.off = 0; a.way = Vec3.ZERO; double top = 1.95 * k;
+				var d = net.minecraft.world.entity.EntityTypes.INTERACTION.create(lv, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+				if (d != null) { var n = new net.minecraft.nbt.CompoundTag(); n.putFloat("width", (float) (2.8 * k)); n.putFloat("height", 0.3f); d.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, lv.registryAccess(), n)); d.setPos(a.hover.x, a.hover.y + top - 0.3, a.hover.z); d.setCustomName(Component.literal("bm.deck")); d.addTag("bm.xjdeck"); if (lv.addFreshEntity(d)) a.deck = d; }
+				if (p.level() == lv && p.distanceTo(f) < 6 && !p.isPassenger()) p.connection.teleport(a.hover.x, a.hover.y + top + 0.02, a.hover.z, p.getYRot(), p.getXRot());
+				say(f, a, "HOLDING POSITION. STAND WHERE YOU LIKE.", "FUNCTION: BALCONY.", "I AM A FLOOR NOW. I HAVE NO COMPLAINTS.");
+			}
+			still(f); f.setPos(a.hover.x, a.hover.y, a.hover.z); f.setDeltaMovement(Vec3.ZERO); f.setYRot(a.yaw); f.yBodyRot = a.yaw; f.setYHeadRot(a.yaw);
+			double half = 1.4 * k + 0.35, top = a.hover.y + 1.95 * k; for (ServerPlayer q : lv.players()) if (Math.abs(q.getX() - a.hover.x) < half && Math.abs(q.getZ() - a.hover.z) < half && q.getY() > top - 0.4 && q.getY() < top + 4) q.connection.resetFlyingTicks();
+			boolean on = p.level() == lv && Math.abs(at.x - a.hover.x) < half && Math.abs(at.z - a.hover.z) < half && at.y > top - 0.5 && at.y < top + 4;
+			if (on) a.off = 0; else if (++a.off > 12) { a.fly = false; a.hover = null; undeck(a); a.land = true; }
+			return;
+		}
+		boolean stay = f.isOrderedToSit() || f.getTarget() != null || Crew.post(f) != null || st.lying != 0 || p.level() != lv; double d = f.distanceTo(p); boolean winged = p.isFallFlying() || p.getAbilities().flying && v.length() > 0.25 || p.getVehicle() instanceof TamableAnimal c && c.entityTags().contains("bm.emcar");
+		if (!a.chase && !stay && !p.isSpectator() && (winged && (d > 5 || !p.onGround()) || d > 15 && v.length() > 0.2 && lv.canSeeSky(f.blockPosition().above(2)))) { a.chase = true; a.land = false; a.flew = Life.now; a.near = 0; a.way = f.getDeltaMovement().add(0, 0.5, 0); boom(f); board(p, f, a); say(f, a, "YOU ARE LEAVING. I AM ALSO LEAVING.", "DISTANCE: UNACCEPTABLE. CORRECTING.", "FORMATION: TWO. CONFIRMED."); }
+		if (a.chase) {
+			still(f); Vec3 way = v.multiply(1, 0, 1).lengthSqr() > 0.01 ? v.multiply(1, 0, 1).normalize() : Vec3.directionFromRotation(0, p.getYRot());
+			Vec3 to = at.add(way.scale(winged ? -3.5 : -4)).add(-way.z * 3.2 * k, winged ? -0.6 : 0.9, way.x * 3.2 * k), gap = to.subtract(f.position()); double far = gap.length();
+			if (far > 70) { f.teleportTo(at.x - way.x * 14, at.y + 2, at.z - way.z * 14); a.way = v; }
+			Vec3 want = v.add(gap.scale(far > 14 ? 0.16 : 0.10)); double most = Math.max(1.4, v.length() * 1.35 + 0.5); if (far > 14) most += 1.2; if (want.length() > most) want = want.normalize().scale(most);     // (behind: everything it's got)
+			if (far > 14 && Life.now % 16 == 0) { Life.at(f, "playsound minecraft:entity.firework_rocket.launch neutral @a[distance=..48] ~ ~ ~ 1.2 0.6"); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.GUST, f.getX(), f.getY() + 0.8, f.getZ(), 1, 0, 0, 0, 0); }
+			if (f.horizontalCollision) { want = new Vec3(want.x * 0.4, 0.9, want.z * 0.4); a.stuck++; } else a.stuck = Math.max(0, a.stuck - 1); if (a.stuck > 40) { a.stuck = 0; f.teleportTo(at.x - way.x * 5, at.y + 2, at.z - way.z * 5); }
+			a.way = a.way.lerp(want, 0.3); f.setDeltaMovement(a.way); f.syncVelocity = true; f.needsSync = true; f.resetFallDistance();
+			float yaw = a.way.horizontalDistance() > 0.15 ? (float) Math.toDegrees(Math.atan2(-a.way.x, a.way.z)) : p.getYRot(); float nx = net.minecraft.util.Mth.rotLerp(0.25f, f.getYRot(), yaw); f.setYRot(nx); f.yBodyRot = nx; f.setYHeadRot(nx);
+			a.near = !winged && v.length() < 0.35 && far < 9 || stay ? a.near + 1 : 0; if (a.near > (p.onGround() || stay ? 12 : 60)) { a.chase = false; a.land = true; }
+			return;
+		}
+		if (a.land) {
+			still(f); f.setDeltaMovement(a.way = a.way.multiply(0.8, 1, 0.8).lerp(new Vec3(0, -0.45, 0), 0.2)); if (f.onGround() || f.isInWater() || f.getY() < lv.getMinY()) down(f, a);
+		}
+	}
+
+	// ---- who comes along: two at most, of a size to
+	private static void board(ServerPlayer p, TamableAnimal f, At a) {
+		a.riders.removeIf(q -> { if (q.isAlive() && q.getVehicle() == f) return false; seated(q, false); return true; }); if (a.riders.size() >= 2 || a.land) return;
+		for (Life.S o : Life.crew(p)) {
+			if (a.riders.size() >= 2) return; if (o.f == f || o.f.isPassenger() || o.f.distanceTo(f) > 18 || !Boats.fitsInBoat(o) || Mounts.can(o.f) || Crew.post(o.f) != null) continue;
+			if (!o.f.startRiding(f, true, true)) continue; o.moveTo = null; seated(o.f, true); a.riders.add(o.f); Life.at(o.f, "playsound minecraft:entity.iron_golem.step neutral @a[distance=..14] ~ ~ ~ 0.7 1.3");
+		}
+	}
+	private static void seated(TamableAnimal q, boolean on) { if (q.isRemoved()) return; q.setOrderedToSit(on); q.setInSittingPose(on); q.getNavigation().stop(); }
+	private static void off(TamableAnimal f, At a) {
+		int i = 0; for (TamableAnimal q : List.copyOf(a.riders)) { seated(q, false); if (q.getVehicle() == f) { q.stopRiding(); double r = Math.toRadians(f.getYRot()), sd = i++ == 0 ? -1.9 : 1.9; Vec3 to = new Vec3(f.getX() + Math.cos(r) * sd, f.getY() + 0.1, f.getZ() + Math.sin(r) * sd); q.setPos(q.level().noCollision(q, q.getBoundingBox().move(to.subtract(q.position()))) ? to : f.position().add(0, 0.1, 0)); q.resetFallDistance(); } } a.riders.clear();
+	}
+	/** its legs and its shard, for the air (jet_art.py's), or its own */
+	private static void shape(TamableAnimal f, boolean jets, boolean flat) {
+		var b = net.blackmarket.companion.body.Bodies.of(f); if (b == null) return;
+		for (var d : b.parts) {
+			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = m.getPath(), to = p;
+			if (p.startsWith("qm_shin") || p.startsWith("qj_shin")) to = (jets ? "qj" : "qm") + p.substring(2); else if (p.startsWith("qm_core") || p.startsWith("qj_core")) to = (flat ? "qj" : "qm") + p.substring(2);
+			if (!to.equals(p)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
+		}
 	}
 
 	// ================================================================ through a wall
@@ -249,7 +337,7 @@ public final class Axiom {
 	private static TamableAnimal out(ServerPlayer p) { for (Life.S s : Life.crew(p)) if (s.r.key.equals("axiom")) return s.f; return null; }
 	static void page(ServerPlayer p) {
 		Kept k = of(p); TamableAnimal f = out(p); List<ActionButton> a = new ArrayList<>(); int in = 0; for (int i = 0; i < 54; i++) if (!bin(p).getItem(i).isEmpty()) in++;
-		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Walk to steer, sprint to run, jump to jump, sneak to get off.", 1));
+		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Or sneak + left-click it. Walk to steer, sprint to run. Jump twice to fly: it goes where you look. Get off in the air and it hovers for you to stand on.", 1));
 		a.add(b("Storage bin: " + in + "/54", 0xFFE08A, "Open Axiom's storage. It keeps this even while it's away.", 2));
 		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom breaks a 3x3 path through walls ahead. It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
 		a.add(b("Collects: " + (k.take == 0 ? "Nothing" : k.take == 1 ? "Ores and metals" : "Ores, metals and stone"), 0xB8E0A0, "What Axiom pulls into its bin from the ground nearby. Click to change.", 4));

@@ -71,9 +71,9 @@ HOSTS = {'emma': ('cat', 'bm.emmapet'), 'leo': ('wolf', 'bm.leopet'), 'cecil': (
 
 # ------------------------------------------------------------------------------------------------ items
 item('apo_oath', TOTEM, "The Serpent's Oath", GRN,
-     ['A ring of black scales round a green fang.', ('Use: call Apophiss (or call him back).', 'blue'), ('Beside him, saddled: ride him.', 'blue'),
+     ['A ring of black scales round a green fang.', ('Use: call Apophiss (or call him back).', 'blue'), ('Sneak + left-click him: ride him.', 'blue'),
       ('Riding, use it: Serpent\'s Fangs ahead.', 'blue'), ('Sneak + use: his menu (sit, send home).', 'blue'),
-      ('Right-click him with a saddle to saddle him.', 'gray'), ('If he faints: 5 minutes before he can return.', 'gray'),
+      ('If he faints: 5 minutes before he can return.', 'gray'),
       ('"I keep my word. Mostly."', 'dark_gray')],
      model='bm:apo_oath', stack=1, cat='magic', glint=True, comps=hold('none'), tier=3)
 HOLD['apo_oath'] = 'bm:p131/use'
@@ -1839,14 +1839,14 @@ def generate(G):
                     'execute if score @s bm.gvhc matches 1.. run return 0', 'scoreboard players set @s bm.gvhc 2',
                     'execute unless score @s bm.pid matches 1.. run function bm:p21/pid', 'scoreboard players operation #me bm.pid = @s bm.pid',
                     f'{sel_pet} run tag @s add bm.apsel2',
-                    # (what it does: riding him - his fangs; sneaking - his menu; beside him, saddled - climb on; out - call him over; else - call him)
+                    # (what it does: riding him - his fangs; sneaking - his menu; out - call him over; else - call him)
                     'scoreboard players set #am bm.rng 0',
                     'execute on vehicle if entity @s[tag=bm.apsel2] run scoreboard players set #am bm.rng 1',
                     'execute if score #am bm.rng matches 0 if predicate bm:p20/sneaking run scoreboard players set #am bm.rng 2',
-                    'execute if score #am bm.rng matches 0 if entity @e[type=minecraft:wolf,tag=bm.apsel2,distance=..5.5] if score @s bm.apsd matches 1 run scoreboard players set #am bm.rng 3',
+                    'execute if score @s bm.apsd matches 1 run function bm:p131/unsaddle',          # (6.0: no saddle needed: whoever put one on him has it back)
                     'execute if score #am bm.rng matches 0 if entity @e[type=minecraft:wolf,tag=bm.apsel2] run scoreboard players set #am bm.rng 4',
                     'execute if score #am bm.rng matches 1 run function bm:p131/rfangs', 'execute if score #am bm.rng matches 2 run function bm:p131/menu',
-                    'execute if score #am bm.rng matches 3 run function bm:p131/mount', 'execute if score #am bm.rng matches 4 run function bm:p131/recall',
+                    'execute if score #am bm.rng matches 4 run function bm:p131/recall',
                     'execute if score #am bm.rng matches 0 run function bm:p131/try_summon',
                     'tag @e[tag=bm.apsel2] remove bm.apsel2'])
     fn('p131/recall', ['tp @e[type=minecraft:wolf,tag=bm.apsel2,limit=1] @s', 'data modify entity @e[type=minecraft:wolf,tag=bm.apsel2,limit=1] Sitting set value 0b',
@@ -1894,16 +1894,16 @@ def generate(G):
                                 [P28.body([T('Apophiss', GRN, bold=True), T(' - the serpent king, bound to you by the old oath. Smug, sharp-tongued, ', 'gray'),
                                            T('a monster in a fight.', 'white')]),
                                  P28.body([T('Claw, bite, venom; every eighth blow ', 'gray'), T("the Serpent King's Wrath", GRN, bold=True), T('. ', 'gray'),
-                                           T('Saddled, he carries you: ', 'gray'), T('use the Oath beside him', 'white'), T(' to climb on; riding, the Oath casts ', 'gray'),
+                                           T('He carries you: ', 'gray'), T('sneak + left-click him', 'white'), T(' to climb on; riding, the Oath casts ', 'gray'),
                                            T("Serpent's Fangs", GRN, bold=True), T('.', 'gray')], 300)],
                                 ([P28.btn(T('Sit / follow', 'white', bold=True), MENU + 1, width=150), P28.btn(T('Ride him', GRN, bold=True), MENU + 2, width=150),
-                                  P28.btn(T('Take off the saddle', 'gray'), MENU + 3, width=150), P28.btn(T('Send him home', 'gray'), MENU + 9, width=150)] if out else
+                                  P28.btn(T('Send him home', 'gray'), MENU + 9, width=150)] if out else
                                  [P28.btn(T('Call for Apophiss', GRN, bold=True), MENU + 8, width=150)]) + [P28.btn(T('Wardrobe', GRN, bold=True), MENU + 4, width=150, tooltip=T('His looks - and his aura, if you have it.', 'gray')),
                                  P28.btn(T('Companion size: on / off', GRN, bold=True), MENU + 5, width=150, tooltip=T('(3.0d) The Serpent King at companion size - about two blocks tall, every coil in proportion. His bite is the same.', 'gray'))], columns=2, exit_label='Close')
     fn('p131/menu', [f'scoreboard players set @s bm.menu {MENU}', 'scoreboard players set #out bm.rng 0',
                      'execute if entity @e[type=minecraft:wolf,tag=bm.apsel2] run scoreboard players set #out bm.rng 1',
                      f'execute if score #out bm.rng matches 1 run return run dialog show @s {snbt(dlg(True))}', f'dialog show @s {snbt(dlg(False))}'])
-    G.FUNCS['p28/act'] += [f'execute if score #act bm.pay matches {MENU + n} run return run function bm:p131/act' for n in (1, 2, 3, 4, 5, 8, 9)]
+    G.FUNCS['p28/act'] += [f'execute if score #act bm.pay matches {MENU + n} run return run function bm:p131/act' for n in (1, 2, 4, 5, 8, 9)]
     fn('p131/act', [f'execute unless score @s bm.menu matches {MENU} run return run function bm:p28/stale',
                     f'execute if score #act bm.pay matches {MENU + 4} run return run function bm:p119/plain/apo',     # (2.78: his wardrobe)
                     f'execute if score #act bm.pay matches {MENU + 5} run return run function bm:p131/csz/toggle',    # (3.0d: companion size)
@@ -1912,7 +1912,6 @@ def generate(G):
                     f'execute if score #act bm.pay matches {MENU + 8} if entity @e[type=minecraft:wolf,tag=bm.apsel2] run function bm:p131/recall',
                     f'execute if score #act bm.pay matches {MENU + 1} if entity @e[type=minecraft:wolf,tag=bm.apsel2] run function bm:p131/sit',
                     f'execute if score #act bm.pay matches {MENU + 2} if entity @e[type=minecraft:wolf,tag=bm.apsel2] run function bm:p131/ride_ask',
-                    f'execute if score #act bm.pay matches {MENU + 3} if entity @e[type=minecraft:wolf,tag=bm.apsel2] run function bm:p131/unsaddle',
                     f'execute if score #act bm.pay matches {MENU + 9} if entity @e[type=minecraft:wolf,tag=bm.apsel2] run function bm:p131/dismiss',
                     'tag @e[tag=bm.apsel2] remove bm.apsel2'])
     fn('p131/sit', ['execute store success score #s0 bm.rng if data entity @e[type=minecraft:wolf,tag=bm.apsel2,limit=1] {Sitting:1b}',
@@ -1922,7 +1921,7 @@ def generate(G):
                     'execute if score #s0 bm.rng matches 0 run ' + apsay('Fine. I shall coil here and judge everything that passes.'),
                     'execute if score #s0 bm.rng matches 0 as @e[type=minecraft:wolf,tag=bm.apsel2] run function bm:p131/sat'])
     fn('p131/sat', face('smug', 40))
-    fn('p131/ride_ask', ['execute if score @s bm.apcs matches 1 run return run ' + apsay('Ride me? At this size? Make me big again first.'),'execute unless score @s bm.apsd matches 1 run return run ' + say('He needs a saddle first: right-click him holding one.', GRN_LT),
+    fn('p131/ride_ask', ['execute if score @s bm.apcs matches 1 run return run ' + apsay('Ride me? At this size? Make me big again first.'),
                          'tp @e[type=minecraft:wolf,tag=bm.apsel2,limit=1] @s', 'function bm:p131/mount'])
     fn('p131/unsaddle', ['execute unless score @s bm.apsd matches 1 run return run ' + say("He isn't wearing a saddle.", GRN_LT),
                          'scoreboard players set @s bm.apsd 0', 'give @s minecraft:saddle', 'scoreboard players set #sad bm.rng 0',
@@ -1957,9 +1956,7 @@ def generate(G):
                     'execute unless score @s bm.pid = #bp bm.rng run return run ' + apsay('Do I look like YOUR serpent? Move along.'),
                     'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{bm:"apo_oath"}] run return run function bm:p131/use',
                     'scoreboard players operation #me bm.pid = @s bm.pid', f'{sel_pet} run tag @s add bm.apclk',
-                    'execute if items entity @s weapon.mainhand minecraft:saddle unless score @s bm.apsd matches 1 run function bm:p131/saddle_on',
-                    'execute unless items entity @s weapon.mainhand minecraft:saddle run function bm:p131/sit_toggle',
-                    'execute if items entity @s weapon.mainhand minecraft:saddle if score @s bm.apsd matches 1 run ' + say("He's already wearing a saddle.", GRN_LT),
+                    'function bm:p131/sit_toggle',          # (6.0, the owner: "Remove the saddle requirements for Apophiss")
                     'tag @e[tag=bm.apclk] remove bm.apclk'])
     fn('p131/sit_toggle', [f'execute store success score #s0 bm.rng if data entity {aw} {{Sitting:1b}}',
                            f'execute if score #s0 bm.rng matches 1 run data modify entity {aw} Sitting set value 0b',
@@ -1967,10 +1964,6 @@ def generate(G):
                            'execute if score #s0 bm.rng matches 1 run ' + apsay('Finally. Lead on - try to keep up with me.'),
                            'execute if score #s0 bm.rng matches 0 run ' + apsay('Fine. I shall coil here and judge everything that passes.'),
                            f'execute if score #s0 bm.rng matches 0 as {aw} run function bm:p131/sat'])
-    fn('p131/saddle_on', ['scoreboard players set @s bm.apsd 1', 'item modify entity @s weapon.mainhand bm:p2/consume_one', 'scoreboard players set #sad bm.rng 1',
-                          f'execute as {aw} at @s run function bm:p131/saddle_set', 'playsound minecraft:entity.horse.saddle neutral @a[distance=..16] ~ ~ ~ 1 0.8',
-                          apsay('A SADDLE. On ME. ...Fine. But you will NOT kick.'),
-                          tellraw('@s', PREFIX + [T('Apophiss is saddled. ', GRN, bold=True), T('Use the Oath beside him to climb on (sneak to get off). He keeps the saddle until you take it off in his menu.', 'gray')])])
     G.FUNCS['admin/uninstall'].insert(0, 'kill @e[type=minecraft:interaction,tag=bm.aphit]')
     # ---- riding: his rider's facing is his; walk to slither (fast), jump to lunge forward; the Oath: Serpent's Fangs ahead
     fn('p131/mount', ['execute if score @s bm.apcs matches 1 run return run ' + apsay('Ride me? At this size? Make me big again first.'),'ride @s mount @e[type=minecraft:wolf,tag=bm.apsel2,limit=1]', 'playsound minecraft:entity.horse.saddle neutral @a[distance=..16] ~ ~ ~ 0.6 0.6',
