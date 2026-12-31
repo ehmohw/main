@@ -580,7 +580,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 	/** out of whoever's own shadow: a black patch under their feet, half a second and more to be off it */
 	private static void spike(ServerLevel lv, Sh x, LivingEntity t) {
 		Vec3 g = floor(lv, t.position()); snd(lv, g, "whisper", .9, 1.5); for (int k = 0; k < 15; k += 2) { int q = k; Duo.later(k, () -> { ring(lv, g, 1.4, 0xFF1028, 1.2f); ring(lv, g, 1.4 * (1 - q / 15.0), 0x2A0410, 1.6f); }); }
-		Duo.later(16, () -> { if (!ALL.contains(x) || x.dying > 0 || !x.host.isAlive()) return; Display.ItemDisplay d = Duel.rise(lv, g, "dsh_fire", 1.9f, 8); snd(lv, g, "claw", 1.4, .8); lv.sendParticles(ParticleTypes.SQUID_INK, g.x, g.y + .5, g.z, 18, .2, .5, .2, .08); for (LivingEntity e : near(lv, g, 1.4)) { harm(lv, x, e, 7 + 1.5 * x.tier); e.setDeltaMovement(0, .42, 0); e.syncVelocity = true; } });
+		Duo.later(16, () -> { if (!ALL.contains(x) || x.dying > 0 || !x.host.isAlive()) return; Display.ItemDisplay d = Duel.rise(lv, g, "dsh_blaze", 1.9f, 8); snd(lv, g, "claw", 1.4, .8); lv.sendParticles(ParticleTypes.SQUID_INK, g.x, g.y + .5, g.z, 18, .2, .5, .2, .08); for (LivingEntity e : near(lv, g, 1.4)) { harm(lv, x, e, 7 + 1.5 * x.tier); e.setDeltaMovement(0, .42, 0); e.syncVelocity = true; } });
 	}
 	/** 7.0, the owner: "give them fire and drowning immunity. Shadows are resistant to all environmental damage. Trying to burn one or put it in lava has it shoot it back at you. (Fire aspect doesn't activate this counterattack)": what it's standing in goes into it; and then it comes out, at you */
 	private static void back(ServerLevel lv, Sh x, boolean lava) {
