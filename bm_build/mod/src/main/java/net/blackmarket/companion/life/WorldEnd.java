@@ -1678,7 +1678,7 @@ public final class WorldEnd {
 	// ================================================================ ADMIN COMMANDS
 	public static LiteralArgumentBuilder<CommandSourceStack> command() {
 		return Commands.literal("worldsend")
-			.requires(src -> src.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
+			.requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
 			.then(Commands.literal("give").executes(ctx -> {
 				ServerPlayer p = ctx.getSource().getPlayerOrException();
 				of(p).owned = true; touch(); save();
