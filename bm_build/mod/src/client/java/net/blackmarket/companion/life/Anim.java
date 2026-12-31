@@ -60,7 +60,12 @@ public final class Anim {
 	static final boolean ANIMLOG = Boolean.getBoolean("bmcompanion.animlog");
 
 	/** the mixin's hook: a roster part's render state, bent by its life (or as it was) */
+	/** 7.9: Galax-Wee and Fractured Light never hold still, whatever else they're at: they weren't on Breath's list, and so never turned at all */
 	public static Display.RenderState wrap(Display d, Display.RenderState rs) {
+		Display.RenderState w = wrap0(d, rs); if (w == null || ClientLife.PART.isEmpty()) return w; Integer host = ClientLife.PART.get(d.getId()); var lv = net.minecraft.client.Minecraft.getInstance().level;
+		return host != null && ClientLife.BODIES.get(host) instanceof ClientLife.Body b && Spin.is(b.key) && lv != null && lv.getEntity(host) instanceof net.minecraft.world.entity.LivingEntity h && h.isAlive() ? Spin.wrap(d, host, h, b, b.role(d.getId()), w) : w;
+	}
+	private static Display.RenderState wrap0(Display d, Display.RenderState rs) {
 		if (rs == null || ClientLife.PART.isEmpty()) return rs;
 		Integer host = ClientLife.PART.get(d.getId());
 		if (host == null) return rs;

@@ -32,7 +32,7 @@ final class Breath {
 	private static final java.util.Random R = new java.util.Random();
 
 	static Display.RenderState wrap(Display d, int host, Display.RenderState in) {
-		var mc = Minecraft.getInstance(); Display.RenderState rs = Steps.wrap(d, host, in); if (mc.level == null || !(mc.level.getEntity(host) instanceof LivingEntity h) || !h.isAlive() || !(ClientLife.BODIES.get(host) instanceof ClientLife.Body b)) return rs; String r = b.role(d.getId()); if (Spin.is(b.key)) return Spin.wrap(d, host, h, b, r, rs); ClientLife.Who who = ClientLife.who(b); if (r == null || r.isEmpty() || who == null) return rs;
+		var mc = Minecraft.getInstance(); Display.RenderState rs = Steps.wrap(d, host, in); if (mc.level == null || !(mc.level.getEntity(host) instanceof LivingEntity h) || !h.isAlive() || !(ClientLife.BODIES.get(host) instanceof ClientLife.Body b)) return rs; String r = b.role(d.getId()); ClientLife.Who who = ClientLife.who(b); if (r == null || r.isEmpty() || who == null) return rs;
 		return new Display.RenderState(p -> {
 			Transformation t = rs.transformation().get(p);
 			try {
