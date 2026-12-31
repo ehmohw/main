@@ -80,6 +80,15 @@ def apply(rp):
         if y in (4, 10): [im.putpixel((max(0, min(15, int(x) + k * (1 if y == 4 else -1))), min(15, y + k // 2)), tuple(hexc('#ffb04a')[:3]) + (230,)) for k in range(3, 8)]
     im.save(f'{T}/axf_crack.png'); json.dump({'textures': {'a': 'bm:block/axf_crack', 'particle': 'bm:block/axf_crack'}, 'elements': [{'from': [0, 8, 0], 'to': [16, 8, 16], 'light_emission': 15, 'shade': False, 'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#a'}, 'down': {'uv': [0, 0, 16, 16], 'texture': '#a'}}}]}, open(f'{M}/axf_crack.json', 'w'))
     for q in ('axf_laser', 'axf_crack'): json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{q}'}}, open(f'{I}/{q}.json', 'w'))
+    # (8.0b, the owner: "i think Axiom's engine faces the wrong way in boat mode, and the propeller doesnt spin": the screw's off the engine, and a piece of its own, about its own middle: client Stomp turns it)
+    for f in glob.glob(f'{M}/qj_drill_boat*.json'):
+        j = json.load(open(f)); q = os.path.basename(f)[:-5].replace('qj_drill_boat', 'qj_screw')
+        if j.get('split'): continue
+        sc, j['elements'], j['split'] = j['elements'][-6:], j['elements'][:-6], True; k = copy.deepcopy(j); k.pop('split'); c = [(min(e['from'][i] for e in sc[4:]) + max(e['to'][i] for e in sc[4:])) / 2 for i in range(3)]; print(q, 'from the middle:', [round(v - 8, 3) for v in c])
+        for e in sc:
+            for v in (e['from'], e['to'], *([e['rotation']['origin']] if 'origin' in e.get('rotation', {}) else [])):
+                for i in range(3): v[i] = round(v[i] + 8 - c[i], 3)
+        k['elements'] = sc; json.dump(k, open(f'{M}/{q}.json', 'w'), separators=(',', ':')); json.dump(j, open(f, 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{q}'}}, open(f'{I}/{q}.json', 'w'))
     print('axiom4_art:', n, 'parts in wraithfire')
 
 

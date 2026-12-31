@@ -23,6 +23,7 @@ import org.joml.Vector3f;
  * else (a blow, its guns, sat down), that's what's seen, eased into and out of.
  */
 public final class Stomp {
+	private static final float SCREW_Y = -15.7f, SCREW_Z = 6.25f;          // (axiom4_art: how far the engine's middle is from the screw's)
 	private Stomp() {}
 	private static final float D = (float) Math.PI / 180f;
 	private static final boolean DBG = Boolean.getBoolean("bmcompanion.gait");
@@ -163,7 +164,7 @@ public final class Stomp {
 		s.all.set(all); s.allO.set(over); Vector3f ring = new Vector3f(0, Grip.MID * u, 0), lo = new Vector3f(ring).sub(hq.transform(new Vector3f(0, s.d * u, 0))); s.legQ.set(new Quaternionf(a.over).mul(hq)); s.legO.set(a.over.transform(new Vector3f(lo))).add(over); float tall = (s.d - Grip.MID) * u;
 		if (grip != 0) { rot.slerp(new Quaternionf(), .55f); off.mul(.4f); }
 		for (var e : part.entrySet()) {
-			String r = e.getKey(); if (r.startsWith("leg") || r.startsWith("shin") || large && (r.equals("pulse") || r.equals("orbs") && drill.isEmpty() || r.equals("beam") && !mega)) continue; Transformation t = raw.get(r); Vector3f n = s.rest.get(r), tr = new Vector3f(t.translation()); Quaternionf q0 = left(t); float sc = large ? size : 0;
+			String r = e.getKey(); if (r.startsWith("leg") || r.startsWith("shin") || large && (r.equals("pulse") && !drill.equals("boat") || r.equals("orbs") && drill.isEmpty() || r.equals("beam") && !mega)) continue; Transformation t = raw.get(r); Vector3f n = s.rest.get(r), tr = new Vector3f(t.translation()); Quaternionf q0 = left(t); float sc = large ? size : 0;
 			boolean gun = r.startsWith("gun") || r.startsWith("bar") || r.startsWith("fla"); if (acting || grip != 0 || large) { tr.zero(); q0.identity(); }
 			if (mega && r.contains("chq") || mega && r.contains("medal")) tr.add(0, 13.5f * u, 2.4f * u);                          // (his medal: on his brow. It was behind his teeth, and it looked as if he was eating it)
 			if (mega && DBG && now % 200 < 1) System.out.println("STOMP " + part.keySet());
@@ -178,9 +179,9 @@ public final class Stomp {
 				float up = (1 - a.guns) * 80 + a.guns * el0, k = (el % 6) / 3f; boolean mine = (side > 0) == (k >= 1); float kick = el > 9 && mine ? Math.max(0, 1 - (el % 3) / 2.2f) : 0; if (r.startsWith("fla") && (kick < .55f || g.equals("ax_sky") && (int) now % 2 == 0)) continue;
 				Vector3f pv = s.rest.get(side > 0 ? "gunl" : "gunr"); if (pv == null) continue; Quaternionf el1 = new Quaternionf().rotateX(up * D); tr = el1.transform(new Vector3f(n).sub(pv)).add(pv).add(0, 0, -kick * 2.6f * u).sub(n); q0 = el1; if (r.startsWith("bar")) q0 = new Quaternionf(el1).rotateZ(side * a.spin * D); sc = size * Math.min(1, a.guns * 1.4f);
 			} else if (gun && (acting || grip != 0 || large)) continue;
-			if (r.equals("orbs") && !drill.isEmpty()) {                                    // (the drill: out of its keel, its brow or its back; and round)
-				Quaternionf q = new Quaternionf(); Vector3f to; float j = Mth.sin(now * 3.1f) * .3f * u; if (drill.equals("boat") || drill.equals("sub")) { to = new Vector3f(j * .4f, (drill.equals("boat") ? 20 : 15) * u, (drill.equals("boat") ? -14.5f : mega ? -17.5f : -14.8f) * u); q.rotateY((float) Math.PI); } else if (drill.equals("down")) to = new Vector3f(j, 13 * u, 0); else if (drill.equals("up")) { to = new Vector3f(j, 24 * u, 0); q.rotateX((float) Math.PI); } else { to = new Vector3f(j, 15 * u, 13 * u); q.rotateX((float) -Math.PI / 2); } if (drill.equals("boat")) q.rotateY(Math.clamp(s.turn * .012f, -.5f, .5f)).rotateX(.02f * Mth.sin(now * 2.7f)); else if (drill.equals("sub")) q.rotateZ(now * 1.4f); else q.rotateY(now * 1.15f);
-				tr = to.sub(n).sub(0, bodyUp, 0); q0 = q; sc = size * (mega ? 1.7f : 1.45f);
+			if ((r.equals("orbs") || r.equals("pulse") && drill.equals("boat")) && !drill.isEmpty()) {                                    // (the drill: out of its keel, its brow or its back; and round)
+				Quaternionf q = new Quaternionf(); Vector3f to; float j = Mth.sin(now * 3.1f) * .3f * u; if (drill.equals("boat") || drill.equals("sub")) { to = new Vector3f(j * .4f, (drill.equals("boat") ? 20 : 15) * u, (drill.equals("boat") ? -14.5f : mega ? -17.5f : -14.8f) * u); }          /* (8.0b: a display turns its item about already, so its screw's behind it as it is) */ else if (drill.equals("down")) to = new Vector3f(j, 13 * u, 0); else if (drill.equals("up")) { to = new Vector3f(j, 24 * u, 0); q.rotateX((float) Math.PI); } else { to = new Vector3f(j, 15 * u, 13 * u); q.rotateX((float) -Math.PI / 2); } if (drill.equals("boat")) q.rotateY(Math.clamp(s.turn * .012f, -.5f, .5f)).rotateX(.02f * Mth.sin(now * 2.7f)); else if (drill.equals("sub")) q.rotateZ(now * 1.4f); else q.rotateY(now * 1.15f);
+				sc = size * (mega ? 1.7f : 1.45f); if (r.equals("pulse")) { to.add(q.transform(new Vector3f(0, SCREW_Y / 16 * sc, -SCREW_Z / 16 * sc))); q = new Quaternionf(q).rotateZ(now * (.35f + Math.min(1.6f, speed * 2.2f))); } tr = to.sub(n).sub(0, bodyUp, 0); q0 = q;
 			}
 			Vector3f at = rot.transform(new Vector3f(n).add(tr)).add(off); put(s, e.getValue(), t, at, new Quaternionf(rot).mul(q0), s.here.get(r), sc, feet, all, s.allO, stand);
 		}
