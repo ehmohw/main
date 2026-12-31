@@ -122,7 +122,7 @@ public final class Mounts {
 		double x, y, z;
 		if (a.hasModifier(SHOULDER)) { double k = a.getValue() / 2.8; x = -1.42 * k; y = 5.0 * k; z = 0.35 * k; }
 		else if (a.hasModifier(ROOF)) {
-			double k = a.getBaseValue() / 1.925; int i = 0; boolean mega = Grip.mega(t); if (mega) k = Grip.GROWN;
+			double k = a.getBaseValue() / 1.925; int i = 0; boolean mega = Grip.mega(t); if (mega) k = Grip.GROWN; else if (Grip.fire(t)) k *= Grip.FIRED;
 			if (rider instanceof net.minecraft.world.entity.player.Player w && !t.isOwnedBy(w)) {                // (6.5: a friend: behind you, one to a side; as big as he gets, along his back)
 				int n = 0; for (Entity e : f.getPassengers()) { if (e == rider) break; if (e instanceof net.minecraft.world.entity.player.Player v && !t.isOwnedBy(v)) n++; } double[][] at = mega ? new double[][] { { -1.1, 4.3, -.9 }, { 1.1, 4.3, -.9 }, { -.5, 3.3, -2 }, { .5, 3.3, -2 } } : new double[][] { { -.5 * k, 1.95 * k, -.75 * k }, { .5 * k, 1.95 * k, -.75 * k } }; double[] v = at[n % at.length]; x = v[0]; y = v[1]; z = v[2];
 			} else if (mega && rider instanceof TamableAnimal q) {                                           // (6.4: one on each launcher; and a big one astride behind the cage)

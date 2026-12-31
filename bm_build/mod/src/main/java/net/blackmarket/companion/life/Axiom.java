@@ -119,12 +119,12 @@ public final class Axiom {
 			ItemStack held = p.getMainHandItem(); String bm = ChaosGem.bmId(held);
 			// (8.0: the Wraithfire Engine. AxiomFire)
 			if ("wraithfire_heart".equals(bm)) {
-				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.heart != null) { p.sendOverlayMessage(Component.literal("Axiom already has a Wraithfire Heart.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; }
+				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.heart != null) { k.blaze = true; k.mega = false; dirty = true; save(); p.sendOverlayMessage(Component.literal("Wraithfire Engine: On. (He has a heart already: you keep this one.)").withColor(0x5AD0FF)); return InteractionResult.SUCCESS; }
 				SimpleContainer c = new SimpleContainer(1); c.setItem(0, held.copyWithCount(1)); k.heart = Bags.write(Life.server, c); held.shrink(1); k.blaze = true; k.mega = false; dirty = true; save(); p.sendSystemMessage(Component.literal("SECOND HEART DETECTED. IT IS LOUDER THAN MINE. ").withColor(0x5AD0FF).append(Component.literal("The Wraithfire Engine: On. Riding him, press F for the laser: it goes where you look. Up at the sky and it rains fire; down at your feet and the ground splits; F again and he spins. Turn it off under Axiom's works, Forms.").withColor(0xC8C8C8)));
 				AxiomFight.sound(f, "block.respawn_anchor.charge", 1.6, .5); AxiomFight.sound(f, "entity.warden.heartbeat", 2, .7); AxiomFight.sound(f, "item.firecharge.use", 1.4, .5); if (f.level() instanceof ServerLevel lv) { lv.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, f.getX(), f.getY() + 1.8, f.getZ(), 90, .9, .9, .9, .12); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, f.getX(), f.getY() + 1.8, f.getZ(), 90, .9, .9, .9, .12); } Life.gesture(f, "ax_brace", 40, -1); return InteractionResult.SUCCESS;
 			}
 			if ("ethereal_gem".equals(bm)) {                                                     // (6.4, the owner: "This bad boi requires an ethereal gem to run")
-				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.gem != null) { p.sendOverlayMessage(Component.literal("Axiom already has an Ethereal Gem.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; }
+				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.gem != null) { k.mega = true; k.blaze = false; dirty = true; save(); p.sendOverlayMessage(Component.literal("Mega Axiom: On. (He has a gem already: you keep this one.)").withColor(0xE8B0FF)); return InteractionResult.SUCCESS; }
 				SimpleContainer c = new SimpleContainer(1); c.setItem(0, held.copyWithCount(1)); k.gem = Bags.write(Life.server, c); held.shrink(1); k.mega = true; k.blaze = false; dirty = true; save(); p.sendSystemMessage(Component.literal("Axiom took the Ethereal Gem. ").withColor(0xE8B0FF).append(Component.literal("Mega Axiom: On. Turn it off, or take the gem back, under Axiom's works.").withColor(0xC8C8C8))); return InteractionResult.SUCCESS;
 			}
 			// (6.9, the owner: "Giving Axiom a drop from dread shadow or elite vorn unlocks a dread skin and vorn skin for both his forms")
@@ -253,7 +253,7 @@ public final class Axiom {
 	/** (AxiomFire) has he the other heart in, and is he using it? */
 	static boolean blazing(TamableAnimal f) { if (!mine(f) || !(f.getOwner() instanceof ServerPlayer p)) return false; Kept k = of(p); return k.blaze && k.heart != null && tier(p) >= 3 && !Grip.mega(f); }
 	private static void grow(ServerPlayer p, Life.S st, ServerLevel lv, At a, boolean up) {
-		TamableAnimal f = st.f; boolean is = Grip.mega(f), want = ready(p) && !f.entityTags().contains("bm.xjcz"); if (want == is) { a.change = 0; return; } if (f.isNoAi() || f.tickCount < 90 || a.mind.busy() && a.change == 0 || a.grip != 0 || st.lying != 0) return;
+		TamableAnimal f = st.f; boolean hot = blazing(f) && !f.entityTags().contains("bm.xjcz"); if (hot != Grip.fire(f)) { var s0 = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); var v0 = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED); if (s0 != null) { if (hot) s0.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(Grip.BLAZE, Grip.FIRED - 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); else s0.removeModifier(Grip.BLAZE); } if (v0 != null) { v0.removeModifier(Grip.BLAZE); if (hot) v0.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(Grip.BLAZE, .4, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); } f.refreshDimensions(); } boolean is = Grip.mega(f), want = ready(p) && !f.entityTags().contains("bm.xjcz"); if (want == is) { a.change = 0; return; } if (f.isNoAi() || f.tickCount < 90 || a.mind.busy() && a.change == 0 || a.grip != 0 || st.lying != 0) return;
 		var sc = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); if (sc == null) return;
 		if (a.change == 0) {
 			if (want) { double w = 2.0, h = 4.2; if (!lv.noCollision(f, new AABB(f.getX() - w * .7, f.getY() + .1, f.getZ() - w * .7, f.getX() + w * .7, f.getY() + h, f.getZ() + w * .7))) { if (Life.now % 200 == 0) p.sendOverlayMessage(Component.literal("Axiom needs more room to change.").withColor(0xE8D8B0)); return; } }
@@ -424,7 +424,7 @@ public final class Axiom {
 	static void turnTo(TamableAnimal f, float yaw, float most) { float n = net.minecraft.util.Mth.approachDegrees(f.getYRot(), yaw, most); f.setYRot(n); f.yBodyRot = n; f.setYHeadRot(n); }
 	/** (the owner: "Pls stop him from walking when I'm mounted on him") he stands where he is till you push, whichever way you look */
 	private static void walk(ServerPlayer p, TamableAnimal f, net.minecraft.world.entity.player.Input in, At a) {
-		boolean push = in.forward() || in.backward() || in.left() || in.right(); if (push) turnTo(f, p.getYRot(), 16); Vec3 v = push ? Mounts.push(p, in.sprint() ? 0.42 : 0.27) : Vec3.ZERO; double y = f.getDeltaMovement().y; if (f.isInWater()) y = in.jump() ? 0.2 : -0.08;
+		boolean push = in.forward() || in.backward() || in.left() || in.right(); if (push) turnTo(f, p.getYRot(), 16); Vec3 v = push ? Mounts.push(p, (in.sprint() ? 0.42 : 0.27) * (Grip.fire(f) ? 1.45 : 1)) : Vec3.ZERO; double y = f.getDeltaMovement().y; if (f.isInWater()) y = in.jump() ? 0.2 : -0.08;
 		if (f.onGround()) a.foot = Life.now; boolean fast = in.sprint() && in.forward() && Life.now - a.foot < 14 && !f.isInWater() && Life.now > a.drillTill && Life.now > a.mind.until;
 		if (!fast) { if (a.run > 14) Life.gesture(f, "stop", 0, -1); a.run = 0; } else { double up = Math.min(1, ++a.run / 30.0); v = v.scale(1 + 0.45 * up); if (a.run == 14) { Life.gesture(f, "ax_ram", 4000, -1); if (Life.now > a.roar) { a.roar = Life.now + 600; Life.at(f, "playsound minecraft:entity.ravager.roar neutral @a[distance=..24] ~ ~ ~ 0.4 1.5"); } } }
 		f.setDeltaMovement(v.x, y, v.z); f.syncVelocity = true; f.needsSync = true; if (a.run > 12 && f.level() instanceof ServerLevel lv) AxiomFight.ram(p, f, lv, a, a.run);
@@ -500,7 +500,7 @@ public final class Axiom {
 		a.fly = a.chase = a.land = false; a.hover = null; a.way = Vec3.ZERO; undeck(a); f.setNoGravity(false); f.resetFallDistance();
 		Life.at(f, "playsound minecraft:block.anvil.land neutral @a[distance=..24] ~ ~ ~ 0.5 0.5"); Life.at(f, "particle minecraft:cloud ~ ~0.1 ~ 1.2 0.05 1.2 0.06 24");
 	}
-	private static double size(TamableAnimal f) { return Grip.mega(f) ? Grip.GROWN : f.entityTags().contains("bm.xjcz") ? 0.572 : 1; }
+	private static double size(TamableAnimal f) { return Grip.mega(f) ? Grip.GROWN : Grip.fire(f) ? Grip.FIRED : f.entityTags().contains("bm.xjcz") ? 0.572 : 1; }
 	private static void undeck(At a) { if (a.deck != null) { a.deck.discard(); a.deck = null; } }
 	/** the follower whose back this is */
 	static TamableAnimal deckOf(net.minecraft.world.entity.Interaction i) { for (var e : ALL.entrySet()) if (e.getValue().deck == i) return e.getKey(); return null; }
@@ -634,6 +634,8 @@ public final class Axiom {
 	// ================================================================ its page
 	private static ActionButton b(String t, int col, String tip, int n) { return Hearts.btn(Component.literal(t).withColor(col), tip, CODE + n, 200); }
 	static ActionButton front() { return b("Axiom's works", 0x8AD4F8, "Riding, digging, the storage bin and its ore attacks.", 0); }
+	/** 8.0d, the owner: "Axiom cannot return the ethereal or wraithfire gem once he has it. I can't switch him back": it was two menus down */
+	static ActionButton forms() { return b("Form, gem & heart", 0xE8B0FF, "Switch between usual, Mega and Wraithfire, or take the gem or the heart back.", 6); }
 	private static TamableAnimal out(ServerPlayer p) { for (Life.S s : Life.crew(p)) if (s.r.key.equals("axiom")) return s.f; return null; }
 	/** 8.0: which he is */
 	private static void forms(ServerPlayer p) {

@@ -86,7 +86,7 @@ final class AxiomFight {
 	}
 	private static Vec3 mid(LivingEntity e) { return e.position().add(0, e.getBbHeight() * .5, 0); }
 	private static Vec3 fw(TamableAnimal f) { return Vec3.directionFromRotation(0, f.getYRot()); }
-	static double k(TamableAnimal f) { return Grip.mega(f) ? 1.6 : f.entityTags().contains("bm.xjcz") ? .6 : 1; }
+	static double k(TamableAnimal f) { return Grip.mega(f) ? 1.6 : Grip.fire(f) ? Grip.FIRED : f.entityTags().contains("bm.xjcz") ? .6 : 1; }
 	static void sound(TamableAnimal f, String s, double v, double pi) { if (!f.isRemoved()) Life.at(f, String.format(java.util.Locale.ROOT, "playsound minecraft:%s neutral @a[distance=..32] ~ ~ ~ %.2f %.2f", s, v, pi)); }
 	/** the ground, thrown up in a ring */
 	static void dust(ServerLevel lv, Vec3 c, double r, int n) {

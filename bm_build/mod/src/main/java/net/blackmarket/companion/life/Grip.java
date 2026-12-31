@@ -16,6 +16,9 @@ public final class Grip {
 	public static final Identifier WALL = Identifier.fromNamespaceAndPath("bm", "axiom_wall"), CEIL = Identifier.fromNamespaceAndPath("bm", "axiom_ceil");
 	/** 6.4: he's in his great form (a real modifier: what he fits through is what it looks like) */
 	public static final Identifier MEGA = Identifier.fromNamespaceAndPath("bm", "axiom_mega"); public static final float GROWN = 2.2f / 1.365f;
+	/** 8.0d, the owner: "I would still like him to be large, but designed for speed": the Wraithfire Engine, a third as big again and a good deal quicker (told to the client the same way: a modifier on SCALE) */
+	public static final Identifier BLAZE = Identifier.fromNamespaceAndPath("bm", "axiom_blaze"); public static final float FIRED = 1.337f, FIRE_GOAL = .55f;
+	public static boolean fire(Entity f) { return f instanceof LivingEntity l && l.getAttribute(Attributes.SCALE) instanceof net.minecraft.world.entity.ai.attributes.AttributeInstance a && a.hasModifier(BLAZE); }
 	public static boolean mega(Entity f) { return f instanceof LivingEntity l && l.getAttribute(Attributes.SCALE) instanceof net.minecraft.world.entity.ai.attributes.AttributeInstance a && a.hasModifier(MEGA); }
 	/** 0: on his feet; 1: on a wall, nose up; 2: under a ceiling */
 	public static int on(Entity f) { if (!(f instanceof LivingEntity l)) return 0; var a = l.getAttribute(Attributes.SCALE); return a == null ? 0 : a.hasModifier(WALL) ? 1 : a.hasModifier(CEIL) ? 2 : 0; }

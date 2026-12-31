@@ -58,7 +58,7 @@ public final class Front {
 		if (room(p, i.key()) != null) a.add(b("Room", 0xB8E0A0, "Open " + name + "'s room menu.", 4));
 		if (Heirlooms.lost(p, i.key())) a.add(b("Replace lost heirloom", 0xFFE066, "Ask " + name + " for another heirloom. Works once per day.", 6));
 		if (i.key().equals("zib")) { a.add(b(net.blackmarket.companion.body.Fleet.modeName(p), 0x5AE8D8, net.blackmarket.companion.body.Fleet.modeTip(p), 9)); a.add(b("Call the fleet", 0x5AE8D8, net.blackmarket.companion.body.Fleet.how(p), 7)); if (net.blackmarket.companion.body.Fleet.any(p)) { a.add(b("Beam aboard", 0x9AF0E8, "Beam up onto the nearest ship. Sneak on deck to steer.", 8)); } }
-		if (i.key().equals("axiom")) a.add(Axiom.front());
+		if (i.key().equals("axiom")) { a.add(Axiom.front()); a.add(Axiom.forms()); }
 		if (i.key().equals("steve")) a.add(Steve.front());
 		if (i.key().equals("gameboy")) a.add(Pocket.front()); if (i.key().equals("cake")) a.add(CakeWear.front());
 		a.add(b("Send home", 0xD0A8A8, "Send " + name + " home.", 5));
