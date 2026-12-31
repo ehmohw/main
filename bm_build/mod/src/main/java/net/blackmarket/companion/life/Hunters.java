@@ -56,7 +56,7 @@ public final class Hunters {
 		if (!Shadows.LIVE || p.isSpectator() || p.isCreative() || !Shadows.hard(s) || Shadows.score(s, "#sw_hunt", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.dimension() != net.minecraft.world.level.Level.OVERWORLD || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
 		if (Life.now < NEXT.getOrDefault(p.getUUID(), 0) || on(p)) return; NEXT.put(p.getUUID(), Life.now + 600);
 		// (7.7d, the owner: "make them rare, hard-mode exclusives. If you fend one off, pause them for 15-25 days before the next can occur. Only in low light in a clear sky. So bases are safe": by the world's days, kept with the world)
-		Town.House h = Town.of(p.getUUID()); long day = Ties.today(); if (h.hunt < 0 || h.hunt > day + 25) rest(p, 5, 10); if (day < h.hunt || lv.isRaining()) return;
+		Town.House h = Town.of(p.getUUID()); long day = Ties.today(); if (h.hunt < 0 || h.hunt > day + 25) rest(p, 5, 10); if (day < h.hunt || lv.isRaining() || Watchers.dread(lv)) return;
 		Life.S st = Shadows.best(p); if (st == null || Shadows.tier(p, st.r.key) < 3 || Chatter.hushed(p) || !open(lv, p) || !open(lv, st.f) || !Life.chance(.12)
 			|| Rooms.rooms().stream().anyMatch(r -> r.owner.equals(p.getStringUUID()) && r.dim.equals(lv.dimension().identifier().toString()) && p.distanceToSqr(r.x, r.y, r.z) < 64 * 64)) return;
 		if (call(p, st)) rest(p, 8, 14);

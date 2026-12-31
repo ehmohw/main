@@ -54,7 +54,7 @@ public final class Duel {
 	 * The owner: "add some guards and protections. No more than 1 can spawn in a 5-10 min interval. If one is defeated, another can't spawn until the next night. 2-3 max on invasion or blood moon nights. And they can't spawn during another active boss or simultaneously." Both kinds go through here, and it's kept with the world (Town.House.did).
 	 */
 	/** (7.0, the owner: "The Elite Vorn cooldown should be separate from the Dread Shadow cooldown": who's asking, "duel" or "vorn", and each has its own wait, its own count for the night and its own win. Still never the two at once) */
-	static boolean may(ServerPlayer p, String who) {
+	static boolean may(ServerPlayer p, String who) { if (p.level() instanceof ServerLevel dl && Watchers.dread(dl)) return false;          /* (7.8: on a Dread Night they only watch: Watchers) */
 		if (!(p.level() instanceof ServerLevel lv) || Shadows.on(p) || Elites.on(p) || still(lv, p.blockPosition())) return false; for (ServerPlayer q : lv.players()) if (q != p && q.distanceTo(p) < 128 && (Shadows.on(q) || Elites.on(q))) return false;
 		if (Hunters.on(p) || boss(lv, p)) return false; MinecraftServer s = lv.getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s); if (now < h.did.getOrDefault(who + ".next", 0L)) return false;
 		String w = Nightfall.which(s); if (w.equals("blood") || w.equals("invasion")) { long night = now / 24000L; return h.did.getOrDefault(who + ".night", -1L) != night || h.did.getOrDefault(who + ".count", 0L) < 2 + night * 7 % 2; }

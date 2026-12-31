@@ -38,7 +38,7 @@ public final class AxiomPlus {
 	private AxiomPlus() {}
 	// ================================================================ the shield
 	private static final int LASTS = 1200, AGAIN = 6000;
-	private static final class Shield { TamableAnimal f; ServerPlayer p; ServerLevel lv; int from = Life.now, hitAt = -100, hot = -1; float hp, most; double r; final List<Display.ItemDisplay> pane = new ArrayList<>(); final List<Vec3> way = new ArrayList<>(); boolean told; }
+	private static final class Shield { TamableAnimal f; ServerPlayer p; ServerLevel lv; int from = Life.now, hitAt = -100, hot = -1, thru = -999; float hp, most; double r; final List<Display.ItemDisplay> pane = new ArrayList<>(); final List<Vec3> way = new ArrayList<>(); boolean told; }
 	private static final Map<TamableAnimal, Shield> UP = new HashMap<>(); private static final Map<java.util.UUID, Integer> NEXT = new HashMap<>(), SPIN = new HashMap<>();
 	static void init() {
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> UP.isEmpty() || !stops(e, src, n));
@@ -64,10 +64,13 @@ public final class AxiomPlus {
 	private static Vec3 mid(Shield s) { return s.f.position().add(0, Math.min(s.f.getBbHeight() * .6, 2.2), 0); }
 	private static boolean elite(Entity e) { return e != null && (e.entityTags().contains("bm.velhost") || e.entityTags().contains("bm.avx")); }
 	/** somebody in there with him, and it's come from out of it? */
+	/** a tentacle's blow */
+	static boolean through;
 	private static boolean stops(LivingEntity e, DamageSource src, float n) {
 		if (src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false; for (Shield s : UP.values()) {
 			if (e.level() != s.lv || e.position().add(0, e.getBbHeight() * .5, 0).distanceTo(mid(s)) > s.r + .6 || !(e instanceof ServerPlayer || net.blackmarket.companion.Followers.isPackFollower(e))) continue; Entity by = src.getEntity(); if (by == null && src.getSourcePosition() == null || by == e || by instanceof ServerPlayer) return false;
 			if (elite(by) || by != null && by.entityTags().contains("bm.usov")) { if (!s.told && elite(by)) { s.told = true; say(s.p, "It knows the forcefield! It's walking right through!"); } return false; }                                           // (they made it)
+			if (through) { if (Life.now - s.thru > 200) { s.thru = Life.now; say(s.p, "Its tentacles are getting in through the gaps!"); s.lv.sendParticles(ParticleTypes.SQUID_INK, e.getX(), e.getY() + .4, e.getZ(), 10, .3, .3, .3, .05); } return false; }          // (7.8, the owner: "Dread Shadow's tentacles can strike thru the small crevices in Axiom's forcefield")
 			hurt(s, n, by != null ? by.position() : src.getSourcePosition()); return true;
 		} return false;
 	}
