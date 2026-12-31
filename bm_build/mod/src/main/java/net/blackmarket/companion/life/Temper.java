@@ -220,10 +220,11 @@ public final class Temper {
 	private static boolean harmless(LivingEntity e, ServerPlayer p) {
 		if (e instanceof ServerPlayer || e instanceof Enemy || Followers.isPackFollower(e) || e.isInvisible() || e instanceof Mob m && m.getTarget() == p) return false;
 		if (e instanceof net.minecraft.world.entity.NeutralMob n && n.isAngry()) return false;
-		for (String t : e.entityTags()) if (t.equals("bm.boss") || t.equals("bm.elite") || t.equals("bm.champion") || t.equals("bm.blood")) return false;
-		// (7.0, the owner: "no bond loss if you kill a zombie horse, nautilus, or skeleton horse", "oh and zombie camel": the dead ones, unless they're somebody's)
-		if (e.isInvertedHealAndHarm() && !pet(e)) return false;
-		return KIND.contains(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()) || pet(e);
+		for (String t : e.entityTags()) if (t.equals("bm.boss") || t.equals("bm.elite") || t.equals("bm.champion") || t.equals("bm.blood") || t.equals("bm.mount")) return false;
+		// (8.0e: never penalize or scold for slaying ANY undead mob or undead variant of a passive mob — skeleton horses, zombie horses, zombie camels/nautilus, etc., even if they spawn with Tame:1b!)
+		String path = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath();
+		if (e.isInvertedHealAndHarm() || e.is(net.minecraft.tags.EntityTypeTags.UNDEAD) || path.contains("zombie") || path.contains("skeleton") || path.contains("husk")) return false;
+		return KIND.contains(path) || pet(e);
 	}
 
 	private static boolean pet(LivingEntity e) {

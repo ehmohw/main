@@ -106,6 +106,8 @@ public final class Shadows {
 		// (6.7, the owner: "Shadow followers can spawn on blood moon nights": hard mode or not. And when there may be another at all, Duel.may says)
 		boolean moon = p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD && Nightfall.which(s).equals("blood");
 		if (!LIVE || p.isSpectator() || p.isCreative() || !hard(s) && !moon || score(s, "#sw_shadow", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
+		// (8.0e: Overworld Dread Shadow battles are foreshadowed by silent Watchers on Dread Nights and unlock once the player survives a Dread Night)
+		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !DreadAtmosphere.hasSurvivedDreadNight(p)) return;
 		// (8.0, the owner: "Dread shadows can immediately spawn in front of me when I log in at nighttime. Pls add a cooldown ... And they don't have to spawn every night (50% chance)... However, having a shadow follower out at night gurantees a spawn")
 		if (p.tickCount < 6000) return; boolean drawn = OwnShadow.out(p); if (!moon) { long d = Ties.today(); if (drawn && lv.isDarkOutside() && !Long.valueOf(d).equals(DRAWN.put(p.getUUID(), d))) NEXT.put(p.getUUID(), Math.min(NEXT.getOrDefault(p.getUUID(), Integer.MAX_VALUE), Life.now + 600 + Rooms.rnd(2400))); if (!drawn && Math.floorMod((d * 31 + p.getUUID().hashCode()) * 2654435761L >>> 9, 2) == 0) return; }
 		if (moon) { if (Life.chance(.0045)) NEXT.put(p.getUUID(), 0); else if (!hard(s)) return; }
@@ -156,6 +158,7 @@ public final class Shadows {
 		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setTarget(null); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); int k = Life.now - x.born; if (x.p.isAlive()) face(h, x.p.position()); ServerPlayer near = null;
 		if (k % 3 == 0) for (ServerPlayer q : lv.players()) if (q.distanceTo(h) < 90) { double y = (k * .11) % 9; lv.sendParticles(q, new DustParticleOptions(0xB01020, 3f), true, true, c.x, c.y + y, c.z, 3, .25, .3, .25, 0); lv.sendParticles(q, ParticleTypes.LARGE_SMOKE, true, true, c.x, c.y + .3, c.z, 2, .5, .1, .5, .02); }
 		if (k % 36 == 0) snd(lv, c, "heart", 2.4, .7); if (k % 200 == 90) snd(lv, c, "whisper", 1.6, .8); int go = Duel.stir(lv, h, x.poked, x.stir, k, "The shadow is taking form...", 0xE04060); x.stir = Math.max(0, go);
+		if (go > 0) Duel.cow(x.p, h, null, "fl.dread");
 		if (go > 0 && go % 20 == 1) snd(lv, c, "heart", 2.4, .8 + go * .003); if (go < 0) { near = Duel.nearest(lv, h, 200); if (near != null && near != x.p && !on(near)) x.p = near; begin(lv, x); return; }
 		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 80) { if (!x.p.isRemoved()) x.p.sendOverlayMessage(Component.literal("The Dread Shadow sinks back into the dark.").withColor(0xB01838)); end(x, true); }
 	}

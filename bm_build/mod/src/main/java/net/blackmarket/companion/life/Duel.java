@@ -153,7 +153,7 @@ public final class Duel {
 	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); }
 	/** (Life, every tick, before the fights) */
 	static void tick(MinecraftServer s) {
-		Nulls.tick(s); Riders.tick();
+		Nulls.tick(s); Riders.tick(); DreadAtmosphere.tick(s);
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) { float[] a = ARM.computeIfAbsent(p.getUUID(), k -> new float[] { 0, -1000, 0 }); float w = p.isSwinging() ? p.getSwingAnimation(1f) : 0; boolean sw = p.isSwinging(), bl = p.isBlocking(); if (sw && (a[0] <= 0 || w < a[0] - .01f) || bl && a[2] == 0) a[1] = Life.now; a[0] = sw ? Math.max(.001f, w) : 0; a[2] = bl ? 1 : 0; dry(p); }
 		NUL.entrySet().removeIf(e -> Life.now - e.getValue().at > 30);
 	}
@@ -177,7 +177,7 @@ public final class Duel {
 	 * "Only the followers u went into a dread shadow/elite vorn fight with at the beginning get the XP. No swapping mid-fight to get easy levels for multiple followers": who's there is taken down once, as it begins (and that's whoever fell in it, too). Anybody who came in later gets the usual, and no more.
 	 */
 	private static final Map<UUID, java.util.Set<String>> WITH = new HashMap<>();
-	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64) s.add(st.r.key); if (ChaosGem.isOut(p)) s.add("chaos");
+	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64 && (Shadows.tier(p, st.r.key) >= 3 || Shadows.BRAVE.contains(st.r.key))) s.add(st.r.key); if (ChaosGem.isOut(p)) s.add("chaos");
 		Town.House h = Town.of(p.getUUID()); if (h.chain > 0 && !h.chained.containsAll(s)) snap(p, "Somebody new's with you: the winning streak starts over."); }
 	/** 8.0, the owner: "shadow dread/elite vorn victories in succession can chain (assuming u use the same followers). 1 win = 1 level, 2 wins = 2 levels, up to 5 wins in a row = 5 levels for the followers u kept using. Dying breaks the chain. So does fleeing a fight u started. using any 1 different follower ... also breaks the chain. The chain is shared between vorn elite and shadows" */
 	static void snap(ServerPlayer p, String why) { Town.House h = Town.of(p.getUUID()); if (h.chain == 0) return; h.chain = 0; h.chained.clear(); Town.touch(); p.sendSystemMessage(Component.literal(why).withColor(0xC08080)); }

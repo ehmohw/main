@@ -27,7 +27,13 @@ final class Offerings {
 	private static final Map<UUID, Integer> BUSY = new HashMap<>();
 	static void init() {
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
-			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !(p.level() instanceof ServerLevel lv)) return InteractionResult.PASS; ItemStack held = p.getMainHandItem(); String id = ChaosGem.bmId(held); boolean dark = "shadow_essence".equals(id); if (!dark && !"vorn_dna".equals(id)) return InteractionResult.PASS;
+			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || !(p.level() instanceof ServerLevel lv)) return InteractionResult.PASS;
+			// (8.0e: Vesper in the Black Market buys Vorn DNA and Shadow Essence for 1 Dread Token each)
+			if (target instanceof net.minecraft.world.entity.npc.villager.AbstractVillager v && v.entityTags().contains("bm.vesper") && v.getTradingPlayer() == null) {
+				ensureVesperTrades(v);
+				return InteractionResult.PASS;
+			}
+			ItemStack held = p.getMainHandItem(); String id = ChaosGem.bmId(held); boolean dark = "shadow_essence".equals(id); if (!dark && !"vorn_dna".equals(id)) return InteractionResult.PASS;
 			if (p.level().getServer().getFunctions().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", dark ? "p313/enc/place" : "p314/enc/place")).isEmpty()) return InteractionResult.PASS; TamableAnimal f = GemSongs.resolveTarget(lv, target); if (f == null) return InteractionResult.PASS; String k = GemSongs.keyOf(f); if (!k.equals(dark ? "chaos" : "gem")) return InteractionResult.PASS; if (Life.now < BUSY.getOrDefault(p.getUUID(), 0)) return InteractionResult.SUCCESS;
 			if (p.entityTags().contains(dark ? "bm.wzmet" : "bm.wymet")) { p.sendOverlayMessage(Component.literal(dark ? "The Gem of Chaos turns away from it. It's done that once." : "The Gem of Creativity shakes its head. One baby's enough.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; }
 			if (!light(p, lv)) { p.sendOverlayMessage(Component.literal(dark ? "The Gem of Chaos won't take it without the Lightbringer there." : "The Gem of Creativity won't touch it without the Lightbringer there.").withColor(0xE8D8B0)); Life.gesture(f, "shake", 20, p.getId()); return InteractionResult.SUCCESS; }
@@ -51,5 +57,31 @@ final class Offerings {
 		for (int i = 0; i < 70; i++) { int k = i; Duo.later(i, () -> { double g = Math.min(1, k / 50.0); for (int m = 0; m < 2; m++) for (int j = 0; j < 6; j++) { double u = j / 6.0 * g, a = m * Math.PI + k * .16 + u * 3.6, r = .2 + u * 1.9; lv.sendParticles(new DustParticleOptions(k < 14 ? 0x5CFF70 : col[Math.min(4, (int) (u * 5))], 1.4f), c.x + Math.cos(a) * r, c.y + Math.sin(a * .5) * .08, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); } lv.sendParticles(ParticleTypes.END_ROD, c.x, c.y, c.z, 1, .1, .05, .1, .01); if (k % 7 == 0) Shadows.run(lv, c, "playsound minecraft:block.note_block.chime neutral @a[distance=..32] ~ ~ ~ 0.9 " + String.format(java.util.Locale.ROOT, "%.2f", .7 + k * .018)); }); }
 		Duo.later(72, () -> { Shadows.run(lv, c, "playsound minecraft:entity.firework_rocket.twinkle neutral @a[distance=..40] ~ ~ ~ 1.4 1.3"); Shadows.run(lv, c, "playsound minecraft:entity.allay.ambient_with_item neutral @a[distance=..40] ~ ~ ~ 1.4 1.8"); lv.sendParticles(ParticleTypes.FIREWORK, c.x, c.y, c.z, 90, .3, .1, .3, .22); });
 		Duo.later(90, () -> { come(p, lv, at, 314); say(p, "It's a galaxy. It's a very small one. It says, \"Ba?\"", 0xFFD8F0); });
+	}
+
+	private static void ensureVesperTrades(net.minecraft.world.entity.npc.villager.AbstractVillager v) {
+		var offers = v.getOffers();
+		boolean hasDna = false, hasEssence = false;
+		for (var o : offers) {
+			String c = ChaosGem.bmId(o.getCostA());
+			if ("vorn_dna".equals(c)) hasDna = true;
+			else if ("shadow_essence".equals(c)) hasEssence = true;
+		}
+		if (hasDna && hasEssence) return;
+		ItemStack token = ChaosGem.stock("dread_token");
+		if (token.isEmpty()) return;
+		if (!hasDna) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnElite.dna(1)), token.copy(), 999999, 0, 0f));
+		if (!hasEssence) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnShadow.essence(1)), token.copy(), 999999, 0, 0f));
+	}
+
+	private static net.minecraft.world.item.trading.ItemCost bmCost(ItemStack sample) {
+		var b = net.minecraft.core.component.DataComponentExactPredicate.builder();
+		var cd = sample.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+		if (cd != null) b.expect(net.minecraft.core.component.DataComponents.CUSTOM_DATA, cd);
+		var im = sample.get(net.minecraft.core.component.DataComponents.ITEM_MODEL);
+		if (im != null) b.expect(net.minecraft.core.component.DataComponents.ITEM_MODEL, im);
+		var cn = sample.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
+		if (cn != null) b.expect(net.minecraft.core.component.DataComponents.CUSTOM_NAME, cn);
+		return new net.minecraft.world.item.trading.ItemCost(sample.getItem().builtInRegistryHolder(), sample.getCount(), b.build());
 	}
 }

@@ -1,5 +1,6 @@
 package net.blackmarket.companion.mixin.client;
 
+import net.blackmarket.companion.body.StalkerAnim;
 import net.blackmarket.companion.life.Anim;
 import net.blackmarket.companion.life.ChaosAnim;
 import net.minecraft.world.entity.Display;
@@ -15,6 +16,8 @@ public class DisplayLifeMixin {
 	private void bm$life(CallbackInfoReturnable<Display.RenderState> cir) {
 		Display.RenderState rs = cir.getReturnValue();
 		Display self = (Display) (Object) this;
+		Display.RenderState sw = StalkerAnim.wrap(self, rs);
+		if (sw != rs) { cir.setReturnValue(sw); return; }
 		Display.RenderState cw = ChaosAnim.wrap(self, rs);
 		if (cw != rs) { cir.setReturnValue(cw); return; }
 		Display.RenderState w = Anim.wrap(self, rs);

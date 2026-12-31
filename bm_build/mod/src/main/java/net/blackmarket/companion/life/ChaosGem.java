@@ -354,7 +354,7 @@ public final class ChaosGem {
 			"bm.cx_own", "bm.pw90", "bm.cx_look", "bm.cx_wucos", "bm.cx_aura_own", "bm.cx_aura",
 			"bm.cx_shiny_own", "bm.cx_shiny", "bm.cx_over_force", "bm.cx_raid",
 			"bm.cx_tday", "bm.cx_tcnt", "bm.cx_ch", "bm.cx_quiet", "bm.cx_call", "bm.cx_swap",
-			"bm.hn_chaos", "bm.kua"
+			"bm.cx_noar", "bm.hn_chaos", "bm.kua"
 		}) {
 			if (sb.getObjective(name) == null) {
 				sb.addObjective(name, ObjectiveCriteria.DUMMY, Component.literal(name), ObjectiveCriteria.RenderType.INTEGER, false, null);
@@ -1049,7 +1049,22 @@ public final class ChaosGem {
 
 	private static List<Entity> watched(String tag) { return net.blackmarket.companion.body.Present.watched(tag); }
 
+	private static final Map<UUID, Long> FAINT_RETURN = new HashMap<>();
+
 	private static void tickPets(MinecraftServer s) {
+		if (!FAINT_RETURN.isEmpty() && globalTick % 20 == 0) {
+			var fit = FAINT_RETURN.entrySet().iterator();
+			while (fit.hasNext()) {
+				var fe = fit.next();
+				ServerPlayer fp = s.getPlayerList().getPlayer(fe.getKey());
+				if (fp == null) continue;
+				if (score(s, fp, "bm.cx_noar") >= 1 || isOut(fp)) { fit.remove(); continue; }
+				if (Life.now < fe.getValue() || !fp.isAlive() || fp.isRemoved()) continue;
+				if (fp.level() instanceof ServerLevel fsl && fsl.dimension().identifier().equals(Identifier.fromNamespaceAndPath("bm", "gutter"))) continue;
+				fit.remove();
+				summonPet(fp);
+			}
+		}
 		if (PETS.isEmpty()) return;
 		boolean dread = isDreadNight(s);
 		List<ServerPlayer> across = new ArrayList<>();
@@ -1062,8 +1077,19 @@ public final class ChaosGem {
 				discardParts(s, ps.parts);
 				if (ps.frameId != null) FRAME_PETS.remove(ps.frameId);
 				it.remove();
-				ServerPlayer left = ps.frameId != null ? null : s.getPlayerList().getPlayer(ps.owner);
-				if (left != null && left.isAlive()) sayChaos(left, "(it lost sight of you, and went home to wait)");
+				ServerPlayer left = (ps.frameId != null || ps.roomHome) ? null : s.getPlayerList().getPlayer(ps.owner);
+				if (left != null && left.isAlive()) {
+					boolean died = e instanceof Wolf w0 && !w0.isAlive();
+					boolean inGutter = left.level() instanceof ServerLevel lsl && lsl.dimension().identifier().equals(Identifier.fromNamespaceAndPath("bm", "gutter"));
+					if (died && !inGutter && score(s, left, "bm.cx_noar") < 1) {
+						FAINT_RETURN.put(left.getUUID(), Life.now + 2400L);
+						sayChaos(left, "(it fractures into dust — back in 2 minutes)");
+					} else if (!died && !inGutter && left.entityTags().contains("bm.pwkeep") && (left.onGround() || left.isInWater())) {
+						across.add(left);
+					} else {
+						sayChaos(left, "(it lost sight of you, and went home to wait)");
+					}
+				}
 				continue;
 			}
 			ps.tick++;
@@ -1103,6 +1129,11 @@ public final class ChaosGem {
 
 			// (3.5s: through a portal with you, as every follower goes; sitting, it stays where it was put)
 			if (ps.tick % 20 == 0 && owner.level() != w.level() && !w.isOrderedToSit()) { across.add(owner); continue; }
+			// (8.0e: Keep up — if left far behind while owner is on the ground or in water, snap back to their side)
+			if (ps.tick % 20 == 0 && owner.entityTags().contains("bm.pwkeep") && !w.isOrderedToSit() && owner.level() == sl && owner.distanceToSqr(w) > 30 * 30 && (owner.onGround() || owner.isInWater())) {
+				Vec3 spot = owner.position().add(-Math.sin(Math.toRadians(owner.getYRot())) * 2.0, 0.2, Math.cos(Math.toRadians(owner.getYRot())) * 2.0);
+				w.teleportTo(spot.x, spot.y, spot.z);
+			}
 			if (ps.tick % 20 == 0) {
 				// 3.5r: Enforce Heist Den & Raid follower rules (outside vault / missing Raid Contract / multiplayer 1-follower cap)
 				if (owner.level() instanceof ServerLevel osl && osl.dimension().identifier().equals(Identifier.fromNamespaceAndPath("bm", "gutter"))) {
@@ -1734,7 +1765,7 @@ public final class ChaosGem {
 		b.add(makeBtn(words("Its ways", COLOR, true), "What it does - and how.", CODE_WAYS, 150));
 		b.add(makeBtn(words("Ava's Honours", 0x6AD8E8, true), "Royal Blessing & Ranks I–III.", CODE_HONOUR, 150));
 		b.add(makeBtn(words("Wardrobe", COLOR, true), "Its looks - and its aura, if you have it.", CODE_WARDROBE, 150));
-		b.add(makeBtn(words("Settings", 0xFFFFFF, true), "Its chatter, its overdrive.", CODE_SETTINGS, 150));
+		b.add(makeBtn(words("Settings", 0xFFFFFF, true), "Chatter, keep up, back after fainting, overdrive.", CODE_SETTINGS, 150));
 		page(p, words("The Fractured Reliquary", COLOR, true), List.of(words("The Gem of Chaos", COLOR, true)
 			.append(words(" - what Creativity drew once, and drew over. It breaks things: neatly, and never by accident. ", 0xAAAAAA, false))
 			.append(words("It likes you, which it would rather wasn't mentioned.", 0xE8C8F0, false).withStyle(x -> x.withItalic(true)))), b, 2, 300);
@@ -1809,12 +1840,48 @@ public final class ChaosGem {
 	public static void openSettings(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer();
 		if (s == null) return;
-		boolean quiet = score(s, p, "bm.cx_quiet") >= 1, over = score(s, p, "bm.cx_over_force") >= 1, raid = score(s, p, "bm.cx_raid") >= 1;
-		page(p, words("The Gem of Chaos", COLOR, true).append(words("  ·  settings", 0xAAAAAA, false)),
-			List.of(words("Raid Crew: ", 0xAAAAAA, false).append(raid ? words("signed on", 0x7AFF7A, true) : words("its contract is with the Recruiter, in the Heist Den", 0xFFE08A, false))),
-			List.of(makeBtn(words("Its chatter: " + (quiet ? "off" : "on"), 0xFFFFFF, true), "The things it does when it thinks nobody's looking.", CODE_QUIET, 190),
-				makeBtn(words("Dread Overdrive: " + (over ? "always" : "Dread Nights"), 0xFF3868, true), "", CODE_OVERDRV, 190),
-				makeBtn(words("« Back", 0xAAAAAA, false), "", CODE_MENU, 190)), 1, 330);
+		boolean chatterOn = !p.entityTags().contains("bm.hush");
+		boolean keepOn = p.entityTags().contains("bm.pwkeep");
+		boolean backOn = score(s, p, "bm.cx_noar") < 1;
+		boolean ownChatOn = score(s, p, "bm.cx_quiet") < 1;
+		boolean over = score(s, p, "bm.cx_over_force") >= 1;
+		boolean raid = score(s, p, "bm.cx_raid") >= 1;
+		var g = new net.blackmarket.companion.ui.Page("The Gem of Chaos  ·  settings", COLOR).wide(200)
+			.text("Switches for the Gem of Chaos in one place. ✦ = the same for all your followers.", 0xAAAAAA)
+			.text("Raid Crew: " + (raid ? "signed on" : "its contract is with the Recruiter, in the Heist Den"), raid ? 0x7AFF7A : 0xFFE08A);
+		g.button("Chatter: " + (chatterOn ? "on" : "off") + "  ✦", chatterOn ? 0xFFFFFF : 0xFF8A8A,
+			"Quips and banter from all your followers - yours alone.", q -> {
+				if (q.entityTags().contains("bm.hush")) q.removeTag("bm.hush"); else q.addTag("bm.hush");
+				openSettings(q);
+			});
+		g.button("Keep up: " + (keepOn ? "on" : "off") + "  ✦", keepOn ? 0xFFFFFF : 0xFF8A8A,
+			"A partner left behind comes back to your side once you're on the ground or in water - for all your partners.", q -> {
+				if (q.entityTags().contains("bm.pwkeep")) q.removeTag("bm.pwkeep"); else q.addTag("bm.pwkeep");
+				openSettings(q);
+			});
+		g.button("Back after fainting: " + (backOn ? "on" : "off"), backOn ? 0xFFFFFF : 0xFF8A8A,
+			"On: once the 2-minute rest after fainting is over, it comes back to your side by itself.", q -> {
+				MinecraftServer sv = q.level().getServer();
+				if (sv != null) setScore(sv, q, "bm.cx_noar", score(sv, q, "bm.cx_noar") >= 1 ? 0 : 1);
+				openSettings(q);
+			});
+		g.button("Its chatter: " + (ownChatOn ? "on" : "off"), ownChatOn ? 0xFFFFFF : 0xFF8A8A,
+			"The things the Gem of Chaos does when it thinks nobody's looking.", q -> {
+				MinecraftServer sv = q.level().getServer();
+				if (sv != null) setScore(sv, q, "bm.cx_quiet", score(sv, q, "bm.cx_quiet") >= 1 ? 0 : 1);
+				openSettings(q);
+			});
+		g.button("Dread Overdrive: " + (over ? "always" : "Dread Nights"), 0xFF3868,
+			"Always stay in Dread Overdrive, or only on Dread Nights.", q -> {
+				MinecraftServer sv = q.level().getServer();
+				if (sv != null) {
+					setScore(sv, q, "bm.cx_over_force", score(sv, q, "bm.cx_over_force") >= 1 ? 0 : 1);
+					refreshPetAppearance(sv, q);
+				}
+				openSettings(q);
+			});
+		g.button("« Back", 0xAAAAAA, "Back to the Gem of Chaos's menu.", ChaosGem::openMenu);
+		g.show(p, 2);
 	}
 
 	private static int countBmItem(ServerPlayer p, String bmKey) {

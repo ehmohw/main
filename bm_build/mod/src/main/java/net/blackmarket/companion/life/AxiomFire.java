@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import net.blackmarket.companion.mixin.DisplayAccess;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -88,25 +89,119 @@ final class AxiomFire {
 		say(f, "Axiom lets the heat out: everybody's mended.", 0x8AF0FF); AxiomFight.sound(f, "block.beacon.power_select", 1.6, .8); AxiomFight.sound(f, "block.fire.extinguish", 1.4, .6); Vec3 c = f.position(); for (int i = 1; i <= 10; i++) { int q = i; Duo.later(i, () -> { for (int j = 0; j < 10 + q * 5; j++) { double a = j * Math.PI * 2 / (10 + q * 5); lv.sendParticles(j % 2 == 0 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, c.x + Math.cos(a) * q, c.y + .3, c.z + Math.sin(a) * q, 1, 0, .1, 0, .01); } }); }
 		for (LivingEntity u : us) { u.heal(u.getMaxHealth() * .35f); lv.sendParticles(ParticleTypes.HEART, u.getX(), u.getY() + u.getBbHeight() + .3, u.getZ(), 5, .4, .2, .4, 0); } for (LivingEntity e : AxiomFight.near(p, lv, c, 9)) AxiomFight.hit(p, f, lv, e, 9, e.position().subtract(c), 1.1, .5);
 	}
+	private static final DustParticleOptions PLASMA_BLUE = new DustParticleOptions(0x30C8FF, 1.9f);
+	private static final DustParticleOptions PLASMA_ORANGE = new DustParticleOptions(0xFF7A14, 1.9f);
+	private static final DustParticleOptions PLASMA_WHITE = new DustParticleOptions(0xE8FAFF, 1.5f);
+
 	private static void fire(ServerPlayer p, TamableAnimal f, ServerLevel lv, St s) {
 		int t = Life.now - s.from; boolean on = p.getVehicle() == f; if (!on) { f.getNavigation().stop(); f.setDeltaMovement(0, Math.min(0, f.getDeltaMovement().y), 0); } if (Life.now >= s.till) { if (s.way == Way.UP) rain(p, f, lv, s.at != null && s.at.isAlive() ? s.at.position() : f.position()); stop(f, s); AxiomFight.sound(f, "block.fire.extinguish", 1.6, .5); lv.sendParticles(ParticleTypes.LARGE_SMOKE, f.getX(), f.getY() + 2, f.getZ(), 30, .8, .6, .8, .03); return; }
 		Vec3 want; switch (s.way) { case UP -> want = new Vec3(.001, 1, .001); case DOWN -> want = new Vec3(.001, -1, .001); case SPIN -> { if (t > WIND) s.turn += .34; want = new Vec3(Math.cos(s.turn), -.06, Math.sin(s.turn)); if (t % 22 == 0) Life.gesture(f, "ax_spin", 24, -1); } default -> { if (on) want = p.getLookAngle(); else { if (s.at == null || !s.at.isAlive()) s.at = AxiomFight.near(p, lv, f.position(), 34).stream().filter(f::hasLineOfSight).min(java.util.Comparator.comparingDouble(f::distanceToSqr)).orElse(null); want = s.at == null ? s.aim == null ? Vec3.directionFromRotation(0, f.getYRot()) : s.aim : s.at.position().add(0, s.at.getBbHeight() * .5, 0).subtract(mouth(f)).normalize(); } } }
 		s.aim = s.way != Way.AHEAD || s.aim == null ? want : s.aim.lerp(want, on ? .5 : .2).normalize(); if (!on && s.way == Way.AHEAD) Axiom.turnTo(f, (float) Math.toDegrees(Math.atan2(-s.aim.x, s.aim.z)), 14);
 		if (on && s.way == Way.AHEAD) Axiom.turnTo(f, p.getYRot(), 16);
 		double k = AxiomFight.k(f); Vec3 a = s.way == Way.AHEAD ? mouth(f) : f.position().add(0, (s.way == Way.UP ? 3 : 1.4) * k, 0).add(s.way == Way.SPIN ? s.aim.scale(1.6 * k) : Vec3.ZERO);
-		if (t < WIND) {                                                                                   // (it comes in, from all round, into the one place)
-			for (int i = 0; i < 6; i++) { double q = Rooms.rnd(628) / 100.0, r = 3.4 * (1 - t / (double) WIND) + .3; Vec3 v = a.add(Math.cos(q) * r, (Rooms.rnd(100) - 50) / 50.0 * r, Math.sin(q) * r), w = a.subtract(v).scale(.18); lv.sendParticles(i % 2 == 0 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, v.x, v.y, v.z, 0, w.x, w.y, w.z, 1); } if (t % 6 == 0) AxiomFight.sound(f, "block.beacon.ambient", 1.6, .6 + t * .05); return;
+		if (t < WIND) {
+			// (8.0e: dramatic imploding twin-plasma charge vortex + tightening concentric rings)
+			double frac = 1.0 - t / (double) WIND;
+			double ringR = 3.8 * frac + 0.35;
+			for (int i = 0; i < 10; i++) {
+				double q = (t * 0.42) + i * (Math.PI * 2.0 / 10.0);
+				Vec3 v = a.add(Math.cos(q) * ringR, Math.sin(q * 2.0) * ringR * 0.45, Math.sin(q) * ringR);
+				Vec3 pull = a.subtract(v).scale(0.22);
+				lv.sendParticles(i % 2 == 0 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, true, true, v.x, v.y, v.z, 0, pull.x, pull.y, pull.z, 1.0);
+				if (i % 2 == 0) lv.sendParticles(i % 4 == 0 ? PLASMA_BLUE : PLASMA_ORANGE, true, true, v.x, v.y, v.z, 1, 0.05, 0.05, 0.05, 0.0);
+			}
+			if (t > WIND - 10) lv.sendParticles(ParticleTypes.END_ROD, true, true, a.x, a.y, a.z, 4, 0.25, 0.25, 0.25, 0.08);
+			if (t % 6 == 0) AxiomFight.sound(f, "block.beacon.ambient", 1.6, .6 + t * .05);
+			return;
 		}
-		if (t == WIND) { out(s); int n = s.way == Way.SPIN ? 2 : 1; for (int i = 0; i < 2; i++) { Display.ItemDisplay d = Shadows.show(lv, a, "axf_laser", .01f, 0); ((DisplayAccess) d).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); s.beam.add(d); } AxiomFight.sound(f, "entity.warden.sonic_boom", 2.4, .7); AxiomFight.sound(f, "entity.generic.explode", 1.6, .6); AxiomFight.sound(f, "entity.ender_dragon.growl", .8, .5); lv.sendParticles(ParticleTypes.SONIC_BOOM, a.x, a.y, a.z, 1, 0, 0, 0, 0); if (s.way == Way.DOWN) cracks(p, f, lv); }
-		beam(p, f, lv, s, s.beam.get(0), a, s.aim, t); if (s.way == Way.SPIN) beam(p, f, lv, s, s.beam.get(1), f.position().add(0, 1.4 * k, 0).subtract(s.aim.multiply(1, 0, 1).scale(1.6 * k)), s.aim.multiply(-1, 1, -1), t);
+		if (t == WIND) {
+			out(s);
+			// 2 counter-rotating layers per beam + 1 muzzle flare orb (4 layers + 1 muzzle when spinning)
+			int count = s.way == Way.SPIN ? 5 : 3;
+			for (int i = 0; i < count; i++) {
+				Display.ItemDisplay d = Shadows.show(lv, a, "axf_laser", .01f, 0);
+				((DisplayAccess) d).bm$setBrightness(new net.minecraft.util.Brightness(15, 15));
+				s.beam.add(d);
+			}
+			AxiomFight.sound(f, "entity.warden.sonic_boom", 2.4, .7);
+			AxiomFight.sound(f, "entity.generic.explode", 1.6, .6);
+			AxiomFight.sound(f, "entity.ender_dragon.growl", .8, .5);
+			lv.sendParticles(ParticleTypes.SONIC_BOOM, true, true, a.x, a.y, a.z, 1, 0, 0, 0, 0);
+			lv.sendParticles(ParticleTypes.END_ROD, true, true, a.x, a.y, a.z, 36, 0.4, 0.4, 0.4, 0.28);
+			if (s.way == Way.DOWN) cracks(p, f, lv);
+		}
+		// Muzzle flare orb
+		if (s.beam.size() >= 3) {
+			Display.ItemDisplay muz = s.beam.get(s.beam.size() - 1);
+			float mw = (float) (2.6 * k * (1.0 + 0.14 * Math.sin(Life.now * 2.1)));
+			muz.setPos(a.x, a.y, a.z);
+			DisplayAccess mx = (DisplayAccess) muz;
+			mx.bm$setGlide(1);
+			mx.bm$setTransformation(new Transformation(new Vector3f(), new Quaternionf().rotateY(Life.now * 0.45f).rotateX(Life.now * 0.35f), new Vector3f(mw, mw, mw), new Quaternionf()));
+			mx.bm$setInterpolation(1);
+			mx.bm$setInterpolationDelay(0);
+		}
+		beam(p, f, lv, s, s.beam.get(0), s.beam.get(1), a, s.aim, t);
+		if (s.way == Way.SPIN && s.beam.size() >= 4) {
+			beam(p, f, lv, s, s.beam.get(2), s.beam.get(3), f.position().add(0, 1.4 * k, 0).subtract(s.aim.multiply(1, 0, 1).scale(1.6 * k)), s.aim.multiply(-1, 1, -1), t);
+		}
 		if (t % 4 == 0) { AxiomFight.sound(f, "entity.blaze.shoot", 1.2, .5); AxiomFight.sound(f, "block.beacon.ambient", 1.6, 2); }
 	}
-	private static void beam(ServerPlayer p, TamableAnimal f, ServerLevel lv, St s, Display.ItemDisplay d, Vec3 a, Vec3 way, int t) {
+	private static void beam(ServerPlayer p, TamableAnimal f, ServerLevel lv, St s, Display.ItemDisplay core, Display.ItemDisplay outer, Vec3 a, Vec3 way, int t) {
 		double far = s.way == Way.SPIN ? 24 : s.way == Way.UP ? 56 : 48; Vec3 b = a.add(way.scale(far)); var hit = lv.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, f)); boolean wall = hit.getType() != HitResult.Type.MISS; if (wall) b = hit.getLocation(); double len = Math.max(.5, a.distanceTo(b)); int left = s.till - Life.now;
-		float w = (s.way == Way.SPIN ? 2f : 3.3f) * (float) AxiomFight.k(f) * Math.min(1, (t - WIND + 1) / 4f) * Math.min(1, left / 6f) * (1 + .09f * (float) Math.sin(Life.now * 1.9)); d.setPos(a.x, a.y, a.z); Quaternionf q = new Quaternionf().rotationTo(new Vector3f(0, 0, -1), way.toVector3f()).rotateZ(Life.now * .35f); Vector3f mid = way.toVector3f().mul((float) len / 2);
-		DisplayAccess x = (DisplayAccess) d; x.bm$setGlide(1); x.bm$setTransformation(new Transformation(mid, q, new Vector3f(w, w, (float) len), new Quaternionf())); x.bm$setInterpolation(1); x.bm$setInterpolationDelay(0);
-		for (int i = 0; i < 7; i++) { double u = Rooms.rnd(100) / 100.0; Vec3 v = a.lerp(b, u); lv.sendParticles(u < .5 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, true, true, v.x, v.y, v.z, 1, w * .5, w * .5, w * .5, .03); }
-		if (wall && t % 2 == 0) { lv.sendParticles(ParticleTypes.EXPLOSION, true, true, b.x, b.y, b.z, 1, .6, .4, .6, 0); lv.sendParticles(ParticleTypes.LAVA, b.x, b.y, b.z, 4, .5, .3, .5, 0); }
+		float env = Math.min(1, (t - WIND + 1) / 4f) * Math.min(1, left / 6f);
+		float w = (s.way == Way.SPIN ? 2.2f : 3.6f) * (float) AxiomFight.k(f) * env * (1 + .10f * (float) Math.sin(Life.now * 1.9));
+		Vector3f mid = way.toVector3f().mul((float) len / 2);
+
+		// Inner white-hot core spinning fast
+		core.setPos(a.x, a.y, a.z);
+		Quaternionf qCore = new Quaternionf().rotationTo(new Vector3f(0, 0, -1), way.toVector3f()).rotateZ(Life.now * .62f);
+		DisplayAccess cx = (DisplayAccess) core; cx.bm$setGlide(1); cx.bm$setTransformation(new Transformation(mid, qCore, new Vector3f(w * 0.58f, w * 0.58f, (float) len), new Quaternionf())); cx.bm$setInterpolation(1); cx.bm$setInterpolationDelay(0);
+
+		// Outer blazing plasma sheath spinning opposite direction
+		outer.setPos(a.x, a.y, a.z);
+		Quaternionf qOut = new Quaternionf().rotationTo(new Vector3f(0, 0, -1), way.toVector3f()).rotateZ(-Life.now * .28f);
+		float wo = w * (1.22f + 0.08f * (float) Math.sin(Life.now * 2.7));
+		DisplayAccess ox = (DisplayAccess) outer; ox.bm$setGlide(1); ox.bm$setTransformation(new Transformation(mid, qOut, new Vector3f(wo, wo, (float) len), new Quaternionf())); ox.bm$setInterpolation(1); ox.bm$setInterpolationDelay(0);
+
+		// Orthonormal basis perpendicular to beam for twin helical plasma ribbons & barrel shockwave rings
+		Vec3 upRef = Math.abs(way.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
+		Vec3 right = way.cross(upRef).normalize();
+		Vec3 up = right.cross(way).normalize();
+
+		// Twin counter-wound helical ribbons (blue + orange) running down the entire beam
+		double rHelix = w * 0.42;
+		int steps = Math.min(22, Math.max(8, (int) (len / 2.2)));
+		for (int i = 0; i < steps; i++) {
+			double u = (i + (Life.now % 2) * 0.5) / steps;
+			Vec3 pt = a.lerp(b, u);
+			double ang = u * len * 0.75 - Life.now * 0.85;
+			Vec3 off1 = right.scale(Math.cos(ang) * rHelix).add(up.scale(Math.sin(ang) * rHelix));
+			Vec3 off2 = off1.scale(-1.0);
+			lv.sendParticles(u < 0.5 ? PLASMA_BLUE : PLASMA_ORANGE, true, true, pt.x + off1.x, pt.y + off1.y, pt.z + off1.z, 1, 0.04, 0.04, 0.04, 0.0);
+			lv.sendParticles(u < 0.5 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, true, true, pt.x + off2.x, pt.y + off2.y, pt.z + off2.z, 1, 0.05, 0.05, 0.05, 0.02);
+		}
+		// Expanding plasma shockwave ring near the muzzle every 3 ticks
+		if (t % 3 == 0) {
+			double ringDist = Math.min(len * 0.5, 2.2 + ((t - WIND) % 9) * 1.4);
+			Vec3 rc = a.add(way.scale(ringDist));
+			double rr = w * 0.62;
+			for (int j = 0; j < 10; j++) {
+				double ang = j * Math.PI * 2.0 / 10.0;
+				Vec3 rp = rc.add(right.scale(Math.cos(ang) * rr)).add(up.scale(Math.sin(ang) * rr));
+				lv.sendParticles(j % 2 == 0 ? PLASMA_WHITE : PLASMA_BLUE, true, true, rp.x, rp.y, rp.z, 1, 0, 0, 0, 0);
+			}
+		}
+		// Fiery impact scorch & meltdown flare
+		if (wall) {
+			lv.sendParticles(ParticleTypes.LAVA, true, true, b.x, b.y, b.z, 6, .6, .4, .6, 0.08);
+			lv.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, true, true, b.x, b.y, b.z, 6, .7, .5, .7, 0.08);
+			lv.sendParticles(ParticleTypes.FLAME, true, true, b.x, b.y, b.z, 6, .7, .5, .7, 0.08);
+			if (t % 2 == 0) {
+				lv.sendParticles(ParticleTypes.EXPLOSION, true, true, b.x, b.y, b.z, 1, .6, .4, .6, 0);
+				lv.sendParticles(ParticleTypes.END_ROD, true, true, b.x, b.y, b.z, 5, .5, .5, .5, 0.16);
+			}
+		}
 		if (t % 3 != 0) return; Vec3 e0 = b; double r = 1.1 + w * .45; for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, new AABB(a, b).inflate(r + 1), e -> net.blackmarket.companion.gear.Kit.hostile(e) && !Foes.spared(e, p))) { if (e.getBoundingBox().inflate(r).clip(a, e0).isEmpty() && !e.getBoundingBox().inflate(r).contains(a)) continue; AxiomFight.hit(p, f, lv, e, s.way == Way.SPIN ? 5 : s.way == Way.DOWN ? 4 : 8.5, way, .25, .08); e.igniteForSeconds(4); }
 	}
 	/** what went up comes down: five seconds of it, on whoever's under it, and all about */

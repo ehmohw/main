@@ -48,27 +48,76 @@ def apply(rp):
                     if 'rotation' in e and 'origin' in e['rotation']: e['rotation']['origin'][i] = round(e['rotation']['origin'][i] + s, 3)
             es.append(box([lo[i] + (hi[i] - lo[i]) * .24 for i in range(3)], [hi[i] - (hi[i] - lo[i]) * .24 for i in range(3)], 'fm'))
         if part == 'body':
-            z = lo[2] - .9; es += [box((4.4, 6.4, z), (11.6, 7.4, z + 1.4), 'qm_dk', 0), box((4.4, 12.6, z), (11.6, 13.6, z + 1.4), 'qm_dk', 0), box((4.4, 7.4, z), (5.4, 12.6, z + 1.4), 'qm_dk', 0), box((10.6, 7.4, z), (11.6, 12.6, z + 1.4), 'qm_dk', 0),
-                   box((5.4, 7.4, z + .9), (10.6, 12.6, z + 1.3), 'fo'), box((5.9, 9.3, z - .5), (7.9, 11.3, z + 1), 'fb'), box((8.2, 8.3, z - .5), (10.2, 10.3, z + 1), 'fo')]
-            # (8.0d, the owner: "large, but designed for speed": fins swept back off his shoulders, a keel of a nose, and two burners behind)
-            for x, w in ((-2.4, 1), (16.4, -1)):
-                for i in range(4): es += [box((x + w * i * .25, 9.5 + i * 2.1, 9 + i * 3.2), (x + w * i * .25 + 1.6, 12.2 + i * 2.1, 17.5 + i * 3.2), 'qm_st2' if i % 2 else 'qm_dk', 0)]
-                es += [box((x + .3, 17.2, 22), (x + 1.3, 18.2, 28.6), 'fb')]
-            es += [box((6.2, 3.2, lo[2] - 3.6), (9.8, 5.6, lo[2] + 1), 'qm_st2', 0), box((7.2, 3.6, lo[2] - 5.6), (8.8, 5.0, lo[2] - 3.5), 'qm_st', 0)]
-            for x in (3.4, 9.0): es += [box((x, 6.4, 17), (x + 3.6, 10, 21), 'qm_dk', 0), box((x + .5, 6.9, 20.8), (x + 3.1, 9.5, 23.4), 'fo'), box((x + 1.1, 7.5, 23.2), (x + 2.5, 8.9, 27.4), 'fb')]
-            for x in (2.2, 11.2):
-                es += [box((x, 15.5, 12.4), (x + 2.6, 24.5, 15), 'qm_dk', 0), box((x - .3, 23.4, 12.1), (x + 2.9, 24.6, 15.3), 'qm_st2', 0), box((x + .4, 24.4, 12.8), (x + 2.2, 26.4, 14.6), 'fo'), box((x + .8, 26.2, 13.2), (x + 1.8, 28.2, 14.2), 'fb')]
+            # (8.0e: sleek, aerodynamic, deadly speed-chassis — swept razor delta wings, tapered predatory prow, twin afterburners, framed twin-heart plasma reactor)
+            z = lo[2] - .9
+            # Angled obsidian reactor ribcage framing the twin cyan + solar-orange plasma hearts
+            es += [box((4.2, 6.2, z), (11.8, 7.2, z + 1.5), 'qm_dk', 0), box((4.2, 12.6, z), (11.8, 13.6, z + 1.5), 'qm_dk', 0),
+                   box((4.2, 7.2, z), (5.2, 12.6, z + 1.5), 'qm_dk', 0), box((10.8, 7.2, z), (11.8, 12.6, z + 1.5), 'qm_dk', 0),
+                   box((5.2, 7.2, z + .9), (10.8, 12.6, z + 1.4), 'fm'),
+                   box((5.7, 9.2, z - .55), (7.8, 11.4, z + 1.0), 'fb'), box((8.2, 8.2, z - .55), (10.3, 10.4, z + 1.0), 'fo'),
+                   box((4.6, 13.4, z + .2), (11.4, 14.0, z + 1.4), 'fb')]  # glowing upper collar vent
+            # Swept-back razor delta aero-wings (replacing the clunky vertical smokestacks!)
+            for sx in (-1, 1):
+                bx = -1.6 if sx < 0 else 16.0
+                for i in range(6):
+                    wx0 = bx + sx * i * 1.35
+                    wx1 = wx0 + (1.6 if sx > 0 else 1.6)
+                    wy0 = 11.2 + i * 1.35
+                    wy1 = wy0 + 1.55 - i * 0.12
+                    wz0 = 6.5 + i * 3.1
+                    wz1 = 15.0 + i * 3.4
+                    es += [box((wx0, wy0, wz0), (wx1, wy1, wz1), 'qm_dk' if i % 2 == 0 else 'qm_st2', 0)]
+                    # Glowing cyan soulfire plasma edge along the swept leading/trailing ridge
+                    es += [box((wx0 + .35, wy1 - .2, wz0 + 1.2), (wx1 - .35, wy1 + .45, wz1 - .4), 'fb' if i < 4 else 'fo')]
+                # Razor wingtip plasma trail fin
+                tx = bx + sx * 8.2
+                es += [box((tx, 19.2, 24.5), (tx + 1.1, 20.1, 31.8), 'fb'),
+                       box((tx + .2, 19.4, 31.6), (tx + .9, 19.9, 34.8), 'fo')]
+            # Predatory tapered arrowhead nose-prow & chin splitter with cyan intake vents
+            es += [box((5.6, 3.0, lo[2] - 3.8), (10.4, 5.4, lo[2] + 1.2), 'qm_dk', 0),
+                   box((6.5, 3.4, lo[2] - 6.4), (9.5, 4.9, lo[2] - 3.6), 'qm_st2', 0),
+                   box((7.3, 3.7, lo[2] - 8.6), (8.7, 4.5, lo[2] - 6.2), 'qm_st', 0),
+                   box((5.2, 3.8, lo[2] - 3.2), (5.7, 4.7, lo[2] + .4), 'fb'),
+                   box((10.3, 3.8, lo[2] - 3.2), (10.8, 4.7, lo[2] + .4), 'fb')]
+            # Twin sculpted vector-thrust afterburners tucked sleekly into the rear fuselage (blue core -> orange outer plasma)
+            for x in (2.8, 9.4):
+                es += [box((x, 6.2, 16.4), (x + 3.8, 10.0, 21.8), 'qm_dk', 0),
+                       box((x - .2, 6.6, 19.6), (x + 4.0, 9.6, 22.2), 'qm_st2', 0),
+                       box((x + .45, 6.85, 22.0), (x + 3.35, 9.35, 25.4), 'fo'),
+                       box((x + 1.0, 7.4, 25.2), (x + 2.8, 8.8, 30.2), 'fb')]
+            # Low-profile dorsal spine blade (swept back, sleek instead of boxy smokestacks)
+            es += [box((7.2, 14.8, 8.5), (8.8, 18.2, 19.5), 'qm_dk', 0),
+                   box((7.55, 18.0, 12.0), (8.45, 19.4, 23.2), 'fb')]
         if part in ('barl', 'barr'):
             c = mid; z = lo[2]
-            for a in (90, 210, 330): x, y = c[0] + 2.1 * math.cos(math.radians(a)), c[1] + 2.1 * math.sin(math.radians(a)); es += [box((x - .6, y - .6, z - 3.4), (x + .6, y + .6, z + 1.2), 'qm_st2', 0), box((x - .35, y - .35, z - 4.2), (x + .35, y + .35, z - 3.3), 'fb')]
-            es.append(box((c[0] - .8, c[1] - .8, z - .6), (c[0] + .8, c[1] + .8, z + .4), 'fo'))
-        if part.startswith('shin'): es += [box((lo[0] + .3, lo[1] - .15, lo[2] + .3), (hi[0] - .3, lo[1] + .85, hi[2] - .3), 'fo')]
-        if part == 'head': es.append(box((mid[0] - 4.2, lo[1] - .5, lo[2] + .5), (mid[0] + 4.2, lo[1] + .5, hi[2] - .8), 'fo'))
+            # Elongated railgun plasma prongs with glowing cyan energy rails
+            for a in (90, 210, 330):
+                x, y = c[0] + 2.1 * math.cos(math.radians(a)), c[1] + 2.1 * math.sin(math.radians(a))
+                es += [box((x - .55, y - .55, z - 5.2), (x + .55, y + .55, z + 1.8), 'qm_dk', 0),
+                       box((x - .3, y - .3, z - 6.4), (x + .3, y + .3, z - 4.8), 'fb')]
+            es.append(box((c[0] - .75, c[1] - .75, z - 1.2), (c[0] + .75, c[1] + .75, z + .8), 'fo'))
+        if part.startswith('shin'):
+            es += [box((lo[0] + .3, lo[1] - .15, lo[2] + .3), (hi[0] - .3, lo[1] + .85, hi[2] - .3), 'fo'),
+                   box((mid[0] - .5, lo[1] + 1.2, hi[2] - .2), (mid[0] + .5, hi[1] - 1.0, hi[2] + .9), 'fb')]
+        if part == 'head':
+            # Sleek swept-back aero crown crest & glowing cyan chin/visor accents
+            es += [box((mid[0] - 4.2, lo[1] - .5, lo[2] + .5), (mid[0] + 4.2, lo[1] + .5, hi[2] - .8), 'fo'),
+                   box((mid[0] - .6, hi[1] - .2, lo[2] + 1.5), (mid[0] + .6, hi[1] + 2.0, hi[2] + 3.6), 'qm_dk', 0),
+                   box((mid[0] - .3, hi[1] + 1.8, lo[2] + 3.0), (mid[0] + .3, hi[1] + 2.6, hi[2] + 4.8), 'fb')]
         for e in es:                                                       # (whatever it borrowed, it has)
             for f in e['faces'].values():
                 k = f['texture'][1:]
                 if k not in j['textures']: j['textures'][k] = f'bm:block/nw_{k}_wf' if 'nw_' + k in have else F['fm']
         nm = 'qw_' + q[3:]; json.dump(j, open(f'{M}/{nm}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{nm}'}}, open(f'{I}/{nm}.json', 'w')); n += 1
+    # (8.0e: dedicated Wraithfire flying jet boosters & flat core so flight never reverts to Autumn boosters)
+    for jq in [os.path.basename(f)[:-5] for f in glob.glob(f'{M}/qj_*.json')]:
+        if jq.count('_') != 1: continue
+        j = json.load(open(f'{M}/{jq}.json')); j['textures'] = {**{k: v + '_wf' if v.split('/')[-1] in have else v for k, v in j['textures'].items()}, **F}
+        es = j['elements']; lo = [min(e['from'][i] for e in es) for i in range(3)]; hi = [max(e['to'][i] for e in es) for i in range(3)]; mid = [(a + b) / 2 for a, b in zip(lo, hi)]
+        if jq.startswith('qj_shin'):
+            es += [box((mid[0] - 1.6, lo[1] - 1.4, mid[2] - 1.6), (mid[0] + 1.6, lo[1] + .4, mid[2] + 1.6), 'fo'),
+                   box((mid[0] - 1.0, lo[1] - 3.6, mid[2] - 1.0), (mid[0] + 1.0, lo[1] - 1.2, mid[2] + 1.0), 'fb')]
+        nm = 'qw_j' + jq[3:]; json.dump(j, open(f'{M}/{nm}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{nm}'}}, open(f'{I}/{nm}.json', 'w')); n += 1
     # the beam: down its length, his blue, and white where they meet, and orange. A hot middle, and two skins to it you can see through
     for s, al, a, b in (('0', 255, '#f4feff', '#fff6dc'), ('1', 205, '#2a9aff', '#ff8420'), ('2', 105, '#1a50ff', '#ff4a0c')):
         r = random.Random(s); im = Image.new('RGBA', (64, 64))

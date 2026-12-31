@@ -105,7 +105,7 @@ public final class OwnShadow {
 	}
 	/** a shape, stood up and walked about: yours, and any Dread Shadow that's come as somebody who isn't here */
 	static final class Puppet {
-		Display.ItemDisplay[] d; Display.ItemDisplay eyes, halo; Shape h; final Drips drip = new Drips(); final Belly belly = new Belly(); float phase, amp, swing, big = 1, loom = 1; boolean down; int born = -1, left = -1;                       // (purified: when it came, and when it went)
+		Display.ItemDisplay[] d; Display.ItemDisplay eyes, halo; Shape h; final Drips drip = new Drips(); final Belly belly = new Belly(); float phase, amp, swing, sit, big = 1, loom = 1; boolean down; int born = -1, left = -1;                       // (purified: when it came, and when it went)
 	 Vec3 was; int body = -1; String key;
 		final boolean pure;
 		Puppet(ServerLevel lv, ServerPlayer p, String key, Vec3 at) { this(lv, p, key, at, false); }
@@ -121,17 +121,22 @@ public final class OwnShadow {
 		boolean toothy() { return body >= 0 && !pure; }
 		double tall() { return h.tall * big; }
 		/** bodyRot: which way it's turned; look: where its head is, from that; hit: is it striking? */
-		void each(ServerLevel lv, Vec3 at, float bodyRot, float look, boolean hit) {
+		void each(ServerLevel lv, Vec3 at, float bodyRot, float look, boolean hit) { each(lv, at, bodyRot, look, hit, false, false); }
+		void each(ServerLevel lv, Vec3 at, float bodyRot, float look, boolean hit, boolean sitting, boolean riding) {
 			float to = loom; if (Life.now % 5 == 0 || big < to || down) { double room = Headroom0(lv, at, h.tall * loom); to = (float) Math.min(loom, Math.max(.5, room / h.tall)); boolean wait = born >= 0 && Life.now - born < 16; if (down || wait) to = .04f; float sp = pure && born >= 0 ? .035f : .06f; big += Math.clamp(to - big, -.06f, sp); }                    // (it gets up out of the floor; and stoops, where it won't fit)
-			double v = at.subtract(was).multiply(1, 0, 1).length(); was = at; boolean moving = v > .015; amp += ((moving ? Math.min(1, (float) (v / .2)) : 0) - amp) * .35f; phase += (float) Math.min(.9, v * 3.4 / Math.max(1, big)); if (hit && swing <= 0) swing = 1; swing = Math.max(0, swing - .12f);
-			float D = (float) Math.PI / 180, sw = (float) Math.sin(phase) * amp, arm = swing > 0 ? -(float) Math.sin((1 - swing) * Math.PI) * 2f : 0, slump = .16f + .05f * (float) Math.sin(Life.now * .05), sway = .05f * (float) Math.sin(Life.now * .037), lift = .05f + .04f * (float) Math.sin(Life.now * .07);
+			sit += ((sitting ? 1f : 0f) - sit) * .25f;
+			double v = sitting ? 0 : at.subtract(was).multiply(1, 0, 1).length(); was = at; boolean moving = !sitting && v > .015; amp += ((moving ? Math.min(1, (float) (v / .2)) : 0) - amp) * .35f; phase += (float) Math.min(.9, v * 3.4 / Math.max(1, big)); if (hit && swing <= 0) swing = 1; swing = Math.max(0, swing - .12f);
+			float D = (float) Math.PI / 180, sw = (float) Math.sin(phase) * amp * (1f - sit), arm = swing > 0 ? -(float) Math.sin((1 - swing) * Math.PI) * 2f : 0, slump = (.16f + .05f * (float) Math.sin(Life.now * .05)) * (1f - sit * .55f), sway = .05f * (float) Math.sin(Life.now * .037) * (1f - sit * .6f);
+			float baseLift = .05f + .04f * (float) Math.sin(Life.now * .07);
+			float sitDrop = riding ? -h.tall * .20f : -h.tall * .34f;
+			float lift = baseLift * (1f - sit) + sitDrop * sit;
 			Quaternionf turn = new Quaternionf().rotationY(-bodyRot * D); Vector3f hips = new Vector3f(0, h.tall * .42f, 0); Quaternionf bend = new Quaternionf().rotateX(slump).rotateZ(sway); Transformation head = null, trunk = null;
 			for (int i = 0; i < d.length; i++) {
 				Display.ItemDisplay e = d[i]; if (e == null || e.isRemoved()) continue; Bit b = h.bits.get(i); Vector3f q = new Vector3f(b.t); Quaternionf l = new Quaternionf(b.l); String n = b.role; boolean leg = n.startsWith("leg") || n.startsWith("shin") || n.startsWith("foot");
-				if (leg) { boolean right = n.replaceAll("_.*", "").endsWith("r"), back = n.startsWith("legb") || n.startsWith("shinb") || n.startsWith("footb"); String side = n.replaceFirst("^(leg|shin|foot)", "").replaceAll("_.*", ""); Vector3f o = h.hip.getOrDefault(side, q); Quaternionf s = new Quaternionf().rotateX((right != back ? 1 : -1) * sw * .8f); q = s.transform(new Vector3f(q).sub(o)).add(o); l = s.mul(l); }
+				if (leg) { boolean right = n.replaceAll("_.*", "").endsWith("r"), back = n.startsWith("legb") || n.startsWith("shinb") || n.startsWith("footb"); String side = n.replaceFirst("^(leg|shin|foot)", "").replaceAll("_.*", ""); Vector3f o = h.hip.getOrDefault(side, q); Quaternionf s = new Quaternionf().rotateX((right != back ? 1 : -1) * sw * .8f - 1.42f * sit).rotateZ((right ? -1 : 1) * .14f * sit); q = s.transform(new Vector3f(q).sub(o)).add(o); l = s.mul(l); }
 				else {
 					boolean ar = n.startsWith("armr") || n.startsWith("forer") || n.startsWith("handr") || n.startsWith("fistr") || HELD.contains(n.replaceAll("_.*", "")), al = n.startsWith("arml") || n.startsWith("forel") || n.startsWith("handl") || n.startsWith("fistl");
-					if (ar || al) { Vector3f o = ar ? h.shR : h.shL; Quaternionf s = new Quaternionf().rotateX((ar ? -1 : 1) * sw * .6f - .22f + (ar ? arm : arm * .3f)).rotateZ((ar ? -1 : 1) * .1f); q = s.transform(new Vector3f(q).sub(o)).add(o); l = s.mul(l); }
+					if (ar || al) { Vector3f o = ar ? h.shR : h.shL; Quaternionf s = new Quaternionf().rotateX((ar ? -1 : 1) * sw * .6f - .22f - .42f * sit + (ar ? arm : arm * .3f)).rotateZ((ar ? -1 : 1) * (.1f + .08f * sit)); q = s.transform(new Vector3f(q).sub(o)).add(o); l = s.mul(l); }
 					if (n.startsWith("head") || n.startsWith("hat") || n.startsWith("jaw") || n.startsWith("eyes")) { Quaternionf s = new Quaternionf().rotateY(-look).rotateX(-slump * .6f).rotateZ(.14f * (float) Math.sin(Life.now * .023)); Vector3f o = h.bits.get(h.head).t; q = s.transform(new Vector3f(q).sub(o)).add(o); l = s.mul(l); }
 					q = bend.transform(new Vector3f(q).sub(hips)).add(hips); l = new Quaternionf(bend).mul(l); }
 				q.mul(big).add(0, lift, 0); turn.transform(q); Transformation x = new Transformation(q, new Quaternionf(turn).mul(l), new Vector3f(b.s).mul(big), new Quaternionf(b.r)); if (i == h.head) head = x; if (i == body) trunk = x; e.setPos(at.x, at.y, at.z); put(e, x);
@@ -141,7 +146,7 @@ public final class OwnShadow {
 				if (in < 60 || out >= 0) { c = new Vector3f(0, h.tall * loom + .2f, 0); up = out < 0 ? 0 : out * .02f; w = out >= 0 ? Math.max(.01f, .34f * loom * Math.min(1, (34 - out) / 12f)) : .34f * loom * Math.min(1, in / 12f); if (in > 46) { float q0 = (in - 46) / 14f; c.lerp(new Vector3f(head.translation()).add(0, Math.abs(z.y) * .74f + .06f * big, 0), q0); w += (Math.clamp(Math.abs(z.x) * .62f, .22f, 1.5f) - w) * q0; } }      // (the first of it to come, and the last to go)
 				put(halo, new Transformation(c.add(0, up, 0), new Quaternionf().rotateY(-bodyRot * D).rotateX(.1f), new Vector3f(w, w, w), new Quaternionf()));
 			}
-			if (eyes != null && head != null) { eyes.setPos(at.x, at.y, at.z); put(eyes, head); } if (body >= 0 && trunk != null) belly.each(lv, d[body], h.bits.get(body).model); if (left < 0) drip.each(lv, at, bodyRot, h.tall * big, moving);
+			if (eyes != null && head != null) { eyes.setPos(at.x, at.y, at.z); put(eyes, head); } if (body >= 0 && trunk != null) belly.each(lv, d[body], h.bits.get(body).model); if (left < 0) { if (riding) drip.gone(); else drip.each(lv, at, bodyRot, h.tall * big, moving); }
 		}
 		private static double Headroom0(ServerLevel lv, Vec3 at, double want) { for (double y = 1.9; y < want; y += .5) { var b = net.minecraft.core.BlockPos.containing(at.x, at.y + y, at.z); if (!lv.getBlockState(b).getCollisionShape(lv, b).isEmpty()) return y; } return want; }
 	}
@@ -328,7 +333,7 @@ public final class OwnShadow {
 		for (var e : List.copyOf(HOMES.entrySet())) { Wolf w = e.getKey(); if (w.isRemoved() || !w.isAlive()) { e.getValue().gone(); HOMES.remove(w); } else if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); }
 		for (Own o : List.copyOf(ALL.values())) {
 			if (o.p.isRemoved() || o.p.hasDisconnected()) { gone(o, false); continue; } if (!o.w.isAlive() || o.w.isRemoved()) { BACK.put(o.p.getUUID(), Life.now + 3600); if (o.w.level() instanceof ServerLevel lv) { if (o.u.pure) hear(lv, o.w.position(), "pure_rest", 1, 1); else Shadows.snd(lv, o.w.position(), "die", 1.2, 1.3); } o.p.sendOverlayMessage(Component.literal("The Shadow's put out. Three minutes.").withColor(0xE04060)); gone(o, false); continue; }
-			if (o.w.level() != o.p.level() || o.w.distanceTo(o.p) > 40) { ServerPlayer p = o.p; gone(o, false); if (p.isAlive() && !p.isSpectator() && (!p.level().dimension().identifier().toString().equals("bm:gutter") || room(p))) call(p); continue; }
+			if (!o.w.isPassenger() && (o.w.level() != o.p.level() || o.w.distanceTo(o.p) > 40)) { ServerPlayer p = o.p; gone(o, false); if (p.isAlive() && !p.isSpectator() && (!p.level().dimension().identifier().toString().equals("bm:gutter") || room(p))) call(p); continue; }
 			ServerLevel lv = (ServerLevel) o.w.level(); Wolf w = o.w; if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); boolean lit = !o.u.pure && lv.getMaxLocalRawBrightness(w.blockPosition()) > 11;               // (purified, it isn't afraid of the light)
 			 if (Life.now % 20 == 0) { double hard = 14 + o.power() + (o.u.loom > 1.2f ? 2 : 0); Shadows.set(w, Attributes.ATTACK_DAMAGE, lit ? hard * .5 : hard); Shadows.set(w, Attributes.MOVEMENT_SPEED, lit ? .31 : .36); if (!lit && w.getHealth() < w.getMaxHealth()) w.heal(2); }
 			if (Life.now % 20 == 0) follower(o, lit); boolean calm = of(o.p).calm || o.mode == 2 || w.isOrderedToSit(); LivingEntity t = w.getTarget(); if (calm && t != null) { w.setTarget(null); t = null; } if (t != null && Foes.spared(t, o.p)) { w.setTarget(null); t = null; }
@@ -347,8 +352,8 @@ public final class OwnShadow {
 	/** (body/Glue.beforeSend) you, a third of a second ago */
 	public static void each(ServerLevel lv) {
 		leave(lv);
-		for (var e : HOMES.entrySet()) { Wolf w = e.getKey(); if (w.level() == lv && !w.isRemoved()) { if (Shade.of(w) instanceof LivingEntity who && w.getNavigation().isDone()) { e.getValue().each(lv, w.position(), who.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(who.getYHeadRot() - who.yBodyRot), -60, 60) * (float) Math.PI / 180, false); continue; } e.getValue().each(lv, w.position(), w.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(w.getYHeadRot() - w.yBodyRot), -60, 60) * (float) Math.PI / 180, false); } }
-		for (Own o : ALL.values()) { if (o.w.level() != lv) continue; LivingEntity t = o.w.getTarget(); boolean still = t == null && o.w.getDeltaMovement().horizontalDistanceSqr() < .001; float look = Math.clamp(net.minecraft.util.Mth.wrapDegrees((still ? o.p.getYHeadRot() : o.w.getYHeadRot()) - o.w.yBodyRot), -60, 60) * (float) Math.PI / 180; o.u.each(lv, o.w.position(), o.w.yBodyRot, look, t != null && o.w.distanceTo(t) < 2.8 && Life.now % 4 == 0 && !o.u.belly.on()); }
+		for (var e : HOMES.entrySet()) { Wolf w = e.getKey(); if (w.level() == lv && !w.isRemoved()) { if (Shade.of(w) instanceof LivingEntity who && w.getNavigation().isDone()) { e.getValue().each(lv, w.position(), who.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(who.getYHeadRot() - who.yBodyRot), -60, 60) * (float) Math.PI / 180, false, w.isOrderedToSit(), w.isPassenger()); continue; } e.getValue().each(lv, w.position(), w.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(w.getYHeadRot() - w.yBodyRot), -60, 60) * (float) Math.PI / 180, false, w.isOrderedToSit(), w.isPassenger()); } }
+		for (Own o : ALL.values()) { if (o.w.level() != lv) continue; LivingEntity t = o.w.getTarget(); boolean still = t == null && o.w.getDeltaMovement().horizontalDistanceSqr() < .001; float look = Math.clamp(net.minecraft.util.Mth.wrapDegrees((still ? o.p.getYHeadRot() : o.w.getYHeadRot()) - o.w.yBodyRot), -60, 60) * (float) Math.PI / 180; o.u.each(lv, o.w.position(), o.w.yBodyRot, look, t != null && o.w.distanceTo(t) < 2.8 && Life.now % 4 == 0 && !o.u.belly.on(), o.w.isOrderedToSit() || o.w.isPassenger(), o.w.isPassenger()); }
 	}
 	private static final java.util.Set<String> HELD = java.util.Set.of("weapon", "trident", "scythe", "mace", "spear", "harpoon", "wrench", "gun", "axe", "staff", "sword");
 }

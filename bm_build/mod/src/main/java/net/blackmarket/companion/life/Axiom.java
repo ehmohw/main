@@ -553,6 +553,13 @@ public final class Axiom {
 			if (!awake || !mega && (!Boats.fitsInBoat(o) && !light || Mounts.can(o.f))) continue;
 			if (!o.f.startRiding(f, true, true)) continue; o.moveTo = null; seated(o.f, true); a.riders.add(o.f); Life.at(o.f, "playsound minecraft:entity.iron_golem.step neutral @a[distance=..14] ~ ~ ~ 0.7 1.3");
 		}
+		// (8.0e: allow the Shadow follower to mount Axiom as well)
+		if (a.riders.size() < (mega ? 7 : 2)) {
+			TamableAnimal sh = OwnShadow.body(p);
+			if (sh != null && sh != f && !sh.isPassenger() && sh.distanceTo(f) <= 18 && !sh.isOrderedToSit() && sh.getTarget() == null && sh.startRiding(f, true, true)) {
+				seated(sh, true); a.riders.add(sh); Life.at(sh, "playsound minecraft:entity.iron_golem.step neutral @a[distance=..14] ~ ~ ~ 0.7 1.3");
+			}
+		}
 	}
 	private static void seated(TamableAnimal q, boolean on) { if (q.isRemoved()) return; q.setOrderedToSit(on); q.setInSittingPose(on); q.getNavigation().stop(); }
 	private static void off(TamableAnimal f, At a) {
@@ -575,7 +582,23 @@ public final class Axiom {
 			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean bare = k != null && k.paint != null && !k.paint.equals("plate"); boolean mega = Grip.mega(st.f), fire = !mega && k != null && k.blaze && k.heart != null;
 			for (var d : b.parts) {
 				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_") && !p.startsWith("qw_")) continue; String b0 = p.replaceFirst("^q[xw]_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
-				if (!bare) b0 = b0.replaceFirst("_(rust|dread|vorn)(_c\\d)$", "$2"); if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (fire && b0.startsWith("qm_")) { String w = "qw_" + b0.substring(3).replaceFirst("_c\\d$", "").replaceFirst("_(rust|dread|vorn)$", ""); if (Seat.has(w)) to = w; } if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
+				if (!bare) b0 = b0.replaceFirst("_(rust|dread|vorn)(_c\\d)$", "$2"); if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3);
+				if (fire) {
+					// (8.0e: Wraithfire Engine must never fall back to Autumn _rust on any part or flying booster!)
+					String base = b0.substring(3).replaceFirst("_c\\d$", "").replaceFirst("_(rust|dread|vorn)$", "");
+					if (b0.startsWith("qm_")) {
+						String w = "qw_" + base;
+						if (Seat.has(w)) to = w;
+						else if (Seat.has("qm_" + base + "_dread")) to = "qm_" + base + "_dread";
+						else to = "qm_" + base;
+					} else if (b0.startsWith("qj_")) {
+						String wj = "qw_j" + base;
+						if (Seat.has(wj)) to = wj;
+						else if (Seat.has("qj_" + base + "_dread")) to = "qj_" + base + "_dread";
+						else to = "qj_" + base;
+					}
+				}
+				if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
 			}
 		}
 	}

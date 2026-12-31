@@ -119,7 +119,13 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 		titleWho = BmMenus.follower(name);
 		if (titleWho != null) accent = titleWho.color();
 
-		for (ActionButton ab : dlg.actions()) btns.add(classify(ab));
+		boolean fullHouse = name.trim().equalsIgnoreCase("A FULL HOUSE");
+		java.util.Set<String> seenFh = fullHouse ? new java.util.HashSet<>() : null;
+		for (ActionButton ab : dlg.actions()) {
+			Btn b = classify(ab);
+			if (seenFh != null && !seenFh.add(b.text.getString())) continue;
+			btns.add(b);
+		}
 		exit = dlg.exitAction().map(this::classify).orElse(null);
 		if (titleWho != null) tabs();
 		// (3.2s) Your Settings: the crew HUD's own settings, a button of the mod's beside the page's

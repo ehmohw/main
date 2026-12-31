@@ -281,7 +281,7 @@ def shadow_files():
     b = P28.btn([T('Send ', 'gray'), T(N, C, bold=True), T(' home', 'gray')], 100794, width=240, tooltip=T('The Shadow lies down again, and the one you called comes.', 'gray'))
     fns = {'p58/count': [f'execute as @e[{H}] on owner if entity @s[tag=bm.fcme] run scoreboard players add #fc bm.rng 1'],
            'p98/count': [f'execute as @e[{H}] if score @s bm.pid = #me bm.pid run scoreboard players add #fc bm.rng 1'],
-           'p282/rows': [f'execute as @e[{H}] if score @s bm.pid = #me bm.pid run data modify storage bm:ui fh.acts append value {j(b)}'],
+           'p282/rows': [f'execute as @e[{H},limit=1] if score @s bm.pid = #me bm.pid run data modify storage bm:ui fh.acts append value {j(b)}'],
            'p282/call': ['execute if score @s bm.fhw matches 91 run return run tag @s add bm.zq_call'], 'p282/never': ['execute if score @s bm.fhw matches 91 run scoreboard players set @s bm.menu 0'],
            'p282/ask/shadow': ['scoreboard players operation #me bm.pid = @s bm.pid', 'scoreboard players set @s bm.fhw 91', f'scoreboard players set @s bm.menu {P282.MENU}', 'tag @s add bm.fhcard',
                                f'data modify storage bm:ui fh set value {{acts:[],r_who:{j(who)}}}', 'function bm:p282/rows', 'function bm:p282/show with storage bm:ui fh', 'return 1']}
