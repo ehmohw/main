@@ -1,23 +1,77 @@
 package net.blackmarket.companion.life;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemLore;
 
-/** 7.3: the Shadow Tether and the Vorn Command Key, on the Rat Pack (ui/Pack asks each of these in turn). Using either from there opens its page, which calls it and sends it away as well */
+import java.util.ArrayList;
+import java.util.List;
+
+/** 7.3: the Shadow Tether and the Vorn Command Key, on the Rat Pack (ui/Pack asks each of these in turn). Using either from there opens its page, which calls it and sends it away as well. 8.0j: also handles Golden Cross as a passive portable Dread Shadow ward on the Rat Pack. */
 public final class Tethers {
 	private Tethers() {}
 	public static final java.util.List<String> IDS = java.util.List.of("shadow_tether", "vorn_key");
+	public static final String CROSS = "golden_cross";
+	public static final String JAMMER = Wards.JAMMER;
+
+	/** Whether this bm item ID is handled by Tethers on the Rat Pack. */
+	public static boolean handles(String id) { return id != null && (IDS.contains(id) || CROSS.equals(id) || JAMMER.equals(id)); }
+
+	/** 8.0j: True when the player carries their Rat Pack and has a Golden Cross attached to it (portable Dread Shadow / Blood Moon / Dread mob ward; does NOT repel Stalkers unless placed). */
+	public static boolean hasPackedCross(ServerPlayer p) {
+		return p != null && net.blackmarket.companion.ui.Pack.carries(p) && Stash.count(p, CROSS) > 0;
+	}
+
+	/** 8.0j: True when the player is holding a Golden Cross in either hand. */
+	public static boolean holdsCross(ServerPlayer p) {
+		return p != null && (CROSS.equals(ChaosGem.bmId(p.getMainHandItem())) || CROSS.equals(ChaosGem.bmId(p.getOffhandItem())));
+	}
+
+	/** 8.0j: True when the player carries their Rat Pack and has a Vorn Signal Jammer attached to it (portable Elite Vorn & Invasion Night ward). */
+	public static boolean hasPackedJammer(ServerPlayer p) {
+		return p != null && net.blackmarket.companion.ui.Pack.carries(p) && Stash.count(p, JAMMER) > 0;
+	}
+
+	/** 8.0j: True when the player is holding a Vorn Signal Jammer in either hand. */
+	public static boolean holdsJammer(ServerPlayer p) {
+		return p != null && (JAMMER.equals(ChaosGem.bmId(p.getMainHandItem())) || JAMMER.equals(ChaosGem.bmId(p.getOffhandItem())));
+	}
+
 	/** 7.7, the owner: "shadow tether still won't go on ratpack": it did, by its screen, but not by using the Rat Pack with it in your other hand: that asks the pack's own list, which knows nothing of these (nor of the heirlooms) */
 	static void init() {
 		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
 			String on = ChaosGem.bmId(player.getItemInHand(hand)); boolean wheel = "pwheel".equals(on); if (!wheel && !"partner_wheel".equals(on)) return net.minecraft.world.InteractionResult.PASS;
-			ItemStack it = player.getItemInHand(hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.InteractionHand.OFF_HAND : net.minecraft.world.InteractionHand.MAIN_HAND); String id = ChaosGem.bmId(it);
+			net.minecraft.world.InteractionHand other = hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.InteractionHand.OFF_HAND : net.minecraft.world.InteractionHand.MAIN_HAND;
+			ItemStack it = player.getItemInHand(other); String id = ChaosGem.bmId(it);
+			// 8.0j: Chef's Endless Golden Carrot 1-time exception — normal right-click eats it from offhand; Shift+right-click packs it onto the Rat Pack.
+			if (!wheel && "chef".equals(Bond100.keyOf(it))) {
+				if (!player.isShiftKeyDown()) {
+					if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && player.canEat(false)) {
+						net.minecraft.world.InteractionResult res = it.use(level, player, other);
+						if (res.consumesAction()) return res;
+					}
+					return net.minecraft.world.InteractionResult.PASS;
+				}
+				if (player instanceof ServerPlayer p) {
+					net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount();
+					if (Heirlooms.put(p, it) && it.getCount() < n) {
+						p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(" is on your Rat Pack.").withColor(0xFFE08A)));
+						Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2");
+					}
+				}
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
 			if (!wheel && net.blackmarket.companion.ui.Pack.goes(it)) { if (player instanceof ServerPlayer p) { net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount(); net.blackmarket.companion.ui.Pack.offhand(p.level().getServer(), p); p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(" x" + n + " is on your Rat Pack.").withColor(0xFFE08A))); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); } return net.minecraft.world.InteractionResult.SUCCESS; }
-			if (!(id != null && IDS.contains(id)) && (wheel || !Bond100.is(it))) return net.minecraft.world.InteractionResult.PASS;
+			boolean ward = !wheel && (CROSS.equals(id) || JAMMER.equals(id));
+			if (!(id != null && IDS.contains(id)) && !ward && (wheel || !Bond100.is(it))) return net.minecraft.world.InteractionResult.PASS;
 			if (player instanceof ServerPlayer p) { net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount(); if ((put(p, it) || Heirlooms.put(p, it)) && it.getCount() < n) { p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(wheel ? " is on your Partner Wheel." : " is on your Rat Pack.").withColor(0xFFE08A))); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); } }
 			return net.minecraft.world.InteractionResult.SUCCESS;
 		});
@@ -28,15 +82,53 @@ public final class Tethers {
 	private static void set(ServerPlayer p, String id, boolean on) { if (id.equals("vorn_key")) OwnElite.pack(p, on); else OwnShadow.pack(p, on); }
 	private static ItemStack made(String id) { return id.equals("vorn_key") ? OwnElite.made() : OwnShadow.made(); }
 	public static void entries(ServerPlayer p, ListTag list, String cat) {
-		for (String id : IDS) if (on(p, id)) {
-			ItemStack it = made(id); CompoundTag c = new CompoundTag(); c.putString("iid", id); c.putString("cat", cat); c.putString("name", it.getHoverName().getString()); c.putInt("col", id.equals("vorn_key") ? 0x5CFF70 : 0xE04060); c.putInt("n", 1); c.putString("kind", "item"); c.putBoolean("use", true); c.putBoolean("takeOnly", false);
-			ItemStack.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE, p.level().getServer().registryAccess()), it).result().ifPresent(t -> c.put("item", t)); list.add(c);
+		var ops = RegistryOps.create(NbtOps.INSTANCE, p.level().getServer().registryAccess());
+		// 8.0j: shadow_tether and vorn_key live exclusively on the Partners/Followers page (OwnShadow.row / OwnElite.row), not on the Rat Pack's pocket/tools tab.
+		int crosses = Stash.count(p, CROSS);
+		if (crosses > 0) {
+			ItemStack raw = Stash.show(p, CROSS);
+			ItemStack shown = raw.isEmpty() ? new ItemStack(Items.TOTEM_OF_UNDYING) : raw.copy();
+			if (raw.isEmpty()) shown.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", CROSS));
+			List<Component> lore = new ArrayList<>();
+			ItemLore cur = shown.get(DataComponents.LORE);
+			if (cur != null) lore.addAll(cur.lines());
+			lore.add(Component.literal("On Rat Pack: blocks Dread Shadows, Dread mobs & Blood Moon mobs/bosses.").withStyle(s -> s.withColor(0xFFE08A).withItalic(false)));
+			lore.add(Component.literal("Elites & Champions still spawn. Place to repel Stalkers.").withStyle(s -> s.withColor(0xFF9A8A).withItalic(false)));
+			shown.set(DataComponents.LORE, new ItemLore(lore));
+			CompoundTag c = new CompoundTag();
+			c.putString("iid", CROSS); c.putString("cat", "rpas"); c.putString("name", "Golden Cross");
+			c.putInt("col", 0xFFD75A); c.putInt("n", crosses); c.putString("kind", "item");
+			c.putBoolean("use", false); c.putBoolean("takeOnly", true); c.putBoolean("on", true);
+			ItemStack.CODEC.encodeStart(ops, shown).result().ifPresent(t -> c.put("item", t));
+			list.add(c);
+		}
+		int jammers = Stash.count(p, JAMMER);
+		if (jammers > 0) {
+			ItemStack raw = Stash.show(p, JAMMER);
+			ItemStack shown = raw.isEmpty() ? Wards.jammer(1) : raw.copy();
+			CompoundTag c = new CompoundTag();
+			c.putString("iid", JAMMER); c.putString("cat", "rpas"); c.putString("name", "Vorn Signal Jammer");
+			c.putInt("col", 0x6AFFC8); c.putInt("n", jammers); c.putString("kind", "item");
+			c.putBoolean("use", false); c.putBoolean("takeOnly", true); c.putBoolean("on", true);
+			ItemStack.CODEC.encodeStart(ops, shown).result().ifPresent(t -> c.put("item", t));
+			list.add(c);
 		}
 	}
 	public static boolean use(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { if (id.equals("vorn_key")) OwnElite.open(p); else OwnShadow.open(p); } return true; }
 	public static boolean take(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { set(p, id, false); Life.give(p, made(id)); } return true; }
 	public static boolean put(ServerPlayer p, ItemStack it) {
-		String id = ChaosGem.bmId(it); if (id == null || !IDS.contains(id)) return false;
+		String id = ChaosGem.bmId(it); if (id == null) return false;
+		if (CROSS.equals(id)) {
+			if (Stash.count(p, CROSS) > 0) p.sendOverlayMessage(Component.literal("A Golden Cross is already on your Rat Pack.").withColor(0xFFE08A));
+			else Stash.add(p, CROSS, it.split(1));
+			return true;
+		}
+		if (JAMMER.equals(id)) {
+			if (Stash.count(p, JAMMER) > 0) p.sendOverlayMessage(Component.literal("A Vorn Signal Jammer is already on your Rat Pack.").withColor(0x6AFFC8));
+			else Stash.add(p, JAMMER, it.split(1));
+			return true;
+		}
+		if (!IDS.contains(id)) return false;
 		if (on(p, id)) p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("That one's on there already.").withColor(0xFFE08A)); else { set(p, id, true); it.shrink(1); } return true;
 	}
 }

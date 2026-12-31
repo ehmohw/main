@@ -363,6 +363,10 @@ public final class Essences {
 			p.sendOverlayMessage(Component.literal("The Shadow Beacon only answers at night or in the dark.").withColor(0xC03050));
 			return InteractionResult.SUCCESS;
 		}
+		if (Tethers.hasPackedCross(p)) {
+			p.sendOverlayMessage(Component.literal("Your Rat Pack's Golden Cross wards off Dread Shadows. Remove it to summon one.").withColor(0xFFE08A));
+			return InteractionResult.SUCCESS;
+		}
 		if (Shadows.nearCross(lv, p.position(), 64.0)) {
 			p.sendOverlayMessage(Component.literal("A Golden Cross nearby wards off Dread Shadows (64-block safe radius).").withColor(0xFFE08A));
 			return InteractionResult.SUCCESS;

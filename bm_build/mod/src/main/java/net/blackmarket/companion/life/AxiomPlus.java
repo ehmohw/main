@@ -38,7 +38,7 @@ public final class AxiomPlus {
 	private AxiomPlus() {}
 	// ================================================================ the shield
 	private static final int LASTS = 400, LONG = 900, AGAIN = 6000;
-	private static final class Shield { TamableAnimal f; ServerPlayer p; ServerLevel lv; int lasts = LASTS, from = Life.now, hitAt = -100, hot = -1, thru = -999; float hp, most; double r; final List<Display.ItemDisplay> pane = new ArrayList<>(); final List<Vec3> way = new ArrayList<>(); boolean told; }
+	private static final class Shield { TamableAnimal f; ServerPlayer p; ServerLevel lv; int lasts = LASTS, from = Life.now, hitAt = -100, hot = -1, thru = -999, arcCd; float hp, most; double r; final List<Display.ItemDisplay> pane = new ArrayList<>(); final List<Vec3> way = new ArrayList<>(); boolean told, wf; }
 	private static final Map<TamableAnimal, Shield> UP = new HashMap<>(); private static final Map<java.util.UUID, Integer> NEXT = new HashMap<>(), SPIN = new HashMap<>();
 	static void init() {
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> UP.isEmpty() || !stops(e, src, n));
@@ -55,9 +55,23 @@ public final class AxiomPlus {
 	static void shield(ServerPlayer p, TamableAnimal f, boolean asked) {
 		if (f.level() instanceof ServerLevel l0) adopt(f, l0);
 		if (!(f.level() instanceof ServerLevel lv) || UP.containsKey(f)) { if (asked) say(p, "The forcefield's up already."); return; } int left = NEXT.getOrDefault(whose(f), 0) - Life.now; if (left > 0) { if (asked) say(p, "Forcefield: ready in " + time(left)); return; } if (Axiom.jammed(f)) return;
-		Shield s = new Shield(); s.f = f; s.p = p; s.lv = lv; s.lasts = Axiom.tier(p) >= 3 ? LONG : LASTS; s.r = Grip.mega(f) ? 7.2 : f.getBbHeight() < 2 ? 3.6 : 5; s.hp = s.most = 180 + 90 * Axiom.tier(p) + (Grip.mega(f) ? 150 : 0); int n = 42;
+		Shield s = new Shield(); s.f = f; s.p = p; s.lv = lv; s.wf = AxiomFire.on(f); s.lasts = Axiom.tier(p) >= 3 ? LONG : LASTS; s.r = Grip.mega(f) ? 7.2 : s.wf ? 5.6 : f.getBbHeight() < 2 ? 3.6 : 5; s.hp = s.most = 180 + 90 * Axiom.tier(p) + (Grip.mega(f) ? 150 : s.wf ? 90 : 0); int n = 42;
 		for (int i = 0; i < n; i++) { double y = 1 - 2 * (i + .5) / n, q = Math.sqrt(1 - y * y), a = i * 2.399963; s.way.add(new Vec3(Math.cos(a) * q, y, Math.sin(a) * q)); Display.ItemDisplay d = Shadows.show(lv, f.position(), "axf_hex", .01f, 0); ((DisplayAccess) d).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); s.pane.add(d); }
-		UP.put(f, s); Life.at(f, "playsound minecraft:block.beacon.activate neutral @a[distance=..32] ~ ~ ~ 1.4 1.6"); Life.at(f, "playsound minecraft:block.conduit.activate neutral @a[distance=..32] ~ ~ ~ 1.4 1.2"); if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, "FORCEFIELD: RAISED. STAY INSIDE.", Chatter.Kind.URGENT);
+		UP.put(f, s); Life.at(f, "playsound minecraft:block.beacon.activate neutral @a[distance=..32] ~ ~ ~ 1.4 1.6"); Life.at(f, "playsound minecraft:block.conduit.activate neutral @a[distance=..32] ~ ~ ~ 1.4 1.2");
+		if (s.wf) {
+			// 8.0j: Wraithfire Vorn Overclock Aegis — immediate Phase-Shock Pulse (already unlocked if Vorn DNA was given!)
+			Vec3 c = mid(s); int tier = Axiom.tier(p);
+			for (int i = 0; i < 32; i++) { double an = i * Math.PI * 2.0 / 32.0; lv.sendParticles(new DustParticleOptions(i % 2 == 0 ? 0x5CFF70 : 0x30C8FF, 1.9f), true, true, c.x + Math.cos(an) * 4.5, c.y, c.z + Math.sin(an) * 4.5, 2, .2, .3, .2, 0); }
+			lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, true, true, c.x, c.y, c.z, 50, 2.2, 1.0, 2.2, .35);
+			Life.at(f, "playsound minecraft:entity.warden.sonic_boom neutral @a[distance=..40] ~ ~ ~ 1.1 1.5");
+			for (LivingEntity e : AxiomFight.near(p, lv, c, 10.5)) {
+				AxiomFight.hit(p, f, lv, e, 10 + 3 * tier, e.position().subtract(c), 1.4, .45);
+				e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 2));
+				e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
+			}
+			AxiomFire.addHeat(f, 15f);
+			if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, "VORN OVERCLOCK AEGIS: ONLINE. REFLECTING AT FULL HEAT.", Chatter.Kind.URGENT);
+		} else if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, "FORCEFIELD: RAISED. STAY INSIDE.", Chatter.Kind.URGENT);
 	}
 	private static String time(int t) { int s = (t + 19) / 20; return s >= 60 ? s / 60 + "m " + s % 60 + "s" : s + "s"; }
 	private static void say(ServerPlayer p, String s) { p.sendOverlayMessage(Component.literal(s).withColor(0x8AD4F8)); }
@@ -76,7 +90,33 @@ public final class AxiomPlus {
 	}
 	private static void hurt(Shield s, float n, Vec3 from) {
 		s.hp -= Math.min(n, s.most * .2f); s.hitAt = Life.now; Vec3 v = from.subtract(mid(s)).normalize(); double b = -2; for (int i = 0; i < s.way.size(); i++) { double q = s.way.get(i).dot(v); if (q > b) { b = q; s.hot = i; } } Vec3 at = mid(s).add(v.scale(s.r));
-		s.lv.sendParticles(new DustParticleOptions(0x8AE0FF, 1.6f), at.x, at.y, at.z, 14, .5, .5, .5, 0); s.lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 10, .4, .4, .4, .2); Shadows.run(s.lv, at, "playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..24] ~ ~ ~ 1.4 " + (.7 + .8 * s.hp / s.most)); if (s.hp < s.most * .3f && s.hp > 0) say(s.p, "The forcefield's cracking!");
+		s.lv.sendParticles(new DustParticleOptions(s.wf ? 0x5CFF70 : 0x8AE0FF, 1.6f), at.x, at.y, at.z, 14, .5, .5, .5, 0); s.lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 10, .4, .4, .4, .2); Shadows.run(s.lv, at, "playsound minecraft:block.amethyst_block.resonate neutral @a[distance=..24] ~ ~ ~ 1.4 " + (.7 + .8 * s.hp / s.most)); if (s.hp < s.most * .3f && s.hp > 0) say(s.p, "The forcefield's cracking!");
+		// 8.0j: Wraithfire Vorn Overclock — discharges a chain-arc Vorn-Plasma Ricochet Bolt at attackers!
+		if (s.wf && Life.now >= s.arcCd) {
+			s.arcCd = Life.now + 24;
+			vornArc(s, at);
+		}
+	}
+	private static void vornArc(Shield s, Vec3 origin) {
+		List<LivingEntity> foes = AxiomFight.near(s.p, s.lv, origin, 15.0);
+		if (foes.isEmpty()) return;
+		foes.sort(java.util.Comparator.comparingDouble(e -> e.position().distanceToSqr(origin)));
+		Vec3 prev = origin; int tier = Axiom.tier(s.p); int hits = 0;
+		for (LivingEntity e : foes) {
+			if (hits++ >= 3) break;
+			Vec3 to = e.position().add(0, e.getBbHeight() * .5, 0);
+			int steps = Math.min(18, Math.max(5, (int) (prev.distanceTo(to) * 2)));
+			for (int i = 0; i <= steps; i++) {
+				Vec3 q = prev.lerp(to, i / (double) steps);
+				s.lv.sendParticles(new DustParticleOptions(i % 2 == 0 ? 0x5CFF70 : 0x30C8FF, 1.5f), q.x, q.y, q.z, 1, .05, .05, .05, 0);
+			}
+			s.lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, to.x, to.y, to.z, 10, .3, .3, .3, .2);
+			AxiomFight.hit(s.p, s.f, s.lv, e, 9 + 2 * tier, to.subtract(prev), .55, .25);
+			e.igniteForSeconds(2);
+			prev = to;
+		}
+		AxiomFire.addHeat(s.f, 6f);
+		Shadows.run(s.lv, origin, "playsound minecraft:entity.lightning_bolt.impact neutral @a[distance=..32] ~ ~ ~ 0.6 1.8");
 	}
 	private static void down(Shield s, boolean broken) {
 		UP.remove(s.f); NEXT.put(whose(s.f), Life.now + AGAIN); Vec3 c = mid(s); Shadows.run(s.lv, c, broken ? "playsound minecraft:block.glass.break neutral @a[distance=..32] ~ ~ ~ 2 0.6" : "playsound minecraft:block.beacon.deactivate neutral @a[distance=..32] ~ ~ ~ 1.4 1.4"); say(s.p, broken ? "The forcefield's broken! Ready again in 5 minutes." : "The forcefield's down. Ready again in 5 minutes.");
@@ -93,33 +133,79 @@ public final class AxiomPlus {
 	// ================================================================ the spin
 	/** (the key; or himself) */
 	static void spin(ServerPlayer p, TamableAnimal f, boolean asked) {
-		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); AxiomFight.Mind m = a.mind; int left = SPIN.getOrDefault(whose(f), 0) - Life.now; if (left > 0) { if (asked) say(p, "Dread Spin: ready in " + time(left)); return; } if (m.sky || Axiom.jammed(f) || a.grip != 0 || a.sea != 0) return;
+		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); AxiomFight.Mind m = a.mind; int left = SPIN.getOrDefault(whose(f), 0) - Life.now; if (left > 0) { if (asked) say(p, "Dread Spin: ready in " + time(left)); return; }
+		if (m.sky || Axiom.jammed(f) || a.grip != 0 || a.sea != 0) {
+			if (asked) say(p, Axiom.jammed(f) ? "Axiom's systems are jammed." : a.grip != 0 ? "Let go of the wall before spinning." : a.sea != 0 ? "Axiom can't Dread Spin in water." : "Axiom is already mid-maneuver.");
+			return;
+		}
 		SPIN.put(whose(f), Life.now + 1200); m.seq++; m.dash = null; m.sky = true; m.dread = true; m.since = Life.now; m.rams = 0; m.at = null; m.been.clear(); a.charge = 0; f.getNavigation().stop(); Life.gesture(f, "ax_dspin", 200, -1); AxiomFight.sound(f, "block.piston.contract", 1, .5); AxiomFight.sound(f, "entity.wither.ambient", .8, .6);
 	}
 	/** (AxiomFight.sky) */
 	static void spinning(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, boolean on) {
-		AxiomFight.Mind m = a.mind; int t = Life.now - m.since, tier = Axiom.tier(p); double z = AxiomFight.k(f); f.getNavigation().stop(); f.resetFallDistance(); if (on) p.resetFallDistance(); f.syncVelocity = true; f.needsSync = true;
-		if (t < 10) { f.setDeltaMovement(0, Math.min(0, f.getDeltaMovement().y), 0); lv.sendParticles(ParticleTypes.SQUID_INK, f.getX(), f.getY() + .3, f.getZ(), 4, 1, .2, 1, .02); return; }
-		if (t == 10) { Axiom.boom(f); AxiomFight.boomRing(lv, f.position(), 4); AxiomFight.sound(f, "entity.firework_rocket.launch", 1.6, .5); f.setNoGravity(true); }
-		if (t > 20) {                                                                                                     // (a jet at either end of him, pushing round)
-			for (int i = 0; i < 2; i++) { double an = t * .95 + i * Math.PI; Vec3 e = f.position().add(Math.cos(an) * 3.2 * z, 1.1 * z, Math.sin(an) * 3.2 * z); lv.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, e.x, e.y, e.z, 0, Math.sin(an) * .4, 0, -Math.cos(an) * .4, 1); lv.sendParticles(new DustParticleOptions(0xD01838, 2f), e.x, e.y, e.z, 2, .1, .1, .1, 0); lv.sendParticles(ParticleTypes.LARGE_SMOKE, e.x, e.y, e.z, 1, .1, .1, .1, .01); } if (t % 3 == 0) AxiomFight.sound(f, "entity.player.attack.sweep", 1.1, .5 + Math.min(.6, t * .01)); if (t % 14 == 0) AxiomFight.sound(f, "entity.breeze.whirl", 1.4, .6);
+		AxiomFight.Mind m = a.mind; int t = Life.now - m.since, tier = Axiom.tier(p); double z = AxiomFight.k(f); boolean wf = AxiomFire.on(f); int lift = wf ? 8 : 10, goAt = wf ? 22 : 30;
+		f.getNavigation().stop(); f.resetFallDistance(); if (on) p.resetFallDistance(); f.syncVelocity = true; f.needsSync = true;
+		if (t < lift) { f.setDeltaMovement(0, Math.min(0, f.getDeltaMovement().y), 0); lv.sendParticles(wf ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.SQUID_INK, f.getX(), f.getY() + .3, f.getZ(), wf ? 7 : 4, 1, .2, 1, .03); return; }
+		if (t == lift) { Axiom.boom(f); AxiomFight.boomRing(lv, f.position(), wf ? 5.5 : 4); AxiomFight.sound(f, "entity.firework_rocket.launch", 1.6, wf ? .75 : .5); if (wf) AxiomFight.sound(f, "entity.blaze.shoot", 1.4, .7); f.setNoGravity(true); }
+		if (t > lift + 8) {                                                                                                     // (a jet at either end of him, pushing round)
+			int arms = wf ? 3 : 2;
+			for (int i = 0; i < arms; i++) { double an = t * (wf ? 1.25 : .95) + i * (Math.PI * 2.0 / arms); Vec3 e = f.position().add(Math.cos(an) * 3.2 * z, 1.1 * z, Math.sin(an) * 3.2 * z); lv.sendParticles(wf && i == 2 ? ParticleTypes.FLAME : ParticleTypes.SOUL_FIRE_FLAME, e.x, e.y, e.z, 0, Math.sin(an) * .45, 0, -Math.cos(an) * .45, 1); lv.sendParticles(new DustParticleOptions(wf && i == 1 ? 0x30C8FF : wf && i == 2 ? 0xFF7A14 : 0xD01838, 2f), e.x, e.y, e.z, 2, .1, .1, .1, 0); lv.sendParticles(ParticleTypes.LARGE_SMOKE, e.x, e.y, e.z, 1, .1, .1, .1, .01); } if (t % 3 == 0) AxiomFight.sound(f, "entity.player.attack.sweep", 1.1, .5 + Math.min(.75, t * .012)); if (t % 14 == 0) AxiomFight.sound(f, "entity.breeze.whirl", 1.4, wf ? .85 : .6);
 		}
-		if (t < 30) { f.setDeltaMovement(0, t < 22 ? .85 - (t - 10) * .05 : .02, 0); return; }
-		int most = 3 + tier; if (m.at == null || !m.at.isAlive() || m.been.contains(m.at)) { m.at = m.rams >= most || t > 170 ? null : pick(p, f, lv, m, on); m.from = Life.now; }
+		if (t < goAt) { f.setDeltaMovement(0, t < lift + 10 ? .95 - (t - lift) * .06 : .02, 0); return; }
+		int most = (wf ? 5 : 3) + tier; if (m.at == null || !m.at.isAlive() || m.been.contains(m.at)) { m.at = m.rams >= most || t > 180 ? null : pick(p, f, lv, m, on); m.from = Life.now; }
 		if (m.at == null) { land(p, f, lv, a, on); return; }
 		LivingEntity e = m.at; Vec3 to = e.position().add(0, e.getBbHeight() * .5 - 1.1 * z, 0), v = to.subtract(f.position()); double d = v.length();
 		if (d < 2.6 * z + e.getBbWidth() * .6 + .8) { strike(p, f, lv, a, e, v.normalize(), tier); m.been.add(e); m.rams++; m.at = null; return; }
-		if (Life.now - m.from > 40) { m.been.add(e); m.at = null; return; } double go = Math.min(1.75, d * .5 + .2) * Math.min(1, (Life.now - m.from + 2) / 6.0); f.setDeltaMovement(v.scale(go / d));
+		if (Life.now - m.from > 36) { m.been.add(e); m.at = null; return; } double topSpd = wf ? 2.35 : 1.75; double go = Math.min(topSpd, d * .55 + .25) * Math.min(1, (Life.now - m.from + 2) / 5.0); f.setDeltaMovement(v.scale(go / d));
 	}
 	private static LivingEntity pick(ServerPlayer p, TamableAnimal f, ServerLevel lv, AxiomFight.Mind m, boolean on) {
-		LivingEntity look = on && m.rams == 0 ? AxiomFight.aim(p, lv, 48) : null; if (look != null) return look; LivingEntity b = null; double bd = 1e9; for (LivingEntity e : AxiomFight.near(p, lv, f.position(), 46)) { if (m.been.contains(e) || !f.hasLineOfSight(e)) continue; boolean air = AxiomFight.flying(lv, e); double d = e.distanceTo(f) + (air ? 0 : 60) + (e.entityTags().contains(Shadows.HOST) ? 90 : 0); if (!air && e.distanceTo(f) > 28) continue; if (d < bd) { bd = d; b = e; } } return b;
+		LivingEntity look = on && m.rams == 0 ? AxiomFight.aim(p, lv, 48) : null; if (look != null) return look;
+		LivingEntity b = null, fallback = null; double bd = 1e9, fd = 1e9;
+		for (LivingEntity e : AxiomFight.near(p, lv, f.position(), 46)) {
+			if (m.been.contains(e)) continue;
+			boolean shadow = e.entityTags().contains(Shadows.HOST);
+			if (!on && shadow) continue; // Autonomous Axiom knows Dread Shadows counter Dread Spin
+			boolean air = AxiomFight.flying(lv, e);
+			double dist = e.distanceTo(f);
+			if (!air && dist > 36) continue;
+			double d = dist + (air ? 0 : 60) + (shadow ? 90 : 0);
+			if (f.hasLineOfSight(e)) { if (d < bd) { bd = d; b = e; } }
+			else if (dist < 24 && d < fd) { fd = d; fallback = e; }
+		}
+		return b != null ? b : fallback;
+	}
+	private static boolean headroom(ServerLevel lv, TamableAnimal f) {
+		if (lv.canSeeSky(f.blockPosition().above())) return true;
+		net.minecraft.core.BlockPos base = f.blockPosition();
+		for (int dy = 2; dy <= 7; dy++) if (!lv.getBlockState(base.above(dy)).getCollisionShape(lv, base.above(dy)).isEmpty()) return false;
+		return true;
 	}
 	private static void strike(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, LivingEntity e, Vec3 way, int tier) {
 		if (e.entityTags().contains(Shadows.HOST)) { counter(p, f, lv, a, e); return; }
-		Vec3 c = e.position().add(0, e.getBbHeight() * .5, 0); boolean air = AxiomFight.flying(lv, e), boss = AxiomFight.big(e), ufo = e.entityTags().contains("bm.vsauc") && !e.entityTags().contains("bm.boss") && !e.entityTags().contains("bm.ufo_vm"); float n = (float) ((26 + 7 * tier) * (Grip.mega(f) ? 1.35 : 1));
-		if (!Foes.spared(e, p)) { e.setInvulnerableTime(0); e.hurtServer(lv, lv.damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("bm", "dread")), f, f), ufo ? 10000 : n); if (e.isAlive()) e.addEffect(new MobEffectInstance(MobEffects.WITHER, 160, 1)); }
+		boolean wf = AxiomFire.on(f);
+		Vec3 c = e.position().add(0, e.getBbHeight() * .5, 0); boolean air = AxiomFight.flying(lv, e), boss = AxiomFight.big(e), ufo = e.entityTags().contains("bm.vsauc") && !e.entityTags().contains("bm.boss") && !e.entityTags().contains("bm.ufo_vm");
+		float n = (float) (((wf ? 32 : 26) + (wf ? 8 : 7) * tier) * (Grip.mega(f) ? 1.35 : 1));
+		if (!Foes.spared(e, p)) {
+			e.setInvulnerableTime(0);
+			e.hurtServer(lv, lv.damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("bm", "dread")), f, f), ufo ? 10000 : n);
+			if (e.isAlive()) e.addEffect(new MobEffectInstance(MobEffects.WITHER, 160, 1));
+			if (wf) {
+				e.igniteForSeconds(5);
+				AxiomFire.addHeat(f, 10f);
+				// 8.0j: Blazing Dread Cyclone — fire-dread shock ring splash around every rammed target!
+				for (int i = 0; i < 16; i++) {
+					double an = i * Math.PI * 2.0 / 16.0;
+					lv.sendParticles(i % 2 == 0 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, c.x + Math.cos(an) * 2.4, c.y, c.z + Math.sin(an) * 2.4, 2, .15, .15, .15, .06);
+				}
+				for (LivingEntity splash : AxiomFight.near(p, lv, c, 4.5)) {
+					if (splash == e || splash.entityTags().contains(Shadows.HOST)) continue;
+					splash.setInvulnerableTime(0);
+					splash.hurtServer(lv, lv.damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("bm", "dread")), f, f), 10 + 2 * tier);
+					splash.igniteForSeconds(4);
+				}
+			}
+		}
 		if (e.isAlive() && !boss) { if (air) for (int k = 0; k < 24; k++) Duo.later(k, () -> { if (!e.isAlive() || e.onGround()) return; e.setDeltaMovement(way.x * .4, -1.5, way.z * .4); e.syncVelocity = true; lv.sendParticles(ParticleTypes.LARGE_SMOKE, e.getX(), e.getY() + .5, e.getZ(), 3, .2, .2, .2, .01); if (lv.getBlockState(e.blockPosition().below()).isSolid()) crash(p, f, lv, e); }); else { e.setDeltaMovement(way.x * .5, 1.35, way.z * .5); e.syncVelocity = true; } }
-		lv.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 3, .5, .4, .5, 0); lv.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y, c.z, 40, .3, .3, .3, .35); lv.sendParticles(new DustParticleOptions(0xFF1028, 2f), c.x, c.y, c.z, 30, .6, .6, .6, 0); AxiomFight.sound(f, "item.mace.smash_ground_heavy", 1.8, .6); AxiomFight.sound(f, "entity.iron_golem.attack", 1.6, .5); AxiomFight.sound(f, "entity.wither.break_block", .8, 1.2);
+		lv.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 3, .5, .4, .5, 0); lv.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y, c.z, 40, .3, .3, .3, .35); lv.sendParticles(new DustParticleOptions(0xFF1028, 2f), c.x, c.y, c.z, 30, .6, .6, .6, 0); AxiomFight.heavyImpact(f, lv, e, way.multiply(1, 0, 1).normalize(), .5, air ? -.2 : 1.35, 1.0); AxiomFight.sound(f, "item.mace.smash_ground_heavy", .95, .7); AxiomFight.sound(f, "entity.wither.break_block", .55, 1.2);
 	}
 	private static final Map<LivingEntity, Integer> FELL = new java.util.WeakHashMap<>();
 	private static void crash(ServerPlayer p, TamableAnimal f, ServerLevel lv, LivingEntity e) { if (Life.now - FELL.getOrDefault(e, -100) < 40) return; FELL.put(e, Life.now); AxiomFight.dust(lv, e.position(), 1.6, 26); Shadows.run(lv, e.position(), "playsound minecraft:entity.generic.explode neutral @a[distance=..40] ~ ~ ~ 1 0.9"); if (Foes.spared(e, p)) return; e.setInvulnerableTime(0); e.hurtServer(lv, f.damageSources().mobAttack(f), 18); }
@@ -136,9 +222,23 @@ public final class AxiomPlus {
 	// ================================================================ once a second or so, on his own; and every tick
 	/** (AxiomFight.run) */
 	static void mind(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, boolean on) {
-		adopt(f, lv); Shield s = UP.get(f); if (s != null) keep(s); if (on || Life.now % 20 != 0 || a.mind.sky) return; List<LivingEntity> l = AxiomFight.near(p, lv, f.position(), 24); if (l.isEmpty()) return;
-		if (s == null && Axiom.knows(p, "vorn") && NEXT.getOrDefault(whose(f), 0) < Life.now && (f.getHealth() < f.getMaxHealth() * .55 || p.getHealth() < p.getMaxHealth() * .45 && p.distanceTo(f) < 5 || l.size() >= 6)) shield(p, f, false);
-		if (Axiom.knows(p, "dread") && SPIN.getOrDefault(whose(f), 0) < Life.now && lv.canSeeSky(f.blockPosition())) { boolean worth = l.size() >= 3; for (LivingEntity e : l) { if (e.entityTags().contains(Shadows.HOST)) return; if (AxiomFight.flying(lv, e) || AxiomFight.big(e)) worth = true; } if (worth && Life.chance(.35)) spin(p, f, false); }
+		adopt(f, lv); Shield s = UP.get(f); if (s != null) keep(s); if (on || Life.now % 20 != 0 || a.mind.sky || AxiomFire.busy(f) || f.isOrderedToSit() || Trance.active(f) || Life.STATES.get(f) instanceof Life.S st && st.lying != 0) return;
+		List<LivingEntity> close = AxiomFight.near(p, lv, f.position(), 24);
+		if (s == null && !close.isEmpty() && Axiom.knows(p, "vorn") && NEXT.getOrDefault(whose(f), 0) < Life.now && (f.getHealth() < f.getMaxHealth() * .55 || p.getHealth() < p.getMaxHealth() * .45 && p.distanceTo(f) < 5 || close.size() >= 6)) shield(p, f, false);
+		if (Axiom.knows(p, "dread") && SPIN.getOrDefault(whose(f), 0) < Life.now && headroom(lv, f)) {
+			List<LivingEntity> wide = AxiomFight.near(p, lv, f.position(), 42);
+			int nonShadow = 0; boolean worth = false;
+			for (LivingEntity e : wide) {
+				if (e.entityTags().contains(Shadows.HOST)) continue;
+				boolean air = AxiomFight.flying(lv, e);
+				double dist = e.distanceTo(f);
+				if (!air && dist > 28) continue;
+				nonShadow++;
+				if (air || AxiomFight.big(e) || e.entityTags().contains("bm.dread_mob") || e.entityTags().contains("bm.vorn_mob") || e.entityTags().contains("bm.elite") || e.entityTags().contains("bm.champ") || e == f.getTarget()) worth = true;
+			}
+			if (nonShadow >= 2) worth = true;
+			if (nonShadow > 0 && worth && Life.chance(nonShadow >= 2 ? .65 : .35)) spin(p, f, false);
+		}
 	}
 	private static void keep(Shield s) {
 		if (s.f.isRemoved() || !s.f.isAlive()) { down(s, true); return; } int age = Life.now - s.from; if (s.hp <= 0) { down(s, true); return; } if (age > s.lasts) { down(s, false); return; } if (age == s.lasts - 200) say(s.p, "The forcefield has 10 seconds left."); if (age % 40 == 0) Life.at(s.f, "playsound minecraft:block.beacon.ambient neutral @a[distance=..20] ~ ~ ~ 1 1.7");

@@ -141,11 +141,11 @@ public final class Elites {
 	private static final Map<UUID, Integer> END = new HashMap<>();
 	private static void end(MinecraftServer s, ServerPlayer p, ServerLevel lv) {
 		if (!Shadows.hard(s)) return; int at = END.computeIfAbsent(p.getUUID(), k -> Life.now + 5000 + Rooms.rnd(7000)); if (Life.now < at) return;
-		if (!Duel.may(p, "vorn") || p.isPassenger()) { END.put(p.getUUID(), Life.now + 200); return; } boolean up = rise(p, any(), true); if (up) Duel.came(p, "vorn"); END.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
+		if (!Duel.may(p, "vorn") || p.isPassenger() || Wards.vornSafe(p) || Wards.holdsJammer(p)) { END.put(p.getUUID(), Life.now + 200); return; } boolean up = rise(p, any(), true); if (up) Duel.came(p, "vorn"); END.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
 	}
 	/** (Life, each second, for each of you) */
 	static void look(MinecraftServer s, ServerPlayer p) {
-		if (p.isSpectator() || p.isCreative() || Shadows.score(s, "#sw_evorn", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || on(p) || Chatter.hushed(p) || Shadows.at(lv, p.blockPosition(), 64)) return;
+		if (p.isSpectator() || p.isCreative() || Shadows.score(s, "#sw_evorn", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL || on(p) || Chatter.hushed(p) || Shadows.at(lv, p.blockPosition(), 64) || Wards.vornSafe(p) || Wards.holdsJammer(p)) return;
 		if (lv.dimension() == Level.END) { end(s, p, lv); return; } if (Shadows.score(s, "#vornmet", "bm.bm") < 1 || lv.dimension() != Level.OVERWORLD || Rooms.dread(s, lv)) return;
 		long t = s.overworld().getDefaultClockTime() % 24000L; boolean night = t > 13000 && t < 23000, sky = lv.canSeeSky(p.blockPosition().above()); double odds = 0;
 		if (Nightfall.which(s).equals("invasion") && sky) odds = .0045;
@@ -157,7 +157,7 @@ public final class Elites {
 
 	/** far: it's marked where it's coming down, a good way off, and it doesn't till somebody goes there */
 	static boolean rise(ServerPlayer p, String k, boolean far) {
-		if (!(p.level() instanceof ServerLevel lv)) return false; Vec3 at = far ? Shadows.spot(lv, p, 28, 42, false) : Shadows.spot(lv, p, 10, 16, false); if (at == null || at.distanceTo(p.position()) < (far ? 24 : 8)) return false; Mob h = EntityTypes.HUSK.create(lv, EntitySpawnReason.EVENT); if (h == null) return false; El x = new El(); x.k = k; x.col = COL.get(k); x.host = h; x.p = p; x.eager = bait(p);
+		if (!(p.level() instanceof ServerLevel lv)) return false; Vec3 at = far ? Shadows.spot(lv, p, 28, 42, false) : Shadows.spot(lv, p, 10, 16, false); if (at == null || at.distanceTo(p.position()) < (far ? 24 : 8) || (far && Wards.nearPlacedJammer(lv, at, Wards.SAFE_RADIUS))) return false; Mob h = EntityTypes.HUSK.create(lv, EntitySpawnReason.EVENT); if (h == null) return false; El x = new El(); x.k = k; x.col = COL.get(k); x.host = h; x.p = p; x.eager = bait(p);
 		int tier = 0; for (Life.S st : Life.crew(p)) tier = Math.max(tier, Shadows.tier(p, st.r.key)); h.setPos(at.x, at.y, at.z); face(h, p.position()); Shadows.made(h); for (String t : new String[] { HOST, "bm.seen", "bm.elite", "bm.vorn", "bm.avorn" }) h.addTag(t); h.setPersistenceRequired(); h.setSilent(true); h.setCanPickUpLoot(false); h.setPermanentlyInvulnerable(true);
 		h.setCustomName(Component.literal(NAME.get(k) + ", Elite of the Vorn").withColor(x.col)); h.setCustomNameVisible(false); double hp = Duel.health(p, 1000, 260) * (k.equals("sp") ? 1.15 : k.equals("vo") ? .92 : 1); Shadows.set(h, Attributes.MAX_HEALTH, hp); h.setHealth((float) hp); Shadows.set(h, Attributes.ATTACK_DAMAGE, 10 + 3 * tier); Shadows.set(h, Attributes.MOVEMENT_SPEED, k.equals("sp") ? .21 : .24); Shadows.set(h, Attributes.FOLLOW_RANGE, 56); Shadows.set(h, Attributes.KNOCKBACK_RESISTANCE, 1); Shadows.set(h, Attributes.ARMOR, k.equals("sp") ? 18 : 12); Shadows.set(h, Attributes.STEP_HEIGHT, 1.3); Shadows.set(h, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
 		var sc = h.getAttribute(Attributes.SCALE); if (sc != null) sc.setBaseValue(1.72); h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setInvisible(true); lv.addFreshEntity(h); x.busy = Life.now + COMES; x.sky = 26;
@@ -168,7 +168,21 @@ public final class Elites {
 	}
 	private static void begin(ServerLevel lv, El x) { Duel.with(x.p); x.wait = false; x.born = Life.now; x.busy = Life.now + COMES; x.toy = Life.now + 300; x.jam = Life.now + 260; if (x.sign != null) { x.sign.discard(); x.sign = null; } x.host.removeTag(Duel.IDLE); x.host.removeTag("bm.named"); x.host.setPermanentlyInvulnerable(true); if (!x.idled) { x.rig = new Rig(lv, x.k, x.host.position().add(0, x.sky, 0)); x.rig.set("crouch", 1); } snd(lv, x.host.position(), "drop", 3, 1); }
 	private static void lurk(ServerLevel lv, El x) {
-		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setTarget(null); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); int k = Life.now - x.born; if (k % 40 == 0) { snd(lv, c, "hum", 2, 1.1); mark(lv, x, c, 4.2, 34); } if (k % 4 == 0) dust(lv, x.col, 1.8f, c.add(0, .4, 0), 5, 1.2); x.rig.sag = x.k.equals("vo") ? .9 : .55; if (k % 60 == 30) { x.rig.light(5); Duo.later(3, () -> { if (x.wait) x.rig.light(3); }); }
+		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setTarget(null); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); int k = Life.now - x.born;
+		// 8.0j: If a Vorn Signal Jammer is attached to the Rat Pack or held in hand while the Elite Vorn is still idle, it glitches and retreats (never affects an active battle)
+		ServerPlayer jammer = null;
+		if (!x.p.isRemoved() && x.p.level() == lv && x.p.distanceTo(h) <= 64 && (Wards.hasPackedJammer(x.p) || Wards.holdsJammer(x.p))) jammer = x.p;
+		else for (ServerPlayer q : lv.players()) if (q.isAlive() && !q.isSpectator() && q.distanceTo(h) <= 48 && (Wards.hasPackedJammer(q) || Wards.holdsJammer(q))) { jammer = q; break; }
+		if (jammer != null) {
+			snd(lv, c, "fall", 1.4, 1.4);
+			lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y + 1.5, c.z, 26, 0.6, 0.8, 0.6, 0.12);
+			lv.sendParticles(new DustParticleOptions(0x42F7C6, 1.6f), c.x, c.y + 1.2, c.z, 20, 0.6, 0.6, 0.6, 0);
+			jammer.sendOverlayMessage(Component.literal("The Elite Vorn's suit glitches from your Vorn Signal Jammer and retreats!").withColor(0x6AFFC8));
+			if (jammer != x.p && !x.p.isRemoved()) x.p.sendOverlayMessage(Component.literal("The Elite Vorn retreats from the Vorn Signal Jammer.").withColor(0x6AFFC8));
+			end(x, false);
+			return;
+		}
+		if (k % 40 == 0) { snd(lv, c, "hum", 2, 1.1); mark(lv, x, c, 4.2, 34); } if (k % 4 == 0) dust(lv, x.col, 1.8f, c.add(0, .4, 0), 5, 1.2); x.rig.sag = x.k.equals("vo") ? .9 : .55; if (k % 60 == 30) { x.rig.light(5); Duo.later(3, () -> { if (x.wait) x.rig.light(3); }); }
 		int go = Duel.stir(lv, h, x.poked, x.stir, k, "The suit is powering up...", x.col); x.stir = Math.max(0, go); if (go > 0) Duel.cow(x.p, h, null, "fl.vorn"); if (go > 0 && go % 20 == 1) { snd(lv, c, "charge", .8, .6 + go * .004); x.rig.light(3 + go / 40); } if (go == 0 && k % 20 == 0) x.rig.light(3);
 		if (go < 0) { ServerPlayer near = Duel.nearest(lv, h, 200); if (near != null && near != x.p && !on(near)) x.p = near; begin(lv, x); return; }
 		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 84) { if (!x.p.isRemoved()) x.p.sendOverlayMessage(Component.literal("The light goes out. The Vorn have lost interest.").withColor(x.col)); end(x, false); }

@@ -120,7 +120,7 @@ public final class Ufos {
 
 	static void dress(Phantom f, boolean inv) {
 		f.addTag(DONE);
-		if (next == null && !f.entityTags().contains(RAID) && f.level() instanceof ServerLevel l0 && UfoWar.about(l0, f.position(), f) >= UfoWar.most(l0.getServer())) { for (Entity e : List.copyOf(f.getPassengers())) e.discard(); f.discard(); return; }          // (7.3: there's enough of them up there)
+		if (next == null && !f.entityTags().contains(RAID) && f.level() instanceof ServerLevel l0 && (UfoWar.about(l0, f.position(), f) >= UfoWar.most(l0.getServer()) || net.blackmarket.companion.life.Wards.vornSafe(l0, f.position()))) { for (Entity e : List.copyOf(f.getPassengers())) e.discard(); f.discard(); return; }          // (7.3: there's enough of them up there; 8.0j: or a Vorn Signal Jammer wards the area)
 		Display.ItemDisplay d = null; for (Entity e : f.getPassengers()) if (e instanceof Display.ItemDisplay q) d = q;
 		if (d == null) return;
 		String k = next != null ? next : f.entityTags().contains(RAID) || rnd(100) >= (inv ? 26 : 10) ? "vs" : "vw", b = any(BROOD); next = null;
@@ -188,7 +188,7 @@ public final class Ufos {
 		if (mday != day && mday < 0) { mday = day; mcome = rnd(100) < 25; }
 		if (net.blackmarket.companion.life.Duel.elite(s)) return;                                  // (one great thing at a time)
 		if (!mcome || score(s, "#tod") < 14200 || rnd(12) != 0) return;
-		List<ServerPlayer> can = new ArrayList<>(); for (ServerPlayer p : s.overworld().players()) if (fair(p) && s.overworld().canSeeSky(p.blockPosition())) can.add(p);
+		List<ServerPlayer> can = new ArrayList<>(); for (ServerPlayer p : s.overworld().players()) if (fair(p) && s.overworld().canSeeSky(p.blockPosition()) && !net.blackmarket.companion.life.Wards.vornSafe(p)) can.add(p);
 		if (!can.isEmpty() && send(can.get(rnd(can.size())), "vm")) mcome = false;
 	}
 	static boolean send(ServerPlayer p, String kind) {

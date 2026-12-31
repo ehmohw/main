@@ -89,7 +89,34 @@ public final class Axiom {
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	static final class At { int tapS = -100, rush = -100; boolean inS; int still, jam; int markAt = -1, rest; double walked; float spun, face = Float.NaN; Vec3 mark, last; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land, moored; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
+	/** 8.0j: admin testing toggle — true uses the new blocky speed Wraithfire model (qw_*), false uses the legacy model (qwo_*). */
+	public static boolean wfNewModel = true;
+	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> command() {
+		return net.minecraft.commands.Commands.literal("axiom")
+			.requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN)))
+			.then(net.minecraft.commands.Commands.literal("wfmodel")
+				.executes(ctx -> {
+					wfNewModel = !wfNewModel;
+					ctx.getSource().sendSuccess(() -> Component.literal("Wraithfire Axiom model: " + (wfNewModel ? "NEW (blocky speed)" : "OLD (legacy)")).withColor(wfNewModel ? 0x5AD0FF : 0xFFB04A), false);
+					return 1;
+				})
+				.then(net.minecraft.commands.Commands.literal("new").executes(ctx -> {
+					wfNewModel = true;
+					ctx.getSource().sendSuccess(() -> Component.literal("Wraithfire Axiom model: NEW (blocky speed)").withColor(0x5AD0FF), false);
+					return 1;
+				}))
+				.then(net.minecraft.commands.Commands.literal("old").executes(ctx -> {
+					wfNewModel = false;
+					ctx.getSource().sendSuccess(() -> Component.literal("Wraithfire Axiom model: OLD (legacy)").withColor(0xFFB04A), false);
+					return 1;
+				}))
+				.then(net.minecraft.commands.Commands.literal("toggle").executes(ctx -> {
+					wfNewModel = !wfNewModel;
+					ctx.getSource().sendSuccess(() -> Component.literal("Wraithfire Axiom model: " + (wfNewModel ? "NEW (blocky speed)" : "OLD (legacy)")).withColor(wfNewModel ? 0x5AD0FF : 0xFFB04A), false);
+					return 1;
+				})));
+	}
+	static final class At { int tapS = -100, rush = -100, tapSG = -100; boolean inS, inSG; int still, jam; int markAt = -1, rest; double walked; float spun, face = Float.NaN; Vec3 mark, last; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change, blazeChange; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land, moored; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
 	// ================================================================ kept
@@ -253,7 +280,62 @@ public final class Axiom {
 	/** (AxiomFire) has he the other heart in, and is he using it? */
 	static boolean blazing(TamableAnimal f) { if (!mine(f) || !(f.getOwner() instanceof ServerPlayer p)) return false; Kept k = of(p); return k.blaze && k.heart != null && tier(p) >= 3 && !Grip.mega(f); }
 	private static void grow(ServerPlayer p, Life.S st, ServerLevel lv, At a, boolean up) {
-		TamableAnimal f = st.f; boolean hot = blazing(f) && !f.entityTags().contains("bm.xjcz"); if (hot != Grip.fire(f)) { var s0 = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); var v0 = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED); if (s0 != null) { if (hot) s0.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(Grip.BLAZE, Grip.FIRED - 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); else s0.removeModifier(Grip.BLAZE); } if (v0 != null) { v0.removeModifier(Grip.BLAZE); if (hot) v0.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(Grip.BLAZE, .4, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); } f.refreshDimensions(); } boolean is = Grip.mega(f), want = ready(p) && !f.entityTags().contains("bm.xjcz"); if (want == is) { a.change = 0; return; } if (f.isNoAi() || f.tickCount < 90 || a.mind.busy() && a.change == 0 || a.grip != 0 || st.lying != 0) return;
+		TamableAnimal f = st.f;
+		// ---- 8.0j: Wraithfire ignition / cooldown transition (48 ticks, mirroring Mega Axiom's ax_mega)
+		boolean wantFire = blazing(f) && !f.entityTags().contains("bm.xjcz"), isFire = Grip.fire(f);
+		if (wantFire != isFire) {
+			if (f.isNoAi() || f.tickCount < 40 || a.mind.busy() && a.blazeChange == 0 || a.grip != 0 || st.lying != 0) {
+				// wait for current animation/state to settle
+			} else if (a.blazeChange == 0) {
+				a.blazeChange = Life.now; a.mind.seq++; a.mind.move = "blaze"; a.mind.until = Life.now + 48; f.getNavigation().stop();
+				Life.gesture(f, wantFire ? "ax_blaze" : "ax_unblaze", 48, -1);
+				Life.at(f, "playsound minecraft:entity.warden.heartbeat neutral @a[distance=..36] ~ ~ ~ 1.6 " + (wantFire ? "0.7" : "1.1"));
+				Life.at(f, "playsound minecraft:block.respawn_anchor.charge neutral @a[distance=..36] ~ ~ ~ 1.4 " + (wantFire ? "0.6" : "1.3"));
+				Life.at(f, "playsound minecraft:block.piston.contract neutral @a[distance=..24] ~ ~ ~ 1 0.6");
+				return;
+			} else {
+				int bt = Life.now - a.blazeChange;
+				if (bt < 20) {
+					double rr = Math.max(.4, 3.8 - bt * .16);
+					for (int i = 0; i < 6; i++) {
+						double an = bt * .45 + i * Math.PI / 3.0;
+						boolean blue = i % 2 == 0;
+						double px = f.getX() + Math.cos(an) * rr, py = f.getY() + .3 + bt * .11, pz = f.getZ() + Math.sin(an) * rr;
+						lv.sendParticles(new net.minecraft.core.particles.DustParticleOptions(blue ? 0x30C8FF : 0xFF7A14, 1.8f), true, true, px, py, pz, 1, .04, .04, .04, 0);
+						lv.sendParticles(blue ? net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME : net.minecraft.core.particles.ParticleTypes.FLAME, true, true, px, py, pz, 1, .03, .03, .03, .02);
+					}
+					if (bt == 8 || bt == 15) Life.at(f, "playsound minecraft:entity.warden.heartbeat neutral @a[distance=..36] ~ ~ ~ 1.8 " + (bt == 8 ? "1.0" : "1.4"));
+					return;
+				}
+				if (bt == 20) {
+					var s0 = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE);
+					var v0 = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+					if (s0 != null) { if (wantFire) s0.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(Grip.BLAZE, Grip.FIRED - 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); else s0.removeModifier(Grip.BLAZE); }
+					if (v0 != null) { v0.removeModifier(Grip.BLAZE); if (wantFire) v0.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(Grip.BLAZE, .45, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); }
+					f.refreshDimensions();
+					AxiomFight.boomRing(lv, f.position(), wantFire ? 6 : 3.5);
+					for (int i = 0; i < 24; i++) {
+						double an = i * Math.PI * 2.0 / 24.0;
+						boolean blue = i % 2 == 0;
+						lv.sendParticles(blue ? net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME : net.minecraft.core.particles.ParticleTypes.FLAME, true, true, f.getX() + Math.cos(an) * 1.4, f.getY() + 1.2, f.getZ() + Math.sin(an) * 1.4, 0, Math.cos(an) * .45, .12, Math.sin(an) * .45, 1);
+					}
+					lv.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, true, true, f.getX(), f.getY() + 1.6, f.getZ(), wantFire ? 36 : 14, 1.1, .9, 1.1, .14);
+					if (wantFire) {
+						Life.at(f, "playsound minecraft:entity.breeze.wind_burst neutral @a[distance=..48] ~ ~ ~ 1.6 0.6");
+						Life.at(f, "playsound minecraft:entity.firework_rocket.launch neutral @a[distance=..48] ~ ~ ~ 1.5 0.7");
+						Life.at(f, "playsound minecraft:item.firecharge.use neutral @a[distance=..48] ~ ~ ~ 1.4 0.6");
+					} else {
+						Life.at(f, "playsound minecraft:block.fire.extinguish neutral @a[distance=..40] ~ ~ ~ 1.4 0.8");
+					}
+					Life.sayText(st, wantFire ? new String[] { "TWO HEARTS. BOTH FAST. TRY TO KEEP UP.", "WRAITHFIRE ENGINE: ONLINE. HEAT AT MAXIMUM.", "AFTERBURNERS LIT. DO NOT BLINK." }[Rooms.rnd(3)] : "SECOND HEART: BANKED. COOLING DOWN.", Chatter.Kind.ANSWER);
+					a.blazeChange = 0;
+					return;
+				}
+			}
+		} else {
+			a.blazeChange = 0;
+		}
+		boolean is = Grip.mega(f), want = ready(p) && !f.entityTags().contains("bm.xjcz"); if (want == is) { a.change = 0; return; } if (f.isNoAi() || f.tickCount < 90 || a.mind.busy() && a.change == 0 || a.grip != 0 || st.lying != 0) return;
 		var sc = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); if (sc == null) return;
 		if (a.change == 0) {
 			if (want) { double w = 2.0, h = 4.2; if (!lv.noCollision(f, new AABB(f.getX() - w * .7, f.getY() + .1, f.getZ() - w * .7, f.getX() + w * .7, f.getY() + h, f.getZ() + w * .7))) { if (Life.now % 200 == 0) p.sendOverlayMessage(Component.literal("Axiom needs more room to change.").withColor(0xE8D8B0)); return; } }
@@ -424,6 +506,8 @@ public final class Axiom {
 	static void turnTo(TamableAnimal f, float yaw, float most) { float n = net.minecraft.util.Mth.approachDegrees(f.getYRot(), yaw, most); f.setYRot(n); f.yBodyRot = n; f.setYHeadRot(n); }
 	/** (the owner: "Pls stop him from walking when I'm mounted on him") he stands where he is till you push, whichever way you look */
 	private static void walk(ServerPlayer p, TamableAnimal f, net.minecraft.world.entity.player.Input in, At a) {
+		boolean s2 = in.sprint() && !a.inSG && Life.now - a.tapSG < 9; if (in.sprint() && !a.inSG) a.tapSG = s2 ? -100 : Life.now; a.inSG = in.sprint();
+		if (s2 && Grip.fire(f) && f.level() instanceof ServerLevel lv && AxiomFire.blitzKey(p, f, lv)) return;
 		boolean push = in.forward() || in.backward() || in.left() || in.right(); if (push) turnTo(f, p.getYRot(), 16); Vec3 v = push ? Mounts.push(p, (in.sprint() ? 0.42 : 0.27) * (Grip.fire(f) ? 1.45 : 1)) : Vec3.ZERO; double y = f.getDeltaMovement().y; if (f.isInWater()) y = in.jump() ? 0.2 : -0.08;
 		if (f.onGround()) a.foot = Life.now; boolean fast = in.sprint() && in.forward() && Life.now - a.foot < 14 && !f.isInWater() && Life.now > a.drillTill && Life.now > a.mind.until;
 		if (!fast) { if (a.run > 14) Life.gesture(f, "stop", 0, -1); a.run = 0; } else { double up = Math.min(1, ++a.run / 30.0); v = v.scale(1 + 0.45 * up); if (a.run == 14) { Life.gesture(f, "ax_ram", 4000, -1); if (Life.now > a.roar) { a.roar = Life.now + 600; Life.at(f, "playsound minecraft:entity.ravager.roar neutral @a[distance=..24] ~ ~ ~ 0.4 1.5"); } } }
@@ -567,9 +651,9 @@ public final class Axiom {
 	}
 	/** its legs and its shard, for the air (jet_art.py's), or its own */
 	private static void shape(TamableAnimal f, boolean jets, boolean flat, String drill) {
-		var b = net.blackmarket.companion.body.Bodies.of(f); if (b == null) return; String coat = null; for (var d : b.parts) if (d instanceof Display.ItemDisplay i && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier q && Classic.plain(q.getPath()).matches("q[mxw]_body.*")) coat = Classic.plain(q.getPath()).substring(7);        // (6.5: a tool's in whatever paint he is)
+		var b = net.blackmarket.companion.body.Bodies.of(f); if (b == null) return; String coat = null; for (var d : b.parts) if (d instanceof Display.ItemDisplay i && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier q && Classic.plain(q.getPath()).matches("(q[mxw]|qwo)_body.*")) coat = Classic.plain(q.getPath()).replaceFirst("^(q[mxw]|qwo)_body", "");        // (6.5: a tool's in whatever paint he is)
 		for (var d : b.parts) {
-			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p0 = Classic.plain(m.getPath()), p = p0.replaceFirst("^qw_j", "qj_").replaceFirst("^q[xw]_", "qm_"), to = p;
+			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p0 = Classic.plain(m.getPath()), p = p0.replaceFirst("^(qw|qwo)_j", "qj_").replaceFirst("^(q[xw]|qwo)_", "qm_"), to = p;
 			if (p.startsWith("qm_shin") || p.startsWith("qj_shin")) to = (jets ? "qj" : "qm") + p.substring(2); else if (p.startsWith("qm_core") || p.startsWith("qj_core")) to = (flat ? "qj" : "qm") + p.substring(2);
 			else if (p.startsWith("qm_orbs") || p.startsWith("qj_drill")) { String sk = p.replaceFirst("^(qm_orbs|qj_drill_[a-z]+)", ""); if (coat != null && Seat.has("qj_drill_boat" + coat)) sk = coat; to = drill.isEmpty() ? "qm_orbs" + sk : "qj_drill_" + drill + sk; }
 			else if (p.startsWith("qm_pulse") || p.startsWith("qj_screw")) { String sk = p.replaceFirst("^(qm_pulse|qj_screw)", ""); if (coat != null && Seat.has("qj_screw" + coat)) sk = coat; to = (drill.equals("boat") ? "qj_screw" : "qm_pulse") + sk; }          // (8.0b: the propeller, turning by itself)
@@ -579,14 +663,14 @@ public final class Axiom {
 	/** (Glue.beforeSend) 6.3, the owner: "Give Axiom a rusted "Autumn" skin that is unlocked by default": the pack's put its own plating on it; with none chosen, it's in its rust till it's been to the kingdom, and whichever you like after. At home as well */
 	public static void each(ServerLevel lv) {
 		for (Life.S st : Life.STATES.values()) {
-			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean bare = k != null && k.paint != null && !k.paint.equals("plate"); boolean mega = Grip.mega(st.f), fire = !mega && k != null && k.blaze && k.heart != null;
+			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean bare = k != null && k.paint != null && !k.paint.equals("plate"); boolean mega = Grip.mega(st.f), fire = !mega && Grip.fire(st.f);
 			// Read Axiom's active plating/shiny score (bm.cosxj: 1..6 plating, 7 shiny) so toggling Wraithfire never loses Shiny and falls back to Autumn!
 			int cos = 0;
 			ServerPlayer owner = st.owner;
 			if (owner == null && o != null) try { owner = lv.getServer().getPlayerList().getPlayer(UUID.fromString(o)); } catch (Exception ignored) {}
 			if (owner != null) cos = ChaosGem.score(lv.getServer(), owner, "bm.cosxj");
 			for (var d : b.parts) {
-				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_") && !p.startsWith("qw_")) continue; String b0 = p.replaceFirst("^qw_j", "qj_").replaceFirst("^q[xw]_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
+				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_") && !p.startsWith("qw_") && !p.startsWith("qwo_")) continue; String b0 = p.replaceFirst("^(qw|qwo)_j", "qj_").replaceFirst("^(q[xw]|qwo)_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
 				if (!bare) {
 					b0 = b0.replaceFirst("_(rust|dread|vorn)(_c\\d)$", "$2");
 					if (cos >= 1 && cos <= 7 && !b0.matches(".*_c\\d$")) {
@@ -596,18 +680,25 @@ public final class Axiom {
 				}
 				if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3);
 				if (fire) {
-					// (8.0e/8.0f: Wraithfire Engine must never fall back to Autumn _rust on any part or flying booster!)
-					String base = b0.substring(3).replaceFirst("_c\\d$", "").replaceFirst("_(rust|dread|vorn)$", "");
-					if (b0.startsWith("qm_")) {
-						String w = "qw_" + base;
-						if (Seat.has(w)) to = w;
-						else if (Seat.has("qm_" + base + "_dread")) to = "qm_" + base + "_dread";
-						else to = "qm_" + base;
-					} else if (b0.startsWith("qj_")) {
-						String wj = "qw_j" + base;
-						if (Seat.has(wj)) to = wj;
-						else if (Seat.has("qj_" + base + "_dread")) to = "qj_" + base + "_dread";
-						else to = "qj_" + base;
+					// 8.0j: New blocky speed Wraithfire model supports ALL 11 skins (including Shiny _c7 & all platings/coats); admin toggle switches between new (qw_) and legacy (qwo_).
+					String skinPart = to.substring(3); // keeps full skin suffix (_c7, _dread, _vorn, _rust, etc.)
+					String baseNoSkin = skinPart.replaceFirst("_c\\d$", "").replaceFirst("_(rust|dread|vorn)$", "");
+					if (wfNewModel) {
+						if (to.startsWith("qm_")) {
+							if (Seat.has("qw_" + skinPart)) to = "qw_" + skinPart;
+							else if (Seat.has("qw_" + baseNoSkin)) to = "qw_" + baseNoSkin;
+						} else if (to.startsWith("qj_")) {
+							if (Seat.has("qw_j" + skinPart)) to = "qw_j" + skinPart;
+							else if (Seat.has("qw_j" + baseNoSkin)) to = "qw_j" + baseNoSkin;
+						}
+					} else {
+						if (to.startsWith("qm_")) {
+							if (Seat.has("qwo_" + baseNoSkin)) to = "qwo_" + baseNoSkin;
+							else if (Seat.has("qw_" + baseNoSkin)) to = "qw_" + baseNoSkin;
+						} else if (to.startsWith("qj_")) {
+							if (Seat.has("qwo_j" + baseNoSkin)) to = "qwo_j" + baseNoSkin;
+							else if (Seat.has("qw_j" + baseNoSkin)) to = "qw_j" + baseNoSkin;
+						}
 					}
 				}
 				if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
@@ -661,7 +752,7 @@ public final class Axiom {
 	/** its eyes, in an ore's color ("": its own again): the head's model, whatever plating it has on */
 	static void eyes(TamableAnimal f, String ore) {
 		Display.ItemDisplay h = Seat.part(f, "head"); if (h == null) return;
-		ItemStack it = h.getSlot(0).get(); Identifier m = it.get(DataComponents.ITEM_MODEL); if (m == null || !Classic.plain(m.getPath()).matches("q[mxw]_head.*")) return; String h0 = Classic.plain(m.getPath()).replaceFirst("^q[xw]_", "qm_");
+		ItemStack it = h.getSlot(0).get(); Identifier m = it.get(DataComponents.ITEM_MODEL); if (m == null || !Classic.plain(m.getPath()).matches("(q[mxw]|qwo)_head.*")) return; String h0 = Classic.plain(m.getPath()).replaceFirst("^(q[xw]|qwo)_", "qm_");
 		String to = h0.replaceFirst("^qm_head(_x[a-z]+)?", ore.isEmpty() ? "qm_head" : "qm_head_x" + ore); if (to.equals(h0)) return;
 		ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); h.getSlot(0).set(c);
 	}

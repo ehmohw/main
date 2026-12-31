@@ -161,7 +161,7 @@ final class UfoWar {
 		for (var e : List.copyOf(HELD.entrySet())) { Held h = e.getValue(); if (h.by.isAlive() && !h.by.isRemoved() && s.getPlayerList().getPlayer(h.who) != null) continue; HELD.remove(e.getKey()); ServerPlayer p = s.getPlayerList().getPlayer(h.who); if (p == null) continue;
 			p.sendSystemMessage(Component.literal(h.i.name() + " is free!").withColor(0x9AF0A0)); Ufos.later(10, () -> { if (p.isAlive()) s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID() + " at @s run function bm:" + h.i.call()); }); }
 		if (!inv) { sent = 0; wait = 1200; return; } if (net.blackmarket.companion.life.Duel.eliteNight(s)) Ufos.noBoss(s); if (!Shadows.hard(s) || sent >= 3 || out("ve") || out("va") || net.blackmarket.companion.life.Duel.elite(s) || (wait -= 20) > 0) return;
-		for (ServerPlayer p : s.getPlayerList().getPlayers()) { if (!Ufos.fair(p) || p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD || !p.level().canSeeSky(p.blockPosition().above()) || Ufos.rnd(40) != 0) continue;
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) { if (!Ufos.fair(p) || p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD || !p.level().canSeeSky(p.blockPosition().above()) || net.blackmarket.companion.life.Wards.vornSafe(p) || Ufos.rnd(40) != 0) continue;
 			if (Crew.mine(p, 32).stream().noneMatch(f -> target(f) && !Axiom.huge(f))) continue; if (Ufos.send(p, "ve")) { sent++; wait = 2400; p.sendSystemMessage(Component.literal("An Elite Vorn Harvester is hunting your followers. Shoot it down before it carries one off!").withColor(0xFF6A4A)); } break; }
 	}
 	static void harvest(ServerLevel lv, Phantom f, Ufos.Fly x) {
@@ -249,7 +249,7 @@ final class UfoWar {
 			if (p == null) { if (Ufos.near(lv, h.position(), 170, false) == null) { for (Phantom f : x.up) { x.left++; for (Entity q : List.copyOf(f.getPassengers())) q.discard(); f.discard(); } x.up.clear(); x.left = Math.min(WATCH, x.left); } continue; }
 			if (x.peace > 0) { x.peace -= 20; if (x.peace <= 0) x.left = WATCH; continue; }
 			if (x.left <= 0 && x.up.isEmpty()) { x.peace = PEACE; p.sendSystemMessage(Component.literal("The last of the Dreadnought's patrol is down. The sky's clear for a while.").withColor(0x9AF0A0)); continue; }
-			if (x.left <= 0 || x.up.size() >= AT_ONCE || about(lv, p.position(), null) >= AT_ONCE || (x.next -= 20) > 0) continue; x.next = 160 + Ufos.rnd(200);
+			if (x.left <= 0 || x.up.size() >= AT_ONCE || about(lv, p.position(), null) >= AT_ONCE || net.blackmarket.companion.life.Wards.vornSafe(p) || (x.next -= 20) > 0) continue; x.next = 160 + Ufos.rnd(200);
 			if (launch(lv, h, p, x)) { if (x.left == WATCH - 1) p.sendSystemMessage(Component.literal("The Dreadnought has seen you. Its patrol is launching.").withColor(0xFF6A4A)); }
 		}
 	}

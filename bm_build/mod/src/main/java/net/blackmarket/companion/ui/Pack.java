@@ -58,7 +58,7 @@ public final class Pack {
 				ENTRIES.add(en); BY.put(en.iid, en);
 				if (!en.iid.equals("bm_handbook") && en.real != null && !en.real.isEmpty()) PACKABLE.add(en.real);
 			}
-			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler", net.blackmarket.companion.life.Week.ID, "shadow_tether", "vorn_key", "wraithfire_heart", "shadow_essence", "vorn_dna")) PACKABLE.add(b);
+			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler", net.blackmarket.companion.life.Week.ID, "shadow_tether", "vorn_key", "golden_cross", "vorn_jammer", "wraithfire_heart", "shadow_essence", "vorn_dna")) PACKABLE.add(b);
 		} catch (Exception e) {
 			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: no Rat Pack data in the jar - the Pack's own menus stay", e);
 		}
@@ -82,10 +82,50 @@ public final class Pack {
 	}
 
 	/** the player carries a Rat Pack (anywhere in their inventory) - the screen does what using one does */
-	static boolean carries(ServerPlayer p) {
+	public static boolean carries(ServerPlayer p) {
 		Inventory inv = p.getInventory();
 		for (int i = 0; i < inv.getContainerSize(); i++) if (bmId(inv.getItem(i)).equals("partner_wheel")) return true;
 		return false;
+	}
+
+	/** 8.0j: keybind quick-add — attaches the player's held mainhand item directly to the Rat Pack without needing offhand + Rat Pack in hand */
+	static void quickAdd(MinecraftServer s, ServerPlayer p) {
+		if (!carries(p)) {
+			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Rat Pack in your inventory.").withColor(0xE8D8B0));
+			return;
+		}
+		Inventory inv = p.getInventory();
+		int slot = inv.getSelectedSlot();
+		ItemStack st = inv.getItem(slot);
+		if (st.isEmpty()) {
+			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Hold an item to add it to your Rat Pack.").withColor(0xE8D8B0));
+			return;
+		}
+		String bid = bmId(st);
+		if ("partner_wheel".equals(bid)) {
+			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You can't put the Rat Pack inside itself.").withColor(0xE8D8B0));
+			return;
+		}
+		boolean javaItem = net.blackmarket.companion.life.Bond100.is(st)
+			|| net.blackmarket.companion.life.Tethers.handles(bid)
+			|| net.blackmarket.companion.life.Week.ID.equals(bid)
+			|| net.blackmarket.companion.life.RoomManager.ID.equals(bid)
+			|| net.blackmarket.companion.life.RoomManager.isTool(st);
+		if (!javaItem && !PACKABLE.contains(bid) && !goes(st)) {
+			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("The Rat Pack doesn't hold that.").withColor(0xE8D8B0));
+			return;
+		}
+		net.minecraft.network.chat.Component name = st.getHoverName().copy();
+		int before = st.getCount();
+		put(s, p, slot);
+		ItemStack after = inv.getItem(slot);
+		int moved = after.isEmpty() ? before : Math.max(0, before - after.getCount());
+		if (moved > 0) {
+			p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal((moved > 1 ? " x" + moved : "") + " is on your Rat Pack.").withColor(0xFFE08A)));
+			Ui.run(s, p, "", "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2");
+		} else if (!javaItem) {
+			p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("That item is already on your Rat Pack (or full).").withColor(0xE8D8B0));
+		}
 	}
 
 	/** (life/Stash) where the pack keeps that, and the score that says it has it */

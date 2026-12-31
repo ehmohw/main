@@ -41,6 +41,9 @@ public final class Ui {
 						if (Pack.carries(p)) run(s, p, "", "function bm:p179/w/use");
 						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Rat Pack with you."));
 					}
+					else if (op.equals("key_pack_add")) {      // (8.0j: quick-add held item directly to the Rat Pack)
+						Pack.quickAdd(s, p);
+					}
 					else if (op.equals("key_recall")) {      // (3.5n: Rat Pack Shift+Right-click follower recall hotkey)
 						if (p.entityTags().contains("bm.pwc")) run(s, p, "", "execute unless score @s bm.pid matches 1.. run function bm:p21/pid", "function bm:p179/w/recall");
 						else p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack)."));

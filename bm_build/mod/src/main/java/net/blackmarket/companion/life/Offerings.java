@@ -33,6 +33,11 @@ final class Offerings {
 				ensureVesperTrades(v);
 				return InteractionResult.PASS;
 			}
+			// (8.0j: Zorp sells the Hard-Mode exclusive Vorn Signal Jammer)
+			if (target instanceof net.minecraft.world.entity.npc.villager.AbstractVillager v && v.entityTags().contains("bm.npc_alien") && v.getTradingPlayer() == null) {
+				ensureZorpTrades(v, lv.getServer());
+				return InteractionResult.PASS;
+			}
 			ItemStack held = p.getMainHandItem(); String id = ChaosGem.bmId(held); boolean dark = "shadow_essence".equals(id); if (!dark && !"vorn_dna".equals(id)) return InteractionResult.PASS;
 			if (p.level().getServer().getFunctions().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", dark ? "p313/enc/place" : "p314/enc/place")).isEmpty()) return InteractionResult.PASS; TamableAnimal f = GemSongs.resolveTarget(lv, target); if (f == null) return InteractionResult.PASS; String k = GemSongs.keyOf(f); if (!k.equals(dark ? "chaos" : "gem")) return InteractionResult.PASS; if (Life.now < BUSY.getOrDefault(p.getUUID(), 0)) return InteractionResult.SUCCESS;
 			if (p.entityTags().contains(dark ? "bm.wzmet" : "bm.wymet")) {
@@ -81,6 +86,25 @@ final class Offerings {
 		if (!hasBell) {
 			ItemStack bell = ChaosGem.stock("dread_bell");
 			if (!bell.isEmpty()) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnShadow.essence(3)), bell.copy(), 999999, 0, 0f));
+		}
+	}
+
+	private static void ensureZorpTrades(net.minecraft.world.entity.npc.villager.AbstractVillager v, net.minecraft.server.MinecraftServer s) {
+		var offers = v.getOffers();
+		boolean hard = Shadows.hard(s);
+		if (!hard) {
+			offers.removeIf(o -> Wards.JAMMER.equals(ChaosGem.bmId(o.getResult())));
+			return;
+		}
+		for (var o : offers) {
+			if (Wards.JAMMER.equals(ChaosGem.bmId(o.getResult()))) return;
+		}
+		ItemStack cell = ChaosGem.stock("power_cell");
+		ItemStack red = ChaosGem.stock("xenite_red");
+		if (!cell.isEmpty() && !red.isEmpty()) {
+			ItemStack c1 = cell.copy(); c1.setCount(1);
+			ItemStack c2 = red.copy(); c2.setCount(8);
+			offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(c1), java.util.Optional.of(bmCost(c2)), Wards.jammer(1), 999999, 0, 0f));
 		}
 	}
 

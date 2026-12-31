@@ -20,7 +20,7 @@ import net.minecraft.resources.Identifier;
  *  pack's menus drawn by the mod (menu/BmDialogScreen) - a key in Controls › Black Market switches back to the game's own. */
 public class BMCompanionClient implements ClientModInitializer {
 	static final KeyMapping.Category CAT = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bmcompanion", "keys"));
-	static KeyMapping menus, pack, recall, wheel, partnersKey, hud, hudMove, attack, hold, regroup, rally, drill, auto, axShield, axSpin;
+	static KeyMapping menus, pack, packAdd, recall, wheel, partnersKey, hud, hudMove, attack, hold, regroup, rally, drill, auto, axShield, axSpin;
 
 	/** an order's own key: to the server (Attack: what you're looking at) */
 	static void order(net.minecraft.client.Minecraft mc, KeyMapping k, String c) {
@@ -78,6 +78,8 @@ public class BMCompanionClient implements ClientModInitializer {
 		menus = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.menus", InputConstants.UNKNOWN.getValue(), CAT));
 		// (3.2j) the Rat Pack without reaching for it: what using it does, if it's with you - unbound until you choose a key
 		pack = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.pack", InputConstants.UNKNOWN.getValue(), CAT));
+		// (8.0j) quick-add held mainhand item directly to the Rat Pack whenever it's in your inventory
+		packAdd = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.pack_add", InputConstants.UNKNOWN.getValue(), CAT));
 		// (3.5n) Rat Pack follower recall (same as Shift + Right-click on the Rat Pack, default R, rebindable in Controls -> Black Market)
 		recall = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.recall", InputConstants.KEY_R, CAT));
 		// (3.2r) the Partner Wheel, held: a radial (V unless you change it); your orders on keys of their own too, unbound till you
@@ -169,6 +171,11 @@ public class BMCompanionClient implements ClientModInitializer {
 			while (pack.consumeClick()) {
 				if (mc.player == null || mc.gui.screen() != null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) continue;
 				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "key_pack");
+				ClientPlayNetworking.send(new BmPayload.ToServer(t));
+			}
+			while (packAdd.consumeClick()) {
+				if (mc.player == null || mc.gui.screen() != null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) continue;
+				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "key_pack_add");
 				ClientPlayNetworking.send(new BmPayload.ToServer(t));
 			}
 			while (recall.consumeClick()) {

@@ -67,9 +67,68 @@ final class AxiomFight {
 	// ================================================================ hurting
 	static List<LivingEntity> near(ServerPlayer p, ServerLevel lv, Vec3 c, double r) { return lv.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r), e -> Kit.hostile(e) && e.position().add(0, e.getBbHeight() * .5, 0).distanceTo(c) <= r + e.getBbWidth() * .5 && !Foes.spared(e, p)); }
 	static boolean big(LivingEntity e) { return e.entityTags().contains("bm.boss") || e.getMaxHealth() > 160; }
+	private static final java.util.Map<TamableAnimal, Integer> IMPACT_CD = new java.util.WeakHashMap<>();
+	/** 8.0j: Tasteful impact-frame burst (2-tick micro-hitstop + radial starburst + form-themed shock ring + punchy non-jarring SFX). */
+	static void heavyImpact(TamableAnimal f, ServerLevel lv, LivingEntity e, Vec3 dir, double out, double up, double kbScale) {
+		if (Life.now < IMPACT_CD.getOrDefault(f, 0)) return;
+		IMPACT_CD.put(f, Life.now + 7);
+		Vec3 c = mid(e);
+		boolean mega = Grip.mega(f), wf = AxiomFire.on(f);
+		int colA = wf ? 0x30C8FF : mega ? 0xFFD75A : 0x8AD4F8;
+		int colB = wf ? 0xFF7A14 : mega ? 0xD08AFF : 0xFFFFFF;
+		var dustA = new DustParticleOptions(colA, mega ? 1.8f : 1.45f);
+		var dustB = new DustParticleOptions(colB, mega ? 1.7f : 1.35f);
+		var white = new DustParticleOptions(0xFFFFFF, 1.55f);
+
+		// Frame 0: crisp white-hot core flash + 6 radial impact lines
+		lv.sendParticles(ParticleTypes.SWEEP_ATTACK, true, true, c.x, c.y, c.z, 1, 0, 0, 0, 0);
+		lv.sendParticles(ParticleTypes.END_ROD, true, true, c.x, c.y, c.z, 6, .12, .12, .12, .14);
+		lv.sendParticles(ParticleTypes.CRIT, true, true, c.x, c.y, c.z, 10, .25, .25, .25, .38);
+		double baseA = (Life.now * 0.7) % Math.PI;
+		for (int i = 0; i < 6; i++) {
+			double an = baseA + i * (Math.PI / 3.0);
+			double pitch = ((i % 3) - 1) * 0.42;
+			Vec3 ray = new Vec3(Math.cos(an) * Math.cos(pitch), Math.sin(pitch), Math.sin(an) * Math.cos(pitch));
+			for (int s = 1; s <= 3; s++) {
+				Vec3 pt = c.add(ray.scale(s * (mega ? .55 : .42)));
+				lv.sendParticles(s == 1 ? white : (i % 2 == 0 ? dustA : dustB), true, true, pt.x, pt.y, pt.z, 1, .02, .02, .02, 0);
+			}
+		}
+		// Gentle, weighty metallic thud + crisp chime (moderate volume, never loud or jarring)
+		sound(f, "entity.iron_golem.attack", .62, mega ? .78 : wf ? 1.08 : .92);
+		sound(f, "block.amethyst_block.chime", .55, mega ? .92 : wf ? 1.42 : 1.18);
+		if (wf) sound(f, "entity.blaze.shoot", .38, 1.35);
+
+		// Subtle 2-tick hit-stop on non-boss targets, then release knockback with a clean follow-through ring
+		Vec3 kb = new Vec3(dir.x * out * kbScale, up * Math.sqrt(Math.max(.01, kbScale)), dir.z * out * kbScale);
+		if (!big(e) && e.isAlive()) {
+			e.setDeltaMovement(0, 0.04, 0);
+			e.syncVelocity = true;
+			e.needsSync = true;
+		}
+		Duo.later(2, () -> {
+			if (e.isAlive() && !big(e)) {
+				e.setDeltaMovement(kb);
+				e.syncVelocity = true;
+				e.needsSync = true;
+			}
+			double r = mega ? 2.1 : 1.55;
+			for (int i = 0; i < 12; i++) {
+				double an = i * (Math.PI * 2.0 / 12.0);
+				Vec3 rp = c.add(Math.cos(an) * r, 0, Math.sin(an) * r);
+				lv.sendParticles(i % 2 == 0 ? dustA : dustB, true, true, rp.x, rp.y, rp.z, 1, .03, .03, .03, 0);
+			}
+			lv.sendParticles(wf ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.ELECTRIC_SPARK, true, true, c.x, c.y, c.z, 8, .35, .3, .35, .14);
+		});
+	}
 	static void hit(ServerPlayer p, TamableAnimal f, ServerLevel lv, LivingEntity e, double n, Vec3 way, double out, double up) {
 		if (e == null || !e.isAlive() || Foes.spared(e, p)) return; n = AxiomFire.dealt(f, n); int tier = Axiom.tier(p); e.setInvulnerableTime(0); e.hurtServer(lv, f.damageSources().mobAttack(f), (float) (n * (1 + .18 * tier) * (e instanceof net.minecraft.world.entity.monster.warden.Warden ? 1.35 : 1)));
 		double k = (1 + .25 * tier) * (big(e) ? .25 : 1) * (1 - Math.min(1, e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) * .7); Vec3 d = way.multiply(1, 0, 1); d = d.lengthSqr() < 1e-4 ? new Vec3(0, 0, 0) : d.normalize();
+		if (n >= 9.0 || out >= 1.1 || up >= 0.65) {
+			heavyImpact(f, lv, e, d, out, up, k);
+			if (big(e)) { e.setDeltaMovement(d.x * out * k, up * Math.sqrt(k), d.z * out * k); e.syncVelocity = true; e.needsSync = true; }
+			return;
+		}
 		e.setDeltaMovement(d.x * out * k, up * Math.sqrt(k), d.z * out * k); e.syncVelocity = true; e.needsSync = true;
 	}
 	private static int mode(ServerPlayer p) { var b = p.level().getScoreboard(); var o = b.getObjective("bm.fmode"); var i = o == null ? null : b.getPlayerScoreInfo(p, o); return i == null ? 0 : i.value(); }
@@ -161,8 +220,13 @@ final class AxiomFight {
 	/** 6.9, the owner: "Axiom's auto fire should prioritize air targets but also hit ground targets": with nothing up there, whoever's nearest on the ground that he can see */
 	private static LivingEntity below(ServerPlayer p, TamableAnimal f, ServerLevel lv, double r) { return near(p, lv, f.position(), r).stream().filter(e -> e.isAlive() && f.hasLineOfSight(e)).min(java.util.Comparator.comparingDouble(f::distanceToSqr)).orElse(null); }
 	static void auto(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a) { if (Life.now < Axiom.at(f).jam) return;
-		if (Life.now % 4 != 0) return; if (Life.now % 12 == 0 || !(ON.get(f) instanceof LivingEntity o) || !o.isAlive()) { LivingEntity x = above(p, f, lv, 44); ON.put(f, x != null ? x : below(p, f, lv, 28)); } LivingEntity e = ON.get(f); if (e == null || !e.isAlive() || e.level() != lv || !f.hasLineOfSight(e)) return; if (Life.now % 36 == 0) Life.gesture(f, "ax_fire", 40, e.getId());
-		int side = Life.now % 8 == 0 ? 1 : -1; boolean mega = Grip.mega(f); Vec3 g = gun(f, side); if (mega) { Vec3 w = fw(f); g = f.position().add(w.scale(1.4)).add(-w.z * side * 1.05, 3.9, w.x * side * 1.05); } beam(lv, g, mid(e), side > 0 ? 0x73D9FF : 0xFFDC73); hit(p, f, lv, e, 2.2 * (mega ? 1.3 : 1), e.position().subtract(f.position()), .1, .02); sound(f, "entity.firework_rocket.blast", .4, 1.8);
+		boolean wf = AxiomFire.on(f); int pace = wf ? (AxiomFire.fury(f) ? 2 : 3) : 4;
+		if (Life.now % pace != 0) return; if (Life.now % 12 == 0 || !(ON.get(f) instanceof LivingEntity o) || !o.isAlive()) { LivingEntity x = above(p, f, lv, 44); ON.put(f, x != null ? x : below(p, f, lv, 28)); } LivingEntity e = ON.get(f); if (e == null || !e.isAlive() || e.level() != lv || !f.hasLineOfSight(e)) return; if (Life.now % 36 == 0) Life.gesture(f, "ax_fire", 40, e.getId());
+		int side = (Life.now / pace) % 2 == 0 ? 1 : -1; boolean mega = Grip.mega(f); Vec3 g = gun(f, side); if (mega) { Vec3 w = fw(f); g = f.position().add(w.scale(1.4)).add(-w.z * side * 1.05, 3.9, w.x * side * 1.05); }
+		beam(lv, g, mid(e), wf ? (side > 0 ? 0x30C8FF : 0xFF7A14) : (side > 0 ? 0x73D9FF : 0xFFDC73));
+		hit(p, f, lv, e, 2.2 * (mega ? 1.3 : wf ? 1.2 : 1), e.position().subtract(f.position()), .1, .02);
+		if (wf) { e.igniteForSeconds(2); AxiomFire.addHeat(f, 1.2f); }
+		sound(f, "entity.firework_rocket.blast", .4, 1.8);
 		if (mega && Life.now % 80 == 0) for (int i = 0; i < 2; i++) { Vec3 w = fw(f), h = f.position().add(-w.z * (i * 2 - 1) * 1.05, 4.1, w.x * (i * 2 - 1) * 1.05); shell(p, f, lv, h, mid(e), e, true); sound(f, "entity.firework_rocket.launch", .9, .7); }
 	}
 	/** 6.5, the owner: "claude... he needs missiles when underwater...": slower, straighter, and the water does the rest */
@@ -175,7 +239,11 @@ final class AxiomFight {
 	static void turrets(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a) { if (Life.now < Axiom.at(f).jam) return;
 		if (a.heat < 0) { a.heat++; return; } if (a.heat >= 1000) { if (Life.now % 20 == 0) p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Turrets cooling: " + (a.heat - 1000 + 19) / 20 + "s").withColor(0x8AD4F8)); if (--a.heat <= 1000) a.heat = 0; return; }
 		int t = Life.now - a.trigAt - 7; if (t == 30) Axiom.oh(p, f, a, "guns"); if (t % 36 == 0) { Life.gesture(f, "ax_fire", 40, -1); if (t == 0) sound(f, "block.iron_door.open", 1, 1.4); } if (t < 5) return; a.heat += 1; if (a.heat >= 80) { a.heat = 1060; Life.gesture(f, "stop", 0, -1); sound(f, "block.fire.extinguish", 1, .8); Vec3 v = f.position(); lv.sendParticles(ParticleTypes.CLOUD, v.x, v.y + 2.4 * k(f), v.z, 26, 1, .4, 1, .05); return; }
-		if (t % 2 != 0) return; int side = t % 4 == 0 ? 1 : -1; Object[] l = look(p, f, lv, 48); Vec3 g = gun(f, side), to = (Vec3) l[1]; boolean mega = Grip.mega(f); if (mega) { Vec3 w = fw(f); g = f.position().add(w.scale(1.4)).add(-w.z * side * 1.05, 3.9, w.x * side * 1.05); } beam(lv, g, to.add((Rooms.rnd(9) - 4) * .03, (Rooms.rnd(9) - 4) * .03, (Rooms.rnd(9) - 4) * .03), side > 0 ? 0x73D9FF : 0xFFDC73); if (l[0] instanceof LivingEntity e) hit(p, f, lv, e, (flying(lv, e) ? 2.6 : 1.7) * (mega ? 1.35 : 1), e.position().subtract(f.position()), .06, .01); sound(f, "entity.firework_rocket.blast", .5, 1.7); sound(f, "entity.blaze.shoot", .22, 1.9);
+		boolean wf = AxiomFire.on(f), rapid = wf && AxiomFire.fury(f);
+		if (!rapid && t % 2 != 0) return; int side = (rapid ? t : t / 2) % 2 == 0 ? 1 : -1; Object[] l = look(p, f, lv, 48); Vec3 g = gun(f, side), to = (Vec3) l[1]; boolean mega = Grip.mega(f); if (mega) { Vec3 w = fw(f); g = f.position().add(w.scale(1.4)).add(-w.z * side * 1.05, 3.9, w.x * side * 1.05); }
+		beam(lv, g, to.add((Rooms.rnd(9) - 4) * .03, (Rooms.rnd(9) - 4) * .03, (Rooms.rnd(9) - 4) * .03), wf ? (side > 0 ? 0x30C8FF : 0xFF7A14) : (side > 0 ? 0x73D9FF : 0xFFDC73));
+		if (l[0] instanceof LivingEntity e) { hit(p, f, lv, e, (flying(lv, e) ? 2.6 : 1.7) * (mega ? 1.35 : wf ? 1.2 : 1), e.position().subtract(f.position()), .06, .01); if (wf) { e.igniteForSeconds(2); AxiomFire.addHeat(f, 1.5f); } }
+		sound(f, "entity.firework_rocket.blast", .5, 1.7); sound(f, "entity.blaze.shoot", .22, 1.9);
 		if (a.heat % 10 == 0) { int n = Math.min(10, a.heat / 8); p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Turrets ").withColor(0xD8D8D8).append(net.minecraft.network.chat.Component.literal("|".repeat(n)).withColor(n > 7 ? 0xFF5A3A : 0xFFD75A)).append(net.minecraft.network.chat.Component.literal("|".repeat(10 - n)).withColor(0x505050))); }
 	}
 	/** low enough to be eaten: hurt, and hurt badly. Never a boss, and never whole */
@@ -253,11 +321,13 @@ final class AxiomFight {
 	static void click(ServerPlayer p, TamableAnimal f) { if (Life.now < Axiom.at(f).jam) return;
 		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); Mind m = a.mind; if (Life.now < m.clickNext || m.sky) return;
 		if (a.fly || a.grip != 0 || !f.onGround()) {
+			if (AxiomFire.on(f)) { m.clickNext = Life.now + (AxiomFire.fury(f) ? 3 : 5); AxiomFire.lance(p, f, lv); return; }
 			if (Grip.mega(f)) { LivingEntity x = aim(p, lv, 48); if (x != null) { m.clickNext = Life.now + 5; tube(p, f, lv, ++m.combo % 2 == 0 ? 1 : -1, m.combo % 9, x); return; } }
 			m.clickNext = Life.now + 7 - Axiom.tier(p); Vec3 d = p.getLookAngle(), from = p.getEyePosition().add(d.scale(1.9)).add(0, -.4, 0); WindCharge w = new WindCharge(p, lv, from.x, from.y, from.z); w.setDeltaMovement(d.scale(1.7 + .25 * Axiom.tier(p))); w.setOwner(p); lv.addFreshEntity(w);
 			sound(f, "entity.wind_charge.throw", 1, .7); sound(f, "block.piston.extend", .4, 1.6); lv.sendParticles(ParticleTypes.GUST, from.x, from.y, from.z, 1, 0, 0, 0, 0); return;
 		}
 		if (Life.now < m.until || a.charge > 0) return; LivingEntity far = aim(p, lv, 34);
+		if (far != null && AxiomFire.on(f) && far.distanceTo(f) > 5.0 && far.distanceTo(f) < 23.0 && AxiomFire.blitzReady(f)) { if (AxiomFire.blitz(p, f, lv, far)) { m.clickNext = Life.now + 26; return; } }
 		if (far != null && far.distanceTo(f) > 7.5 * k(f)) { if (Life.now < m.hot) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Turrets cooling: " + (m.hot - Life.now + 19) / 20 + "s").withColor(0x8AD4F8)); return; } m.seq++; m.hot = Life.now + 40 + (flying(lv, far) ? 20 : 70); m.clickNext = Life.now + move(p, f, lv, m, "guns", far); return; }
 		m.seq++; boolean mega = Grip.mega(f); LivingEntity y = mega && Life.now > m.eatNext ? meal(p, f, lv, 5.5) : null; if (y != null) { m.eatNext = Life.now + 50; m.clickNext = Life.now + move(p, f, lv, m, "devour", y); return; } String[] MINE = mega ? GREAT : AxiomFight.MINE; int n = move(p, f, lv, m, MINE[Life.now - m.since > 50 ? m.combo = 0 : ++m.combo % MINE.length], null); m.clickNext = Life.now + n - 2;
 	}
@@ -300,6 +370,7 @@ final class AxiomFight {
 	static boolean bomb(ServerPlayer p, TamableAnimal f, ServerLevel lv, double drop, int chain) {
 		Vec3 c = f.position(); int tier = Axiom.tier(p); double r = 4.5 + tier * .5, n = 9 + Math.min(20, drop * .6) + chain * 3; List<LivingEntity> all = near(p, lv, c.add(0, .5, 0), r); for (LivingEntity x : all) hit(p, f, lv, x, n * (x.position().distanceTo(c) < 2.4 ? 1.4 : 1), x.position().subtract(c), 1.2, .7);
 		if (Grip.mega(f)) for (LivingEntity x : all) if (x.isAlive() && x.position().distanceTo(c) < 3.6) wedge(p, f, lv, x, 90);
+		if (AxiomFire.on(f)) AxiomFire.meteorImpact(p, f, lv, drop);
 		shock(lv, c, r + 2); lv.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + .4, c.z, 5, 1.5, .1, 1.5, 0); lv.sendParticles(ParticleTypes.GUST_EMITTER_LARGE, c.x, c.y + .5, c.z, 1, 0, 0, 0, 0); sound(f, "item.mace.smash_ground_heavy", 1.4, .6 + chain * .08); sound(f, "entity.generic.explode", .8, .8); return !all.isEmpty();
 	}
 	static boolean under(ServerPlayer p, TamableAnimal f, ServerLevel lv, double y) { return !near(p, lv, new Vec3(f.getX(), y + .5, f.getZ()), 6).isEmpty(); }

@@ -1769,7 +1769,6 @@ public final class ChaosGem {
 			b.add(makeBtn(words("Send it home", 0xAAAAAA, false), "", CODE_DISMISS, 150));
 		} else b.add(makeBtn(words("Call the Gem of Chaos", COLOR, true), "", CODE_TOGGLE, 150));
 		b.add(makeBtn(words("Its ways", COLOR, true), "What it does - and how.", CODE_WAYS, 150));
-		b.add(makeBtn(words("Ava's Honours", 0x6AD8E8, true), "Royal Blessing & Ranks I–III.", CODE_HONOUR, 150));
 		if (findChaosRoom(p) != null) b.add(makeBtn(words("Room", 0xB8E0A0, true), "Open the Gem of Chaos's room menu.", CODE_ROOM, 150));
 		b.add(makeBtn(words("Wardrobe", COLOR, true), "Its looks - and its aura, if you have it.", CODE_WARDROBE, 150));
 		b.add(makeBtn(words("Settings", 0xFFFFFF, true), "Chatter, keep up, back after fainting, overdrive.", CODE_SETTINGS, 150));

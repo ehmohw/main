@@ -122,7 +122,7 @@ public final class Shadows {
 		if (p.tickCount < 6000) return; boolean drawn = OwnShadow.out(p); if (!moon) { long d = Ties.today(); if (drawn && lv.isDarkOutside() && !Long.valueOf(d).equals(DRAWN.put(p.getUUID(), d))) NEXT.put(p.getUUID(), Math.min(NEXT.getOrDefault(p.getUUID(), Integer.MAX_VALUE), Life.now + 600 + Rooms.rnd(2400))); if (!drawn && Math.floorMod((d * 31 + p.getUUID().hashCode()) * 2654435761L >>> 9, 2) == 0) return; }
 		if (moon) { if (Life.chance(.0045)) NEXT.put(p.getUUID(), 0); else if (!hard(s)) return; }
 		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + 5000 + Rooms.rnd(7000)); if (Life.now < at) return;
-		if (!dark(lv, p.blockPosition()) || nearCross(lv, p.position(), 64.0) || !Duel.may(p, "duel") || Chatter.hushed(p) || p.isPassenger()) { NEXT.put(p.getUUID(), Life.now + 200); return; }
+		if (!dark(lv, p.blockPosition()) || nearCross(lv, p.position(), 64.0) || Tethers.hasPackedCross(p) || Tethers.holdsCross(p) || !Duel.may(p, "duel") || Chatter.hushed(p) || p.isPassenger()) { NEXT.put(p.getUUID(), Life.now + 200); return; }
 		Life.S st = best(p); if (st == null) { NEXT.put(p.getUUID(), Life.now + 1200); return; }
 		boolean up = rise(p, st, true); if (up) Duel.came(p, "duel");
 		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
@@ -159,15 +159,96 @@ public final class Shadows {
 		x.first = st; x.tier = tier; x.eager = bait(p); x.sink = (float) x.tall + .4f; h.setPermanentlyInvulnerable(true);
 		if (!far) return begin(lv, x);
 		x.wait = x.idled = true; x.sink = 0; h.setPermanentlyInvulnerable(false); h.addTag(Duel.IDLE); h.addTag("bm.named"); h.setTarget(null); x.rift = show(lv, at.add(0, .06, 0), "dsh_rift", 2.1f, 0); int d = (int) at.distanceTo(p.position()); snd(lv, p.position(), "whisper", .3, .8); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(40, 60, 30));          /* (7.9c, the owner: "a bit loud ... so I don't get jump scurt lol") */ p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("A Dread Shadow is near. Approach to fight, or walk away").withColor(0xB07080))); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(" ")));
-		p.sendSystemMessage(Component.literal("A Dread Shadow is waiting, " + d + " blocks to the " + wind(p, at) + ". It has " + x.name + "'s shape. ").withColor(0xB01838).append(Component.literal("It won't move till you do. Come close and you've ten seconds to back away; shoot it, and you've none. Keep away, and in a minute it'll be gone.").withColor(0xC8C8C8)));
+		p.sendSystemMessage(Component.literal("A Dread Shadow is waiting, " + d + " blocks to the " + wind(p, at) + ". It has " + x.name + "'s shape. ").withColor(0xB01838).append(Component.literal("It won't move till you do. Enter its outer ring and you've ten seconds to back away; step too close or attack it, and battle begins immediately. Keep away, and in a minute it'll be gone.").withColor(0xC8C8C8)));
 		return true;
 	}
 	static String wind(ServerPlayer p, Vec3 at) { double a = Math.toDegrees(Math.atan2(at.x - p.getX(), -(at.z - p.getZ()))); return new String[] { "north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest" }[Math.floorMod((int) Math.round(a / 45), 8)]; }
-	/** it's stood where it is, and so are you: a red smoke you can see from there, and a heart going. Near enough (fifteen blocks), and up it comes; a minute, or a long way off, and it's gone, and nobody's the worse for it */
+	private static final double OUTER_ZONE = 15.0, DANGER_ZONE = 6.5;
+
+	/** Ground height near baseY so idle zone rings hug uneven terrain. */
+	private static double ringY(ServerLevel lv, double x, double baseY, double z) {
+		int bx = (int) Math.floor(x), bz = (int) Math.floor(z), by = (int) Math.floor(baseY);
+		for (int dy = 4; dy >= -4; dy--) {
+			BlockPos b = new BlockPos(bx, by + dy, bz);
+			if (!lv.isLoaded(b)) return baseY + 0.15;
+			if (lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && !lv.getBlockState(b.below()).getCollisionShape(lv, b.below()).isEmpty()) {
+				return b.getY() + 0.14;
+			}
+		}
+		return baseY + 0.15;
+	}
+
+	/** 8.0j: Sparse particles outlining the 15-block 10s countdown zone, intensifying in the 6.5-block immediate danger zone. */
+	private static void zoneParticles(ServerLevel lv, Sh x, Vec3 c, int k) {
+		List<ServerPlayer> viewers = new ArrayList<>();
+		for (ServerPlayer q : lv.players()) if (q.distanceToSqr(c) < 56.0 * 56.0) viewers.add(q);
+		if (viewers.isEmpty()) return;
+
+		// Outer 10-second countdown ring (15 blocks): sparse dark-crimson wisps
+		if (k % 4 == 0) {
+			int outerCol = x.stir > 0 ? 0xC81C3E : 0x7A1026;
+			double baseA = k * 0.015;
+			for (int i = 0; i < 10; i++) {
+				double a = baseA + i * (Math.PI * 2.0 / 10.0);
+				double px = c.x + Math.cos(a) * OUTER_ZONE, pz = c.z + Math.sin(a) * OUTER_ZONE;
+				double py = ringY(lv, px, c.y, pz);
+				for (ServerPlayer q : viewers) {
+					lv.sendParticles(q, new DustParticleOptions(outerCol, 1.35f), true, true, px, py + 0.08, pz, 1, 0.12, 0.08, 0.12, 0);
+					if (i % 2 == 0) lv.sendParticles(q, ParticleTypes.SMOKE, true, true, px, py + 0.12, pz, 1, 0.06, 0.06, 0.06, 0.008);
+				}
+			}
+		}
+
+		// Inner immediate danger ring (6.5 blocks): intensified pulsing scarlet + void haze
+		if (k % 2 == 0) {
+			double baseA = -k * 0.045;
+			double pulse = 0.12 + 0.14 * Math.sin(k * 0.18);
+			for (int i = 0; i < 14; i++) {
+				double a = baseA + i * (Math.PI * 2.0 / 14.0);
+				double px = c.x + Math.cos(a) * DANGER_ZONE, pz = c.z + Math.sin(a) * DANGER_ZONE;
+				double py = ringY(lv, px, c.y, pz);
+				for (ServerPlayer q : viewers) {
+					lv.sendParticles(q, new DustParticleOptions(0xFF1836, 2.0f), true, true, px, py + pulse, pz, 1, 0.08, 0.14, 0.08, 0);
+					if (i % 2 == 0) lv.sendParticles(q, new DustParticleOptions(0x1E030A, 2.2f), true, true, px, py + 0.06, pz, 1, 0.1, 0.06, 0.1, 0);
+					if (i % 4 == 0) lv.sendParticles(q, ParticleTypes.LARGE_SMOKE, true, true, px, py + 0.15, pz, 1, 0.08, 0.08, 0.08, 0.014);
+					if (k % 4 == 0 && i % 7 == 0) lv.sendParticles(q, ParticleTypes.SCULK_SOUL, true, true, px, py + 0.25, pz, 1, 0.08, 0.1, 0.08, 0.015);
+				}
+			}
+		}
+	}
+
+	/** it's stood where it is, and so are you: a red smoke you can see from there, and a heart going. Near enough (fifteen blocks), and up it comes; step inside the danger ring (6.5 blocks) and battle begins at once; holding or packing a Golden Cross while it waits makes it flee */
 	private static void lurk(ServerLevel lv, Sh x) {
 		Mob h = x.host; Vec3 c = h.position(); h.getNavigation().stop(); h.setTarget(null); h.setDeltaMovement(0, Math.min(0, h.getDeltaMovement().y), 0); int k = Life.now - x.born; if (x.p.isAlive()) face(h, x.p.position()); ServerPlayer near = null;
+		// 8.0j: If a Golden Cross is attached to the Rat Pack or held in hand while the Dread Shadow is still idle, it flees! (Never applies once battle starts)
+		ServerPlayer warder = null;
+		if (!x.p.isRemoved() && x.p.level() == lv && x.p.distanceTo(h) <= 64 && (Tethers.hasPackedCross(x.p) || Tethers.holdsCross(x.p))) warder = x.p;
+		else for (ServerPlayer q : lv.players()) if (q.isAlive() && !q.isSpectator() && q.distanceTo(h) <= 48 && (Tethers.hasPackedCross(q) || Tethers.holdsCross(q))) { warder = q; break; }
+		if (warder != null) {
+			snd(lv, c, "scream", 1.2, 1.15);
+			snd(lv, c, "whisper", 1.2, 1.1);
+			lv.sendParticles(ParticleTypes.END_ROD, c.x, c.y + x.tall * 0.5, c.z, 24, 0.5, 0.6, 0.5, 0.08);
+			lv.sendParticles(new DustParticleOptions(0xFFD75A, 1.6f), c.x, c.y + x.tall * 0.5, c.z, 18, 0.5, 0.5, 0.5, 0);
+			warder.sendOverlayMessage(Component.literal("The Dread Shadow recoils from your Golden Cross and flees into the dark.").withColor(0xFFE08A));
+			if (warder != x.p && !x.p.isRemoved()) x.p.sendOverlayMessage(Component.literal("The Dread Shadow recoils from the Golden Cross and flees.").withColor(0xFFE08A));
+			end(x, true);
+			return;
+		}
 		if (k % 3 == 0) for (ServerPlayer q : lv.players()) if (q.distanceTo(h) < 90) { double y = (k * .11) % 9; lv.sendParticles(q, new DustParticleOptions(0xB01020, 3f), true, true, c.x, c.y + y, c.z, 3, .25, .3, .25, 0); lv.sendParticles(q, ParticleTypes.LARGE_SMOKE, true, true, c.x, c.y + .3, c.z, 2, .5, .1, .5, .02); }
-		if (k % 36 == 0) snd(lv, c, "heart", 2.4, .7); if (k % 200 == 90) snd(lv, c, "whisper", 1.6, .8); int go = Duel.stir(lv, h, x.poked, x.stir, k, "The shadow is taking form...", 0xE04060); x.stir = Math.max(0, go);
+		zoneParticles(lv, x, c, k);
+		if (k % 36 == 0) snd(lv, c, "heart", 2.4, .7); if (k % 200 == 90) snd(lv, c, "whisper", 1.6, .8);
+		// 8.0j: Stepping into the immediate danger zone (<= 6.5 blocks, unobstructed) initiates battle immediately, just like attacking/shooting it early
+		if (!x.poked && k >= 20) {
+			for (ServerPlayer o : lv.players()) {
+				if (o.isAlive() && !o.isSpectator() && o.distanceTo(h) <= DANGER_ZONE && Duel.inView(o, h, true)) {
+					x.poked = true;
+					snd(lv, c, "scream", 1.4, 0.85);
+					o.sendOverlayMessage(Component.literal("Too close! The Dread Shadow lunges!").withColor(0xFF2040));
+					break;
+				}
+			}
+		}
+		int go = Duel.stir(lv, h, x.poked, x.stir, k, "The shadow is taking form...", 0xE04060); x.stir = Math.max(0, go);
 		if (go > 0) Duel.cow(x.p, h, null, "fl.dread");
 		if (go > 0 && go % 20 == 1) snd(lv, c, "heart", 2.4, .8 + go * .003); if (go < 0) { near = Duel.nearest(lv, h, 200); if (near != null && near != x.p && !on(near)) x.p = near; begin(lv, x); return; }
 		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 80) { if (!x.p.isRemoved()) x.p.sendOverlayMessage(Component.literal("The Dread Shadow sinks back into the dark.").withColor(0xB01838)); end(x, true); }
@@ -290,8 +371,8 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		}
 		if (lit && Life.now % 20 == 0) { h.setInvulnerableTime(0); h.hurtServer(lv, lv.damageSources().magic(), 2 + (light - 7) * .8f); h.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1, false, false)); if (!x.going) { x.going = true; x.p.sendOverlayMessage(Component.literal("It can't stand the light!").withColor(0xFFE08A)); } }
 		if (!there) return; Duel.cow(x.p, h, Life.STATES.get(x.of) instanceof Life.S own ? own : null, "fl.dread"); LivingEntity t = with ? x.of : x.p; if (with && x.of.getTarget() == null && !x.of.isOrderedToSit() && Life.now % 20 == 0) x.of.setTarget(h); if (Life.now % 24 == 0) snd(lv, h.position(), "heart", .9, 1 + .3 * (1 - h.getHealth() / h.getMaxHealth()));
-		// (a Golden Cross: it can do nothing but back away)
-		if (Life.now % 10 == 0) { Entity c = cross(lv, h); if (c != null) { if (!x.crossed) { x.crossed = true; stop(x); snd(lv, h.position(), "scream", 1.8, 1); x.p.sendOverlayMessage(Component.literal("It can't come near the cross!").withColor(0xFFE08A)); } h.setInvulnerableTime(0); h.hurtServer(lv, lv.damageSources().magic(), 3 + h.getMaxHealth() * .012f); Vec3 w = h.position().subtract(c.position()).multiply(1, 0, 1).normalize().scale(.75); h.setDeltaMovement(w.x, .2, w.z); h.needsSync = true; x.busy = Life.now + 30; lv.sendParticles(ParticleTypes.END_ROD, h.getX(), h.getY() + x.tall * .5, h.getZ(), 6, .3, .5, .3, .05); } else x.crossed = false; }
+		// (8.0j: once battle has initiated, Golden Crosses — placed, held, or on the Rat Pack — do not stop, repel, or burn the Dread Shadow; the player must win, die, or flee)
+		x.crossed = false;
 		boolean you = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 24; int turn = (Life.now - x.born) / 90 % 5; LivingEntity prey = you && (turn % 2 == 0 || x.raging && turn == 1 || x.eager && turn == 3) ? x.p : t;
 		// (7.0, the owner: "don't seem to target players much ... they should be menacing enough to land hits on you while still taking out your followers (even if 3 are active)": three phrases in five are for you, four when it's enraged; and while it's busy with one of yours, something comes up out of your own shadow all the same)
 		if (you && prey != x.p && Life.now >= x.jab && x.stun < Life.now && Life.now >= x.rest) { x.jab = Life.now + (x.raging ? 46 : 74) + Rooms.rnd(24); spike(lv, x, x.p); } x.prey = prey; if (h.getTarget() != prey) h.setTarget(prey);
@@ -449,7 +530,6 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		java.util.Set<LivingEntity> had = new java.util.HashSet<>(); for (int k = 66; k < 80; k++) { int q = k; then(x, k, () -> { if (q % 5 == 1) snd(lv, h.position(), "lash", 1.5, .8); for (LivingEntity e : near(lv, h.position(), 5.4)) if (e.getY() < h.getY() + .45 && e.onGround() && had.add(e)) { limb(lv, x, e, 12); Vec3 v = e.position().subtract(h.position()).multiply(1, 0, 1).normalize(); e.setDeltaMovement(v.x * .7, .45, v.z * .7); e.syncVelocity = true; } }); }
 	}
 	private static void face(Mob h, Vec3 to) { float y = (float) Math.toDegrees(Math.atan2(-(to.x - h.getX()), to.z - h.getZ())); h.setYRot(y); h.yBodyRot = y; h.setYHeadRot(y); }
-	private static Entity cross(ServerLevel lv, Mob h) { for (Entity e : lv.getEntities((Entity) null, h.getBoundingBox().inflate(12), e -> e instanceof Display.ItemDisplay)) { var m = ((Display.ItemDisplay) e).getItemStack().get(net.minecraft.core.component.DataComponents.ITEM_MODEL); if (m != null && m.getPath().startsWith("golden_cross")) return e; } return null; }
 	private static void stop(Sh x) { if (x.grab != null) { x.grab.gone(); x.grab = null; x.high = 0; } x.seq++; x.verse.clear(); if (x.ball != null) { x.ball.over = true; x.ball.d.discard(); x.ball = null; } for (Display d : x.held) d.discard(); x.held.clear(); x.host.setNoGravity(false); }
 	/** 7.9d, the owner: "a Dread Shadow's mire should immediately activate instead of waiting for the player to approach": it's up, and it stays up */
 	private static void awake(Mob q) { runAs(q, "scoreboard players set @s bm.mq 0"); runAs(q, "execute if score @s bm.ms matches 0 run function bm:p246/rise0"); }

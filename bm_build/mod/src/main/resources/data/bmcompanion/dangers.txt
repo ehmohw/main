@@ -2,7 +2,7 @@
 # n: a night as it falls - blood inv(asion) dread lucky     v: dragon wither warden elder(_guardian) ravager creaking
 # b: deep(_dark) soul(_sand_valley) basalt(_deltas) pale(_garden) void (the End)     h: a heist - in, boss (the guardian), vault (it's open), win, fail
 @emma
-n.blood: Red moon. Okay. Okay! Backs together, nobody wanders off, and nobody says "what's that noise".
+n.blood: Blood Moon. Okay. Okay! Backs together, nobody wanders off, and nobody says "what's that noise".
 n.inv: Ships! Actual SHIPS! ...I know it's bad, but look at the LIGHTS!
 n.dread: There's no crickets. Have you noticed? Even the crickets went home.
 n.lucky: Make a wish! Quick! No, don't tell me! ...What did you wish?
