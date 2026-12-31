@@ -44,6 +44,7 @@ public final class Front {
 	/** (OwnShadow) */
 	static void shadow(ServerPlayer p) { if (Crew.named("shadow") instanceof Crew.Info i) page(p, i); }
 	static void page(ServerPlayer p, Crew.Info i) {
+		if (i.key().equals("chaos")) { ChaosGem.openMenu(p); return; }
 		if (i.key().equals("shadow")) {
 			WHO.put(p.getUUID(), i.key()); var g = new net.blackmarket.companion.ui.Page("The Shadow", i.color()).text(OwnShadow.bond(p)); boolean out = OwnShadow.out(p);
 			g.button(out ? "Send home" : "Call", out ? 0xD0A8A8 : 0x8AE08A, out ? "The Shadow lies down again." : "Call the Shadow to you.", q -> { OwnShadow.action(q, OwnShadow.TOGGLE); Duo.later(3, () -> { if (OwnShadow.out(q)) shadow(q); }); });
