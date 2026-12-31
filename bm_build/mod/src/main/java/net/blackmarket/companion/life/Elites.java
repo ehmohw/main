@@ -277,6 +277,8 @@ public final class Elites {
 		stop(x); x.busy = Life.now + 38; x.rest = 0;
 		Vec3 from = h.position(); Vec3 dest = to;
 		Display.ItemDisplay beamUp = put(lv, x, from, "beam", .01f, 0);
+		Display.ItemDisplay padUp = Shadows.show(lv, from.add(0, .05, 0), "vel_beacon_ring", 1.4f, 0);
+		x.held.add(padUp); Duo.later(16, padUp::discard);
 		column(beamUp, 1.8f, 3.2f, 4);
 		x.rig.set("crouch", .28f);
 		snd(lv, from, "charge", 1.7, 1.25);
@@ -294,6 +296,8 @@ public final class Elites {
 			column(beamUp, .02f, 3.2f, 4);
 			Duo.later(5, beamUp::discard);
 			mark(lv, x, dest, 3.2, 18);
+			Display.ItemDisplay padDown = Shadows.show(lv, dest.add(0, .05, 0), "vel_beacon_ring", 1.55f, 0);
+			x.held.add(padDown); Duo.later(22, padDown::discard);
 			beamDown[0] = put(lv, x, dest, "beam", .01f, 0);
 			column(beamDown[0], 2.0f, 3.2f, 5);
 			snd(lv, dest, "drop", 1.6, 1.3);

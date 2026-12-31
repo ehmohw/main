@@ -292,6 +292,9 @@ public final class AxiomPlus {
 					int delay = i * 3;
 					Duo.later(delay, () -> {
 						if (!target.isAlive() || f.isRemoved()) return;
+						Display.ItemDisplay spire = Shadows.show(lv, target.position().add(0, 1.4, 0), "axf_hbolt", 1.35f, Rooms.rnd(360));
+						((DisplayAccess) spire).bm$setBrightness(new net.minecraft.util.Brightness(15, 15));
+						Duo.later(7, spire::discard);
 						strikeHolyBolt(p, f, lv, target, true);
 					});
 				}
@@ -321,6 +324,11 @@ public final class AxiomPlus {
 		Duo.later(10, () -> {
 			if (f.isRemoved() || !f.isAlive() || m.seq != seq) return;
 			Vec3 c = f.position();
+			// 8.1a: Blocky Minecraft-aesthetic Sanctified Arc Rune Ring display on the ground
+			Display.ItemDisplay rune = Shadows.show(lv, c.add(0, .06, 0), "axf_hrune", 1.8f, 0);
+			((DisplayAccess) rune).bm$setBrightness(new net.minecraft.util.Brightness(15, 15));
+			for (int k = 1; k <= 12; k++) { int q = k; Duo.later(k * 2, () -> { if (!rune.isRemoved()) Shadows.turn(rune, 1.8f + q * .16f, new Quaternionf().rotateY(q * .18f)); }); }
+			Duo.later(26, rune::discard);
 			AxiomFight.sound(f, "item.mace.smash_ground_heavy", .8, 1.0);
 			AxiomFight.sound(f, "entity.lightning_bolt.impact", .75, 1.35);
 			lv.sendParticles(ParticleTypes.END_ROD, true, true, c.x, c.y + .4, c.z, 24, 1.2, .2, 1.2, .12);

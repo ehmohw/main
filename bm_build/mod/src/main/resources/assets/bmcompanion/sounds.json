@@ -388,5 +388,13 @@
 				"stream": true
 			}
 		]
+	},
+	"worldsend.forge": {
+		"sounds": [
+			{
+				"name": "bmcompanion:worldsend/forge",
+				"stream": true
+			}
+		]
 	}
 }

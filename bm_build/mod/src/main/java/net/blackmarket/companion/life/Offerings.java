@@ -38,6 +38,11 @@ final class Offerings {
 				ensureZorpTrades(v, lv.getServer());
 				return InteractionResult.PASS;
 			}
+			// (8.1a: Cecil sells the World's End chibi doll once you own World's End)
+			if (target instanceof net.minecraft.world.entity.npc.villager.AbstractVillager v && v.entityTags().contains("bm.cecil") && v.getTradingPlayer() == null) {
+				ensureCecilWorldEndDoll(v, p);
+				return InteractionResult.PASS;
+			}
 			ItemStack held = p.getMainHandItem(); String id = ChaosGem.bmId(held); boolean dark = "shadow_essence".equals(id); if (!dark && !"vorn_dna".equals(id)) return InteractionResult.PASS;
 			if (p.level().getServer().getFunctions().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", dark ? "p313/enc/place" : "p314/enc/place")).isEmpty()) return InteractionResult.PASS; TamableAnimal f = GemSongs.resolveTarget(lv, target); if (f == null) return InteractionResult.PASS; String k = GemSongs.keyOf(f); if (!k.equals(dark ? "chaos" : "gem")) return InteractionResult.PASS; if (Life.now < BUSY.getOrDefault(p.getUUID(), 0)) return InteractionResult.SUCCESS;
 			if (p.entityTags().contains(dark ? "bm.wzmet" : "bm.wymet")) {
@@ -105,6 +110,20 @@ final class Offerings {
 			ItemStack c1 = cell.copy(); c1.setCount(1);
 			ItemStack c2 = red.copy(); c2.setCount(8);
 			offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(c1), java.util.Optional.of(bmCost(c2)), Wards.jammer(1), 999999, 0, 0f));
+		}
+	}
+
+	private static void ensureCecilWorldEndDoll(net.minecraft.world.entity.npc.villager.AbstractVillager v, ServerPlayer p) {
+		var offers = v.getOffers();
+		if (!WorldEnd.owns(p)) {
+			offers.removeIf(o -> WorldEnd.DOLL_ID.equals(ChaosGem.bmId(o.getResult())));
+			return;
+		}
+		for (var o : offers) if (WorldEnd.DOLL_ID.equals(ChaosGem.bmId(o.getResult()))) return;
+		ItemStack coin = ChaosGem.stock("gutter_coin");
+		if (!coin.isEmpty()) {
+			ItemStack c = coin.copy(); c.setCount(8);
+			offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(c), WorldEnd.dollItem(false), 999999, 0, 0f));
 		}
 	}
 

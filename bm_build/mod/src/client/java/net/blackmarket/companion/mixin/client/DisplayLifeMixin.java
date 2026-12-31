@@ -3,6 +3,7 @@ package net.blackmarket.companion.mixin.client;
 import net.blackmarket.companion.body.StalkerAnim;
 import net.blackmarket.companion.life.Anim;
 import net.blackmarket.companion.life.ChaosAnim;
+import net.blackmarket.companion.life.WorldEndAnim;
 import net.minecraft.world.entity.Display;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,6 +21,8 @@ public class DisplayLifeMixin {
 		if (sw != rs) { cir.setReturnValue(sw); return; }
 		Display.RenderState cw = ChaosAnim.wrap(self, rs);
 		if (cw != rs) { cir.setReturnValue(cw); return; }
+		Display.RenderState ww = WorldEndAnim.wrap(self, rs);
+		if (ww != rs) { cir.setReturnValue(ww); return; }
 		Display.RenderState w = Anim.wrap(self, rs);
 		Integer host = net.blackmarket.companion.life.Stomp.riding(self); if (host != null) w = net.blackmarket.companion.life.Stomp.over(self, host, w);       // (6.3: whoever's on Axiom goes over with him)
 		if (w != rs) cir.setReturnValue(w);

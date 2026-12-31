@@ -89,6 +89,11 @@ public final class Ui {
 				if (net.blackmarket.companion.life.Eyewear.action(p, code) || net.blackmarket.companion.life.Accessories.action(p, code) || net.blackmarket.companion.life.Hearts.action(p, code) || net.blackmarket.companion.life.Travelling.action(p, code) || net.blackmarket.companion.life.Rooms.action(p, code) || net.blackmarket.companion.life.Week.action(p, code)) return;
 				if (code == 8543) {
 					net.blackmarket.companion.life.ChaosGem.dismissAllFor(p);
+				} else if (net.blackmarket.companion.life.WorldEnd.handleAction(s, p, code)) {
+					if (code == net.blackmarket.companion.life.WorldEnd.CODE_TOGGLE || code == net.blackmarket.companion.life.WorldEnd.CODE_TAKEBACK) {
+						if (p.entityTags().contains("bm.pwc")) partners(s, p);
+					}
+					return;
 				} else if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) {
 					if (code == net.blackmarket.companion.life.OwnShadow.TOGGLE || code == net.blackmarket.companion.life.OwnShadow.BACKT || code == net.blackmarket.companion.life.OwnElite.TOGGLE || code == net.blackmarket.companion.life.OwnElite.BACKT || code == net.blackmarket.companion.life.ChaosGem.CODE_TOGGLE || code == net.blackmarket.companion.life.ChaosGem.CODE_TAKEBACK) {
 						if (p.entityTags().contains("bm.pwc")) partners(s, p);
@@ -138,6 +143,7 @@ public final class Ui {
 		if (!m.matches()) return;
 		try {
 			int code = Integer.parseInt(m.group(1));
+			if (net.blackmarket.companion.life.WorldEnd.handleAction(s, p, code)) return;
 			if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) return;
 		} catch (NumberFormatException ignored) {}
 		if (!p.entityTags().contains("bm.pwc")) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack).")); return; }

@@ -163,7 +163,8 @@ public final class Bodies {
 		return tags.contains("bm.cgbd") || tags.contains("bm.cgbdp") || tags.contains("bm.fxs")
 			|| tags.contains("bm.crowd") || tags.contains("bm.walker") || tags.contains("bm.acrew")
 			|| tags.contains("bm.gvdrat") || tags.contains("bm.vledger_d") || tags.contains("bm.key_display")
-			|| tags.contains("bm.cxp_statue") || tags.contains("bm.cxdoll") || tags.contains("bm.cxcrys") || tags.contains("bm.cxshard") || tags.contains("bm.cxfig");
+			|| tags.contains("bm.cxp_statue") || tags.contains("bm.cxdoll") || tags.contains("bm.cxcrys") || tags.contains("bm.cxshard") || tags.contains("bm.cxfig")
+			|| tags.contains("bm.wep_statue") || tags.contains("bm.wedoll") || tags.contains("bm.wefig") || tags.contains("bm.weforge");
 	}
 
 	private static boolean metaTag(String t) {
@@ -273,6 +274,7 @@ public final class Bodies {
 					var who = net.blackmarket.companion.life.Roster.of(b.host);
 					if (who != null) ps.add(who.pre);
 					if (b.host.entityTags().contains("bm.cxpet") || b.host.entityTags().contains("bm.cxboss")) ps.add("bm.cxp_");
+					if (b.host.entityTags().contains("bm.wepet")) ps.add("bm.wep_");
 					pres.put(b, ps);
 				}
 				for (Display d : loose) {

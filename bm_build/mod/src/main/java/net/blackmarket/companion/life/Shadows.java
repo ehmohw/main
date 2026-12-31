@@ -89,6 +89,7 @@ public final class Shadows {
 	/** how far Ava's honored this one: 0 to 3 */
 	public static int honors(ServerPlayer p, String key) { return tier(p, key); }
 	static int tier(ServerPlayer p, String key) {
+		if (WorldEnd.KEY.equals(key)) return 3; // 8.1a: World's End is innate Tier III (no Ava's Honours required)
 		var sb = p.level().getServer().getScoreboard(); var o = sb.getObjective("bm.hn_" + key); var i = o == null ? null : sb.getPlayerScoreInfo(p, o); if (i == null) return 0; int d = Math.floorMod(i.value(), 1000), lo = Math.min(d / 100, Math.min(d / 10 % 10, d % 10)); return lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0;
 	}
 	/** the strongest you've got out with you */
@@ -588,7 +589,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		x.pitTicks = 0; x.pitCd = Life.now + 240;
 		stop(x); x.belly().gone(); x.busy = Life.now + 34; x.rest = 0;
 		Vec3 from = h.position(); Vec3 dest = to;
-		Display.ItemDisplay poolIn = show(lv, from.add(0, .04, 0), "dsh_pool", .25f, Rooms.rnd(360));
+		Display.ItemDisplay poolIn = show(lv, from.add(0, .04, 0), "dsh_sink_ring", .35f, Rooms.rnd(360));
 		x.held.add(poolIn);
 		snd(lv, from, "whisper", 1.7, .65);
 		// Ticks 0..12: smoothly sink down into the shadow pool in the hole
@@ -607,7 +608,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		then(x, 13, () -> {
 			x.gone = 1;
 			poolIn.discard();
-			Display.ItemDisplay poolOut = show(lv, dest.add(0, .04, 0), "dsh_pool", 1.4f, Rooms.rnd(360));
+			Display.ItemDisplay poolOut = show(lv, dest.add(0, .04, 0), "dsh_sink_ring", 1.45f, Rooms.rnd(360));
 			x.held.add(poolOut);
 			Duel.rise(lv, dest, "dsh_ooze", 1.5f, 22);
 			snd(lv, dest, "draw", 1.6, .8);

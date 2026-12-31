@@ -1079,6 +1079,7 @@ if __name__ == '__main__':
     import elite_art; elite_art.apply(OUTROOT + '/BlackMarket_RP', os.path.dirname(os.path.abspath(__file__)) + '/mod/src/main/resources')     # (6.8) the Elite Vorn
     import cakes_art; cakes_art.apply(OUTROOT + '/BlackMarket_RP')     # (6.9) the Cake's costumes
     import ward_art; ward_art.apply(OUTROOT + '/BlackMarket_RP')       # (8.0j) Zorp's Vorn Signal Jammer
+    import worldsend_art; worldsend_art.apply(OUTROOT + '/BlackMarket_RP')  # (8.1a) World's End + session art assets
     import item_tidy; item_tidy.apply(OUTROOT + '/BlackMarket_RP')
     # 2.98: a recoloured copy of an animated texture (a cosmetic _cN, a shiny) is an animated strip too - it takes its source's .mcmeta
     import glob, re as _re, shutil

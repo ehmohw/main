@@ -62,7 +62,7 @@ public final class Essences {
 	/** Builds a Holy Essence item (purified by the Lightbringer). */
 	public static ItemStack holyEssence(int count) {
 		ItemStack it = new ItemStack(Items.PAPER, Math.max(1, count));
-		it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "dawnshard"));
+		it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "holy_essence"));
 		it.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 		it.set(DataComponents.CUSTOM_NAME, Component.literal("Holy Essence")
 			.withStyle(s -> s.withColor(0xFFF2A6).withItalic(false)));

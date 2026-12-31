@@ -390,6 +390,7 @@ public final class Rooms {
 	private static String named(String t) {
 		t = t.replaceAll("^(the|mr\\.?|your|my) ", "");
 		if (t.isEmpty()) return null;
+		if (t.equals("end") || t.equals("world's end") || t.equals("worlds end") || t.equals("worldsend")) return WorldEnd.KEY;
 		for (Crew.Info i : Crew.everyone()) if (i.key().equals(t) || i.name().toLowerCase(Locale.ROOT).replaceAll("^(the|mr\\.?) ", "").equals(t)) return i.key();
 		for (Crew.Info i : Crew.everyone()) for (String w : i.name().toLowerCase(Locale.ROOT).split("[ ,.]+")) if (w.length() > 2 && w.equals(t) && !Set.of("the", "king", "queen", "dread").contains(w)) return i.key();
 		return null;
@@ -435,7 +436,7 @@ public final class Rooms {
 			for (ServerPlayer q : lv.players()) if (!q.isSpectator() && q.distanceToSqr(f) < near.distanceToSqr(f)) near = q;
 			if (near.distanceTo(f) > 8) continue;
 			String no = null, name = info(key).name();
-			if (!key.equals("chaos") && !key.equals("shadow") && s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
+			if (!key.equals("chaos") && !key.equals("shadow") && !key.equals("worldsend") && s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
 			else if (!Dex.met(near, key)) no = "You haven't met " + name + " yet.";
 			else for (var e : data.rooms.entrySet()) if (!e.getKey().equals(id) && e.getValue().key.equals(key) && no(e.getValue()) == no1 && e.getValue().owner.equals(near.getUUID().toString()))
 				no = (no1 == 1 ? name + " has a room already" : name + " has a Room " + no1 + " already") + ", at " + e.getValue().x + " " + e.getValue().y + " " + e.getValue().z + ". Another one's \"" + name + "'s Room " + (no(all(near.getUUID() + "|" + key).getLast().getValue()) + 1) + "\".";
@@ -595,6 +596,11 @@ public final class Rooms {
 				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
 				l.host = ChaosGem.spawnRoomHost(lv, l.r.owner, l.r.ownerName, v, fyaw, UUID.fromString(l.id));
 			} finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
+		} else if (l.r.key.equals("worldsend")) {
+			try {
+				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
+				l.host = WorldEnd.spawnRoomHost(lv, l.r.owner, v, fyaw);
+			} finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
 		} else {
 			try { Life.at(a, "execute at @s run function bm:p68/spawn_" + body(l.r.key)); }
 			finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
@@ -672,6 +678,7 @@ public final class Rooms {
 			if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); l.anchor = null; }
 		}
 		if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.entityTags().contains(ChaosGem.HOST_TAG)) ChaosGem.discardRoomHost(cw);
+		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf ww && ww.entityTags().contains(WorldEnd.HOST_TAG)) WorldEnd.discardRoomHost(ww);
 		else if (!host.isRemoved() && host.level() instanceof ServerLevel lv) net.blackmarket.companion.body.OneOfEach.remove(lv, host);
 	}
 
@@ -690,6 +697,7 @@ public final class Rooms {
 		stop(l);
 		if (l.host != null && l.host.isAlive()) {
 			if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.entityTags().contains(ChaosGem.HOST_TAG)) ChaosGem.discardRoomHost(cw);
+			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf ww && ww.entityTags().contains(WorldEnd.HOST_TAG)) WorldEnd.discardRoomHost(ww);
 			else { hushUntil = Life.now + 5; Life.at(l.host, "execute at @s run function bm:p68/drop"); }
 		}
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
@@ -706,6 +714,7 @@ public final class Rooms {
 			int n = STRAY.merge(e.getUUID(), 1, Integer::sum);
 			if (n == 3 || n == 8) {
 				if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.entityTags().contains(ChaosGem.HOST_TAG)) ChaosGem.discardRoomHost(cw);
+				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf ww && ww.entityTags().contains(WorldEnd.HOST_TAG)) WorldEnd.discardRoomHost(ww);
 				else { hushUntil = Life.now + 5; Life.at(e, "execute at @s run function bm:p68/drop"); }
 			}
 			if (n > 14) { e.discard(); STRAY.remove(e.getUUID()); }
@@ -975,7 +984,7 @@ public final class Rooms {
 		if (in && Life.now >= l.nextDread && Words.say(p, f, Dangers.word(l.r.key, "r.dread"), l.nextDread == 0 || Life.now - l.nextDread > 1200 ? Chatter.Kind.ANSWER : Chatter.Kind.REACT, "", "")) l.nextDread = Life.now + 700 + rnd(500);
 	}
 
-	private static final Set<String> SILENT_CROSS = Set.of("gem", "chaos", "wil", "stalker", "mireling", "spawner", "bones", "lantern", "shadow");
+	private static final Set<String> SILENT_CROSS = Set.of("gem", "chaos", "wil", "stalker", "mireling", "spawner", "bones", "lantern", "shadow", "worldsend");
 
 	/** Finds a placed Golden Cross (bm.gcd) inside or mounted on the walls of this follower's room. */
 	private static Display.ItemDisplay roomCross(ServerLevel lv, Live l) {
