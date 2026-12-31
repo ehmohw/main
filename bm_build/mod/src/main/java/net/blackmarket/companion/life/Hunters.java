@@ -34,7 +34,7 @@ import java.util.UUID;
  *   The Trapper throws a net: held fast till it's struggled out, or till you hit the Trapper (or cut it: a punch on whoever's under it).
  *   The Marksman lines up a shot, and you can see the line: a bolt that goes through armor, and takes a bite of however much life there is.
  *   The Crier's shout: nothing that hears it heals for eight seconds, whatever you give it.
- * Hard mode, by day or night, under the sky, for a follower with all three of Ava's honors; an hour or so apart. Every blow's shown before it lands. /bmcompanion switch hunters; /bmcompanion town hunt (operators). None of it's saved.
+ * Hard mode, at night, under a clear sky and away from any lamp (or room of yours), for a follower with all three of Ava's honors; 15 to 25 days apart, once you've seen one off. Every blow's shown before it lands. /bmcompanion switch hunters; /bmcompanion town hunt (operators). None of it's saved.
  */
 public final class Hunters {
 	private Hunters() {}
@@ -54,10 +54,16 @@ public final class Hunters {
 	/** (Life, each second, for each of you) */
 	static void look(MinecraftServer s, ServerPlayer p) {
 		if (!Shadows.LIVE || p.isSpectator() || p.isCreative() || !Shadows.hard(s) || Shadows.score(s, "#sw_hunt", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.dimension() != net.minecraft.world.level.Level.OVERWORLD || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
-		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + 18000 + Rooms.rnd(24000)); if (Life.now < at) return;
-		Life.S st = Shadows.best(p); if (st == null || Shadows.tier(p, st.r.key) < 3 || !lv.canSeeSky(p.blockPosition()) || on(p) || Chatter.hushed(p) || Rooms.LIVE.values().stream().anyMatch(l -> l.r.owner.equals(p.getStringUUID()) && l.host != null && l.host.level() == lv && l.host.distanceTo(p) < 40)) { NEXT.put(p.getUUID(), Life.now + 600); return; }
-		NEXT.put(p.getUUID(), Life.now + (call(p, st) ? 60000 + Rooms.rnd(40000) : 600));
+		if (Life.now < NEXT.getOrDefault(p.getUUID(), 0) || on(p)) return; NEXT.put(p.getUUID(), Life.now + 600);
+		// (7.7d, the owner: "make them rare, hard-mode exclusives. If you fend one off, pause them for 15-25 days before the next can occur. Only in low light in a clear sky. So bases are safe": by the world's days, kept with the world)
+		Town.House h = Town.of(p.getUUID()); long day = Ties.today(); if (h.hunt < 0 || h.hunt > day + 25) rest(p, 5, 10); if (day < h.hunt || lv.isRaining()) return;
+		Life.S st = Shadows.best(p); if (st == null || Shadows.tier(p, st.r.key) < 3 || Chatter.hushed(p) || !open(lv, p) || !open(lv, st.f) || !Life.chance(.12)
+			|| Rooms.rooms().stream().anyMatch(r -> r.owner.equals(p.getStringUUID()) && r.dim.equals(lv.dimension().identifier().toString()) && p.distanceToSqr(r.x, r.y, r.z) < 64 * 64)) return;
+		if (call(p, st)) rest(p, 8, 14);
 	}
+	/** out under the sky, in the dark: no roof, no lamps */
+	private static boolean open(ServerLevel lv, net.minecraft.world.entity.Entity e) { return lv.canSeeSky(e.blockPosition().above()) && Shadows.dark(lv, e.blockPosition()); }
+	private static void rest(ServerPlayer p, int from, int to) { Town.of(p.getUUID()).hunt = Ties.today() + from + Rooms.rnd(to - from + 1); Town.dirty = true; }
 	static boolean now(ServerPlayer p) { Life.S b = Shadows.best(p); if (b == null) for (Life.S st : Life.crew(p)) if (st.f.isAlive()) b = st; return b != null && call(p, b); }
 
 	private static boolean call(ServerPlayer p, Life.S st) {
@@ -127,7 +133,7 @@ public final class Hunters {
 	}
 	/** (Life: whoever hits the Trapper has the net off) */
 	static void hurt(LivingEntity e) { if (e.entityTags().contains(TAG)) for (Net n : List.copyOf(NETS)) if (n.h.who[0] == e) free(n); }
-	private static void won(Hunt h) {
+	private static void won(Hunt h) { rest(h.p, 15, 25);
 		if (h.who[2].level() instanceof ServerLevel lv) { Vec3 at = h.who[2].position(); if (at.distanceTo(h.p.position()) > 48) at = h.p.position(); Shadows.run(lv, at, "summon minecraft:experience_orb ~ ~0.6 ~ {Value:260s}"); for (int i = 0; i < 2; i++) Shadows.run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:entities/champion/pillager"); Shadows.run(lv, h.p.position(), "playsound minecraft:event.raid.horn neutral @a[distance=..8] ~ ~ ~ 24 1.4"); }
 		if (h.of.isAlive() && Life.STATES.get(h.of) instanceof Life.S st) { Memory.gain(st, 8); Duo.later(24, () -> { if (st.f.isAlive()) Words.say(h.p, st.f, Dangers.word(st.r.key, "hu.won"), Chatter.Kind.REACT, "happy", "cheer"); }); } h.p.sendSystemMessage(Component.literal("The Hunters won't be collecting. The price on " + (h.name.startsWith("The ") ? "the " + h.name.substring(4) : h.name) + " has just gone up.").withColor(0xE0A060).withStyle(z -> z.withItalic(true))); end(h);
 	}
