@@ -161,7 +161,7 @@ public final class Life {
 		Reactions.init();
 		Hearts.init();
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(s -> Quips.tick());       // (3.6y: whose words they were)
-		Touch.init(); OwnShadow.init(); Ferro.init(); Shadows.init(); Duel.init(); Elites.init(); OwnElite.init(); Dragging.init();
+		Touch.init(); OwnShadow.init(); Ferro.init(); Shadows.init(); Duel.init(); Felt.init(); Elites.init(); OwnElite.init(); Dragging.init();
 		EmmaAxe.init();
 		GearCombos.init();
 		Barefoot.init();   // [feet]
