@@ -58,6 +58,7 @@ public final class Shadows {
 	private static final class Beat { final Map<Integer, Object[]> at = new HashMap<>(); }
 	private static final class Sh { Limbs grab; int jab = Life.now + 200, scorch; int grabAt, high, reach; boolean gripped; int wet; Vec3 land;
 		boolean wait, poked, idled; int stir; long clock; Life.S first; int tier; Display.ItemDisplay rift;
+		int pitTicks, pitCd;
 		Mob host; TamableAnimal of; ServerPlayer p; final Map<Integer, Display.ItemDisplay> parts = new HashMap<>(); final Deque<Beat> film = new ArrayDeque<>(); ServerBossEvent bar; int born = Life.now, blow = Life.now + 40, lunge = Life.now + 120, n, lost; String name = ""; double tall = 1.8; boolean going, eager, crossed, kept, seen; int seq, busy, last = -1, second, maw = Life.now + 300; Display.ItemDisplay eyes; int head = -1; String eye = ""; LivingEntity prey; final List<Mob> crew = new ArrayList<>(); final List<Display> held = new ArrayList<>(); int stun; final OwnShadow.Drips drip = new OwnShadow.Drips(); final OwnShadow.Belly belly = new OwnShadow.Belly(); OwnShadow.Puppet pup; Display.ItemDisplay trunk; String trunkOf = ""; Vec3 stood = Vec3.ZERO; String as = ""; final Duel.Hide hide = new Duel.Hide(); float sink; int rageAt, dying, swing = -100, rest, gone; boolean raging; final Deque<Integer> verse = new ArrayDeque<>(); int way = 1, gone0, shut, fury, madAt = Life.now + 200, snuffAt = Life.now + 420; Limbs limbs; Snare snare; int hold = Life.now + 460; Duel.Volley ball; Display.ItemDisplay beam, halo, cross; OwnShadow.Belly belly() { return pup != null ? pup.belly : belly; }
 	}
 	private static final List<Sh> ALL = new ArrayList<>();
@@ -383,6 +384,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		if (dry(lv, x, prey)) return;
 		if (Life.now % 20 == 0) for (Mob m : x.crew) if (m.isAlive() && m.entityTags().contains("bm.mire")) awake(m);
 		if (cornered(lv, x)) return;
+		if (escapeHole(lv, x)) return;
 		if (snuff(lv, x)) return;
 		if (yank(lv, x)) return;
 		if (x.snare == null && Life.now > x.hold) x.snare = Snare.start(lv, h, "bm.mire", "dsh_limb", "dsh_limbtip", 0xD01838, x.p, () -> x.host.isAlive() && x.dying == 0); if (x.snare == null && x.raging && Life.now > x.hold) x.snare = Snare.self(lv, h, null, 0xD01838, x.p, () -> x.host.isAlive() && x.dying == 0);
@@ -563,6 +565,74 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		then(x, 42, () -> { Vec3 to = null; for (int i = 0; i < 12 && to == null; i++) { Vec3 v = spot(lv, x.p, 3, 9, false); if (v != null && walls(lv, h, v, .55) < 4 && walls(lv, h, v, 1.5) < 4 && lv.noCollision(h, h.getDimensions(h.getPose()).makeBoundingBox(v.add(0, .05, 0)))) to = v; } if (to == null) return;
 			for (Vec3 q : new Vec3[] { h.position(), to }) { lv.sendParticles(ParticleTypes.SQUID_INK, q.x, q.y + .6, q.z, 40, .4, .7, .4, .06); ring(lv, q, 1.2, 0xD01838, 1.4f); } snd(lv, to, "whisper", 2, .7); h.teleportTo(to.x, to.y, to.z); h.resetFallDistance(); face(h, x.p.position()); });
 		then(x, 56, () -> { x.rest = 0; x.lunge = Life.now; h.addEffect(new MobEffectInstance(MobEffects.SPEED, 160, 1, false, false)); }); return true;
+	}
+	/** 8.0k: Dread Shadow hole-escape teleport ("Abyssal Sink & Re-Emerge") when knocked into a pit while the player stays on the surface. */
+	private static boolean escapeHole(ServerLevel lv, Sh x) {
+		Mob h = x.host;
+		if (Life.now % 5 != 0 || x.dying > 0 || x.crossed || x.stun > Life.now || Life.now < x.busy || Life.now < x.pitCd) return false;
+		if (x.snare != null && x.snare.busy()) return false;
+		if (!x.p.isAlive() || x.p.level() != lv || x.p.distanceTo(h) > 54) { x.pitTicks = 0; return false; }
+		double dy = x.p.getY() - h.getY();
+		boolean trappedBelow = dy > 3.2 || (dy > 1.8 && h.distanceTo(x.p) > 12 && !h.hasLineOfSight(x.p));
+		if (!trappedBelow) { x.pitTicks = Math.max(0, x.pitTicks - 10); return false; }
+		x.pitTicks += 5;
+		if (x.pitTicks < 65) return false;
+		Vec3 to = null;
+		for (int i = 0; i < 14 && to == null; i++) {
+			Vec3 v = spot(lv, x.p, 5, 10, false);
+			if (v != null && Math.abs(v.y - x.p.getY()) <= 2.5 && lv.noCollision(h, h.getDimensions(h.getPose()).makeBoundingBox(v.add(0, .05, 0)))) to = v;
+		}
+		if (to == null) to = floor(lv, x.p.position().add(4.5, 0, 0));
+		if (to == null || !lv.noCollision(h, h.getDimensions(h.getPose()).makeBoundingBox(to.add(0, .05, 0)))) return false;
+
+		x.pitTicks = 0; x.pitCd = Life.now + 240;
+		stop(x); x.belly().gone(); x.busy = Life.now + 34; x.rest = 0;
+		Vec3 from = h.position(); Vec3 dest = to;
+		Display.ItemDisplay poolIn = show(lv, from.add(0, .04, 0), "dsh_pool", .25f, Rooms.rnd(360));
+		x.held.add(poolIn);
+		snd(lv, from, "whisper", 1.7, .65);
+		// Ticks 0..12: smoothly sink down into the shadow pool in the hole
+		for (int k = 0; k <= 12; k++) {
+			int q = k;
+			then(x, k, () -> {
+				x.sink = (float) ((x.tall + .6) * (q / 12.0));
+				size(poolIn, .35f + (q / 12f) * 1.15f);
+				if (q % 2 == 0) {
+					lv.sendParticles(ParticleTypes.SQUID_INK, from.x, from.y + .4, from.z, 8, .4, .3, .4, .06);
+					ring(lv, from, 1.0 + q * .08, 0xD01838, 1.3f);
+				}
+			});
+		}
+		// Tick 13: vanish completely from pit + telegraph rising shadow pool on the surface
+		then(x, 13, () -> {
+			x.gone = 1;
+			poolIn.discard();
+			Display.ItemDisplay poolOut = show(lv, dest.add(0, .04, 0), "dsh_pool", 1.4f, Rooms.rnd(360));
+			x.held.add(poolOut);
+			Duel.rise(lv, dest, "dsh_ooze", 1.5f, 22);
+			snd(lv, dest, "draw", 1.6, .8);
+			ring(lv, dest, 2.2, 0xFF1028, 1.5f);
+			Duo.later(22, poolOut::discard);
+		});
+		// Tick 17: teleport onto surface & begin rising out of the pool
+		then(x, 17, () -> {
+			h.teleportTo(dest.x, dest.y, dest.z);
+			h.resetFallDistance();
+			h.setDeltaMovement(Vec3.ZERO);
+			face(h, x.p.position());
+			x.gone = 0;
+			snd(lv, dest, "wake", 1.5, 1.1);
+			lv.sendParticles(ParticleTypes.SQUID_INK, dest.x, dest.y + .5, dest.z, 26, .45, .5, .45, .1);
+		});
+		for (int k = 17; k <= 30; k++) {
+			int q = k - 17;
+			then(x, k, () -> {
+				x.sink = (float) Math.max(0, (x.tall + .5) * (1.0 - q / 13.0));
+				if (q % 3 == 0) ring(lv, dest, 1.6 - q * .06, 0xD01838, 1.3f);
+			});
+		}
+		then(x, 31, () -> { x.sink = 0; x.lunge = Math.min(x.lunge, Life.now + 20); });
+		return true;
 	}
 	/** (Touch's ALLOW_DAMAGE) something holy: whatever it was doing, it isn't */
 	static void holy(LivingEntity e, ServerPlayer p) {

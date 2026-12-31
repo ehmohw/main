@@ -40,7 +40,7 @@ import java.util.function.IntFunction;
  */
 final class AxiomFight {
 	private AxiomFight() {}
-	static final class Mind { int hot; int since = -1000, until, next = 60, oreNext = 100, skyNext = 200, clickNext, gunsNext, seq, combo; boolean sky, rode, dread; int rams, from; final Set<LivingEntity> been = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()); String move = ""; LivingEntity at, prey; Vec3 dash; int eatNext, bigNext; boolean busy() { return Life.now < until || sky; } }
+	static final class Mind { int hot; int since = -1000, until, next = 60, oreNext = 100, skyNext = 200, clickNext, gunsNext, seq, combo; boolean sky, rode, dread, holy; int rams, from; final Set<LivingEntity> been = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()); String move = ""; LivingEntity at, prey; Vec3 dash; int eatNext, bigNext; boolean busy() { return Life.now < until || sky; } }
 
 	// ================================================================ pieces
 	private static final class Piece { Display.ItemDisplay d; ServerLevel lv; int t, life; IntFunction<Vec3> at; IntFunction<Float> size; Vec3 spin; Runnable end; int trail = -1; }
@@ -339,6 +339,7 @@ final class AxiomFight {
 	// ================================================================ the Skyfire
 	private static void launch(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a) { Mind m = a.mind; m.seq++; m.dash = null; m.sky = true; m.dread = false; m.since = Life.now; m.skyNext = Life.now + 440 - 60 * Axiom.tier(p); a.charge = 0; f.getNavigation().stop(); Life.gesture(f, "ax_sky", 104, -1); sound(f, "block.beacon.activate", 1, .7); sound(f, "block.piston.contract", 1, .5); }
 	private static void sky(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, boolean on) {
+		if (a.mind.holy) { AxiomPlus.stormSpinning(p, f, lv, a, on); return; }
 		if (a.mind.dread) { AxiomPlus.spinning(p, f, lv, a, on); return; }
 		Mind m = a.mind; int t = Life.now - m.since; f.getNavigation().stop(); f.resetFallDistance(); if (on) p.resetFallDistance(); double y; boolean flew = a.fly;
 		if (t < 16) { f.setDeltaMovement(0, flew ? -.05 : f.getDeltaMovement().y, 0); lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, f.getX(), f.getY() + .4, f.getZ(), 5 + t, 1.2, .3, 1.2, .1); if (t % 4 == 0) sound(f, "block.beacon.ambient", .8, .8 + t * .06); f.syncVelocity = true; return; }

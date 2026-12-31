@@ -8,7 +8,7 @@ Builds crisp voxel-cuboid speed parts on Axiom's exact joints (`axiom_art.PIVOT`
 Pure Python stdlib (no Pillow required), so it runs cleanly in both Linux `gen_rp.py` and Windows packaging."""
 import copy, glob, json, math, os, random, re, struct, sys, zlib
 
-SKINS = [''] + [f'_c{i}' for i in range(1, 8)] + ['_rust', '_dread', '_vorn']
+SKINS = [''] + [f'_c{i}' for i in range(1, 8)] + ['_rust', '_dread', '_vorn', '_holy']
 DIRS = ('north', 'south', 'east', 'west', 'up', 'down')
 
 

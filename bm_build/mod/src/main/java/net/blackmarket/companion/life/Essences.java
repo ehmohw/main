@@ -114,8 +114,8 @@ public final class Essences {
 				return purifyWithLightbringer(p, lv, f, held, isDread);
 			}
 
-			// Preserve Axiom's Dread skin unlock handler (Axiom.java handles shadow_essence on Axiom)
-			if ("axiom".equals(key) && isShadow) {
+			// Preserve Axiom's Dread & Holy skin unlock handlers (Axiom.java handles shadow_essence and first holy_essence on Axiom)
+			if ("axiom".equals(key) && (isShadow || isHoly && !Axiom.knows(p, "holy"))) {
 				return InteractionResult.PASS;
 			}
 

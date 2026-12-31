@@ -51,6 +51,7 @@ public final class Ui {
 					else if (op.equals("pw_list")) partners(s, p);
 					else if (op.equals("cmd") && msg.tag().getStringOr("c", "").startsWith("fire_")) net.blackmarket.companion.life.Axiom.trigger(p, msg.tag().getStringOr("c", "").equals("fire_on"));
 					else if (op.equals("cmd") && msg.tag().getStringOr("c", "").equals("drill")) net.blackmarket.companion.life.Axiom.drillKey(p);
+					else if (op.equals("cmd") && msg.tag().getStringOr("c", "").equals("axplus_holy")) net.blackmarket.companion.life.Axiom.holyKey(p);
 					else if (op.equals("cmd") && msg.tag().getStringOr("c", "").startsWith("axplus_")) net.blackmarket.companion.life.Axiom.plusKey(p, msg.tag().getStringOr("c", "").endsWith("shield"));
 					else if (op.equals("cmd") && msg.tag().getStringOr("c", "").equals("autoguns")) net.blackmarket.companion.life.Axiom.autoKey(p);
 					else if (op.equals("front")) net.blackmarket.companion.life.Front.pick(p, msg.tag().getIntOr("id", -1));      // (4.4c: the pick key)

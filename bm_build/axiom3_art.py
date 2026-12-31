@@ -7,7 +7,8 @@ from fol5_kit import hexc, mix
 import axiom_art as A
 
 COATS = {'dread': dict(steel=('#08060a', '#141018', '#221a24', '#3a2c38'), blue=('#0a060a', '#1a0e14', '#2c141c', '#4a1c28'), dark='#050406', trim='#5a1420', eye=('#ff2038', '#5a0410'), core=('#ffd0c8', '#ff2a3e', '#7a0414')),
-         'vorn': dict(steel=('#17122c', '#2c2352', '#4a3c86', '#8f7ede'), blue=('#0a1416', '#12282a', '#1c4040', '#3a7a70'), dark='#0c1410', trim='#6a58b8', eye=('#5cff70', '#0a5a1c'), core=('#e8ffe0', '#5cff70', '#14842c'))}
+         'vorn': dict(steel=('#17122c', '#2c2352', '#4a3c86', '#8f7ede'), blue=('#0a1416', '#12282a', '#1c4040', '#3a7a70'), dark='#0c1410', trim='#6a58b8', eye=('#5cff70', '#0a5a1c'), core=('#e8ffe0', '#5cff70', '#14842c')),
+         'holy': dict(steel=('#d6cfbe', '#ebe5d6', '#f8f4e8', '#ffffff'), blue=('#b88418', '#dfa82c', '#f8cf5c', '#fff4bc'), dark='#4c3e26', trim='#fff0a6', eye=('#fff8c8', '#d89a18'), core=('#ffffff', '#fff2a0', '#6ae8ff'))}
 
 
 def dread(im, k):
@@ -46,11 +47,30 @@ def vorn(im, k):
     return im
 
 
+def holy(im, k):
+    """8.0k: sanctified marble-ivory & gilded gold filigree with radiant sky-gold inlays."""
+    if k.startswith('face') or k in ('glow', 'core'): return im
+    im = im.copy(); W, H = im.size; px = im.load()
+    gold_hi = hexc('#fff4b8')[:3] + (255,)
+    gold_lo = hexc('#cfa02c')[:3] + (255,)
+    for i in range(W):
+        for b in (0, 1, H - 2, H - 1):
+            if px[i, b][3]: px[i, b] = gold_hi if b < 2 else gold_lo
+        for b in (0, 1, W - 2, W - 1):
+            if px[b, i][3]: px[b, i] = gold_hi if b < 2 else gold_lo
+    if k in ('bl', 'bl2', 'st', 'st2'):
+        mid = W // 2
+        for y in range(4, H - 4):
+            if px[mid, y][3] and (y % 6) < 4:
+                px[mid, y] = hexc('#fffbe0')[:3] + (255,)
+    return im
+
+
 def apply(rp):
     T, M, I = (os.path.join(rp, 'assets/bm', q) for q in ('textures/block', 'models/item', 'items')); n = 0
     hi, lo = (hexc(c) for c in A.ORES['gold']); to = tuple(hexc(c) for c in ('#d08aff', '#5a2a78'))
     for coat, col in COATS.items():
-        ink = dict(A.C, **col); fn = {'dread': dread, 'vorn': vorn}[coat]
+        ink = dict(A.C, **col); fn = {'dread': dread, 'vorn': vorn, 'holy': holy}[coat]
         for k, im in A.texs(ink).items(): fn(im, k).save(f'{T}/qm_{k}_{coat}.png')
         g = A.visor('gold', ink).convert('RGBA'); px = g.load()
         for x in range(g.width):

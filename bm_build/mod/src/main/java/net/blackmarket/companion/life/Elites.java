@@ -120,6 +120,7 @@ public final class Elites {
 	// ================================================================ one of them
 	private static final class El {
 		boolean wait, poked, idled; int stir; long clock; Display.ItemDisplay sign;
+		int pitTicks, pitCd;
 		final Duel.Hide hide = new Duel.Hide(); String k; int col; Mob host; ServerPlayer p; Rig rig; ServerBossEvent bar; int born = Life.now, busy, rest, lunge, seq, rageAt, dying, last = -1, way = 1, orbit, second, toy = Life.now + 300, lost, jam = Life.now + 260; boolean raging, seen, eager, dark; float sky; double lift; final Deque<Integer> verse = new ArrayDeque<>(); final List<Display> held = new ArrayList<>(); final List<Mob> crew = new ArrayList<>(); Limbs limbs; Duel.Volley ball; Snare snare; Display.ItemDisplay beam, pilot; Vec3 out, land; LivingEntity prey; String m(String s) { return "vel_" + k + "_" + s; }
 	}
 	private static final List<El> ALL = new ArrayList<>();
@@ -218,6 +219,7 @@ public final class Elites {
 		if (x.snare != null && x.snare.busy()) { x.verse.clear(); x.busy = Math.max(x.busy, Life.now + 8); face(h, x.snare.who().position()); if (Life.now % 40 == 0) x.rig.set("grab", .4f); }
 		if (x.snare != null && x.snare.over()) { x.toy = Life.now + x.snare.cool(); x.snare = null; }
 		if (Life.now < x.busy) { h.getNavigation().stop(); return; }
+		if (escapeHole(lv, x)) return;
 		if (x.snare != null && x.snare.ripe()) { LivingEntity t = x.snare.who(); x.snare.mine = true; x.seq++; x.verse.clear(); execute(lv, x, t); return; }              // (somebody's being held still for it)
 		if (!x.verse.isEmpty()) { int k = x.verse.poll(); x.last = k; x.seq++; h.getNavigation().stop(); face(h, prey.position()); play(lv, x, prey, k); x.busy += x.raging ? 8 : 13; if (x.verse.isEmpty()) { x.rest = x.busy + (x.raging ? 36 : 50) - (x.eager ? 8 : 0); x.lunge = x.rest + (x.raging || x.eager ? 24 + Rooms.rnd(20) : 44 + Rooms.rnd(36)); int s = x.seq; Duo.later(x.busy - Life.now + 2, () -> { if (x.seq == s && ALL.contains(x) && x.dying == 0) x.rig.set("", .14f); }); } return; }
 		if (Life.now < x.rest) { h.getNavigation().stop(); if (Life.now % 6 == 0) lv.sendParticles(ParticleTypes.CLOUD, h.getX(), h.getY() + x.rig.tall() * .8, h.getZ(), 2, .2, .1, .2, .01); return; }
@@ -251,6 +253,76 @@ public final class Elites {
 	/** a mark on the ground, that shrinks to nothing as what it's for arrives */
 	private static void mark(ServerLevel lv, El x, Vec3 g, double r, int ticks) { Display.ItemDisplay d = put(lv, x, g.add(0, .07, 0), "hex", (float) (r / .9), 0); for (int k = 1; k <= ticks; k += 2) { int q = k; Duo.later(k, () -> Shadows.turn(d, (float) (r / .9) * (1 - .55f * q / ticks), new Quaternionf().rotateY(q * .12f))); } Duo.later(ticks + 1, d::discard); for (int k = 0; k < ticks; k += 6) Duo.later(k, () -> Shadows.ring(lv, g, r, x.col, 1f)); }
 	private static void shock(ServerLevel lv, El x, Vec3 c, int far) { for (int i = 1; i <= far; i++) { int q = i; Duo.later(i, () -> { Shadows.ring(lv, c, q, x.col, 1.9f); Shadows.ring(lv, c, q - .5, 0x101418, 2.2f); }); } }
+
+	/** 8.0k: Elite Vorn hole-escape teleport ("Orbital Recall & Phase Drop") when knocked into a pit while the player stays on the surface. */
+	private static boolean escapeHole(ServerLevel lv, El x) {
+		Mob h = x.host;
+		if (Life.now % 5 != 0 || x.dying > 0 || Life.now < x.pitCd) return false;
+		if (x.snare != null && x.snare.busy()) return false;
+		if (!x.p.isAlive() || x.p.level() != lv || x.p.distanceTo(h) > 60) { x.pitTicks = 0; return false; }
+		double dy = x.p.getY() - h.getY();
+		boolean trappedBelow = dy > 3.2 || (dy > 1.8 && h.distanceTo(x.p) > 14 && !h.hasLineOfSight(x.p));
+		if (!trappedBelow) { x.pitTicks = Math.max(0, x.pitTicks - 10); return false; }
+		x.pitTicks += 5;
+		if (x.pitTicks < 65) return false;
+		Vec3 to = null;
+		for (int i = 0; i < 14 && to == null; i++) {
+			Vec3 v = Shadows.spot(lv, x.p, 6, 11, false);
+			if (v != null && Math.abs(v.y - x.p.getY()) <= 2.5 && lv.noCollision(h, h.getDimensions(h.getPose()).makeBoundingBox(v.add(0, .05, 0)))) to = v;
+		}
+		if (to == null) to = floor(lv, x.p.position().add(5.0, 0, 0));
+		if (to == null || !lv.noCollision(h, h.getDimensions(h.getPose()).makeBoundingBox(to.add(0, .05, 0)))) return false;
+
+		x.pitTicks = 0; x.pitCd = Life.now + 240;
+		stop(x); x.busy = Life.now + 38; x.rest = 0;
+		Vec3 from = h.position(); Vec3 dest = to;
+		Display.ItemDisplay beamUp = put(lv, x, from, "beam", .01f, 0);
+		column(beamUp, 1.8f, 3.2f, 4);
+		x.rig.set("crouch", .28f);
+		snd(lv, from, "charge", 1.7, 1.25);
+		// Ticks 0..13: suit rockets straight up the recall beam out of the pit
+		for (int k = 0; k <= 13; k++) {
+			int q = k;
+			then(x, k, () -> {
+				x.sky = (float) (24.0 * Math.pow(q / 13.0, 1.4));
+				if (q % 2 == 0) dust(lv, x.col, 1.5f, from.add(0, 1 + q * .8, 0), 6, .7);
+			});
+		}
+		// Tick 14: collapse recall beam, lock targeting hex & drop beam onto surface destination, teleport host
+		Display.ItemDisplay[] beamDown = { null };
+		then(x, 14, () -> {
+			column(beamUp, .02f, 3.2f, 4);
+			Duo.later(5, beamUp::discard);
+			mark(lv, x, dest, 3.2, 18);
+			beamDown[0] = put(lv, x, dest, "beam", .01f, 0);
+			column(beamDown[0], 2.0f, 3.2f, 5);
+			snd(lv, dest, "drop", 1.6, 1.3);
+			h.teleportTo(dest.x, dest.y, dest.z);
+			h.resetFallDistance();
+			h.setDeltaMovement(Vec3.ZERO);
+			face(h, x.p.position());
+			x.sky = 22f;
+		});
+		// Ticks 18..32: plunge down the surface drop beam
+		for (int k = 18; k <= 32; k++) {
+			int q = k - 18;
+			then(x, k, () -> {
+				x.sky = (float) (22.0 * Math.pow(Math.max(0, 1.0 - q / 14.0), 1.4));
+				if (q % 2 == 0) dust(lv, x.col, 1.5f, dest.add(0, Math.max(.5, x.sky), 0), 5, .7);
+			});
+		}
+		// Tick 32: slam landing shockwave on the surface!
+		then(x, 32, () -> {
+			x.sky = 0;
+			x.rig.set("crouch", .5f);
+			snd(lv, dest, "step", 2.4, .65);
+			shock(lv, x, dest, 6);
+			AxiomFight.dust(lv, dest, 2.0, 28);
+			if (beamDown[0] != null) { column(beamDown[0], .02f, 3.2f, 5); Duo.later(6, beamDown[0]::discard); }
+		});
+		then(x, 36, () -> { x.rig.set("", .16f); x.lunge = Math.min(x.lunge, Life.now + 20); });
+		return true;
+	}
 
 	// ================================================================ how it comes: out of the sky, down its own light
 	private static void comes(ServerLevel lv, El x, int k) {

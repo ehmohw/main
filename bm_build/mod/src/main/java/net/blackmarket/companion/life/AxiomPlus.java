@@ -39,11 +39,12 @@ public final class AxiomPlus {
 	// ================================================================ the shield
 	private static final int LASTS = 400, LONG = 900, AGAIN = 6000;
 	private static final class Shield { TamableAnimal f; ServerPlayer p; ServerLevel lv; int lasts = LASTS, from = Life.now, hitAt = -100, hot = -1, thru = -999, arcCd; float hp, most; double r; final List<Display.ItemDisplay> pane = new ArrayList<>(); final List<Vec3> way = new ArrayList<>(); boolean told, wf; }
-	private static final Map<TamableAnimal, Shield> UP = new HashMap<>(); private static final Map<java.util.UUID, Integer> NEXT = new HashMap<>(), SPIN = new HashMap<>();
+	private static final Map<TamableAnimal, Shield> UP = new HashMap<>(); private static final Map<java.util.UUID, Integer> NEXT = new HashMap<>(), SPIN = new HashMap<>(), HOLY_SPIN = new HashMap<>(), HOLY_ZAP = new HashMap<>();
+	private static final Map<LivingEntity, Integer> BOSS_COUNTER_CD = new java.util.WeakHashMap<>();
 	static void init() {
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> UP.isEmpty() || !stops(e, src, n));
 	}
-	static void stopping() { for (Shield s : List.copyOf(UP.values())) for (Display d : s.pane) d.discard(); UP.clear(); NEXT.clear(); SPIN.clear(); }
+	static void stopping() { for (Shield s : List.copyOf(UP.values())) for (Display d : s.pane) d.discard(); UP.clear(); NEXT.clear(); SPIN.clear(); HOLY_SPIN.clear(); HOLY_ZAP.clear(); BOSS_COUNTER_CD.clear(); }
 	/** 7.0, the owner: "Axiom had two overlapping shields for a moment": it was kept by the body he had on, and he's had a new one since (called back, swapped, through a portal), that knew nothing of the shield, nor of the wait. They're his owner's: one shield, one wait, whichever body it is, and it goes over to the new one */
 	private static java.util.UUID whose(TamableAnimal f) { return f.getOwnerReference() != null ? f.getOwnerReference().getUUID() : f.getUUID(); }
 	private static void adopt(TamableAnimal f, ServerLevel lv) { if (UP.containsKey(f) || f.isRemoved()) return; for (Shield s : List.copyOf(UP.values())) if (s.f != f && whose(s.f).equals(whose(f))) { UP.remove(s.f); if (UP.containsKey(f) || s.lv != lv) { for (Display d : s.pane) d.discard(); continue; } s.f = f; UP.put(f, s); } }
@@ -215,8 +216,231 @@ public final class AxiomPlus {
 		Life.gesture(f, "stop", 0, -1); Axiom.jam(f, 0, 90); f.setInvulnerableTime(0); f.hurtServer(lv, lv.damageSources().indirectMagic(e, e), (float) (12 + f.getMaxHealth() * .12)); Vec3 v = f.position().subtract(c).multiply(1, 0, 1); v = v.length() < .1 ? new Vec3(1, 0, 0) : v.normalize(); f.setDeltaMovement(v.x * 1.5, .7, v.z * 1.5); f.syncVelocity = true; Duo.later(12, () -> { if (f.isAlive()) { Life.gesture(f, "ax_land", 14, -1); Axiom.jam(f, 40, 80); } });
 	}
 	private static void land(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, boolean on) {
-		AxiomFight.Mind m = a.mind; m.at = null; if (on) { m.sky = m.dread = false; m.until = 0; a.fly = true; a.flew = Life.now; a.way = Vec3.ZERO; Life.gesture(f, "stop", 0, -1); return; } f.setDeltaMovement(0, -1.5, 0);
-		if (f.onGround() || f.isInWater() || f.getY() < lv.getMinY() || Life.now - m.since > 260) { m.sky = m.dread = false; m.until = Life.now + 14; f.setNoGravity(false); Life.gesture(f, "ax_land", 14, -1); AxiomFight.boomRing(lv, f.position(), 4); }
+		AxiomFight.Mind m = a.mind; m.at = null; if (on) { m.sky = m.dread = m.holy = false; m.until = 0; a.fly = true; a.flew = Life.now; a.way = Vec3.ZERO; Life.gesture(f, "stop", 0, -1); return; } f.setDeltaMovement(0, -1.5, 0);
+		if (f.onGround() || f.isInWater() || f.getY() < lv.getMinY() || Life.now - m.since > 260) { m.sky = m.dread = m.holy = false; m.until = Life.now + 14; f.setNoGravity(false); Life.gesture(f, "ax_land", 14, -1); AxiomFight.boomRing(lv, f.position(), 4); }
+	}
+
+	// ================================================================ 8.0k: Holy Lightning (Storm Spire Spin & Sanctified Arc Field)
+	private static final DustParticleOptions HOLY_GOLD = new DustParticleOptions(0xFFF2A6, 1.85f);
+	private static final DustParticleOptions HOLY_CYAN = new DustParticleOptions(0x7AE8FF, 1.65f);
+	private static final DustParticleOptions HOLY_WHITE = new DustParticleOptions(0xFFFFFF, 1.75f);
+
+	/** Move 1: Jump up, spin to build sanctified voltage, then rain crashing golden-cyan lightning onto multiple foes. */
+	static void holySpin(ServerPlayer p, TamableAnimal f, boolean asked) {
+		if (!(f.level() instanceof ServerLevel lv)) return;
+		Axiom.At a = Axiom.at(f); AxiomFight.Mind m = a.mind;
+		int left = HOLY_SPIN.getOrDefault(whose(f), 0) - Life.now;
+		if (left > 0) { if (asked) say(p, "Holy Storm Spire: ready in " + time(left)); return; }
+		if (m.sky || Axiom.jammed(f) || a.grip != 0 || a.sea != 0) {
+			if (asked) say(p, Axiom.jammed(f) ? "Axiom's systems are jammed." : "Axiom can't launch Storm Spire right now.");
+			return;
+		}
+		HOLY_SPIN.put(whose(f), Life.now + 560);
+		m.seq++; m.dash = null; m.sky = true; m.dread = false; m.holy = true; m.since = Life.now; m.rams = 0; m.at = null; m.been.clear();
+		a.charge = 0; f.getNavigation().stop();
+		Life.gesture(f, "ax_dspin", 76, -1);
+		AxiomFight.sound(f, "block.bell.resonate", .95, 1.35);
+		AxiomFight.sound(f, "block.beacon.power_select", 1.1, 1.6);
+	}
+
+	/** (AxiomFight.sky) ticks Axiom's Storm Spire Spin in midair and drops staggered Holy Lightning pillars. */
+	static void stormSpinning(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, boolean on) {
+		AxiomFight.Mind m = a.mind; int t = Life.now - m.since, tier = Axiom.tier(p); double z = AxiomFight.k(f);
+		f.getNavigation().stop(); f.resetFallDistance(); if (on) p.resetFallDistance(); f.syncVelocity = true; f.needsSync = true;
+		if (t < 8) {
+			f.setDeltaMovement(0, Math.min(0, f.getDeltaMovement().y), 0);
+			lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, f.getX(), f.getY() + .6, f.getZ(), 8, 1.1, .3, 1.1, .15);
+			return;
+		}
+		if (t == 8) {
+			Axiom.boom(f); AxiomFight.boomRing(lv, f.position(), 4.5);
+			AxiomFight.sound(f, "entity.breeze.wind_burst", 1.2, 1.1);
+			f.setNoGravity(true);
+		}
+		if (t < 24) {
+			f.setDeltaMovement(0, Math.max(.04, .95 - (t - 8) * .058), 0);
+		} else if (t < 56) {
+			f.setDeltaMovement(0, Math.sin(t * .25) * .03, 0);
+		}
+		if (t >= 12 && t < 54) {
+			// Spinning golden-white electric halo rings charging around Axiom
+			for (int i = 0; i < 3; i++) {
+				double an = t * 1.1 + i * (Math.PI * 2.0 / 3.0);
+				double rr = 2.6 * z + Math.sin(t * .4) * .4;
+				Vec3 e = f.position().add(Math.cos(an) * rr, 1.2 * z + Math.cos(an * 2) * .3, Math.sin(an) * rr);
+				lv.sendParticles(i == 0 ? HOLY_GOLD : i == 1 ? HOLY_CYAN : HOLY_WHITE, true, true, e.x, e.y, e.z, 1, .06, .06, .06, 0);
+				lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, e.x, e.y, e.z, 2, .12, .12, .12, .18);
+			}
+			if (t % 6 == 0) AxiomFight.sound(f, "block.amethyst_block.chime", .75, .9 + Math.min(.9, t * .02));
+		}
+		if (t == 32) {
+			int cap = (Grip.mega(f) || AxiomFire.on(f) ? 6 : 4) + tier;
+			List<LivingEntity> targets = new ArrayList<>(AxiomFight.near(p, lv, f.position(), 32));
+			targets.sort(java.util.Comparator.comparingDouble(e -> (elite(e) || e.entityTags().contains(Shadows.HOST) ? -1000 : 0) + e.distanceToSqr(f)));
+			if (targets.size() > cap) targets = targets.subList(0, cap);
+			if (targets.isEmpty()) {
+				// Dramatic ground bolts around Axiom if no enemy is in range
+				for (int i = 0; i < 4; i++) {
+					double an = i * Math.PI * .5 + .4;
+					Vec3 pt = f.position().add(Math.cos(an) * 7, -Math.min(7, f.getY() - lv.getMinY()), Math.sin(an) * 7);
+					boltVisual(lv, pt.add(0, 16, 0), pt);
+				}
+				AxiomFight.sound(f, "entity.lightning_bolt.impact", .8, 1.25);
+			} else {
+				for (int i = 0; i < targets.size(); i++) {
+					LivingEntity target = targets.get(i);
+					int delay = i * 3;
+					Duo.later(delay, () -> {
+						if (!target.isAlive() || f.isRemoved()) return;
+						strikeHolyBolt(p, f, lv, target, true);
+					});
+				}
+			}
+		}
+		if (t >= 56) {
+			land(p, f, lv, a, on);
+		}
+	}
+
+	/** Move 2: Slam the ground to unleash branching golden-cyan lightning webs that immobilize foes for 4s. */
+	static void groundZap(ServerPlayer p, TamableAnimal f, boolean asked) {
+		if (!(f.level() instanceof ServerLevel lv)) return;
+		Axiom.At a = Axiom.at(f); AxiomFight.Mind m = a.mind;
+		int left = HOLY_ZAP.getOrDefault(whose(f), 0) - Life.now;
+		if (left > 0) { if (asked) say(p, "Sanctified Arc Field: ready in " + time(left)); return; }
+		if (m.sky || Axiom.jammed(f) || a.grip != 0 || a.sea != 0) {
+			if (asked) say(p, Axiom.jammed(f) ? "Axiom's systems are jammed." : "Axiom can't use Sanctified Arc Field right now.");
+			return;
+		}
+		HOLY_ZAP.put(whose(f), Life.now + 400);
+		m.seq++; m.until = Life.now + 24; f.getNavigation().stop();
+		Life.gesture(f, "ax_slam", 26, -1);
+		AxiomFight.sound(f, "block.beacon.power_select", .95, 1.5);
+		AxiomFight.sound(f, "block.amethyst_block.chime", .85, 1.3);
+		int seq = m.seq;
+		Duo.later(10, () -> {
+			if (f.isRemoved() || !f.isAlive() || m.seq != seq) return;
+			Vec3 c = f.position();
+			AxiomFight.sound(f, "item.mace.smash_ground_heavy", .8, 1.0);
+			AxiomFight.sound(f, "entity.lightning_bolt.impact", .75, 1.35);
+			lv.sendParticles(ParticleTypes.END_ROD, true, true, c.x, c.y + .4, c.z, 24, 1.2, .2, 1.2, .12);
+			// 8 jagged branching lightning rays across the ground
+			for (int arm = 0; arm < 8; arm++) {
+				double ang = arm * (Math.PI / 4.0) + (Rooms.rnd(20) - 10) * .02;
+				Vec3 prev = c.add(0, .25, 0);
+				for (int step = 1; step <= 6; step++) {
+					double r = step * 2.0;
+					double jitter = ((step % 2 == 0 ? 1 : -1) * .55);
+					Vec3 next = new Vec3(c.x + Math.cos(ang) * r - Math.sin(ang) * jitter, c.y + .25, c.z + Math.sin(ang) * r + Math.cos(ang) * jitter);
+					boltVisual(lv, prev, next);
+					prev = next;
+				}
+			}
+			for (LivingEntity e : AxiomFight.near(p, lv, c, 12.5)) {
+				strikeHolyBolt(p, f, lv, e, false);
+			}
+		});
+	}
+
+	private static void boltVisual(ServerLevel lv, Vec3 from, Vec3 to) {
+		int segs = Math.min(20, Math.max(5, (int) (from.distanceTo(to) * 1.6)));
+		Vec3 prev = from;
+		for (int i = 1; i <= segs; i++) {
+			double u = i / (double) segs;
+			Vec3 target = from.lerp(to, u);
+			if (i < segs) target = target.add((Rooms.rnd(11) - 5) * .09, (Rooms.rnd(11) - 5) * .06, (Rooms.rnd(11) - 5) * .09);
+			for (int j = 0; j < 2; j++) {
+				Vec3 pt = prev.lerp(target, j * .5);
+				lv.sendParticles(i % 3 == 0 ? HOLY_WHITE : i % 2 == 0 ? HOLY_GOLD : HOLY_CYAN, true, true, pt.x, pt.y, pt.z, 1, .03, .03, .03, 0);
+			}
+			prev = target;
+		}
+		lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, true, true, to.x, to.y + .3, to.z, 12, .35, .35, .35, .22);
+		lv.sendParticles(ParticleTypes.END_ROD, true, true, to.x, to.y + .3, to.z, 5, .25, .25, .25, .08);
+	}
+
+	/** Deals Holy Lightning damage (bonus vs Elite Vorn & Dread Shadows) with boss counters on cooldown. */
+	private static void strikeHolyBolt(ServerPlayer p, TamableAnimal f, ServerLevel lv, LivingEntity e, boolean fromSky) {
+		if (Foes.spared(e, p) || !e.isAlive()) return;
+		Vec3 pos = e.position().add(0, e.getBbHeight() * .5, 0);
+		if (fromSky) boltVisual(lv, pos.add(0, 16, 0), pos);
+		int tier = Axiom.tier(p);
+		boolean isVornBoss = elite(e), isShadowBoss = e.entityTags().contains(Shadows.HOST);
+		boolean isSpecial = isVornBoss || isShadowBoss;
+		boolean isDarkOrAlien = isSpecial || e.entityTags().contains("bm.dread_mob") || e.entityTags().contains("bm.vorn_mob") || e.entityTags().contains("bm.vorn") || e.entityTags().contains("bm.dread");
+		double mult = isSpecial ? 1.55 : isDarkOrAlien ? 1.35 : 1.0;
+		double formMult = (Grip.mega(f) || AxiomFire.on(f)) ? 1.25 : 1.0;
+		double base = (fromSky ? (22 + 6 * tier) : (14 + 4 * tier)) * mult * formMult;
+
+		// Boss counters (12-second cooldown per boss so counters feel fair, tactical, and dramatic!)
+		if (isSpecial && Life.now >= BOSS_COUNTER_CD.getOrDefault(e, 0)) {
+			BOSS_COUNTER_CD.put(e, Life.now + 240);
+			if (isVornBoss) {
+				// Elite Vorn counter: Grounding Coil Feedback (halves damage, skips immobilize, bounces shock arc back at Axiom)
+				e.setInvulnerableTime(0);
+				e.hurtServer(lv, lv.damageSources().indirectMagic(f, f), (float) (base * .5));
+				for (int i = 0; i < 16; i++) {
+					double an = i * Math.PI * 2.0 / 16.0;
+					lv.sendParticles(new DustParticleOptions(i % 2 == 0 ? 0x5CFF70 : 0xC27DFF, 1.7f), true, true, pos.x + Math.cos(an) * 2.2, pos.y, pos.z + Math.sin(an) * 2.2, 1, .05, .1, .05, 0);
+				}
+				boltVisual(lv, pos, f.position().add(0, 1.5, 0));
+				AxiomFight.sound(f, "item.shield.block", .9, 1.3);
+				AxiomFight.sound(f, "entity.lightning_bolt.impact", .65, 1.6);
+				Axiom.jam(f, 0, 40);
+				f.setInvulnerableTime(0);
+				f.hurtServer(lv, lv.damageSources().indirectMagic(e, e), (float) (6 + f.getMaxHealth() * .07));
+				say(p, "The Vorn suit grounded Axiom's lightning and bounced it back!");
+				return;
+			}
+			if (isShadowBoss) {
+				// Dread Shadow counter: Shadow-Phase Evade (sinks into ink pool, halves damage, blinks behind Axiom with a lash)
+				e.setInvulnerableTime(0);
+				e.hurtServer(lv, lv.damageSources().indirectMagic(f, f), (float) (base * .45));
+				lv.sendParticles(ParticleTypes.SQUID_INK, true, true, pos.x, pos.y, pos.z, 36, .6, .6, .6, .16);
+				Shadows.snd(lv, pos, "whisper", 1.5, .85);
+				Vec3 back = f.position().subtract(Vec3.directionFromRotation(0, f.getYRot()).scale(4.5));
+				if (lv.noCollision(e, e.getDimensions(e.getPose()).makeBoundingBox(back.add(0, .1, 0)))) {
+					e.teleportTo(back.x, back.y, back.z);
+				}
+				Vec3 at2 = e.position().add(0, 1, 0);
+				lv.sendParticles(ParticleTypes.SQUID_INK, true, true, at2.x, at2.y, at2.z, 28, .5, .6, .5, .12);
+				Shadows.snd(lv, at2, "lash", 1.3, .9);
+				f.setInvulnerableTime(0);
+				f.hurtServer(lv, lv.damageSources().indirectMagic(e, e), (float) (8 + f.getMaxHealth() * .08));
+				f.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
+				say(p, "The Dread Shadow sank into its pool to slip the lightning!");
+				return;
+			}
+		}
+
+		// Full sanctified lightning hit!
+		e.setInvulnerableTime(0);
+		e.hurtServer(lv, lv.damageSources().indirectMagic(f, f), (float) base);
+		if (AxiomFire.on(f)) AxiomFire.addHeat(f, 7f);
+		AxiomFight.heavyImpact(f, lv, e, pos.subtract(f.position()).multiply(1, 0, 1).normalize(), fromSky ? .4 : .2, fromSky ? .35 : .15, 1.0);
+		AxiomFight.sound(f, "entity.lightning_bolt.impact", .65, fromSky ? 1.25 : 1.45);
+
+		if (e.isAlive()) {
+			if (fromSky) {
+				e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 2));
+				e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0, false, false));
+			} else {
+				// Ground Zap: immobilize with crackling sanctified cage for 4 seconds!
+				e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 6));
+				e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+				e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0); e.syncVelocity = true;
+				for (int k = 1; k <= 4; k++) {
+					Duo.later(k * 18, () -> {
+						if (!e.isAlive() || f.isRemoved() || Foes.spared(e, p)) return;
+						Vec3 q = e.position().add(0, e.getBbHeight() * .5, 0);
+						lv.sendParticles(HOLY_GOLD, q.x, q.y, q.z, 6, .45, .5, .45, 0);
+						lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y, q.z, 6, .35, .4, .35, .12);
+						e.setInvulnerableTime(0);
+						e.hurtServer(lv, lv.damageSources().indirectMagic(f, f), 3f);
+					});
+				}
+			}
+		}
 	}
 
 	// ================================================================ once a second or so, on his own; and every tick
@@ -225,6 +449,21 @@ public final class AxiomPlus {
 		adopt(f, lv); Shield s = UP.get(f); if (s != null) keep(s); if (on || Life.now % 20 != 0 || a.mind.sky || AxiomFire.busy(f) || f.isOrderedToSit() || Trance.active(f) || Life.STATES.get(f) instanceof Life.S st && st.lying != 0) return;
 		List<LivingEntity> close = AxiomFight.near(p, lv, f.position(), 24);
 		if (s == null && !close.isEmpty() && Axiom.knows(p, "vorn") && NEXT.getOrDefault(whose(f), 0) < Life.now && (f.getHealth() < f.getMaxHealth() * .55 || p.getHealth() < p.getMaxHealth() * .45 && p.distanceTo(f) < 5 || close.size() >= 6)) shield(p, f, false);
+		if (Axiom.knows(p, "holy")) {
+			if (HOLY_ZAP.getOrDefault(whose(f), 0) < Life.now && f.onGround()) {
+				int nearGround = 0; boolean bossNear = false;
+				for (LivingEntity e : close) {
+					if (e.distanceTo(f) <= 11.5 && !AxiomFight.flying(lv, e)) { nearGround++; if (elite(e) || e.entityTags().contains(Shadows.HOST) || AxiomFight.big(e)) bossNear = true; }
+				}
+				if ((nearGround >= 2 || bossNear) && Life.chance(.45)) { groundZap(p, f, false); return; }
+			}
+			if (HOLY_SPIN.getOrDefault(whose(f), 0) < Life.now && headroom(lv, f)) {
+				List<LivingEntity> wide = AxiomFight.near(p, lv, f.position(), 30);
+				if ((wide.size() >= 2 || wide.stream().anyMatch(e -> elite(e) || e.entityTags().contains(Shadows.HOST) || AxiomFight.big(e))) && Life.chance(.45)) {
+					holySpin(p, f, false); return;
+				}
+			}
+		}
 		if (Axiom.knows(p, "dread") && SPIN.getOrDefault(whose(f), 0) < Life.now && headroom(lv, f)) {
 			List<LivingEntity> wide = AxiomFight.near(p, lv, f.position(), 42);
 			int nonShadow = 0; boolean worth = false;

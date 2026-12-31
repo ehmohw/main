@@ -20,7 +20,7 @@ import net.minecraft.resources.Identifier;
  *  pack's menus drawn by the mod (menu/BmDialogScreen) - a key in Controls › Black Market switches back to the game's own. */
 public class BMCompanionClient implements ClientModInitializer {
 	static final KeyMapping.Category CAT = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bmcompanion", "keys"));
-	static KeyMapping menus, pack, packAdd, recall, wheel, partnersKey, hud, hudMove, attack, hold, regroup, rally, drill, auto, axShield, axSpin;
+	static KeyMapping menus, pack, packAdd, recall, wheel, partnersKey, hud, hudMove, attack, hold, regroup, rally, drill, auto, axShield, axSpin, axHoly;
 
 	/** an order's own key: to the server (Attack: what you're looking at) */
 	static void order(net.minecraft.client.Minecraft mc, KeyMapping k, String c) {
@@ -91,7 +91,7 @@ public class BMCompanionClient implements ClientModInitializer {
 		hold = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.hold", InputConstants.UNKNOWN.getValue(), CAT));
 		regroup = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.regroup", InputConstants.UNKNOWN.getValue(), CAT));
 		auto = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.autoguns", InputConstants.KEY_N, CAT));      // (6.5: his turrets by themselves)
-		axShield = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.axshield", InputConstants.KEY_J, CAT)); axSpin = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.axspin", InputConstants.KEY_H, CAT));      // (6.9: what he learns from the Vorn, and from the Dread)
+		axShield = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.axshield", InputConstants.KEY_J, CAT)); axSpin = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.axspin", InputConstants.KEY_H, CAT)); axHoly = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.axholy", InputConstants.KEY_K, CAT));      // (6.9/8.0k: Vorn, Dread & Holy)
 		drill = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.drill", InputConstants.KEY_B, CAT));      // (6.4: Axiom's drill, on and off)
 		rally = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.rally", InputConstants.UNKNOWN.getValue(), CAT));
 		hud = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.crewhud", InputConstants.UNKNOWN.getValue(), CAT));
@@ -196,7 +196,7 @@ public class BMCompanionClient implements ClientModInitializer {
 				var t = new net.minecraft.nbt.CompoundTag(); t.putString("op", "pw_open");
 				ClientPlayNetworking.send(new BmPayload.ToServer(t));
 			}
-			order(mc, attack, "attack"); order(mc, hold, "hold"); order(mc, regroup, "regroup"); order(mc, rally, "special"); order(mc, drill, "drill"); order(mc, auto, "autoguns"); if (mc.player != null && mc.player.getVehicle() != null) { order(mc, axShield, "axplus_shield"); order(mc, axSpin, "axplus_spin"); } fire(mc);
+			order(mc, attack, "attack"); order(mc, hold, "hold"); order(mc, regroup, "regroup"); order(mc, rally, "special"); order(mc, drill, "drill"); order(mc, auto, "autoguns"); if (mc.player != null && mc.player.getVehicle() != null) { order(mc, axShield, "axplus_shield"); order(mc, axSpin, "axplus_spin"); order(mc, axHoly, "axplus_holy"); } fire(mc);
 			while (hud.consumeClick()) {
 				net.blackmarket.companion.menu.CrewHud.toggle();
 				if (mc.player != null) mc.player.sendOverlayMessage(Component.literal(net.blackmarket.companion.menu.CrewHud.shown() ? "Crew HUD: on" : "Crew HUD: off  (Your Settings › Crew HUD… turns it back on, too)"));
