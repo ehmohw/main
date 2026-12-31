@@ -962,7 +962,7 @@ public final class Footwear {
 		"keeper", List.of(new Sock("fuzzy", 0xFFF4DC, 0xE0B84A, "fuzzy ivory socks"), new Sock("long", 0xE6A8D8, 0xFFF4DC, "long rose socks")),
 		"vivi", List.of(new Sock("long", 0x7A2A5A, 0xFFF0E4, "plum and cream stockings"), new Sock("long", 0xE0A040, 0x4A1C3A, "gold silk stockings"), new Sock("stripe", 0xD8307A, 0xFFD86A, "very expensive striped socks"), new Sock("holey", 0xA8A098, 0x6A625A, "old gray socks, darned nine times")),
 		"allie", List.of(new Sock("fuzzy", 0xFF6AB0, 0xFFE23A, "fuzzy pink hero socks"), new Sock("fuzzy", 0x3AC8F0, 0xFFFFFF, "fuzzy sky blue socks"), new Sock("holey", 0xE8262E, 0xFFD21E, "holey red hero socks"), new Sock("holey", 0x8A4AF0, 0xFFE23A, "holey purple socks"), new Sock("holey", 0x3AC84A, 0xFFFFFF, "holey green socks")));
-	private static final Map<String, String> LEG_OF = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "ashur", "as", "keeper", "kb", "allie", "al", "vivi", "vv");
+	private static final Map<String, String> LEG_OF = Map.of("emma", "em", "celi", "ce", "ava", "av", "pearlq", "pq", "ashur", "as", "keeper", "kb", "allie", "al", "vivi", "vv", "lightbringer", "lb");
 	/** ...and how often it's one of them, in a hundred; which kinds it likes of the rest */
 	private static final Map<String, Integer> OWN_ODDS = Map.of("emma", 45, "celi", 60, "ava", 60, "pearlq", 50, "ashur", 80, "keeper", 50, "allie", 65, "vivi", 60);
 	private static final Map<String, List<String>> SORT = Map.of("emma", List.of("long", "stripe"), "celi", List.of("sock"), "ava", List.of("sock", "long"), "pearlq", List.of("stripe"), "ashur", List.of("stirrup"), "keeper", List.of("fuzzy"), "allie", List.of("fuzzy", "holey"), "vivi", List.of("long", "stripe"));

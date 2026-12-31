@@ -603,3 +603,44 @@ sh.coldtoes: {other}! Those are ICICLES! Get your own WARM! | Give them here, {o
 sh.warm: A warm FLOOR! It's like having a servant who's a FLOOR! | I'm standing on this square until I've had my money's worth.
 sh.sore: Twelve hours in heels. I did it smiling. Now get them OFF me. | My feet hurt like they used to. It's almost funny.
 sh.stub: OW! That's a hundred-year-old TABLE! ...Is the table all right? | My TOE! I want the chair ARRESTED!
+
+@lightbringer
+sh.off: I have walked above the ground so long. Let me meet it properly. | Sandals off. The shore was made to be stood upon.
+sh.sun: To lie beneath a light that is not mine. How restful. | It does all the work today. I only have to watch.
+sh.nails: {color}. A small brightness, where no one thinks to look. | There. {color}. Ten little lamps.
+sh.cream: I tell others to mend what is worn. It would be poor of me to forget my own. | A little care, given gladly.
+sh.long: They have grown. All things do, given light. | Longer than I remember. I rather like them.
+sh.trim: Neatly done. Nothing lost that will not come again. | Thank you for the shears. A tidy end to a long day.
+sh.bare: Plain again. A clean page. | I have taken it off. Something new tomorrow, I think.
+sh.colors: dawn gold #f0c040 | royal violet #7a50e0 | morning rose #f5a0b8 | clear-sky blue #6ab0f0
+sh.bold: sunrise #ffb060 | two lights, gold and violet #f0c040 #7a50e0 | pearl white #fff8f0 | first star #c8d8ff | rainbow #e8362e #-1 | halo gold #ffe080 #-7
+sh.show: Would you look? I tried something bright, and I am not sorry. | I painted them by my own light. Tell me honestly.
+sh.own: A little gold of my own. I have blessed so many rings, and never kept one.
+sh.towel: A cloth laid out on the sand. Whoever left this was kind. | I shall sit here. The colors are cheerful.
+sh.shade: Shade. I seldom need it, and I am glad of it all the same. | Even I may step out of the light for a while.
+sh.likes: white | yellow | purple
+sh.cold: Oh! This stone has not seen the sun in some time. | Cold. It wakes one up, at least.
+sh.wade: The sea comes to greet us. And goes. And comes again! | Oh! It is colder than it looks.
+sh.open: Leather, for me? I shall make something light of it. | You thought of my feet. Few people do. Thank you.
+sh.sock: {socks}. Warm as a blessing. | {socks}. I feel quite ready to do nothing at all.
+sh.bye: Off they come. | There. I shall gather those up in a moment.
+sh.dirty: I have purified a great many things. These may take two tries. | Even my socks have seen some darkness, it seems.
+sh.ta: You carried them back to me. That was good of you. | Lost, and returned. My favorite sort of story.
+sh.sniff: *sniff* ...There is a shadow upon this sock. | *sniff* I have faced the Dread with less alarm.
+sh.shoes: There. Ready for whatever the road holds. | Thank you. I had grown used to the floor.
+sh.puton: One, and the other. You choose well. | I shall wear them gladly.
+sh.clean: Bright as the day they were made. | Not a mark left on them.
+sh.new: I have made another pair. The first have found a new home. | A new pair. The old ones are doing good somewhere, I trust.
+sh.old: Keep those. I have others, and they suit you. | They are yours now. Remember me by them.
+sh.tracks: I have left a trail, and not a shining one. | Forgive me. That was my foot.
+sh.wipe: Clean feet, before a clean floor. | One must not bring the road indoors.
+sh.soak: Warm water. I may stay here until morning. | Ah. That is a small mercy.
+sh.comfy: You might rest your own feet, friend. | The ground is gentle here.
+sh.wsock: Wet through. A humbling thing, a wet sock. | I can part the darkness. I cannot, it seems, avoid a puddle.
+sh.ssock: Sand, in my sock. I shall bear it with grace. | There is a whole beach in here.
+sh.tmoss: Soft, and cool, and very old. | The moss is kind to walk upon.
+sh.thot: This sand holds a great deal of sun! | Quickly now, I think. Quickly.
+sh.tcold: The frost has teeth today. | I feel that all the way to my wings.
+sh.tcarp: How soft. Someone has made this a home. | A fine carpet. I could stand here a while.
+pk.gift: A gift for something so small as this? You are very kind. | I shall take it with me. There is always time for a little care.
+pk.did: A moment for myself, and a little color to show for it. | There. Bright from end to end.

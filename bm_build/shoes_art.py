@@ -7,7 +7,7 @@ rack".) A shoe is drawn on its leg, so each of their legs, in every look that ha
 A look with nothing of the sort (Emma's Ethereal and Wraithfire greaves) gets neither, and the mod leaves its feet alone: it asks the pack what there is (life/Barefoot.can). To let somebody else take theirs off:
 a line in SHOES, their legs in LEGS, a body in life/ShoePose.of, and their words in shoes.txt.
 apply(root) is run by gen_rp at the end of its build; on its own (python3 shoes_art.py) it does the same to the pack already built, and says so in its stamp."""
-import copy, glob, json, os, random, re, struct, zlib
+import shutil, copy, glob, json, os, random, re, struct, zlib
 try:
     from PIL import Image
 except ImportError:
@@ -45,6 +45,7 @@ PAIRS['kb'] = ('#d9b56a', '#fff4dc', '#e6a8d8', '#c9a0ff')
 PAIRS['as'] = ('#5a2f1c', '#ff8a2a', '#c23a1c', '#ffc23c')          # (Ashur: she's no shoes of her own at all. The owner: "Ashur hates closed-toed shoes")
 PAIRS['al'] = ('#a83a78', '#ffe23a', '#3ac8f0', '#ff6ab0')          # (5.7: Allie Avenger: a comic book's colors)
 PAIRS['vv'] = ('#4a1c3a', '#e8b04a', '#d8307a', '#ffd86a')          # (6.5: Vivienne: plum patent, brass buckles)
+PAIRS['lb'] = ('#e8c86a', '#fff6dc', '#6a4ad8', '#3a6ae0')          # (gold and white; royal purple and blue)
 PAIRS['emkw'] = PAIRS['em']
 LEGS = ('em', 'emkw', 'ce', 'av', 'pq', 'as', 'al', 'vv', 'ew', 'ew1', 'ew2', 'ew3', 'ee')      # (ew, ee: Emma in her Wraithfire and Ethereal forms, whose greaves come off below the knee)
 for _k in ('ew', 'ew1', 'ew2', 'ew3', 'ee'): PAIRS[_k] = PAIRS['em']
@@ -60,10 +61,11 @@ SHOES = {
     'av_shoe':    dict(off=('av_shoe',), skin='av_skin', to_skin=('av_navy_dk',), half=0.9, top=1.0),
     'al_boot':    dict(off=('al_boot', 'al_boot2'), skin='al_skin', bare=5.2, half=1.0, top=5.8),
     'vv_boot':    dict(off=('vv_boot', 'vv_boot2', 'vv_brass', 'vv_stock'), below=7.1, skin='vv_skin', bare=7.0, half=1.0, sock='vv_stock', top=3.9),       # (6.5: the stocking comes off with it; the skirt doesn't)
+    'lb_gold':    dict(off=('lb_gold',), skin='lb_skin', bare=2.2, half=0.85, top=1.0),       # (7.7, the owner: "I don't think female Lightbringer uses her shoe rack or has access to polish options": she'd a slab for a foot)
     'as_shoe':    dict(off=('as_shoe',), skin='as_skin', half=1.05, top=0.9),       # (made up, below: what her old foot was)
     'pq_flat':    dict(off=('pq_flat',), skin='pq_skin', to_skin=('pq_under',), half=0.95, top=0.9),
 }
-HIP = {**{k: (1.7, 11.0) for k in ('ew', 'ew1', 'ew2', 'ew3', 'ee')}, 'em': (1.7, 11.0), 'emkw': (1.7, 11.0), 'ce': (1.8, 13.0), 'av': (1.5, 6.0), 'pq': (1.5, 13.0), 'as': (1.7, 13.0), 'al': (1.75, 12.0), 'vv': (1.55, 12.0)}      # (each leg's joint: phase57_art, phase66_art, ava_art, pearl_art)
+HIP = {**{k: (1.7, 11.0) for k in ('ew', 'ew1', 'ew2', 'ew3', 'ee')}, 'em': (1.7, 11.0), 'emkw': (1.7, 11.0), 'ce': (1.8, 13.0), 'av': (1.5, 6.0), 'pq': (1.5, 13.0), 'as': (1.7, 13.0), 'al': (1.75, 12.0), 'vv': (1.55, 12.0), 'lb': (1.3, 1.0)}      # (each leg's joint: phase57_art, phase66_art, ava_art, pearl_art)
 INSIDE, NAIL = 'bm:block/shoe_inside', 'bm:block/toenail'
 
 
@@ -195,6 +197,7 @@ def _nail_finishes_all(cx, h, pv, y=0.0):
 def _load(root, who, ns, p):
     """a leg's model. Ashur has never had a shoe on: her foot (three plain boxes) is taken for one, so that a proper one goes in under it, with toes, as everybody else has"""
     j = json.load(open(f'{root}/assets/{ns}/models/{p}.json'))
+    if who == 'lb': j['elements'] = [e for e in j['elements'] if 'lb_skin' not in _tex(e)]       # (a sandal, without the foot that was in it)
     if who == 'as':
         j['textures']['as_shoe'] = 'bm:block/as_shoe'
         for e in j['elements']:
@@ -222,7 +225,7 @@ def _split(root, who, right, j):
     if s.get('roll'): keep.append(el((cx - h - 0.28, s['bare'] - 0.9, -h - 0.28), (cx + h + 0.28, s['bare'] + 0.15, h + 0.28), s['roll'], pv, shift=(0.5, 0.2)))
     more = _open(who, cx, h, pv, hy, keep, right, s['bare'] - 0.5 if (s.get('sock') or s.get('long')) and not s.get('roll') else 0)
     dirt = _grime(cx, h, pv) + _tread(cx, h, pv, hy)
-    bkey = who if who in ('em', 'emkw', 'ce', 'av', 'pq', 'kb', 'as', 'al', 'vv') else 'em'
+    bkey = who if who in ('em', 'emkw', 'ce', 'av', 'pq', 'kb', 'as', 'al', 'vv', 'lb') else 'em'
     extras = _open_extra(who, cx, h, pv, hy, right) + _sole_states_all(cx, h, pv) + _nail_finishes_all(cx, h, pv) + _boots(cx, h, pv, bkey, hy)
     keep += foot(cx, h, pv)
     # the shoe, on its own: what's in it, and down onto its sole at the model's middle
@@ -233,7 +236,7 @@ def _split(root, who, right, j):
     for e in shoe + empty:
         for v in [e['from'], e['to']] + ([e['rotation']['origin']] if 'rotation' in e else []): v[1] = round(v[1] + up, 4)
     sole_tx = {'ssand': 'bm:block/shoe_sole_sand', 'smud1': 'bm:block/shoe_sole_mud1', 'smud2': 'bm:block/shoe_sole_mud2', 'swet': 'bm:block/shoe_sole_wet', 'sband': 'bm:block/shoe_sole_band', 'sglit': 'bm:block/shoe_sole_glit'}
-    boot_tx = {f'{p}_{bk}': f'bm:block/shoe_{fn}_{bk}' for bk in ('em', 'emkw', 'ce', 'av', 'pq', 'kb', 'as', 'al', 'vv') for p, fn in (('sb', 'snow'), ('rb', 'rain'), ('sf', 'fur'), ('st', 'trim'), ('tb', 'trek'), ('tl', 'treklace'), ('ts', 'treksole'), ('tc', 'trekcuff'))}
+    boot_tx = {f'{p}_{bk}': f'bm:block/shoe_{fn}_{bk}' for bk in ('em', 'emkw', 'ce', 'av', 'pq', 'kb', 'as', 'al', 'vv', 'lb') for p, fn in (('sb', 'snow'), ('rb', 'rain'), ('sf', 'fur'), ('st', 'trim'), ('tb', 'trek'), ('tl', 'treklace'), ('ts', 'treksole'), ('tc', 'trekcuff'))}
     boot_tx['g'] = GOLD
     boot_tx['hl'] = 'bm:block/shoe_holey_0'; boot_tx['tm'] = 'bm:block/shoe_treksteel'
     return [_out(j, tx, keep, {'sk': skin})] + [_out(j, tx, toes(cx, h, pv, u), {'sk': skin}) for u in ALL_POSES] + [_out(j, tx, toes(cx, h, pv, u, g), {'nail': NAIL}) for g in range(len(LONG)) for u in ALL_POSES] + [_out(j, tx, shoe, {'in': INSIDE})] + [_out(j, tx, e, {'sk': skin, 'nail': NAIL, **{f'fw{n}': f'bm:block/shoe_{who}_{n}' for n in range(4)}, 'in': INSIDE, 'knit': 'bm:block/shoe_knit_0', 'fuzz': 'bm:block/shoe_fuzz_0', **{f'gr{n}': f'bm:block/shoe_grime_{n}' for n in (1, 2, 3)}, **{f'tr{n}': f'bm:block/shoe_tread_{n}' for n in (1, 2, 3)}, **sole_tx, **boot_tx}) for e in more + [empty] + dirt + extras]
@@ -370,7 +373,7 @@ def _boots(cx, h, pv, who='em', hy=0.0):
 def _trek_textures(A):
     """leather with a grain, a seam and a scuff; a lacing panel (eyelets, and laces crossed between them); a lugged sole; a cuff in her own color; steel"""
     pal = {'em': ('#8b5636', '#ff9ccb', '#3a2418', '#f2b8d2'), 'emkw': ('#4a3a5c', '#7fe6ff', '#1e1830', '#8fd8ff'), 'ce': ('#4c617e', '#d8f0ff', '#1f2b3e', '#a9d4f2'),
-           'av': ('#7a5530', '#f4e2b0', '#33220f', '#e8bf4a'), 'pq': ('#4b2f3e', '#ffe0d2', '#1d1118', '#f0707f'), 'kb': ('#9a7336', '#fff0c8', '#43301a', '#c9a4ff'), 'al': ('#8a2a62', '#ffe23a', '#3a1030', '#3ac8f0'), 'vv': ('#4a1c3a', '#ffd86a', '#22101c', '#d8307a'), 'as': ('#4a2418', '#ffb04a', '#1c1210', '#e8542a')}
+           'av': ('#7a5530', '#f4e2b0', '#33220f', '#e8bf4a'), 'pq': ('#4b2f3e', '#ffe0d2', '#1d1118', '#f0707f'), 'kb': ('#9a7336', '#fff0c8', '#43301a', '#c9a4ff'), 'al': ('#8a2a62', '#ffe23a', '#3a1030', '#3ac8f0'), 'lb': ('#c9a04a', '#fff6dc', '#5a4420', '#8a6af0'), 'vv': ('#4a1c3a', '#ffd86a', '#22101c', '#d8307a'), 'as': ('#4a2418', '#ffb04a', '#1c1210', '#e8542a')}
     rgb = lambda hx: tuple(int(hx[i:i + 2], 16) for i in (1, 3, 5)); lit = lambda c, v: tuple(max(0, min(255, int(q + v))) for q in c) + (255,)
     for who, (hide, lace, sole, cuff) in pal.items():
         rnd = random.Random(zlib.crc32(who.encode())); hide, lace, sole, cuff = rgb(hide), rgb(lace), rgb(sole), rgb(cuff)
@@ -418,6 +421,7 @@ def _boot_textures(A):
         'al': ('#c23a86', '#ffe23a', '#fff4fa', '#6a1a48'),
         'vv': ('#5c2348', '#d8a040', '#fff0e4', '#2e1022'),
         'as': ('#6b2f1c', '#ff8a2a', '#ffc98a', '#33180f'),
+        'lb': ('#e8dcc0', '#d8a83a', '#ffffff', '#8a6a2a'),
         'kb': ('#9c7240', '#c9a0ff', '#fff4dc', '#5b3f20'),
     }
     def rgb(hx): return tuple(int(hx[i:i + 2], 16) for i in (1, 3, 5))
@@ -550,7 +554,7 @@ def _worn(A, name, d, leg, gold, jewels):
     for n in ('sock_', 'stripe_', 'fuzzy_', 'long_'): json.dump(dict(d, model={'type': 'minecraft:composite', 'models': [at('bleg_'), at(n, two), _dirty([at(f"{'f' if n == 'fuzzy_' else ''}grime{g}_") for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
     # Stirrup toeless socks show painted toes & jewelry while keeping the knit ankle/arch wrap!
     json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + [at('stirrup_', two), _dirty([at(f'grime{g}_') for g in (1, 2, 3)])]}), open(A + f'items/stirrup_{name}.json', 'w'), separators=(',', ':'))
-    own = [{'type': 'minecraft:constant', 'value': c} for c in {'em': (0xFFB0D8, 0xFFFFFF), 'ce': (0xA8CCE8, 0xFFFFFF), 'av': (0x3A6EA0, 0xF6EBD6), 'pq': (0xFF9A8A, 0xFFF4E8), 'kb': (0xEBC878, 0xFFF8EC), 'as': (0xFF9A4A, 0x45353A), 'al': (0xFF6AB0, 0xFFE23A), 'vv': (0xD8307A, 0xFFC84A)}.get(name[:2], (0xFFB0D8, 0xFFFFFF))]
+    own = [{'type': 'minecraft:constant', 'value': c} for c in {'em': (0xFFB0D8, 0xFFFFFF), 'ce': (0xA8CCE8, 0xFFFFFF), 'av': (0x3A6EA0, 0xF6EBD6), 'pq': (0xFF9A8A, 0xFFF4E8), 'kb': (0xEBC878, 0xFFF8EC), 'as': (0xFF9A4A, 0x45353A), 'al': (0xFF6AB0, 0xFFE23A), 'vv': (0xD8307A, 0xFFC84A), 'lb': (0xFFF0C0, 0x8A6AF0)}.get(name[:2], (0xFFB0D8, 0xFFFFFF))]
     json.dump(dict(d, model={'type': 'minecraft:composite', 'models': bare + [by(FLAP, -0.5, [at(f'slip{k}_', own) for k in range(len(HANG))])]}), open(A + f'items/slipper_{name}.json', 'w'), separators=(',', ':')); json.dump(dict(d, model=at('slipperoff_', own)), open(A + f'items/slipperoff_{name}.json', 'w'), separators=(',', ':'))
     for n in ('sandaloff_', 'laceoff_', 'flipoff_', 'shoeonly_', 'snowoff_', 'rainoff_', 'trekoff_'): json.dump(dict(d, model=at(n) if n in ('shoeonly_', 'snowoff_', 'rainoff_', 'trekoff_') else {'type': 'minecraft:composite', 'models': [at(n), _dirty([at(f'tread{g}_') for g in (1, 2, 3)])]}), open(A + f'items/{n}{name}.json', 'w'), separators=(',', ':'))
     # Outfit-matched snow & rain boots (tint 0 = boot body, tint 1 = fur cuff / sole trim)
@@ -763,9 +767,10 @@ def _keeper(A):
         _worn(A, name, {}, leg, jewel_names[0], jewel_names); os.remove(A + f'items/shoeonly_{name}.json')
 
 
-def apply(root):
+def apply(root, only=None):
+    """only: those legs, and nobody else's touched ('lb', say)"""
     A = root + '/assets/bm/'; n = 0; none = []; same = {}
-    for b, _, fs in os.walk(A + 'models'):                                      # (what an older one of these made)
+    for b, _, fs in ([] if only else os.walk(A + 'models')):                                      # (what an older one of these made)
         for f in fs:
             if re.fullmatch(r'(toes|nails|snails|sole|sfoot|sandal|strap|sandaloff|flipoff|bleg|sock|long|shoeonly|f?grime|tread|stripe|fuzzy|slipper|slipperoff|stirrup|lace|laceoff|slip|sole_sand|sole_mud1|sole_mud2|sole_wet|sole_band|nfinish|gold|jewel|snow|rain|holey|trek|snowoff|rainoff|trekoff)[\d_l]*_.*_leg[rl].*', f): os.remove(os.path.join(b, f))
     os.makedirs(A + 'textures/block', exist_ok=True); _inside().save(A + 'textures/block/shoe_inside.png'); _nail().save(A + 'textures/block/toenail.png'); _boot_textures(A); _trek_textures(A); _leather('#5a2f1c', 50, True).save(A + 'textures/block/as_shoe.png')
@@ -788,9 +793,10 @@ def apply(root):
         rnd = random.Random(v); im = Image.new('RGBA', (16, 16)); [im.putpixel((x, y), (g := 246 - (rnd.randint(0, v) if n == 'fuzz' else (v if x % 3 == 0 else 0) + (6 if y % 2 else 0)), g, g, 255)) for y in range(16) for x in range(16)]; im.save(A + f'textures/block/shoe_{n}_0.png')
     for who, cs in PAIRS.items():
         for n, c in enumerate(cs): _leather(c, 50 + n, n in (0, 1)).save(A + f'textures/block/shoe_{who}_{n}.png')
-    for who in LEGS:
+    for who in only or (*LEGS, 'lb'):
         for it in sorted(glob.glob(A + f'items/{who}_leg[rl]*.json')):
             name = os.path.basename(it)[:-5]; right = name[len(who) + 4] == 'r'; d = json.load(open(it)); made = {}
+            if who == 'lb' and name not in ('lb_legr', 'lb_legl'): continue
             if who == 'as':                                     # (hers is a bare foot as it is: the whole of what's below goes on the plain leg as well, at the end)
                 if name not in ('as_legr', 'as_legl'): continue
                 d = {'model': {'type': 'minecraft:model', 'model': f'bm:item/{name}'}}
@@ -857,7 +863,13 @@ def apply(root):
                 bare = open(A + f'items/unshod_{name}.json').read()
                 for q in glob.glob(A + f'items/{name}*.json'): open(q, 'w').write(bare)
             n += 1
-    _keeper(A); n += 2; _down(A); _decals(A)
+    if not only: _keeper(A); n += 2; _down(A); _decals(A)
+    if 'lb' in (only or ('lb',)):                               # (her dyes and her elements: the same feet)
+        for sd in 'rl':
+            ways = [os.path.basename(f)[7:-5] for f in glob.glob(A + f'items/lb_leg{sd}_*.json')]; ways = [w for w in ways if not w.startswith('_m')]
+            for f in glob.glob(A + f'items/*_lb_leg{sd}.json'):
+                if re.match(r'(ds[kp]|old|gd)_', os.path.basename(f)): continue
+                for w in ways: shutil.copy(f, f[:-5] + w + '.json')
     assert n, 'no legs with shoes: have the models been renamed?'
     print('shoes_art:', n, 'legs with shoes that come off' + (f' ({", ".join(none)}: none to take off)' if none else ''))
 

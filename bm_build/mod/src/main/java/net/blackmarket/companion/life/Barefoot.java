@@ -151,7 +151,7 @@ public final class Barefoot {
 			.executes(x -> {
 				String owner = x.getSource().getEntity() instanceof ServerPlayer sp ? sp.getUUID().toString() : "";
 				if (owner.isEmpty()) return 0;
-				for (String k : List.of("emma", "ava", "celi", "pearlq", "keeper", "ashur", "allie", "vivi")) {
+				for (String k : List.of("emma", "ava", "celi", "pearlq", "keeper", "ashur", "allie", "vivi", "lightbringer")) {
 					String id = owner + "|" + k;
 					RoomShoes.data.open.add(id);
 					RoomShoes.data.stirrup.add(id);

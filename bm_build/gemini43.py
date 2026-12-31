@@ -32,6 +32,18 @@ def portraits(root):
     print('portraits:', n)
 
 
+def umbrellas(root):
+    """7.7, the owner: "the umbrella model is glitched, it's not just the placement": its canopy's wider than a block, and with no word of where on the texture to look the game looked past the edge of it, at whatever's next on the sheet"""
+    for f in glob.glob(root + '/assets/bm/models/item/gear_umbrella_*.json') + glob.glob(root + '/assets/bm/models/item/gear_lantern*.json'):
+        j = json.load(open(f))
+        for e in j['elements']:
+            d = [min(16, max(1, b - a)) for a, b in zip(e['from'], e['to'])]
+            for k, v in e['faces'].items(): w, h = {'up': (0, 2), 'down': (0, 2), 'north': (0, 1), 'south': (0, 1), 'east': (2, 1), 'west': (2, 1)}[k]; v.setdefault('uv', [0, 0, d[w], d[h]])
+        for a in j['elements']:                                 # (and nothing lies in the same plane as something else: that flickers)
+            if a['from'][1] == 26.8 and a['from'][2] == 7.6: a['from'][1], a['to'][1] = 26.75, 27.55
+        json.dump(j, open(f, 'w'))
+
+
 def apply(root):
     n = o = 0
     with zipfile.ZipFile(HERE + '/vendor/gemini43.zip') as z:
