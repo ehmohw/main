@@ -18,6 +18,9 @@ final class Quirks {
 	private static Beat b(int at, String g, int n, String face) { return new Beat(at, g, n, face, "", "", ""); }
 	private static final Map<String, List<List<Beat>>> ALL = Map.of(
 		"axiom", List.of(
+			List.of(b(0, "ax_drill", 68, "happy", "block.piston.extend 0.7 0.7", "", ""), b(12, "", 0, "happy", "entity.breeze.whirl 0.5 1.4", "minecraft:electric_spark", ""), b(30, "", 0, "", "entity.breeze.whirl 0.5 1.6", "minecraft:electric_spark", ""), b(58, "", 0, "happy", "entity.iron_golem.step 0.7 0.6", "minecraft:poof", "")),
+			List.of(b(0, "ax_scan", 66, "serious", "block.beacon.ambient 0.45 1.5", "", ""), b(22, "", 0, "", "block.piston.extend 0.35 1.3", "minecraft:poof", ""), b(44, "", 0, "", "block.beacon.ambient 0.45 1.75", "minecraft:poof", "")),
+			List.of(b(0, "ax_hover", 64, "happy", "entity.breeze.jump 0.65 0.7", "minecraft:poof", ""), b(16, "", 0, "", "block.beacon.ambient 0.45 1.2", "", ""), b(54, "", 0, "happy", "entity.iron_golem.step 0.85 0.55", "minecraft:poof", "")),
 			List.of(b(0, "ax_flip", 32, "happy", "block.piston.contract 0.8 0.5", "", ""), b(9, "", 0, "", "entity.breeze.jump 0.8 0.6", "", ""), b(24, "", 0, "", "entity.iron_golem.step 1 0.5", "minecraft:poof", "")),
 			List.of(b(0, "ax_twist", 58, "happy", "block.piston.extend 0.4 0.8", "", ""), b(15, "", 0, "", "block.piston.contract 0.4 0.9", "", ""), b(26, "", 0, "", "block.piston.extend 0.4 1", "", ""), b(37, "", 0, "", "block.piston.contract 0.4 1.1", "", "")),
 			List.of(b(0, "ax_turret", 70, "surprised", "block.beacon.ambient 0.5 1.4", "", ""), b(34, "", 0, "", "block.beacon.ambient 0.5 1.7", "", "")),
@@ -51,20 +54,24 @@ final class Quirks {
 			List.of(b(0, "shiver", 18, "surprised", "block.decorated_pot.hit 0.7 1.2", "", ""), b(20, "roll", 24, "happy", "block.amethyst_block.step 0.8 1", "minecraft:wax_on", ""), b(48, "shake", 16, "happy", "block.amethyst_block.chime 0.8 1.3", "", "")),
 			List.of(b(0, "throw", 20, "happy", "entity.snowball.throw 0.6 1.2", "", "minecraft:slime_ball"), b(22, "lookup", 22, "surprised"), b(46, "flinch", 12, "hurt", "entity.slime.squish_small 0.8 1.4", "minecraft:item_slime", ""), b(60, "laugh", 24, "happy"))));
 
+	private static boolean hasRider(Life.S st) {
+		return st.f.getPassengers().stream().anyMatch(e -> !(e instanceof net.minecraft.world.entity.Interaction));
+	}
+
 	/** (Life, once a second for whoever's out) */
 	static void tick(ServerPlayer p, List<Life.S> crew, boolean fight) {
 		if (fight || Chatter.hushed(p)) return; boolean still = Life.now - Life.player(p).idleSince > 60;
 		for (Life.S st : crew) {
-			var all = ALL.get(st.r.key); if (all == null || !Life.free(st) || st.moveTo != null || !st.f.onGround() || Life.carrying(st.f) || Life.now < st.quirk || st.f.distanceTo(p) > 14 || !(st.f.level() instanceof ServerLevel lv) || Life.now < st.gestureEnds) continue; if (!still && st.f.getDeltaMovement().horizontalDistance() > .03) continue;
+			var all = ALL.get(st.r.key); if (all == null || !Life.free(st) || hasRider(st) || st.moveTo != null || !st.f.onGround() || Life.carrying(st.f) || Life.now < st.quirk || st.f.distanceTo(p) > 14 || !(st.f.level() instanceof ServerLevel lv) || Life.now < st.gestureEnds) continue; if (!still && st.f.getDeltaMovement().horizontalDistance() > .03) continue;
 			if (st.quirk == 0) { st.quirk = Life.now + 200 + Rooms.rnd(300); continue; } if (Rooms.rnd(4) != 0) continue;
 			play(st, all.get(Rooms.rnd(all.size()))); return;
 		}
 	}
-	static boolean show(Life.S st) { var all = ALL.get(st.r.key); if (all == null || !Life.free(st) || Life.carrying(st.f)) return false; st.quirk = Math.max(1, st.quirk); play(st, all.get((int) (st.quirks++ % all.size()))); return true; }
+	static boolean show(Life.S st) { var all = ALL.get(st.r.key); if (all == null || !Life.free(st) || hasRider(st) || Life.carrying(st.f)) return false; st.quirk = Math.max(1, st.quirk); play(st, all.get((int) (st.quirks++ % all.size()))); return true; }
 	private static void play(Life.S st, List<Beat> l) {
 		Beat z = l.getLast(); int n = z.at + Math.max(10, z.n); st.quirk = Life.now + n + 500 + Rooms.rnd(700); Life.begin(st, "quirk", n + 4); st.f.getNavigation().stop(); int began = st.begun; Props.Prop[] held = { null };
 		for (Beat b : l) Duo.later(Math.max(1, b.at), () -> {
-			if (!st.f.isAlive() || st.f.isRemoved() || !st.act.equals("quirk") || st.begun != began) return;
+			if (!st.f.isAlive() || st.f.isRemoved() || !st.act.equals("quirk") || st.begun != began || hasRider(st)) return;
 			if (!b.g.isEmpty()) Life.gesture(st.f, b.g, b.n, -1); if (!b.face.isEmpty()) Life.face(st.f, st.r, b.face, Math.max(20, b.n)); if (!b.dust.isEmpty()) Life.particles(st.f, b.dust, 8);
 			if (!b.sound.isEmpty()) { String[] s = b.sound.split(" "); Life.at(st.f, "playsound minecraft:" + s[0] + " neutral @a[distance=..16] ~ ~ ~ " + s[1] + " " + s[2]); }
 			if (!b.prop.isEmpty()) held[0] = Props.held(st.f, b.prop, b.n + 4, "", new Vec3(-.42, st.f.getBbHeight() * .62, .42), .42);

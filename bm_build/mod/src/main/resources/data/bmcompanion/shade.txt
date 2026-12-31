@@ -1,6 +1,6 @@
 # 7.4c: your shadow's come up out of the floor in their room, wearing them (life/Shade). sw.come: while they hardly know it; sw.fond: once they're friends; sw.pure: it's purified, and they know it at once
 @emma
-sw.come: AAH! ...Oh! Oh, it's you! You're wearing ME! Do I really stand like that? | There's a girl on my floor, and she's got my ponytail! HI!
+sw.come: AAH! ...Oh! Oh, it's you! You're wearing ME! Do I really stand like that? | There's a shadow on my floor, and it's got my ponytail! HI!
 sw.fond: You're back! Quick, do the twirl! We'll do it at the same time! | I left the lamp low for you! It's cozier for you like that, right?
 sw.pure: There you ARE! That's who I was waving at the whole time! | You're SPARKLING! Come here, come here, spin with me!
 @celi
@@ -29,7 +29,7 @@ sw.fond: Welcome, small dark one. I left you the long wall. | You wear my wings 
 sw.pure: Ah. I know that light. Somebody forgave you, too. | Welcome back, little one. It's quieter on this side, isn't it?
 @tul
 sw.come: A ghost, haunted. Well, that's the wrong way round. | I haven't cast one of you in three hundred years. Come here, let me look!
-sw.fond: There he is! The handsomest shadow a dead man ever borrowed! | Sit, sit. You weigh what I weigh.
+sw.fond: There it is! The finest shadow a dead man ever borrowed! | Sit, sit. You weigh what I weigh.
 sw.pure: By all the drowned, you're BEAUTIFUL! Like the sea lit up at night! | I've sailed through water that color. It always meant good luck.
 @omega
 sw.come: So I still have a shadow. I'd wondered. | You rose up very well. Most of them groan.
@@ -37,16 +37,16 @@ sw.fond: Come and be tall with me for a while. | We say nothing to each other be
 sw.pure: There. You've been laid to rest, and you're still here. It's what I'd have wished for you. | Your light doesn't hurt to look at. Few do that for me.
 @fishy
 sw.come: Good heavens! I'm on the carpet! I'm ALL OVER the carpet! | I say, you've even done the bowl! Splendid work!
-sw.fond: Ah, my dear fellow! Do come up! I'd offer you a chair, but you're on it! | Punctual as ever! One can tell the time by you! Quite literally!
-sw.pure: I say! You're the very color of a good tank! Splendid! | My dear fellow, you're GLOWING! It's most becoming!
+sw.fond: Ah, my dear friend! Do come up! I'd offer you a chair, but you're on it! | Punctual as ever! One can tell the time by you! Quite literally!
+sw.pure: I say! You're the very color of a good tank! Splendid! | My dear friend, you're GLOWING! It's most becoming!
 @dennis
 sw.come: Whit the...! That's MY beard! | Ye've come up through solid floor. As a miner, I'm insulted.
-sw.fond: Och, it's yersel'. Well, it's mysel'. | Sit ye doon, ye flat wee man. There's a fire on.
+sw.fond: Och, it's yersel'. Well, it's mysel'. | Sit ye doon, ye flat wee thing. There's a fire on.
 sw.pure: Och, ye're like sapphire! The good stuff, frae deep doon! | There's the wee soul. I kent ye were in there.
 @pistachio
-sw.come: Oh! Begging your pardon, sir, I didn't hear the floor. | I believe you're wearing my waistcoat, sir. It's ever so well pressed.
-sw.fond: Your usual corner's been dusted, sir. | Shall I take your coat, sir? Ah. It's my coat. Very good, sir.
-sw.pure: Oh, how lovely you look, sir! All polished up! | I hardly like to dust you, sir. You twinkle so.
+sw.come: Oh! Begging your pardon, I didn't hear the floor. | I believe you're wearing my waistcoat. It's ever so well pressed.
+sw.fond: Your usual corner's been dusted. | Shall I take your coat? Ah. It's my coat. Very good.
+sw.pure: Oh, how lovely you look! All polished up! | I hardly like to dust you. You twinkle so.
 @ashur
 sw.come: Huh! I MAKE shadows! I've never MET one! | Ha! My flames look so cool in black!
 sw.fond: You're here! Watch, I'll flicker, and you dance! | Don't scoot back! I turned it down for you!
@@ -64,7 +64,7 @@ sw.come: Oh my goodness! ...I'm so sorry, honey. You startled me. Are you cold? 
 sw.fond: Come in, sweetheart. You don't have to come through the floor, you know. | I put a stool by the wall. That's yours, now.
 sw.pure: Oh, sweetheart. Look how light you are! Come here, let me see you. | I knew that smile was in there. I'd know it anywhere.
 @pearlq
-sw.come: An impostor QUEEN! Oh, she's gorgeous! Look at her! | Up through the planks! That's how the best stories start!
+sw.come: An impostor QUEEN! Oh, it's gorgeous! Look at it! | Up through the planks! That's how the best stories start!
 sw.fond: Darling! Do my dramatic turn! ...PERFECT! | My favorite rogue! Come and lurk where I can see you!
 sw.pure: You're a TREASURE! An actual, sparkling TREASURE! | Darling, that BLUSH! I'm going to be sick with jealousy!
 @bloo
@@ -125,7 +125,7 @@ sw.fond: Evening, old friend. The good chair's free. | You kept me company when 
 sw.pure: There it is. Same blue as the water, the morning I came home. | I'm glad for you. It takes a long while to get out from under a thing like that.
 @axel
 sw.come: Am I that SHORT?! ...You could've made me taller! | A shadow! In my castle! Wait, this is my room! A shadow in my ROOM!
-sw.fond: You made the crown bigger! I SAW that! Thank you! | Sir Shadow! Report! ...That's a very good report!
+sw.fond: You made the crown bigger! I SAW that! Thank you! | Knight Shadow! Report! ...That's a very good report!
 sw.pure: You look like a KNIGHT now! A knight of the SKY! | Kneel! I'm knighting you! ...You don't have to kneel, you're already my height!
 @gameboy
 sw.come: PLAYER TWO HAS JOINED! PLAYER TWO IS ME! | MIRROR MATCH! READY... ACTUALLY, NO! HELLO!
@@ -165,7 +165,7 @@ sw.fond: Wheee! Agaaa! (do the spin again!) | Mmmm. (you're nice and dark. My st
 sw.pure: STAAAAR! (you're made of the same stuff as me!) | Awoooo! (hug! hug! hug!)
 @vexis
 sw.come: A decoy. A good one. I didn't deploy it. | It came through the deck. Check the seals. ...Oh. It's {their} shadow.
-sw.fond: You copy me better than my own clones did. And you ask first. | Stand down. It's only my reflection's quieter brother.
+sw.fond: You copy me better than my own clones did. And you ask first. | Stand down. It's only my reflection's quieter twin.
 sw.pure: No tremor in it. No hunger. ...I didn't think that anyone could come back from that. | At ease. You've nothing to prove to me, looking like that.
 @keeper
 sw.come: You're made of the same thread as {them}. I can see the knot. | Oh! You've brought me my own outline. What a thoughtful thing.
