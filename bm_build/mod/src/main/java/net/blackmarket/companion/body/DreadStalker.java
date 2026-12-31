@@ -195,13 +195,15 @@ public final class DreadStalker {
 				}
 			}
 
+			// (8.0h: All Dread Night Stalkers manifest as pitch-black Shadow Stalkers with glowing red eyes —
+			//  implying the recruited Stalker follower is one that shed its shadowy shell.)
+			if (!mob.entityTags().contains("bm.stk_shadow") && Seat.has("dsk_st_body")) {
+				mob.addTag("bm.stk_shadow");
+			}
+
 			// Start emergence animation the first time we see a newly summoned Stalker
 			if (!mob.entityTags().contains("bm.stk_risen")) {
 				mob.addTag("bm.stk_risen");
-				// (8.0e: 35% chance for a Stalker on a Dread Night to manifest as a pitch-black Shadow Stalker variant!)
-				if (Seat.has("dsk_st_body") && sl.getRandom().nextInt(100) < 35) {
-					mob.addTag("bm.stk_shadow");
-				}
 				if (mob.tickCount <= 12) {
 					EMERGE.put(mob.getUUID(), new int[] { 0, nowTick });
 					mob.setNoAi(true);
