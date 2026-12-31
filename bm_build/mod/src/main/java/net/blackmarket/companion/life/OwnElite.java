@@ -73,7 +73,10 @@ public final class OwnElite {
 	static void open(ServerPlayer p) { page(p); }
 	static ItemStack made() { return key(); }
 	// ---- 7.7, the owner: "the tether needs to go onto the follower wheel. Same for the Vorn Command key": its row there, and on the Partners page, as the Shadow has (OwnShadow.row)
+	public static final String KEY = "vornsuit";
 	public static final int TOGGLE = 100795, MENU = 100796, BACKT = 100797;
+	public static boolean owns(ServerPlayer p) { return has(p); }
+	public static boolean out(ServerPlayer p) { return p != null && ALL.containsKey(p.getUUID()); }
 	private static boolean has(ServerPlayer p) { if (packed(p)) return true; for (int i = 0; i < p.getInventory().getContainerSize(); i++) if ("vorn_key".equals(ChaosGem.bmId(p.getInventory().getItem(i)))) return true; return false; }
 	public static boolean action(ServerPlayer p, int c) {
 		if (c < TOGGLE || c > BACKT) return false; if (!has(p)) { p.sendOverlayMessage(Component.literal("You need the Vorn Command Key.").withColor(0x5CFF70)); return true; }

@@ -256,6 +256,7 @@ public final class OwnShadow {
 	 *  a front page (Front), a bond (it's kept as theirs are, and each ten levels of it hits a point harder), a room of its own (Rooms, Lodgers), words of a sort (lodgers.txt), and a page in the Dex. It takes one of your three places, as anybody does (room) */
 	public static final String KEY = "shadow", PET = "bm.zqpet"; public static final int TOGGLE = 100790, MENU = 100791, BACKT = 100792, SHAPE = 100793, SWAP = 100794;
 	public static boolean owns(ServerPlayer p) { return has(p) || !of(p).shapes.isEmpty(); }
+	public static boolean hasShiny(ServerPlayer p) { return p != null && of(p).pure; }
 	public static boolean out(ServerPlayer p) { return ALL.containsKey(p.getUUID()); }
 	static boolean clearFaintCooldown(ServerPlayer p) { Integer prev = BACK.remove(p.getUUID()); return prev != null && prev > Life.now; }
 	public static void dismiss(ServerPlayer p) { if (ALL.get(p.getUUID()) instanceof Own o) { whisper(o, "sh.home"); gone(o, true); } }

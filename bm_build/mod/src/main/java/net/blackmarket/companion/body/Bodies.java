@@ -164,7 +164,8 @@ public final class Bodies {
 			|| tags.contains("bm.crowd") || tags.contains("bm.walker") || tags.contains("bm.acrew")
 			|| tags.contains("bm.gvdrat") || tags.contains("bm.vledger_d") || tags.contains("bm.key_display")
 			|| tags.contains("bm.cxp_statue") || tags.contains("bm.cxdoll") || tags.contains("bm.cxcrys") || tags.contains("bm.cxshard") || tags.contains("bm.cxfig")
-			|| tags.contains("bm.wep_statue") || tags.contains("bm.wedoll") || tags.contains("bm.wefig") || tags.contains("bm.weforge");
+			|| tags.contains("bm.wep_statue") || tags.contains("bm.wedoll") || tags.contains("bm.wefig") || tags.contains("bm.weforge")
+			|| tags.contains("bm.miredrape");
 	}
 
 	private static boolean metaTag(String t) {

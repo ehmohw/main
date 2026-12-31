@@ -324,6 +324,10 @@ public final class WorldEnd {
 		return p != null && of(p).packed;
 	}
 
+	public static boolean hasShiny(ServerPlayer p) {
+		return p != null && of(p).shinyOwned;
+	}
+
 	public static void pack(ServerPlayer p, boolean on) {
 		if (p == null) return;
 		Profile pr = of(p);

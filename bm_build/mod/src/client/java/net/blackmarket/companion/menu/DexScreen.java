@@ -40,13 +40,14 @@ import java.util.Map;
  * are getting on. Someone you haven't met is a question mark and a hint where to look. Arrows or the wheel go from one to the next.
  */
 public class DexScreen extends Screen {
-	record One(int no, String key, String name, int col, String kind, String entry, String hint, JsonArray parts) {}
+	record One(int no, String key, String name, int col, String kind, String entry, String hint, JsonArray parts, JsonArray shinyParts) {}
 	private static List<One> all;
 	private final Map<String, CompoundTag> mine = new HashMap<>();
 	private final Map<String, List<Entity>> models = new HashMap<>();
 	private static int at, ids = -7_000_000; private static boolean metOnly;
 	private final Screen prev;
-	private int x0, y0, x1, y1, gx1, scroll; private float turn = 20, zoom = 1; private long last; private boolean dragging;
+	private int x0, y0, x1, y1, gx1, scroll; private float turn = 20, zoom = 1; private long last; private boolean dragging, shinyView;
+	private int shBtnX, shBtnY, shBtnW, shBtnH; private boolean shBtnShown;
 	private static final int CELL = 24, COLS = 6;
 
 	public DexScreen(Screen prev, CompoundTag t) {
@@ -61,7 +62,7 @@ public class DexScreen extends Screen {
 		try (var in = new InputStreamReader(DexScreen.class.getResourceAsStream("/assets/bmcompanion/dex.json"), StandardCharsets.UTF_8)) {
 			for (var e : JsonParser.parseReader(in).getAsJsonArray()) {
 				JsonObject o = e.getAsJsonObject();
-				l.add(new One(l.size() + 1, o.get("k").getAsString(), o.get("n").getAsString(), Integer.parseInt(o.get("c").getAsString().replace("#", ""), 16), o.get("kind").getAsString(), o.get("e").getAsString(), o.get("h").getAsString(), o.getAsJsonArray("p")));
+				l.add(new One(l.size() + 1, o.get("k").getAsString(), o.get("n").getAsString(), Integer.parseInt(o.get("c").getAsString().replace("#", ""), 16), o.get("kind").getAsString(), o.get("e").getAsString(), o.get("h").getAsString(), o.getAsJsonArray("p"), o.has("sp") ? o.getAsJsonArray("sp") : null));
 			}
 		} catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("the Follower Dex didn't read", e); }
 		return all = l;
@@ -92,17 +93,19 @@ public class DexScreen extends Screen {
 	private void pick(int i) {
 		int n = shown().size();
 		if (n == 0) return;
-		at = Math.floorMod(i, n); turn = 20; zoom = 1; keep();
+		at = Math.floorMod(i, n); turn = 20; zoom = 1; shinyView = false; keep();
 		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.3f, 0.4f));
 	}
 
 	/** its model, made once: a display a part, never added to the world */
-	private List<Entity> model(One o) {
-		return models.computeIfAbsent(o.key, k -> {
+	private List<Entity> model(One o, boolean shiny) {
+		JsonArray src = (shiny && o.shinyParts != null && !o.shinyParts.isEmpty()) ? o.shinyParts : o.parts;
+		String cacheKey = o.key + (src == o.shinyParts ? "#sh" : "");
+		return models.computeIfAbsent(cacheKey, k -> {
 			List<Entity> out = new ArrayList<>();
 			var mc = Minecraft.getInstance();
 			if (mc.level == null || mc.player == null) return out;
-			for (var e : o.parts) {
+			for (var e : src) {
 				JsonObject p = e.getAsJsonObject();
 				try {
 					CompoundTag t = new CompoundTag(), tr = new CompoundTag(), it = new CompoundTag(), co = new CompoundTag(), br = new CompoundTag();
@@ -180,10 +183,21 @@ public class DexScreen extends Screen {
 		long t = System.currentTimeMillis();
 		if (!dragging && last != 0) turn += Math.min(100, t - last) * 0.02f;
 		last = t;
+		shBtnShown = false;
 		if (m) {
-			Pixel.rect(g, rx + 8, mb - 9, mid - 8, mb - 7, 0x50000000);
-			FollowerPreview.still(g, model(o), rx + 1, top + 1, mid - 1, mb - 1, turn, 0.72f, 1.62f / zoom);
-			if (mx >= rx && mx < mid && my >= top && my < mb && !dragging) { String tip = "drag · scroll"; g.text(f, Component.literal(tip), rx + 5, top + 4, 0x90FFFFFF, false); }
+			boolean canShiny = c.getBooleanOr("sh", false) && o.shinyParts != null && !o.shinyParts.isEmpty();
+			boolean showSh = canShiny && shinyView;
+			Pixel.rect(g, rx + 8, mb - 9, mid - 8, mb - 7, showSh ? 0x60FFE066 : 0x50000000);
+			FollowerPreview.still(g, model(o, showSh), rx + 1, top + 1, mid - 1, mb - 1, turn, 0.72f, 1.62f / zoom);
+			if (canShiny) {
+				shBtnW = 46; shBtnH = 13; shBtnX = mid - shBtnW - 3; shBtnY = mb - shBtnH - 3; shBtnShown = true;
+				boolean shHov = mx >= shBtnX && mx < shBtnX + shBtnW && my >= shBtnY && my < shBtnY + shBtnH;
+				Pixel.button(g, shBtnX, shBtnY, shBtnW, shBtnH, showSh ? 0xC89624 : 0x3E3654, shHov, false);
+				String slb = showSh ? "\u2726 Shiny" : "\u2727 Shiny";
+				g.text(f, Component.literal(slb), shBtnX + (shBtnW - f.width(slb)) / 2, shBtnY + 3, showSh ? 0xFFFFF4B8 : 0xFFE6D48A, showSh);
+				if (shHov) g.setTooltipForNextFrame(f, Component.literal(showSh ? "Showing unlocked Shiny look (click for normal)" : "Preview unlocked Shiny look"), mx, my);
+			}
+			if (mx >= rx && mx < mid && my >= top && my < mb && !dragging && !(shBtnShown && mx >= shBtnX && my >= shBtnY)) { String tip = "drag · scroll"; g.text(f, Component.literal(tip), rx + 5, top + 4, 0x90FFFFFF, false); }
 		} else { var ps = g.pose(); ps.pushMatrix(); ps.translate((rx + mid) / 2f, (top + mb) / 2f - 24); ps.scale(6, 6); g.text(f, Component.literal("?"), -f.width("?") / 2, 0, 0xFF4A4458, false); ps.popMatrix(); }
 		// ---- how you two are
 		int sx = mid + 6, sy = top + 2, sw = x1 - 10 - sx;
@@ -226,6 +240,11 @@ public class DexScreen extends Screen {
 		if (mx >= gx1 - 58 && mx < gx1 - 8 && my >= y0 + 17 && my < y0 + 30) { One o = now(); metOnly = !metOnly; pick(Math.max(0, shown().indexOf(o))); return true; }
 		int c = (int) ((mx - x0 - 9) / CELL), r = (int) ((my - gridY()) / CELL), i = (r + scroll) * COLS + c;
 		if (mx >= x0 + 9 && c < COLS && my >= gridY() && r < rows() && i < shown().size()) { pick(i); return true; }
+		if (shBtnShown && mx >= shBtnX && mx < shBtnX + shBtnW && my >= shBtnY && my < shBtnY + shBtnH) {
+			shinyView = !shinyView;
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(SoundEvents.AMETHYST_BLOCK_CHIME), shinyView ? 1.45f : 0.95f, 0.55f));
+			return true;
+		}
 		if (overModel(mx, my)) { dragging = true; return true; }
 		return super.mouseClicked(e, dbl);
 	}

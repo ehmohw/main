@@ -85,6 +85,7 @@ def main():
     crew.append({'key': 'chaos', 'name': 'The Gem of Chaos', 'color': '#d848ff', 'tag': 'bm.cxpet', 'charge': [['bm.cx_ch', '']]})      # (3.5s: the mod's own)
     crew.append({'key': 'shadow', 'name': 'The Shadow', 'color': '#e04060', 'tag': 'bm.zqpet', 'charge': []})      # (7.4: the mod's own: life/OwnShadow)
     crew.append({'key': 'worldsend', 'name': "World's End", 'color': '#e8d48a', 'tag': 'bm.wepet', 'charge': []})  # (8.1a: the mod's own: life/WorldEnd)
+    crew.append({'key': 'vornsuit', 'name': 'The Vorn Suit', 'color': '#5cff70', 'tag': 'bm.velown', 'charge': []})  # (8.1b: the mod's own: life/OwnElite)
     json.dump({'crew': crew}, open('mod/gen_main/data/bmcompanion/crew.json', 'w'), indent=0)
     print(f'menu data: {len(fo)} follower names ({len({v["key"] for v in fo.values()})} followers), {len(it)} items, {n} heads'
           + (f'; no head for: {", ".join(missing)}' if missing else ''))

@@ -717,9 +717,10 @@ def apply(rp):
     }
     _write_item_and_model(rp, 'worlds_end_clock', _tex_map(pref, 'twi'), _build_clock_item_els(), clock_disp)
     _write_item_and_model(rp, 'we_figurine', _tex_map(pref, 'div'), _build_figurine_els(), clock_disp)
+    _write_item_and_model(rp, 'we_figurine_sh', _tex_map(pref, 'sh'), _build_figurine_els(), clock_disp)
     _write_item_and_model(rp, 'worlds_end_doll', _tex_map(pref, 'div'), _build_chibi_doll_els(gold=False), clock_disp)
     _write_item_and_model(rp, 'worlds_end_gdoll', _tex_map(pref, 'c1'), _build_chibi_doll_els(gold=True), clock_disp)
-    n_models += 4
+    n_models += 5
 
     _build_session_extras(rp, pref)
     n_models += 6
