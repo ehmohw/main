@@ -126,7 +126,44 @@ def invasion():
     return m.out(3.0, 4200, .6, ((55, 1.0, -5), (150, .8, -3), (700, 1.2, 4), (2400, 1.0, 3)), .60)
 
 
-ALL = {'blood': blood, 'lucky': lucky, 'invasion': invasion}
+def dread():
+    """7.7, the owner: "i actually would like a tense dread night ambience": a clock that stops when it shouldn't, strings that never quite settle, somebody breathing, and the Sovereign's own line, very slow, down where it's hardest to hear"""
+    Q = 60 / 50; B = 4 * Q; bars = 28; m = Mix(B * bars); r = np.random.default_rng(66); T = m.T; t = ar(T); k = lambda f: round(f * T) / T
+    m.put((np.sin(2 * np.pi * k(65.4) * t) + np.sin(2 * np.pi * k(66.05) * t) + .5 * np.sin(2 * np.pi * k(98.0) * t) + .35 * np.sin(2 * np.pi * k(103.8) * t)) * (.6 + .4 * np.sin(2 * np.pi * k(1 / 27) * t)), 0, .115, 0, .2)      # (two notes that are nearly the same one)
+    m.put(air(T, 81, 120, 600, .06), 0, .10, -.6, .3); m.put(air(T, 82, 500, 2200, .045), 0, .045, .6, .4)
+    tick = lambda hi: env(band(noise(.09, 5 if hi else 6), 1500 if hi else 950, 3400 if hi else 2300), .001, .012) + env(tone(.09, 880 if hi else 660, 800 if hi else 600), .001, .014) * .5
+    stop = {11.5, 21.25}                                                            # (it stops, and there's nothing for a bar and a half: that's the worst of it)
+    for i in range(bars * 4):
+        b = i / 4
+        if b < 3 or any(z <= b < z + 1.75 for z in stop) or b > 26.4: continue
+        m.put(tick(i % 2 == 0), i * Q + (r.normal(0, .004)), .20 * min(1, (b - 2.5) / 2), .35, .35)
+        if 17 <= b < 21.25: m.put(tick(i % 2 == 1), (i + .5) * Q, .11, -.35, .4)      # (and later there are two of them)
+    def trem(w, n, seed, cut=False):                                                # (strings at the very edge of the bow, shivering)
+        x = ar(n); o = _saw(hz(w), n, (-.004, .003, .007), seed); o = band(o, 900, 5200) * (.55 + .45 * np.sin(2 * np.pi * 11.5 * x + seed)); g = (x / n) ** 1.8 if cut else np.sin(np.pi * x / n) ** 1.3; return edge(o * g, .05, .015 if cut else .8)
+    for b, n, ws, cut in ((2, 4, 'B4 C5 Db5', 0), (7.5, 4, 'C5 Db5 D5 Gb5', 1), (13.5, 3, 'E5 F5', 0), (17, 4.25, 'C5 Db5 G5 Ab5 A5', 1), (24, 3, 'B4 C5 Db5', 0)):
+        for i, w in enumerate(ws.split()): m.put(trem(w, B * n, i + 3, cut), b * B, .16 if not cut else .24, (-.7, .7, 0, -.35, .35)[i], .5)
+    def cello(w, n, i): x = ar(n); o = _saw(hz(w) * 1.0, n, (-.003, .001, .004), 20 + i) * (1 + .06 * np.sin(2 * np.pi * 4.6 * x)); return edge(low(o, 560), .35, .6)
+    for at in (4, 15.0, 23.25):                                                     # (S: C F Ab Gb F E F, and she never gets home)
+        q = 0.
+        for i, (w, n) in enumerate((('C2', 2), ('F2', 2), ('Ab2', 3), ('Gb2', 1), ('F2', 2), ('E2', 4), ('Db2', 5)) if at != 23.25 else (('C2', 2), ('F2', 2), ('E2', 5))): m.put(cello(w, n * Q * 1.15, i), at * B + q * Q, .34, -.2, .5); m.put(sub(w, n * Q, .2), at * B + q * Q, .10); q += n
+    def breath(n, seed, lo): x = ar(n); return band(noise(n, seed), lo, lo * 2.6) * np.sin(np.pi * np.minimum(1, x / n)) ** 1.7
+    for b, p in ((11.75, .15), (12.4, .15), (21.5, -.1), (22.15, -.1), (22.8, -.1), (27, .3)): m.put(breath(1.5, int(b * 4), 420), b * B, .30, p, .15); m.put(breath(1.9, int(b * 4) + 1, 260), b * B + 1.6, .28, p, .15)
+    def hiss(n, seed):                                                              # (whispering: nothing you could swear to)
+        q = np.random.default_rng(seed); x = band(noise(n, seed), 1900, 6200); g = np.zeros(len(x)); at = 0
+        while at < n - .3: z = q.uniform(.06, .2); i, j = int(at * SR), int((at + z) * SR); g[i:j] = np.hanning(j - i) * q.uniform(.3, 1); at += z * q.uniform(.8, 1.7) + (q.random() < .2) * .35
+        return edge(x * g, .3, .5)
+    for i, b in enumerate((6, 9.5, 14.5, 19, 25)): m.put(hiss(3.6, 200 + i), b * B, .085, (-.9, .9)[i % 2], .6); m.put(hiss(2.8, 300 + i), b * B + 1.3, .06, (.8, -.8)[i % 2], .8)
+    knock = lambda: env(tone(.4, 150, 82, shape=.4), .002, .05) + env(low(noise(.4, 44), 700), .001, .025) * .9
+    for b, g in ((8.5, .30), (22.6, .46)): [m.put(knock(), b * B + q, g * z, .7 if b < 10 else -.5, .7) for q, z in ((0, 1), (.55, .85), (1.1, 1.1))]
+    for i, (b, f) in enumerate(((3, 92), (10, 71), (14, 104), (20, 66), (26, 88))): m.put(bow(f, B * .9, 120 + i), b * B, .20, (-.8, .8)[i % 2], .7)      # (a door, or the floor)
+    for b in (11.5, 21.25): m.put(boom(), b * B, .55, 0, .7); m.put(bell('C2'), b * B, .16, 0, .8)
+    for b in (0, 15): m.put(boom(), b * B, .28, 0, .8)
+    for b in range(17, 21): [m.put(beat(), (b * 4 + q + z) * Q, .5 * (.6 + .1 * (b - 17)) * g, 0, .1) for q in ((0, 2) if b < 19 else (0, 1, 2, 3)) for z, g in ((0, 1), (.28, .6)) if (b * 4 + q + z) / 4 < 21.2]
+    for w, p in (('C4', -.5), ('Db4', .5)): m.put(choir(w, B * 3.2, 2.6), 18 * B, .20, p, .9)
+    return m.out(3.8, 3000, .8, ((58, 1.0, -3), (170, .8, -2), (900, 1.2, 3), (2600, 1.1, 5)), .60)
+
+
+ALL = {'blood': blood, 'lucky': lucky, 'invasion': invasion, 'dread': dread}
 def make(which, f):
     x = ALL[which](); w = f[:-4] + '.wav'; os.makedirs(os.path.dirname(f) or '.', exist_ok=True)
     with wave.open(w, 'wb') as q: q.setnchannels(2); q.setsampwidth(2); q.setframerate(SR); q.writeframes((x.T * 32000).astype('<i2').tobytes())

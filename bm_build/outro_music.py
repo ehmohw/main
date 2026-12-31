@@ -96,12 +96,14 @@ def night(which):
     elif which == 'lucky':
         for i, w in enumerate(('D5', 'G5', 'B5', 'D6', 'G6', 'B6', 'D7')): P(NM.harp(w), .1 + i * .3, .24, -.5 + .16 * i, .7)
         P(NM.pad(('G2', 'D3', 'B3', 'Gb4'), 7.5, 1500), .2, .3, 0, .7); P(NM.box('D6'), 3.6, .2, .3, .8); P(NM.box('G6'), 4.6, .16, -.3, .8)
+    elif which == 'dread':                                                           # (it's only the sun that saves you: the string that wouldn't settle does, at last)
+        P(NM.pad(('C2', 'G2', 'C3'), 7.5, 420, 1.0), .1, .4, 0, .6); P(NM.pad(('G3', 'C4', 'Eb4', 'F4'), 3.0, 1300, .6), .3, .22, 0, .7); P(NM.pad(('G3', 'C4', 'E4', 'G4'), 6.0, 1500, 1.2), 2.7, .3, 0, .8); P(NM.bell('C4'), 3.4, .12, .3, .9); [P(NM.beat(), t, .3 * (1 - t / 7), 0, .3) for t in (.1, 1.5, 3.2, 5.4)]
     else:
         P(ther('E5', 2.6, 'A5'), .1, .2, 0, .8); P(ther('A4', 4.0, 'E5'), 2.7, .16, 0, .8); P(NM.pad(('A2', 'E3', 'C4'), 7.5, 900), .1, .3, 0, .7); P(NM.sub('A1', 6), .1, .2); P(NM.bell('A4'), 4.8, .10, .3, .8)
     return s, 10.0
 
 
-ALL = {'shadow_victory': ('shadow/won_music', lambda: victory(False)), 'vorn_victory': ('vorn/won_music', lambda: victory(True)), 'shadow_fled': ('shadow/fled_music', lambda: fled(False)), 'vorn_fled': ('vorn/fled_music', lambda: fled(True)), 'shadow_turn': ('shadow/turn_music', lambda: turn(False)), 'vorn_turn': ('vorn/turn_music', lambda: turn(True)), 'shadow_end': ('shadow/end_music', lambda: end('shadow')), 'vorn_end': ('vorn/end_music', lambda: end('vorn')), **{f'night_{w}': (f'night/end_{w}', (lambda w=w: night(w))) for w in ('blood', 'lucky', 'invasion')}}
+ALL = {'shadow_victory': ('shadow/won_music', lambda: victory(False)), 'vorn_victory': ('vorn/won_music', lambda: victory(True)), 'shadow_fled': ('shadow/fled_music', lambda: fled(False)), 'vorn_fled': ('vorn/fled_music', lambda: fled(True)), 'shadow_turn': ('shadow/turn_music', lambda: turn(False)), 'vorn_turn': ('vorn/turn_music', lambda: turn(True)), 'shadow_end': ('shadow/end_music', lambda: end('shadow')), 'vorn_end': ('vorn/end_music', lambda: end('vorn')), **{f'night_{w}': (f'night/end_{w}', (lambda w=w: night(w))) for w in ('blood', 'lucky', 'invasion', 'dread')}}
 
 
 def make(k, assets):
@@ -119,7 +121,7 @@ def _hall(x, c):
 
 def tell(assets):
     import json
-    f = assets + '/sounds.json'; o = json.load(open(f)); [o.__setitem__(n, {'sounds': [{'name': 'bmcompanion:' + p, 'stream': True}]}) for n, p in (('shadow.victory', 'shadow/won_music'), ('vorn.victory', 'vorn/won_music'), ('shadow.fled', 'shadow/fled_music'), ('vorn.fled', 'vorn/fled_music'), ('shadow.turning', 'shadow/turn_music'), ('vorn.turning', 'vorn/turn_music'), ('shadow.ending', 'shadow/end_music'), ('vorn.ending', 'vorn/end_music'), *((f'night.end_{w}', f'night/end_{w}') for w in ('blood', 'lucky', 'invasion')))]; json.dump(o, open(f, 'w'), indent='\t')
+    f = assets + '/sounds.json'; o = json.load(open(f)); [o.__setitem__(n, {'sounds': [{'name': 'bmcompanion:' + p, 'stream': True}]}) for n, p in (('shadow.victory', 'shadow/won_music'), ('vorn.victory', 'vorn/won_music'), ('shadow.fled', 'shadow/fled_music'), ('vorn.fled', 'vorn/fled_music'), ('shadow.turning', 'shadow/turn_music'), ('vorn.turning', 'vorn/turn_music'), ('shadow.ending', 'shadow/end_music'), ('vorn.ending', 'vorn/end_music'), *((f'night.end_{w}', f'night/end_{w}') for w in ('blood', 'lucky', 'invasion', 'dread')))]; json.dump(o, open(f, 'w'), indent='\t')
 
 
 if __name__ == '__main__':

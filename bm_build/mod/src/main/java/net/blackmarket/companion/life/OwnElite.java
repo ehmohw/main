@@ -72,6 +72,16 @@ public final class OwnElite {
 	static void pack(ServerPlayer p, boolean on) { of(p).packed = on; save(); }
 	static void open(ServerPlayer p) { page(p); }
 	static ItemStack made() { return key(); }
+	// ---- 7.7, the owner: "the tether needs to go onto the follower wheel. Same for the Vorn Command key": its row there, and on the Partners page, as the Shadow has (OwnShadow.row)
+	public static final int TOGGLE = 100795, MENU = 100796, BACKT = 100797;
+	private static boolean has(ServerPlayer p) { if (packed(p)) return true; for (int i = 0; i < p.getInventory().getContainerSize(); i++) if ("vorn_key".equals(ChaosGem.bmId(p.getInventory().getItem(i)))) return true; return false; }
+	public static boolean action(ServerPlayer p, int c) {
+		if (c < TOGGLE || c > BACKT) return false; if (!has(p)) { p.sendOverlayMessage(Component.literal("You need the Vorn Command Key.").withColor(0x5CFF70)); return true; }
+		switch (c) { case TOGGLE -> toggle(p); case MENU -> page(p); default -> { if (packed(p)) { pack(p, false); Life.give(p, key()); } } } return true;
+	}
+	public static void row(ServerPlayer p, net.minecraft.nbt.ListTag acts) {
+		if (!has(p)) return; boolean o = ALL.containsKey(p.getUUID()); acts.add(OwnShadow.button(o ? "Send The Vorn Suit home" : "Call The Vorn Suit", o ? "#c8c8c8" : "#5cff70", o ? "Lets it go" : "Drops it in beside you", TOGGLE)); acts.add(OwnShadow.button("\u2699 Menu", "white", "Which suit it is, and whether it fights", MENU)); if (packed(p)) acts.add(OwnShadow.button("Take the item back", "gray", "Takes the Vorn Command Key off the wheel", BACKT));
+	}
 	/** called, or let go: what using it does */
 	private static void toggle(ServerPlayer p) {
 		if (ALL.get(p.getUUID()) instanceof Own o) { gone(o, true); return; } int back = BACK.getOrDefault(p.getUUID(), 0);

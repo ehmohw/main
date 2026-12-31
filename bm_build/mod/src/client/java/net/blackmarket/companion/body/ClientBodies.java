@@ -84,6 +84,9 @@ public final class ClientBodies {
 			return bone;
 		}
 		float s = t.getFloatOr("s", 1);
+		// (7.7, the owner: "umbrellas broken and emma still holding oddly": it was turned by a fixed amount from her arm, and tipped over whenever her arm, or she, was any way but the one that was reckoned on. It's held at the hand, and it stands up by itself)
+		if (t.getBooleanOr("up", false)) { org.joml.Vector3f palm = new org.joml.Vector3f(t.getFloatOr("x", 0), t.getFloatOr("y", 0), t.getFloatOr("z", 0)); float lean = (float) Math.toRadians(t.getFloatOr("lean", 0)), grip = t.getFloatOr("grip", 0) / 16f; return pt -> {
+			var b = bone.get(pt); org.joml.Vector3f hand = b.getMatrix().transformPosition(new org.joml.Vector3f(palm)); float k = s * Math.abs(b.scale().y()); var stand = new org.joml.Quaternionf().rotateX((float) Math.toRadians(-piece.getXRot())).rotateX(-.07f).rotateZ(lean); return new com.mojang.math.Transformation(hand.sub(stand.transform(new org.joml.Vector3f(0, grip * k, 0))), stand, new org.joml.Vector3f(k), new org.joml.Quaternionf()); }; }
 		var fit = new com.mojang.math.Transformation(new org.joml.Vector3f(t.getFloatOr("x", 0), t.getFloatOr("y", 0), t.getFloatOr("z", 0)), new org.joml.Quaternionf().rotateX((float) Math.toRadians(t.getFloatOr("rx", 0))).rotateZ((float) Math.toRadians(t.getFloatOr("r", 0))), new org.joml.Vector3f(s, s, s), null);
 		return pt -> bone.get(pt).compose(fit);
 	}

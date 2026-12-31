@@ -684,6 +684,7 @@ final class Moments {
 		tag.putBoolean("bmwear", true);
 		tag.putFloat("x", x); tag.putFloat("y", y); tag.putFloat("z", z);
 		tag.putFloat("s", scale);
+		if (itemModel.startsWith("bm:gear_umbrella")) { tag.putBoolean("up", true); tag.putFloat("grip", 6.3f - 8); tag.putFloat("lean", role.endsWith("l") ? 11 : -11); }      // (7.7: it stands up by itself: ClientBodies.fitted)
 		if (rx != 0f) tag.putFloat("rx", rx);
 		if (rDeg != 0f) tag.putFloat("r", rDeg);
 		net.minecraft.world.item.component.CustomData.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, it, tag);

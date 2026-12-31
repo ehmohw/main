@@ -1,376 +1,392 @@
 {
- "shadow.rise": {
-  "sounds": [
-   "bmcompanion:shadow/rise"
-  ]
- },
- "shadow.whisper": {
-  "sounds": [
-   "bmcompanion:shadow/whisper"
-  ]
- },
- "shadow.lance": {
-  "sounds": [
-   "bmcompanion:shadow/lance"
-  ]
- },
- "shadow.draw": {
-  "sounds": [
-   "bmcompanion:shadow/draw"
-  ]
- },
- "shadow.moon": {
-  "sounds": [
-   "bmcompanion:shadow/moon"
-  ]
- },
- "shadow.claw": {
-  "sounds": [
-   "bmcompanion:shadow/claw"
-  ]
- },
- "shadow.sun": {
-  "sounds": [
-   "bmcompanion:shadow/sun"
-  ]
- },
- "shadow.burst": {
-  "sounds": [
-   "bmcompanion:shadow/burst"
-  ]
- },
- "shadow.mirror": {
-  "sounds": [
-   "bmcompanion:shadow/mirror"
-  ]
- },
- "shadow.scream": {
-  "sounds": [
-   "bmcompanion:shadow/scream"
-  ]
- },
- "shadow.hit": {
-  "sounds": [
-   "bmcompanion:shadow/hit"
-  ]
- },
- "shadow.die": {
-  "sounds": [
-   "bmcompanion:shadow/die"
-  ]
- },
- "shadow.heart": {
-  "sounds": [
-   "bmcompanion:shadow/heart"
-  ]
- },
- "shadow.bind": {
-  "sounds": [
-   "bmcompanion:shadow/bind"
-  ]
- },
- "axiom.motor": {
-  "sounds": [
-   "bmcompanion:axiom/motor"
-  ]
- },
- "axiom.screw": {
-  "sounds": [
-   "bmcompanion:axiom/screw"
-  ]
- },
- "axiom.sonar": {
-  "sounds": [
-   "bmcompanion:axiom/sonar"
-  ]
- },
- "axiom.torpedo": {
-  "sounds": [
-   "bmcompanion:axiom/torpedo"
-  ]
- },
- "shadow.battle": {
-  "sounds": [
-   {
-    "name": "bmcompanion:shadow/battle",
-    "stream": true
-   }
-  ]
- },
- "night.blood": {
-  "sounds": [
-   {
-    "name": "bmcompanion:night/blood",
-    "stream": true
-   }
-  ]
- },
- "night.lucky": {
-  "sounds": [
-   {
-    "name": "bmcompanion:night/lucky",
-    "stream": true
-   }
-  ]
- },
- "night.invasion": {
-  "sounds": [
-   {
-    "name": "bmcompanion:night/invasion",
-    "stream": true
-   }
-  ]
- },
- "shadow.wake": {
-  "sounds": [
-   "bmcompanion:shadow/wake"
-  ]
- },
- "shadow.rage": {
-  "sounds": [
-   {
-    "name": "bmcompanion:shadow/rage",
-    "stream": true
-   }
-  ]
- },
- "shadow.ooze": {
-  "sounds": [
-   "bmcompanion:shadow/ooze"
-  ]
- },
- "shadow.blaze": {
-  "sounds": [
-   "bmcompanion:shadow/blaze"
-  ]
- },
- "shadow.lash": {
-  "sounds": [
-   "bmcompanion:shadow/lash"
-  ]
- },
- "shadow.hands": {
-  "sounds": [
-   "bmcompanion:shadow/hands"
-  ]
- },
- "shadow.dread": {
-  "sounds": [
-   "bmcompanion:shadow/dread"
-  ]
- },
- "shadow.parry": {
-  "sounds": [
-   "bmcompanion:shadow/parry"
-  ]
- },
- "vorn.battle": {
-  "sounds": [
-   {
-    "name": "bmcompanion:vorn/battle",
-    "stream": true
-   }
-  ]
- },
- "vorn.rage": {
-  "sounds": [
-   {
-    "name": "bmcompanion:vorn/rage",
-    "stream": true
-   }
-  ]
- },
- "shadow.holy": {
-  "sounds": [
-   "bmcompanion:shadow/holy"
-  ]
- },
- "vorn.drop": {
-  "sounds": [
-   "bmcompanion:vorn/drop"
-  ]
- },
- "vorn.roar": {
-  "sounds": [
-   "bmcompanion:vorn/roar"
-  ]
- },
- "vorn.laugh": {
-  "sounds": [
-   "bmcompanion:vorn/laugh"
-  ]
- },
- "vorn.chitter": {
-  "sounds": [
-   "bmcompanion:vorn/chitter"
-  ]
- },
- "vorn.cut": {
-  "sounds": [
-   "bmcompanion:vorn/cut"
-  ]
- },
- "vorn.bolt": {
-  "sounds": [
-   "bmcompanion:vorn/bolt"
-  ]
- },
- "vorn.charge": {
-  "sounds": [
-   "bmcompanion:vorn/charge"
-  ]
- },
- "vorn.blast": {
-  "sounds": [
-   "bmcompanion:vorn/blast"
-  ]
- },
- "vorn.grab": {
-  "sounds": [
-   "bmcompanion:vorn/grab"
-  ]
- },
- "vorn.step": {
-  "sounds": [
-   "bmcompanion:vorn/step"
-  ]
- },
- "vorn.turn": {
-  "sounds": [
-   "bmcompanion:vorn/turn"
-  ]
- },
- "vorn.fall": {
-  "sounds": [
-   "bmcompanion:vorn/fall"
-  ]
- },
- "vorn.hum": {
-  "sounds": [
-   "bmcompanion:vorn/hum"
-  ]
- },
- "shadow.turning": {
-  "sounds": [
-   {
-    "name": "bmcompanion:shadow/turn_music",
-    "stream": true
-   }
-  ]
- },
- "vorn.turning": {
-  "sounds": [
-   {
-    "name": "bmcompanion:vorn/turn_music",
-    "stream": true
-   }
-  ]
- },
- "shadow.ending": {
-  "sounds": [
-   {
-    "name": "bmcompanion:shadow/end_music",
-    "stream": true
-   }
-  ]
- },
- "vorn.ending": {
-  "sounds": [
-   {
-    "name": "bmcompanion:vorn/end_music",
-    "stream": true
-   }
-  ]
- },
- "night.end_blood": {
-  "sounds": [
-   {
-    "name": "bmcompanion:night/end_blood",
-    "stream": true
-   }
-  ]
- },
- "night.end_lucky": {
-  "sounds": [
-   {
-    "name": "bmcompanion:night/end_lucky",
-    "stream": true
-   }
-  ]
- },
- "night.end_invasion": {
-  "sounds": [
-   {
-    "name": "bmcompanion:night/end_invasion",
-    "stream": true
-   }
-  ]
- },
- "shadow.victory": {
-  "sounds": [
-   {
-    "name": "bmcompanion:shadow/won_music",
-    "stream": true
-   }
-  ]
- },
- "vorn.victory": {
-  "sounds": [
-   {
-    "name": "bmcompanion:vorn/won_music",
-    "stream": true
-   }
-  ]
- },
- "shadow.fled": {
-  "sounds": [
-   {
-    "name": "bmcompanion:shadow/fled_music",
-    "stream": true
-   }
-  ]
- },
- "vorn.fled": {
-  "sounds": [
-   {
-    "name": "bmcompanion:vorn/fled_music",
-    "stream": true
-   }
-  ]
- },
- "shadow.pure_come": {
-  "sounds": [
-   "bmcompanion:shadow/pure_come"
-  ]
- },
- "shadow.pure_go": {
-  "sounds": [
-   "bmcompanion:shadow/pure_go"
-  ]
- },
- "shadow.pure_hum": {
-  "sounds": [
-   "bmcompanion:shadow/pure_hum"
-  ]
- },
- "shadow.pure_draw": {
-  "sounds": [
-   "bmcompanion:shadow/pure_draw"
-  ]
- },
- "shadow.pure_star": {
-  "sounds": [
-   "bmcompanion:shadow/pure_star"
-  ]
- },
- "shadow.pure_hold": {
-  "sounds": [
-   "bmcompanion:shadow/pure_hold"
-  ]
- },
- "shadow.pure_rest": {
-  "sounds": [
-   "bmcompanion:shadow/pure_rest"
-  ]
- }
+	"shadow.rise": {
+		"sounds": [
+			"bmcompanion:shadow/rise"
+		]
+	},
+	"shadow.whisper": {
+		"sounds": [
+			"bmcompanion:shadow/whisper"
+		]
+	},
+	"shadow.lance": {
+		"sounds": [
+			"bmcompanion:shadow/lance"
+		]
+	},
+	"shadow.draw": {
+		"sounds": [
+			"bmcompanion:shadow/draw"
+		]
+	},
+	"shadow.moon": {
+		"sounds": [
+			"bmcompanion:shadow/moon"
+		]
+	},
+	"shadow.claw": {
+		"sounds": [
+			"bmcompanion:shadow/claw"
+		]
+	},
+	"shadow.sun": {
+		"sounds": [
+			"bmcompanion:shadow/sun"
+		]
+	},
+	"shadow.burst": {
+		"sounds": [
+			"bmcompanion:shadow/burst"
+		]
+	},
+	"shadow.mirror": {
+		"sounds": [
+			"bmcompanion:shadow/mirror"
+		]
+	},
+	"shadow.scream": {
+		"sounds": [
+			"bmcompanion:shadow/scream"
+		]
+	},
+	"shadow.hit": {
+		"sounds": [
+			"bmcompanion:shadow/hit"
+		]
+	},
+	"shadow.die": {
+		"sounds": [
+			"bmcompanion:shadow/die"
+		]
+	},
+	"shadow.heart": {
+		"sounds": [
+			"bmcompanion:shadow/heart"
+		]
+	},
+	"shadow.bind": {
+		"sounds": [
+			"bmcompanion:shadow/bind"
+		]
+	},
+	"axiom.motor": {
+		"sounds": [
+			"bmcompanion:axiom/motor"
+		]
+	},
+	"axiom.screw": {
+		"sounds": [
+			"bmcompanion:axiom/screw"
+		]
+	},
+	"axiom.sonar": {
+		"sounds": [
+			"bmcompanion:axiom/sonar"
+		]
+	},
+	"axiom.torpedo": {
+		"sounds": [
+			"bmcompanion:axiom/torpedo"
+		]
+	},
+	"shadow.battle": {
+		"sounds": [
+			{
+				"name": "bmcompanion:shadow/battle",
+				"stream": true
+			}
+		]
+	},
+	"night.blood": {
+		"sounds": [
+			{
+				"name": "bmcompanion:night/blood",
+				"stream": true
+			}
+		]
+	},
+	"night.lucky": {
+		"sounds": [
+			{
+				"name": "bmcompanion:night/lucky",
+				"stream": true
+			}
+		]
+	},
+	"night.invasion": {
+		"sounds": [
+			{
+				"name": "bmcompanion:night/invasion",
+				"stream": true
+			}
+		]
+	},
+	"shadow.wake": {
+		"sounds": [
+			"bmcompanion:shadow/wake"
+		]
+	},
+	"shadow.rage": {
+		"sounds": [
+			{
+				"name": "bmcompanion:shadow/rage",
+				"stream": true
+			}
+		]
+	},
+	"shadow.ooze": {
+		"sounds": [
+			"bmcompanion:shadow/ooze"
+		]
+	},
+	"shadow.blaze": {
+		"sounds": [
+			"bmcompanion:shadow/blaze"
+		]
+	},
+	"shadow.lash": {
+		"sounds": [
+			"bmcompanion:shadow/lash"
+		]
+	},
+	"shadow.hands": {
+		"sounds": [
+			"bmcompanion:shadow/hands"
+		]
+	},
+	"shadow.dread": {
+		"sounds": [
+			"bmcompanion:shadow/dread"
+		]
+	},
+	"shadow.parry": {
+		"sounds": [
+			"bmcompanion:shadow/parry"
+		]
+	},
+	"vorn.battle": {
+		"sounds": [
+			{
+				"name": "bmcompanion:vorn/battle",
+				"stream": true
+			}
+		]
+	},
+	"vorn.rage": {
+		"sounds": [
+			{
+				"name": "bmcompanion:vorn/rage",
+				"stream": true
+			}
+		]
+	},
+	"shadow.holy": {
+		"sounds": [
+			"bmcompanion:shadow/holy"
+		]
+	},
+	"vorn.drop": {
+		"sounds": [
+			"bmcompanion:vorn/drop"
+		]
+	},
+	"vorn.roar": {
+		"sounds": [
+			"bmcompanion:vorn/roar"
+		]
+	},
+	"vorn.laugh": {
+		"sounds": [
+			"bmcompanion:vorn/laugh"
+		]
+	},
+	"vorn.chitter": {
+		"sounds": [
+			"bmcompanion:vorn/chitter"
+		]
+	},
+	"vorn.cut": {
+		"sounds": [
+			"bmcompanion:vorn/cut"
+		]
+	},
+	"vorn.bolt": {
+		"sounds": [
+			"bmcompanion:vorn/bolt"
+		]
+	},
+	"vorn.charge": {
+		"sounds": [
+			"bmcompanion:vorn/charge"
+		]
+	},
+	"vorn.blast": {
+		"sounds": [
+			"bmcompanion:vorn/blast"
+		]
+	},
+	"vorn.grab": {
+		"sounds": [
+			"bmcompanion:vorn/grab"
+		]
+	},
+	"vorn.step": {
+		"sounds": [
+			"bmcompanion:vorn/step"
+		]
+	},
+	"vorn.turn": {
+		"sounds": [
+			"bmcompanion:vorn/turn"
+		]
+	},
+	"vorn.fall": {
+		"sounds": [
+			"bmcompanion:vorn/fall"
+		]
+	},
+	"vorn.hum": {
+		"sounds": [
+			"bmcompanion:vorn/hum"
+		]
+	},
+	"shadow.turning": {
+		"sounds": [
+			{
+				"name": "bmcompanion:shadow/turn_music",
+				"stream": true
+			}
+		]
+	},
+	"vorn.turning": {
+		"sounds": [
+			{
+				"name": "bmcompanion:vorn/turn_music",
+				"stream": true
+			}
+		]
+	},
+	"shadow.ending": {
+		"sounds": [
+			{
+				"name": "bmcompanion:shadow/end_music",
+				"stream": true
+			}
+		]
+	},
+	"vorn.ending": {
+		"sounds": [
+			{
+				"name": "bmcompanion:vorn/end_music",
+				"stream": true
+			}
+		]
+	},
+	"night.end_blood": {
+		"sounds": [
+			{
+				"name": "bmcompanion:night/end_blood",
+				"stream": true
+			}
+		]
+	},
+	"night.end_lucky": {
+		"sounds": [
+			{
+				"name": "bmcompanion:night/end_lucky",
+				"stream": true
+			}
+		]
+	},
+	"night.end_invasion": {
+		"sounds": [
+			{
+				"name": "bmcompanion:night/end_invasion",
+				"stream": true
+			}
+		]
+	},
+	"shadow.victory": {
+		"sounds": [
+			{
+				"name": "bmcompanion:shadow/won_music",
+				"stream": true
+			}
+		]
+	},
+	"vorn.victory": {
+		"sounds": [
+			{
+				"name": "bmcompanion:vorn/won_music",
+				"stream": true
+			}
+		]
+	},
+	"shadow.fled": {
+		"sounds": [
+			{
+				"name": "bmcompanion:shadow/fled_music",
+				"stream": true
+			}
+		]
+	},
+	"vorn.fled": {
+		"sounds": [
+			{
+				"name": "bmcompanion:vorn/fled_music",
+				"stream": true
+			}
+		]
+	},
+	"shadow.pure_come": {
+		"sounds": [
+			"bmcompanion:shadow/pure_come"
+		]
+	},
+	"shadow.pure_go": {
+		"sounds": [
+			"bmcompanion:shadow/pure_go"
+		]
+	},
+	"shadow.pure_hum": {
+		"sounds": [
+			"bmcompanion:shadow/pure_hum"
+		]
+	},
+	"shadow.pure_draw": {
+		"sounds": [
+			"bmcompanion:shadow/pure_draw"
+		]
+	},
+	"shadow.pure_star": {
+		"sounds": [
+			"bmcompanion:shadow/pure_star"
+		]
+	},
+	"shadow.pure_hold": {
+		"sounds": [
+			"bmcompanion:shadow/pure_hold"
+		]
+	},
+	"shadow.pure_rest": {
+		"sounds": [
+			"bmcompanion:shadow/pure_rest"
+		]
+	},
+	"night.end_dread": {
+		"sounds": [
+			{
+				"name": "bmcompanion:night/end_dread",
+				"stream": true
+			}
+		]
+	},
+	"night.dread": {
+		"sounds": [
+			{
+				"name": "bmcompanion:night/dread",
+				"stream": true
+			}
+		]
+	}
 }

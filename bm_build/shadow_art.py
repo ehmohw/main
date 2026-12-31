@@ -347,7 +347,7 @@ def apply(rp, assets):
     import rage_music; [rage_music.make(n, assets) for n, (q, _) in rage_music.ALL.items() if not os.path.exists(f'{assets}/sounds/{q}.ogg')]                    # (6.7)
     if not os.path.exists(f'{assets}/sounds/shadow/battle.ogg'): import shadow_music; shadow_music.make(f'{assets}/sounds/shadow/battle.ogg')          # (6.5b)
     print('shadow_art:', n)
-    f = f'{assets}/sounds.json'; j = json.load(open(f)) if os.path.exists(f) else {}; j.update({q.replace('/', '.'): {'sounds': [f'bmcompanion:{q}']} for q in names}); j.update({f'night.{n}': {'sounds': [{'name': f'bmcompanion:night/{n}', 'stream': True}]} for n in ('blood', 'lucky', 'invasion')}); j.update({q.replace('/', '.'): {'sounds': [{'name': f'bmcompanion:{q}', 'stream': True}]} for q, _ in rage_music.ALL.values()}); j['shadow.battle'] = {'sounds': [{'name': 'bmcompanion:shadow/battle', 'stream': True}]}; json.dump(j, open(f, 'w'), indent=1); return names
+    f = f'{assets}/sounds.json'; j = json.load(open(f)) if os.path.exists(f) else {}; j.update({q.replace('/', '.'): {'sounds': [f'bmcompanion:{q}']} for q in names}); j.update({f'night.{n}': {'sounds': [{'name': f'bmcompanion:night/{n}', 'stream': True}]} for n in ('blood', 'lucky', 'invasion', 'dread')}); j.update({q.replace('/', '.'): {'sounds': [{'name': f'bmcompanion:{q}', 'stream': True}]} for q, _ in rage_music.ALL.values()}); j['shadow.battle'] = {'sounds': [{'name': 'bmcompanion:shadow/battle', 'stream': True}]}; json.dump(j, open(f, 'w'), indent=1); return names
 
 
 if __name__ == '__main__': print(apply(sys.argv[1], sys.argv[2]))

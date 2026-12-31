@@ -1980,7 +1980,7 @@ public final class ChaosGem {
 
 	/** Handles trigger codes 99650..99679 cleanly without chat spam. Returns true if handled. */
 	public static boolean handleAction(MinecraftServer s, ServerPlayer p, int code) {
-		if (OwnShadow.action(p, code)) return true;                                                // (7.4: the other one that's all the mod's)
+		if (OwnElite.action(p, code)) return true; if (OwnShadow.action(p, code)) return true;                                                // (7.4: the other one that's all the mod's)
 		if (code < CODE_MIN || code > CODE_MAX) return false;
 		if (!owns(p)) {              // (3.5s: a typed /trigger could call it, and even keep it, without ever beating it)
 			p.sendOverlayMessage(Component.literal("The Gem of Chaos doesn't answer to you yet.").withStyle(x -> x.withColor(COLOR)));
@@ -2077,7 +2077,7 @@ public final class ChaosGem {
 	}
 
 	public static void appendPartnerRow(ServerPlayer p, net.minecraft.nbt.ListTag acts) {
-		OwnShadow.row(p, acts);
+		OwnShadow.row(p, acts); OwnElite.row(p, acts);
 		if (!onWheel(p)) return;
 		boolean out = isOut(p);
 		CompoundTag lead = new CompoundTag();

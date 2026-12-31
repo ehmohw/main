@@ -41,6 +41,7 @@ def followers():
             out[n] = {'key': w, 'color': col}
     for n in ('The Gem of Chaos', 'Gem of Chaos'): out[n] = {'key': 'chaos', 'color': '#d848ff'}      # (3.5s: the mod's own follower, not in WHO; its head is in src/client/resources)
     out['The Shadow'] = {'key': 'shadow', 'color': '#e04060'}
+    out['The Vorn Suit'] = {'key': 'vornsuit', 'color': '#5cff70'}
     return out
 
 
@@ -73,7 +74,7 @@ def main():
     n = 0
     for p in glob.glob(f'{HEADS}/*.png'):
         shutil.copy(p, hd); n += 1
-    missing = sorted({v['key'] for v in fo.values()} - {'chaos', 'shadow'} - {os.path.basename(p)[:-4] for p in glob.glob(f'{HEADS}/*.png')})
+    missing = sorted({v['key'] for v in fo.values()} - {'chaos', 'shadow', 'vornsuit'} - {os.path.basename(p)[:-4] for p in glob.glob(f'{HEADS}/*.png')})
     # (the server end's: the Rat Pack's entries, as phase277 wrote them)
     os.makedirs('mod/gen_main/data/bmcompanion', exist_ok=True)
     for f in ('ratpack.json', 'bank.json', 'gutter.json'):   # (phase277's Rat Pack entries, phase261's and phase154's banks)
