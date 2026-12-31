@@ -40,7 +40,7 @@ final class AxiomFire {
 	private static final Map<TamableAnimal, St> ALL = new WeakHashMap<>();
 	private static final int WIND = 26, LASTS = 64, AGAIN = 440;
 	static void init() { net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, base, took, blocked) -> { if (took > 0 && e instanceof TamableAnimal f && ALL.containsKey(f) && on(f)) warm(f, took * .9f); }); }
-	static void stopping() { for (St s : ALL.values()) out(s); ALL.clear(); WAKES.clear(); }
+	static void stopping() { for (St s : ALL.values()) out(s); ALL.clear(); WAKES.clear(); WAKE_CD.clear(); }
 	private static St of(TamableAnimal f) { return ALL.computeIfAbsent(f, k -> new St()); }
 	static boolean on(TamableAnimal f) { return Axiom.blazing(f); }
 	static boolean fury(TamableAnimal f) { St s = ALL.get(f); return s != null && Life.now < s.fury; }
@@ -50,6 +50,8 @@ final class AxiomFire {
 	private static void warm(TamableAnimal f, float n) { St s = of(f); if (Life.now >= s.fury && s.from < 0) s.heat = Math.min(100, s.heat + n); }
 	/** (AxiomFight.hit) what a blow of his comes to */
 	static double dealt(TamableAnimal f, double n) { if (!on(f)) return n; warm(f, (float) Math.min(6, n * .28)); return n * (Life.now < of(f).fury ? 1.5 : 1.12); }
+	/** (AxiomFight.hit) builds Wraithfire heat without amplifying damage (used for non-holy hits vs Dread Shadows & Elite Vorn). */
+	static double warmOnly(TamableAnimal f, double n) { if (on(f)) warm(f, (float) Math.min(6, n * .28)); return n; }
 	/** (Axiom.jam) cold: it's all gone out */
 	static void chill(TamableAnimal f) { St s = ALL.get(f); if (s == null || !on(f)) return; stop(f, s); s.heat = 0; s.fury = 0; s.next = Math.max(s.next, Life.now + 160); if (f.level() instanceof ServerLevel lv) lv.sendParticles(ParticleTypes.CLOUD, f.getX(), f.getY() + 1.6, f.getZ(), 40, 1, .8, 1, .05); AxiomFight.sound(f, "block.fire.extinguish", 1.6, .6); say(f, "Axiom's been frozen over. His fire's out!", 0x8AE0FF); }
 	/** (Shadows.snuff) they pour the dark in: it's too much, and he stalls */
@@ -92,6 +94,7 @@ final class AxiomFire {
 			try { heat(p, f, lv, s); if (s.from >= 0) fire(p, f, lv, s); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: Axiom's fire", e); stop(f, s); }
 		}
 	}
+	private static final Map<LivingEntity, Integer> WAKE_CD = new WeakHashMap<>();
 	private static void tickWakes() {
 		if (WAKES.isEmpty()) return;
 		var it = WAKES.iterator();
@@ -102,6 +105,8 @@ final class AxiomFire {
 				boolean blue = (Life.now / 4) % 2 == 0;
 				w.lv.sendParticles(blue ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, w.at.x, w.at.y + .15, w.at.z, 2, .45, .1, .45, .01);
 				for (LivingEntity e : AxiomFight.near(w.p, w.lv, w.at, 1.9)) {
+					if (Life.now < WAKE_CD.getOrDefault(e, 0)) continue;
+					WAKE_CD.put(e, Life.now + 12);
 					AxiomFight.hit(w.p, w.f, w.lv, e, 2.5, e.position().subtract(w.at), .25, .08);
 					e.igniteForSeconds(2);
 				}
@@ -348,14 +353,16 @@ final class AxiomFire {
 				lv.sendParticles(ParticleTypes.SWEEP_ATTACK, tgt.getX(), tgt.getY() + tgt.getBbHeight() * .5, tgt.getZ(), 2, .3, .3, .3, 0);
 				AxiomFight.sound(f, "entity.player.attack.sweep", 1.3, 1.3 + idx * .15);
 				AxiomFight.sound(f, "entity.blaze.shoot", .9, 1.4 + idx * .1);
-				// Delayed plasma-ribbon detonation 0.5s later!
+				// Delayed plasma-ribbon detonation 0.5s later (each target hit at most once per ribbon)
 				Duo.later(10, () -> {
 					if (p.isRemoved() || f.isRemoved()) return;
+					Set<LivingEntity> ribbonHit = new HashSet<>();
 					for (int j = 0; j < ribbon.size(); j += 2) {
 						Vec3 q = ribbon.get(j);
 						lv.sendParticles(j % 4 == 0 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, q.x, q.y, q.z, 8, .35, .2, .35, .06);
 						if (j % 4 == 0) lv.sendParticles(ParticleTypes.EXPLOSION, q.x, q.y, q.z, 1, .2, .2, .2, 0);
 						for (LivingEntity e : AxiomFight.near(p, lv, q, 2.3)) {
+							if (!ribbonHit.add(e)) continue;
 							AxiomFight.hit(p, f, lv, e, 5 + tier, e.position().subtract(q), .4, .28);
 							e.igniteForSeconds(3);
 						}
@@ -377,6 +384,7 @@ final class AxiomFire {
 		lv.sendParticles(ParticleTypes.FLAME, true, true, c.x, c.y + .3, c.z, 40, 1.4, .2, 1.4, .12);
 		AxiomFight.sound(f, "entity.blaze.shoot", 1.5, .6);
 		warm(f, 14f);
+		Set<LivingEntity> meteorHit = new HashSet<>();
 		for (int arm = 0; arm < 4; arm++) {
 			double a = baseAng + arm * (Math.PI / 2.0);
 			for (int k = 1; k <= 4; k++) {
@@ -393,6 +401,7 @@ final class AxiomFire {
 					lv.sendParticles(blue ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, at.x, at.y + .2, at.z, 10, .4, .15, .4, .06);
 					lv.sendParticles(blue ? PLASMA_BLUE : PLASMA_ORANGE, at.x, at.y + .3, at.z, 4, .35, .15, .35, 0);
 					for (LivingEntity e : AxiomFight.near(p, lv, at, 2.2)) {
+						if (!meteorHit.add(e)) continue;
 						AxiomFight.hit(p, f, lv, e, 10 + 2.5 * tier + Math.min(8, drop * .3), e.position().subtract(c), .85, .55);
 						e.igniteForSeconds(4);
 					}

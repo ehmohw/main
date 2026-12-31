@@ -122,7 +122,7 @@ public final class Duel {
 		private final float[] was = new float[20]; private int at = -1; private float last = -1;
 		/** (a parry's its own reward) */
 		void skip(LivingEntity h) { last = h.getHealth(); }
-		void each(LivingEntity h, boolean open) { float now = h.getHealth(); if (last < 0) last = now; at = (at + 1) % 20; was[at] = Math.max(0, last - now); float sum = 0; for (float f : was) sum += f; float cap = h.getMaxHealth() * (open ? .034f : .013f); if (sum > cap && was[at] > 0) { float over = Math.min(was[at], sum - cap), back = over * .72f; h.setHealth(Math.min(h.getMaxHealth(), now + back)); was[at] -= back; } last = h.getHealth(); }
+		void each(LivingEntity h, boolean open) { float now = h.getHealth(); if (last < 0) last = now; at = (at + 1) % 20; was[at] = Math.max(0, last - now); float sum = 0; for (float f : was) sum += f; float cap = h.getMaxHealth() * (open ? .034f : .013f); if (sum > cap && was[at] > 0) { float over = Math.min(was[at], sum - cap), back = over * (open ? .76f : .84f); h.setHealth(Math.min(h.getMaxHealth(), now + back)); was[at] -= back; } last = h.getHealth(); }
 	}
 	/** 6.9, the owner: "dread shadows and elite vorn should scare off or insta-faint any follower that isn't tier 3": they look at it, and look at you, and they're gone home. (Whoever isn't afraid of anything stays; and falls to the first good blow: hit) */
 	private static final Map<UUID, Integer> COWED = new HashMap<>();
@@ -136,9 +136,20 @@ public final class Duel {
 			Duo.later(w + 62, () -> { if (!s.f.isAlive() || p.isRemoved()) return; p.sendSystemMessage(Component.literal(s.r.name + " was too frightened to stay, and ran home. ").withColor(0xFF9A5A).append(Component.literal("Only a follower with Queen Ava's third honor will stand up to this.").withColor(0xC8C8C8))); var src = p.level().getServer().createCommandSourceStack().withSuppressedOutput(); String as = "execute as " + p.getStringUUID() + " at @s run "; p.level().getServer().getCommands().performPrefixedCommand(src, as + "scoreboard players operation #me bm.pid = @s bm.pid"); p.level().getServer().getCommands().performPrefixedCommand(src, as + "function bm:" + i.home()); });
 		}
 	}
-	/** a blow of theirs: to one of yours, so much and a share of all it has; to you, as anything would, but that some of it goes past whatever you've got on (bm:sunder) */
+	/** a blow of theirs: to one of yours, even harder than to you (and dramatically boosted while holy-provoked); to you, partly armor-piercing (bm:sunder) */
 	static void hit(ServerLevel lv, net.minecraft.world.entity.Mob by, LivingEntity t, double n) {
-		t.setInvulnerableTime(0); if (t instanceof net.minecraft.world.entity.TamableAnimal && net.blackmarket.companion.Followers.isPackFollower(t)) { boolean green = !t.entityTags().contains(WorldEnd.HOST_TAG) && ((net.minecraft.world.entity.TamableAnimal) t).getOwner() instanceof ServerPlayer o && Life.STATES.get(t) instanceof Life.S st && Shadows.tier(o, st.r.key) < 3; t.hurtServer(lv, lv.damageSources().indirectMagic(by, by), (float) (n * 1.35 + Math.min(18, t.getMaxHealth() * .04)) * (green ? 6 : 1)); return; }
+		hit(lv, by, t, n, false);
+	}
+	static void hit(ServerLevel lv, net.minecraft.world.entity.Mob by, LivingEntity t, double n, boolean holyWrath) {
+		t.setInvulnerableTime(0);
+		if (t instanceof net.minecraft.world.entity.TamableAnimal && net.blackmarket.companion.Followers.isPackFollower(t)) {
+			boolean green = !t.entityTags().contains(WorldEnd.HOST_TAG) && ((net.minecraft.world.entity.TamableAnimal) t).getOwner() instanceof ServerPlayer o && Life.STATES.get(t) instanceof Life.S st && Shadows.tier(o, st.r.key) < 3;
+			double folMult = holyWrath ? 2.15 : 1.55;
+			double pct = holyWrath ? Math.min(44.0, t.getMaxHealth() * .095) : Math.min(28.0, t.getMaxHealth() * .06);
+			t.hurtServer(lv, lv.damageSources().indirectMagic(by, by), (float) ((n * folMult + pct) * (green ? 6 : 1)));
+			return;
+		}
+		if (holyWrath) n *= 1.38;
 		// (7.0, the owner, of a Splicer: "in the resulting 1v1, it could barely leave a scratch on me": half of a blow gets past the armor; and with nobody left at your side, it's got its whole mind on you)
 		if (t instanceof ServerPlayer alone && Life.crew(alone).stream().noneMatch(st -> st.f.isAlive() && st.f.level() == lv && st.f.distanceTo(alone) < 40)) n *= 1.35;
 		// (7.0, the owner: "The projectile attacks from the elite/dread shadows isn't armor bypassing as it should be": anything that reaches you from further off than an arm goes past the armor, all of it)

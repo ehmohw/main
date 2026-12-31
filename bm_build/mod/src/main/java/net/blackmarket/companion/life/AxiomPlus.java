@@ -185,6 +185,7 @@ public final class AxiomPlus {
 		boolean wf = AxiomFire.on(f);
 		Vec3 c = e.position().add(0, e.getBbHeight() * .5, 0); boolean air = AxiomFight.flying(lv, e), boss = AxiomFight.big(e), ufo = e.entityTags().contains("bm.vsauc") && !e.entityTags().contains("bm.boss") && !e.entityTags().contains("bm.ufo_vm");
 		float n = (float) (((wf ? 32 : 26) + (wf ? 8 : 7) * tier) * (Grip.mega(f) ? 1.35 : 1));
+		if (elite(e)) n *= 0.35f; // 8.1d: Only Holy Lightning attacks deal boosted damage vs Elite Vorn & Dread Shadows
 		if (!Foes.spared(e, p)) {
 			e.setInvulnerableTime(0);
 			e.hurtServer(lv, lv.damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("bm", "dread")), f, f), ufo ? 10000 : n);
@@ -200,7 +201,8 @@ public final class AxiomPlus {
 				for (LivingEntity splash : AxiomFight.near(p, lv, c, 4.5)) {
 					if (splash == e || splash.entityTags().contains(Shadows.HOST)) continue;
 					splash.setInvulnerableTime(0);
-					splash.hurtServer(lv, lv.damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("bm", "dread")), f, f), 10 + 2 * tier);
+					float sdmg = (10 + 2 * tier) * (elite(splash) ? 0.35f : 1f);
+					splash.hurtServer(lv, lv.damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath("bm", "dread")), f, f), sdmg);
 					splash.igniteForSeconds(4);
 				}
 			}
@@ -367,7 +369,7 @@ public final class AxiomPlus {
 		lv.sendParticles(ParticleTypes.END_ROD, true, true, to.x, to.y + .3, to.z, 5, .25, .25, .25, .08);
 	}
 
-	/** Deals Holy Lightning damage (bonus vs Elite Vorn & Dread Shadows) with boss counters on cooldown. */
+	/** Deals Holy Lightning damage (the ONLY Axiom attacks boosted vs Elite Vorn & Dread Shadows), triggering boss counters & temporary retaliation surge. */
 	private static void strikeHolyBolt(ServerPlayer p, TamableAnimal f, ServerLevel lv, LivingEntity e, boolean fromSky) {
 		if (Foes.spared(e, p) || !e.isAlive()) return;
 		Vec3 pos = e.position().add(0, e.getBbHeight() * .5, 0);
@@ -376,9 +378,13 @@ public final class AxiomPlus {
 		boolean isVornBoss = elite(e), isShadowBoss = e.entityTags().contains(Shadows.HOST);
 		boolean isSpecial = isVornBoss || isShadowBoss;
 		boolean isDarkOrAlien = isSpecial || e.entityTags().contains("bm.dread_mob") || e.entityTags().contains("bm.vorn_mob") || e.entityTags().contains("bm.vorn") || e.entityTags().contains("bm.dread");
-		double mult = isSpecial ? 1.55 : isDarkOrAlien ? 1.35 : 1.0;
-		double formMult = (Grip.mega(f) || AxiomFire.on(f)) ? 1.25 : 1.0;
-		double base = (fromSky ? (22 + 6 * tier) : (14 + 4 * tier)) * mult * formMult;
+		double mult = isSpecial ? 1.50 : isDarkOrAlien ? 1.30 : 1.0;
+		double formMult = isSpecial ? 1.0 : ((Grip.mega(f) || AxiomFire.on(f)) ? 1.25 : 1.0);
+		double base = (fromSky ? (18 + 4 * tier) : (12 + 3 * tier)) * mult * formMult;
+
+		// 8.1d: Using Holy Lightning against an Elite Vorn or Dread Shadow provokes them into a 9-second empowered retaliation state!
+		if (isVornBoss) Elites.provokeByHoly(e, p, 180);
+		else if (isShadowBoss) Shadows.provokeByHoly(e, p, 180);
 
 		// Boss counters (12-second cooldown per boss so counters feel fair, tactical, and dramatic!)
 		if (isSpecial && Life.now >= BOSS_COUNTER_CD.getOrDefault(e, 0)) {
@@ -396,8 +402,8 @@ public final class AxiomPlus {
 				AxiomFight.sound(f, "entity.lightning_bolt.impact", .65, 1.6);
 				Axiom.jam(f, 0, 40);
 				f.setInvulnerableTime(0);
-				f.hurtServer(lv, lv.damageSources().indirectMagic(e, e), (float) (6 + f.getMaxHealth() * .07));
-				say(p, "The Vorn suit grounded Axiom's lightning and bounced it back!");
+				f.hurtServer(lv, lv.damageSources().indirectMagic(e, e), (float) (12 + f.getMaxHealth() * .11));
+				say(p, "The Vorn suit grounded Axiom's lightning and overcharged its weapons!");
 				return;
 			}
 			if (isShadowBoss) {
@@ -414,9 +420,9 @@ public final class AxiomPlus {
 				lv.sendParticles(ParticleTypes.SQUID_INK, true, true, at2.x, at2.y, at2.z, 28, .5, .6, .5, .12);
 				Shadows.snd(lv, at2, "lash", 1.3, .9);
 				f.setInvulnerableTime(0);
-				f.hurtServer(lv, lv.damageSources().indirectMagic(e, e), (float) (8 + f.getMaxHealth() * .08));
-				f.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
-				say(p, "The Dread Shadow sank into its pool to slip the lightning!");
+				f.hurtServer(lv, lv.damageSources().indirectMagic(e, e), (float) (14 + f.getMaxHealth() * .12));
+				f.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1));
+				say(p, "The Dread Shadow slipped the lightning and struck back in fury!");
 				return;
 			}
 		}

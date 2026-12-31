@@ -122,7 +122,16 @@ final class AxiomFight {
 		});
 	}
 	static void hit(ServerPlayer p, TamableAnimal f, ServerLevel lv, LivingEntity e, double n, Vec3 way, double out, double up) {
-		if (e == null || !e.isAlive() || Foes.spared(e, p)) return; n = AxiomFire.dealt(f, n); int tier = Axiom.tier(p); e.setInvulnerableTime(0); e.hurtServer(lv, f.damageSources().mobAttack(f), (float) (n * (1 + .18 * tier) * (e instanceof net.minecraft.world.entity.monster.warden.Warden ? 1.35 : 1)));
+		if (e == null || !e.isAlive() || Foes.spared(e, p)) return;
+		// 8.1d: Only Axiom's Holy Lightning attacks deal boosted damage vs Dread Shadows & Elite Vorn.
+		// Non-holy attacks still build Wraithfire heat, but do not get tier/Wraithfire amplification and are damped vs these bosses.
+		boolean duelBoss = e.entityTags().contains(Shadows.HOST) || e.entityTags().contains(Elites.HOST);
+		n = duelBoss ? AxiomFire.warmOnly(f, n) : AxiomFire.dealt(f, n);
+		int tier = Axiom.tier(p);
+		double dealt = duelBoss
+			? n * 0.42
+			: n * (1 + .18 * tier) * (e instanceof net.minecraft.world.entity.monster.warden.Warden ? 1.35 : 1);
+		e.setInvulnerableTime(0); e.hurtServer(lv, f.damageSources().mobAttack(f), (float) dealt);
 		double k = (1 + .25 * tier) * (big(e) ? .25 : 1) * (1 - Math.min(1, e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) * .7); Vec3 d = way.multiply(1, 0, 1); d = d.lengthSqr() < 1e-4 ? new Vec3(0, 0, 0) : d.normalize();
 		if (n >= 9.0 || out >= 1.1 || up >= 0.65) {
 			heavyImpact(f, lv, e, d, out, up, k);
