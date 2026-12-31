@@ -281,7 +281,7 @@ if PHASE2:
     R297.lore()
 
 OUT = None
-VERSION2 = 'v8.0b'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
+VERSION2 = 'v8.0c'                               # (the phase-2 version: the load message, pack.mcmeta, BUTTON_CODES.md)
 FUNCS = {}
 
 
