@@ -31,6 +31,13 @@ final class Touch {
 	private Touch() {}
 
 	static void init() {
+		// (7.9d, the owner: "Was Cecil supposed to get a wraithfire form? He wouldn't take a wraithfire heart from me": his click had other takers first; and KillerWatt's list of what he'd take hadn't the heart on it)
+		var first = net.minecraft.resources.Identifier.fromNamespaceAndPath("bmcompanion", "heart"); UseEntityCallback.EVENT.addPhaseOrdering(first, net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE);
+		UseEntityCallback.EVENT.register(first, (player, level, hand, target, hit) -> {
+			if (level.isClientSide() || !(player instanceof ServerPlayer p) || !"wraithfire_heart".equals(ChaosGem.bmId(p.getMainHandItem()))) return InteractionResult.PASS; Entity e = target instanceof Interaction i ? owner(i, p) : target;
+			if (!(e instanceof TamableAnimal f) || f.entityTags().contains(Rooms.PET)) return InteractionResult.PASS; boolean cec = f.entityTags().contains("bm.cecilpet"), kw = f.entityTags().contains("bm.kxpet"); if (!cec && !kw || f.getOwner() != p) return InteractionResult.PASS;
+			if (hand == InteractionHand.MAIN_HAND) Duo.later(1, () -> ChaosGem.runAs(p.level().getServer(), p, cec ? "function bm:p127/cec/give" : "function bm:p79/el/set {i:11}")); return InteractionResult.SUCCESS;
+		});
 		Axiom.init(); Steve.init();
 		// (3.4k, the owner: "I can hit Emma when she's out as a follower, but not most other followers. And if my followers are in
 		//  neutral mode, they will begin attacking her as well." - the game spares a tamed WOLF from its owner's blows, and nearly
