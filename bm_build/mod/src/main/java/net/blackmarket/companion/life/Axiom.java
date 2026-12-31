@@ -569,7 +569,7 @@ public final class Axiom {
 	private static void shape(TamableAnimal f, boolean jets, boolean flat, String drill) {
 		var b = net.blackmarket.companion.body.Bodies.of(f); if (b == null) return; String coat = null; for (var d : b.parts) if (d instanceof Display.ItemDisplay i && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier q && Classic.plain(q.getPath()).matches("q[mxw]_body.*")) coat = Classic.plain(q.getPath()).substring(7);        // (6.5: a tool's in whatever paint he is)
 		for (var d : b.parts) {
-			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p0 = Classic.plain(m.getPath()), p = p0.replaceFirst("^q[xw]_", "qm_"), to = p;
+			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p0 = Classic.plain(m.getPath()), p = p0.replaceFirst("^qw_j", "qj_").replaceFirst("^q[xw]_", "qm_"), to = p;
 			if (p.startsWith("qm_shin") || p.startsWith("qj_shin")) to = (jets ? "qj" : "qm") + p.substring(2); else if (p.startsWith("qm_core") || p.startsWith("qj_core")) to = (flat ? "qj" : "qm") + p.substring(2);
 			else if (p.startsWith("qm_orbs") || p.startsWith("qj_drill")) { String sk = p.replaceFirst("^(qm_orbs|qj_drill_[a-z]+)", ""); if (coat != null && Seat.has("qj_drill_boat" + coat)) sk = coat; to = drill.isEmpty() ? "qm_orbs" + sk : "qj_drill_" + drill + sk; }
 			else if (p.startsWith("qm_pulse") || p.startsWith("qj_screw")) { String sk = p.replaceFirst("^(qm_pulse|qj_screw)", ""); if (coat != null && Seat.has("qj_screw" + coat)) sk = coat; to = (drill.equals("boat") ? "qj_screw" : "qm_pulse") + sk; }          // (8.0b: the propeller, turning by itself)
@@ -580,11 +580,23 @@ public final class Axiom {
 	public static void each(ServerLevel lv) {
 		for (Life.S st : Life.STATES.values()) {
 			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean bare = k != null && k.paint != null && !k.paint.equals("plate"); boolean mega = Grip.mega(st.f), fire = !mega && k != null && k.blaze && k.heart != null;
+			// Read Axiom's active plating/shiny score (bm.cosxj: 1..6 plating, 7 shiny) so toggling Wraithfire never loses Shiny and falls back to Autumn!
+			int cos = 0;
+			ServerPlayer owner = st.owner;
+			if (owner == null && o != null) try { owner = lv.getServer().getPlayerList().getPlayer(UUID.fromString(o)); } catch (Exception ignored) {}
+			if (owner != null) cos = ChaosGem.score(lv.getServer(), owner, "bm.cosxj");
 			for (var d : b.parts) {
-				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_") && !p.startsWith("qw_")) continue; String b0 = p.replaceFirst("^q[xw]_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
-				if (!bare) b0 = b0.replaceFirst("_(rust|dread|vorn)(_c\\d)$", "$2"); if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3);
+				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_") && !p.startsWith("qw_")) continue; String b0 = p.replaceFirst("^qw_j", "qj_").replaceFirst("^q[xw]_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
+				if (!bare) {
+					b0 = b0.replaceFirst("_(rust|dread|vorn)(_c\\d)$", "$2");
+					if (cos >= 1 && cos <= 7 && !b0.matches(".*_c\\d$")) {
+						String stripped = b0.replaceFirst("_(rust|dread|vorn)$", "");
+						if (Seat.has(stripped + "_c" + cos)) b0 = stripped + "_c" + cos;
+					}
+				}
+				if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3);
 				if (fire) {
-					// (8.0e: Wraithfire Engine must never fall back to Autumn _rust on any part or flying booster!)
+					// (8.0e/8.0f: Wraithfire Engine must never fall back to Autumn _rust on any part or flying booster!)
 					String base = b0.substring(3).replaceFirst("_c\\d$", "").replaceFirst("_(rust|dread|vorn)$", "");
 					if (b0.startsWith("qm_")) {
 						String w = "qw_" + base;
