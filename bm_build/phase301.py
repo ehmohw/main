@@ -285,7 +285,7 @@ def shadow_files():
            'p282/call': ['execute if score @s bm.fhw matches 91 run return run tag @s add bm.zq_call'], 'p282/never': ['execute if score @s bm.fhw matches 91 run scoreboard players set @s bm.menu 0'],
            'p282/ask/shadow': ['scoreboard players operation #me bm.pid = @s bm.pid', 'scoreboard players set @s bm.fhw 91', f'scoreboard players set @s bm.menu {P282.MENU}', 'tag @s add bm.fhcard',
                                f'data modify storage bm:ui fh set value {{acts:[],r_who:{j(who)}}}', 'function bm:p282/rows', 'function bm:p282/show with storage bm:ui fh', 'return 1']}
-    adv = {f"story/{'trio' if len(w) > 2 else 'pair'}_sh_{i}": {'parent': 'bm:story/root', 'criteria': {'done': {'trigger': 'minecraft:impossible'}}, 'display': {'icon': {'id': 'minecraft:paper', 'components': {'minecraft:item_model': 'bm:shadow_tether'}},
+    adv = {f"story/{'trio' if len(w) > 2 else 'pair'}_sh_{i}": {'parent': 'bm:story/root', 'criteria': {'done': {'trigger': 'minecraft:impossible'}}, 'display': {'icon': {'id': 'minecraft:paper', 'components': {'minecraft:item_model': 'bm:shadow_tether' if 'shadow' in w else 'bm:heirs_goblet'}},
            'title': {'text': n, 'color': 'yellow', 'italic': False}, 'description': {'text': d, 'color': 'gray', 'italic': False}, 'frame': 'goal' if len(w) > 2 else 'task', 'show_toast': True, 'announce_to_chat': True, 'hidden': True}} for i, w, n, d in bonds()}
     return fns, adv
 

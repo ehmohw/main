@@ -175,3 +175,45 @@ fx: regen resist
 look: #ffa0d8 #ffe08a wave 18 block.bell.use
 meet: ava: Everybody in close, for the picture. You too, sweetheart. | shadow: ...me? | emma: She means YOU! Get IN here! Squish up!
 talk: emma: Mom, can the shadow stay for supper? / ava: It's got a chair already, honey. / shadow: (it's sat up very straight in it)
+
+# 7.9: ARISTOCRATUS AND PISTACHIO, who are the same man: one of them as he was, and one as he's been since. (The owner. Pistachio doesn't remember; Aristocratus knows it the moment he sees how the tea's poured, and he'd never spoil it by saying so. Nobody ever says it outright.)
+@hr_pistachio
+who: aristo pistachio
+name: Beside Himself
+desc: Aristocratus and Pistachio - the same laugh, a few centuries apart
+fx: luck2 regen
+look: #9a6ae0 #a8f0c8 cross 13 entity.illusioner.mirror_move
+meet: aristo: You're pouring with your little finger out. Who taught you that? | pistachio: I couldn't say, sir. It's simply how it's done. | aristo: Yes. ...Yes, that's just what I'd have said.
+talk: pistachio: Three sugars, sir? / aristo: How did you know? / pistachio: I can't imagine taking it any other way. | aristo: Do you ever sit down? / pistachio: Never, sir. I've a feeling that I've done enough of it. / aristo: You have. Trust me. | pistachio: Forgive me, sir. Have we met? / aristo: Socially. I didn't think much of you. / aristo: I've come round. | aristo: That hat's a triumph. / pistachio: You've wonderful taste, sir! / aristo: So have YOU. | pistachio: I straightened your collar, sir. I hope you don't mind. My hands just went. / aristo: They would. I've been fussing at that collar for thirty years. | aristo: You work very hard. / pistachio: It feels as if I owe someone, sir. / aristo: ...Consider it paid. Truly. Have the afternoon off.
+@t_hr_cecil
+who: aristo pistachio cecil
+name: The Joke He Can't Tell
+desc: Walk with Aristocratus, Pistachio and Cecil at once
+fx: luck2 speed
+look: #6aa0ff #a8f0c8 burst 18 entity.illusioner.cast_spell
+meet: cecil: Aris, meet Pistachio. Pistachio, meet... hold on. Laugh. Both of you. LAUGH. | aristo: Cecil. | cecil: Oh, that's GOOD. That's the best one anybody's ever told, and I can't tell it!
+talk: cecil: Same nose. / pistachio: I beg your pardon, sir? / cecil: Nothing! Same NOTHING! | pistachio: Why is it that you call me Pistachio, sir? / cecil: You're green, and you took ages to crack. / aristo: He's not wrong. | cecil: I lost a friend once. Best laugh in the kingdom. / pistachio: I'm so sorry, sir. / cecil: Don't be. He keeps turning up. | aristo: You named me after a NUT, Cecil. / pistachio: He named you as well, sir? / aristo: ...In a manner of speaking.
+@t_hr_demo
+who: aristo pistachio demo
+name: A Place Saved
+desc: Walk with Aristocratus, Pistachio and Democratus at once
+fx: strength2 resist
+look: #b03a5a #a8f0c8 cross 20 entity.player.attack.sweep
+meet: pistachio: I've laid three places, my lord. I don't know why. It felt rude to lay two. | demo: ...I should not sit at it. | aristo: I said that I'd save you one. Sit down, brother.
+talk: demo: He does not remember. / aristo: No. / demo: You could tell him what I did. / aristo: I could. He's just made you a cake. | pistachio: More tea, my lord? You've gone quite pale. / demo: You are kind to me. Why? / pistachio: I can't think why I wouldn't be. | demo: How do you bear to look at him? / aristo: He's the best thing I ever did. I only had to die first. | pistachio: You two bicker beautifully. I could listen to it for hours. / demo: You did. / aristo: Hush.
+@t_hr_omega
+who: aristo pistachio omega
+name: Not Without His Leave
+desc: Walk with Aristocratus, Pistachio and King Omega at once
+fx: regen2 luck
+look: #a8f0c8 #f0d890 wave 18 block.bell.resonate
+meet: omega: I have known since the day he came to my door. | aristo: And you never told him? | omega: He has not asked. One does not open another's past without his leave.
+talk: aristo: Is he happy, up at that palace? / omega: He hums. He believes that I cannot hear it. / aristo: I never hummed. / omega: No. | pistachio: You look tired, sire. Both of you. I'll fetch the good chairs. / omega: He was a poor prince, I am told. / aristo: Dreadful. / omega: He is an excellent man. | pistachio: Sire, who was I, before? / omega: Do you wish to know? / pistachio: ...Not today, I think. There's the silver to do.
+@t_hr_emma
+who: aristo pistachio emma
+name: Exactly Enough Honey
+desc: Walk with Aristocratus, Pistachio and Emma at once
+fx: regen speed luck
+look: #ffa0d8 #a8f0c8 whirl 17 block.amethyst_block.chime
+meet: emma: You guys stand the same! Look! Hand on your hip! | pistachio: Goodness, miss. So we do. | aristo: Good posture's terribly common.
+talk: emma: Tea party! Everybody's a prince! / pistachio: Oh, I couldn't, miss. I'm only the butler. / aristo: Be the prince, Pistachio. I'll do the pouring. | aristo: How does she take it? / pistachio: With exactly enough honey, sir. / emma: It's a LOT of honey. | emma: Do you ever miss who you used to be? / pistachio: I can't miss him, miss. We've not been introduced. / aristo: You'd not have liked him. You'd have fixed him.

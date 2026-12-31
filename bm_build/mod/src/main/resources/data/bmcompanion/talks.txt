@@ -1358,3 +1358,11 @@ galax: Goo. (it's sat on his head)
 cecil: Say something in alien.
 zib: I said, "Your robe is on backward."
 cecil: Beautiful. What a rich and ancient tongue.
+@any pistachio+aristo
+pistachio: I had a dream, sir. I was very rich, and very bored.
+aristo: How awful. And then?
+pistachio: Somebody fell down the stairs, and I laughed until I woke up.
+@any aristo+pistachio
+aristo: Teach me to fold a napkin.
+pistachio: You take this corner, sir, and... oh. You've done it. That's perfect!
+aristo: Have I? How odd. I've never done it before in my life.
