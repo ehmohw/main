@@ -89,7 +89,7 @@ public final class Axiom {
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	static final class At { int tapS = -100, rush = -100; boolean inS; int still, jam; int markAt = -1, rest; double walked; float spun, face = Float.NaN; Vec3 mark, last; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
+	static final class At { int tapS = -100, rush = -100; boolean inS; int still, jam; int markAt = -1, rest; double walked; float spun, face = Float.NaN; Vec3 mark, last; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land, moored; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
 	// ================================================================ kept
@@ -204,7 +204,7 @@ public final class Axiom {
 			Mounts.mark(st.f, Mounts.ROOF, up || jets || Mounts.guests(st.f) || !a.riders.isEmpty()); Mounts.mark(st.f, Grip.WALL, a.grip == 1); Mounts.mark(st.f, Grip.CEIL, a.grip == 2);
 			if (a.trig && !up) a.trig = false; if (a.heat > 0 && !(a.trig && Life.now - a.trigAt >= 7)) a.heat--; boolean pumps = of(p).tool == 3; if (a.trig && !pumps && Life.now - a.trigAt >= 7) AxiomFight.turrets(p, st.f, lv, a);
 			if (up && pumps && a.trig && Life.now - a.trigAt >= 10 && Life.now % 4 == 0) pump(p, st.f, lv, a); if (!up && of(p).tool > 1 && !(p.getVehicle() instanceof TamableAnimal v && mine(v))) tool(of(p), 0);                    // (6.5b: put away as you get off)
-			if (up && !(a.trig && Life.now - a.trigAt >= 7) && of(p).auto) AxiomFight.auto(p, st.f, lv, a); if (!up && a.sea > 0) ashore(st.f, a);
+			if (up && !(a.trig && Life.now - a.trigAt >= 7) && of(p).auto) AxiomFight.auto(p, st.f, lv, a); if (!up && a.sea > 0) { boolean afloat = !a.sub; ashore(st.f, a); if (afloat && p.isAlive() && p.level() == lv && p.distanceTo(st.f) < 8) { a.fly = a.moored = true; a.hover = null; a.flew = Life.now; } }          // (8.0, the owner: "I can't stand on Axiom as a portable platform if I dismount him in boat form")
 			if (Life.now > a.drillTill) a.drill = ""; shape(st.f, jets && !a.mind.sky || a.mind.sky && Life.now - a.mind.since > 16, up || jets, a.drill);
 			if (jets != st.f.entityTags().contains("bm.xjet")) { if (jets) st.f.addTag("bm.xjet"); else { st.f.removeTag("bm.xjet"); st.f.setNoGravity(false); if (!up) off(st.f, a); } }
 			if (jets && Life.now % 20 == 0 && a.sea == 0) { board(p, st.f, a); Life.at(st.f, "playsound minecraft:block.blastfurnace.fire_crackle neutral @a[distance=..24] ~ ~ ~ 1 0.6"); }
@@ -272,7 +272,7 @@ public final class Axiom {
 	static boolean ridden(Entity f) { for (Entity e : f.getPassengers()) if (e instanceof ServerPlayer) return true; return false; }
 	static void ride(ServerPlayer p, TamableAnimal f) {
 		if (p.getVehicle() == f) { p.stopRiding(); return; }
-		At a = at(f); undeck(a); a.hover = null; a.land = false; if (a.chase) { a.chase = false; a.fly = true; a.flew = Life.now; }
+		At a = at(f); undeck(a); a.hover = null; a.land = a.moored = false; if (a.chase) { a.chase = false; a.fly = true; a.flew = Life.now; }
 		if (p.isPassenger() || f.distanceTo(p) > 12) { p.sendOverlayMessage(Component.literal("Stand closer to Axiom.").withColor(0x8AD4F8)); return; }
 		f.setOrderedToSit(false); f.setInSittingPose(false); if (Life.STATES.get(f) instanceof Life.S st) { st.moveTo = null; if (st.lying != 0) return; }
 		Mounts.mark(f, Mounts.ROOF, true); if (!p.startRiding(f, true, true)) return;
@@ -515,12 +515,13 @@ public final class Axiom {
 				var d = net.minecraft.world.entity.EntityTypes.INTERACTION.create(lv, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
 				if (d != null) { var n = new net.minecraft.nbt.CompoundTag(); n.putFloat("width", (float) (2.8 * k)); n.putFloat("height", 0.3f); d.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, lv.registryAccess(), n)); d.setPos(a.hover.x, a.hover.y + top - 0.3, a.hover.z); d.setCustomName(Component.literal("bm.deck")); d.addTag("bm.xjdeck"); if (lv.addFreshEntity(d)) a.deck = d; }
 				if (p.level() == lv && p.distanceTo(f) < 6 && !p.isPassenger()) p.connection.teleport(a.hover.x, a.hover.y + top + 0.02, a.hover.z, p.getYRot(), p.getXRot());
-				say(f, a, "HOLDING POSITION. STAND WHERE YOU LIKE.", "FUNCTION: BALCONY.", "I AM A FLOOR NOW. I HAVE NO COMPLAINTS.");
+				say(f, a, a.moored ? "FUNCTION: RAFT. MIND THE EDGE." : "HOLDING POSITION. STAND WHERE YOU LIKE.", "FUNCTION: BALCONY.", "I AM A FLOOR NOW. I HAVE NO COMPLAINTS.");
 			}
+			if (a.moored && Life.now % 200 == 5) Life.gesture(f, "ax_boat", 220, -1);
 			still(f); f.setPos(a.hover.x, a.hover.y, a.hover.z); f.setDeltaMovement(Vec3.ZERO); f.setYRot(a.yaw); f.yBodyRot = a.yaw; f.setYHeadRot(a.yaw);
 			double half = 1.4 * k + 0.35, top = a.hover.y + 1.95 * k; for (ServerPlayer q : lv.players()) if (Math.abs(q.getX() - a.hover.x) < half && Math.abs(q.getZ() - a.hover.z) < half && q.getY() > top - 0.4 && q.getY() < top + 4) q.connection.resetFlyingTicks();
 			boolean on = p.level() == lv && Math.abs(at.x - a.hover.x) < half && Math.abs(at.z - a.hover.z) < half && at.y > top - 0.5 && at.y < top + 4;
-			if (on) a.off = 0; else if (++a.off > 12) { a.fly = false; a.hover = null; undeck(a); a.land = true; }
+			if (on) a.off = 0; else if (++a.off > 12) { a.fly = a.moored = false; a.hover = null; undeck(a); a.land = true; }
 			return;
 		}
 		boolean stay = a.mind.busy() || f.isOrderedToSit() || f.getTarget() != null || Crew.post(f) != null || st.lying != 0 || p.level() != lv; double d = f.distanceTo(p); boolean winged = p.isFallFlying() || p.getAbilities().flying && v.length() > 0.25 || p.getVehicle() instanceof TamableAnimal c && c.entityTags().contains("bm.emcar");

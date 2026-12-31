@@ -65,9 +65,9 @@ def apply(rp):
         nm = 'qw_' + q[3:]; json.dump(j, open(f'{M}/{nm}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{nm}'}}, open(f'{I}/{nm}.json', 'w')); n += 1
     # the beam: down its length, his blue, and white where they meet, and orange. A hot middle, and two skins to it you can see through
     for s, al, a, b in (('0', 255, '#f4feff', '#fff6dc'), ('1', 205, '#2a9aff', '#ff8420'), ('2', 105, '#1a50ff', '#ff4a0c')):
-        r = random.Random(s); im = Image.new('RGBA', (16, 64))
+        r = random.Random(s); im = Image.new('RGBA', (64, 64))
         for y in range(64):
-            for x in range(16): u = max(0, min(1, (y / 63 - .5) * 1.35 + .5 + r.uniform(-.07, .07))); c = hexc(mix(a, b, u)); g = 1.12 if (x * 3 + y) % 11 < 2 else 1; im.putpixel((x, y), tuple(min(255, int(v * g)) for v in c[:3]) + (al,))
+            for x in range(16): u = max(0, min(1, (y / 63 - .5) * 1.35 + .5 + r.uniform(-.07, .07))); c = hexc(mix(a, b, u)); g = 1.12 if (x * 3 + y) % 11 < 2 else 1; [im.putpixel((x * 4 + z, y), tuple(min(255, int(v * g)) for v in c[:3]) + (al,)) for z in range(4)]
         im.save(f'{T}/axf_l{s}.png')
     def tube(w, t):
         a, b = 8 - w, 8 + w; f = lambda uv, rot=0: {'uv': uv, 'texture': '#' + t, **({'rotation': rot} if rot else {})}
