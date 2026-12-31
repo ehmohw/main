@@ -41,7 +41,8 @@ public final class Geom {
 	private static Map<Identifier, float[][][]> shapes;
 
 	/** an item model's boxes: [0] as the model is ("none" and the rest), [1] through its "fixed" transform */
-	public static synchronized float[][][] shape(Identifier model) {   // (3.2t: synchronized - it now fills its cache, from the server's thread and the client's)
+	public static synchronized float[][][] shape(Identifier model) {
+		if (model.getPath().startsWith("qw_")) model = Identifier.fromNamespaceAndPath(model.getNamespace(), "qm_" + model.getPath().substring(3));          // (8.0d, the owner: "middle-click, shift left click, and shift right click not working on wraithfire axiom": his parts in that form are his own by another name)   // (3.2t: synchronized - it now fills its cache, from the server's thread and the client's)
 		if (shapes == null) {
 			Map<Identifier, float[][][]> m = new HashMap<>();
 			try (Reader r = new InputStreamReader(Objects.requireNonNull(Geom.class.getResourceAsStream("/data/bmcompanion/shapes.json")))) {
