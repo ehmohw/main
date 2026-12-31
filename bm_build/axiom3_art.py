@@ -8,7 +8,7 @@ import axiom_art as A
 
 COATS = {'dread': dict(steel=('#08060a', '#141018', '#221a24', '#3a2c38'), blue=('#0a060a', '#1a0e14', '#2c141c', '#4a1c28'), dark='#050406', trim='#5a1420', eye=('#ff2038', '#5a0410'), core=('#ffd0c8', '#ff2a3e', '#7a0414')),
          'vorn': dict(steel=('#17122c', '#2c2352', '#4a3c86', '#8f7ede'), blue=('#0a1416', '#12282a', '#1c4040', '#3a7a70'), dark='#0c1410', trim='#6a58b8', eye=('#5cff70', '#0a5a1c'), core=('#e8ffe0', '#5cff70', '#14842c')),
-         'holy': dict(steel=('#d6cfbe', '#ebe5d6', '#f8f4e8', '#ffffff'), blue=('#b88418', '#dfa82c', '#f8cf5c', '#fff4bc'), dark='#4c3e26', trim='#fff0a6', eye=('#fff8c8', '#d89a18'), core=('#ffffff', '#fff2a0', '#6ae8ff'))}
+         'holy': dict(steel=('#163274', '#2654b8', '#4c8ae8', '#a6d4ff'), blue=('#cfdcf0', '#e4eefc', '#f4f8ff', '#ffffff'), dark='#141d3c', trim='#ffe25a', eye=('#9efaff', '#26b2f0'), core=('#ffffff', '#94f8ff', '#ffe46a'))}
 
 
 def dread(im, k):

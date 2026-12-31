@@ -146,12 +146,12 @@ public final class Axiom {
 			ItemStack held = p.getMainHandItem(); String bm = ChaosGem.bmId(held);
 			// (8.0: the Wraithfire Engine. AxiomFire)
 			if ("wraithfire_heart".equals(bm)) {
-				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.heart != null) { k.blaze = true; k.mega = false; dirty = true; save(); p.sendOverlayMessage(Component.literal("Wraithfire Engine: On. (He has a heart already: you keep this one.)").withColor(0x5AD0FF)); return InteractionResult.SUCCESS; }
+				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.coats == null) k.coats = new LinkedHashSet<>(); k.coats.add("wf"); if (k.heart != null) { k.blaze = true; k.mega = false; dirty = true; save(); p.sendOverlayMessage(Component.literal("Wraithfire Engine: On. (He has a heart already: you keep this one.)").withColor(0x5AD0FF)); return InteractionResult.SUCCESS; }
 				SimpleContainer c = new SimpleContainer(1); c.setItem(0, held.copyWithCount(1)); k.heart = Bags.write(Life.server, c); held.shrink(1); k.blaze = true; k.mega = false; dirty = true; save(); p.sendSystemMessage(Component.literal("SECOND HEART DETECTED. IT IS LOUDER THAN MINE. ").withColor(0x5AD0FF).append(Component.literal("The Wraithfire Engine: On. Riding him, press F for the laser: it goes where you look. Up at the sky and it rains fire; down at your feet and the ground splits; F again and he spins. Turn it off under Axiom's works, Forms.").withColor(0xC8C8C8)));
 				AxiomFight.sound(f, "block.respawn_anchor.charge", 1.6, .5); AxiomFight.sound(f, "entity.warden.heartbeat", 2, .7); AxiomFight.sound(f, "item.firecharge.use", 1.4, .5); if (f.level() instanceof ServerLevel lv) { lv.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, f.getX(), f.getY() + 1.8, f.getZ(), 90, .9, .9, .9, .12); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, f.getX(), f.getY() + 1.8, f.getZ(), 90, .9, .9, .9, .12); } Life.gesture(f, "ax_brace", 40, -1); return InteractionResult.SUCCESS;
 			}
 			if ("ethereal_gem".equals(bm)) {                                                     // (6.4, the owner: "This bad boi requires an ethereal gem to run")
-				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.gem != null) { k.mega = true; k.blaze = false; dirty = true; save(); p.sendOverlayMessage(Component.literal("Mega Axiom: On. (He has a gem already: you keep this one.)").withColor(0xE8B0FF)); return InteractionResult.SUCCESS; }
+				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.coats == null) k.coats = new LinkedHashSet<>(); k.coats.add("eth"); if (k.gem != null) { k.mega = true; k.blaze = false; dirty = true; save(); p.sendOverlayMessage(Component.literal("Mega Axiom: On. (He has a gem already: you keep this one.)").withColor(0xE8B0FF)); return InteractionResult.SUCCESS; }
 				SimpleContainer c = new SimpleContainer(1); c.setItem(0, held.copyWithCount(1)); k.gem = Bags.write(Life.server, c); held.shrink(1); k.mega = true; k.blaze = false; dirty = true; save(); p.sendSystemMessage(Component.literal("Axiom took the Ethereal Gem. ").withColor(0xE8B0FF).append(Component.literal("Mega Axiom: On. Turn it off, or take the gem back, under Axiom's works.").withColor(0xC8C8C8))); return InteractionResult.SUCCESS;
 			}
 			// (6.9 / 8.0k: Dread Shadow Essence, Vorn DNA & Holy Essence unlock skins across all forms + signature abilities)
@@ -194,8 +194,17 @@ public final class Axiom {
 	static void wardrobe(ServerPlayer p) {
 		Kept k = of(p); List<Looks.Pick> rows = Looks.picks(p, "axiom"); String plate = ""; for (Looks.Pick r : rows) if (r.kind() == 'c' && r.on() && !r.name().equals("Blue steel")) plate = r.name(); String now = k.paint == null ? plate.isEmpty() ? "rust" : "plate" : k.paint;
 		var g = new net.blackmarket.companion.ui.Page("Axiom's Wardrobe", 0x4A92E0).text("All three of his forms wear the same skin. His abilities work in all of them.");
-		String[][] all = { { "blue", "Blue Steel", "The blue he was made in.", "" }, { "rust", "Rusted Autumn", "Orange and brown, as the Autumn Kingdom left him.", "" }, { "dread", "Dread", "Black and red, with the dark in its seams.", "Give Axiom a Shadow Essence to unlock this and the Dread Spin." }, { "vorn", "Vorn", "Violet, black and green.", "Give Axiom Vorn DNA to unlock this and the Vorn Forcefield." }, { "holy", "Holy", "Sanctified ivory and celestial gold across all three forms.", "Give Axiom a Holy Essence to unlock this and Holy Lightning." } }; int[] col = { 0x4A92E0, 0xD2702A, 0xD01838, 0x5CFF70, 0xFFF2A6 };
-		for (int i = 0; i < all.length; i++) { String[] a = all[i]; boolean ok = a[3].isEmpty() || k.coats != null && k.coats.contains(a[0]); g.button((a[0].equals(now) ? "\u2714 " : "") + a[1] + (ok ? "" : " (locked)"), ok ? col[i] : 0x808080, a[0].equals(now) ? "Wearing now." : ok ? a[2] : a[3], q -> { if (ok) coat(q, a[0]); else q.sendOverlayMessage(Component.literal(a[3]).withColor(0xE8D8B0)); wardrobe(q); }); }
+		String[][] all = {
+			{ "blue", "Blue Steel", "The blue he was made in.", "" },
+			{ "rust", "Rusted Autumn", "Orange and brown, as the Autumn Kingdom left him.", "" },
+			{ "eth", "Ethereal", "Prismatic crystalline opal and nine-color prism glow across all three forms.", "Give Axiom an Ethereal Gem to unlock this paint job." },
+			{ "wf", "Wraithfire", "Charred obsidian-slate with blazing soul-blue and molten-orange reactor inlays across all three forms.", "Give Axiom a Wraithfire Heart to unlock this paint job." },
+			{ "dread", "Dread", "Black and red, with the dark in its seams.", "Give Axiom a Shadow Essence to unlock this and the Dread Spin." },
+			{ "vorn", "Vorn", "Violet, black and green.", "Give Axiom Vorn DNA to unlock this and the Vorn Forcefield." },
+			{ "holy", "Holy", "Sanctified alabaster, celestial sapphire, sun-gold trim, and blazing halo-cyan glow across all three forms.", "Give Axiom a Holy Essence to unlock this and Holy Lightning." }
+		};
+		int[] col = { 0x4A92E0, 0xD2702A, 0x9AE8FF, 0xFF7A24, 0xD01838, 0x5CFF70, 0x7CF4FF };
+		for (int i = 0; i < all.length; i++) { String[] a = all[i]; boolean ok = a[3].isEmpty() || (k.coats != null && k.coats.contains(a[0])) || ("eth".equals(a[0]) && k.gem != null) || ("wf".equals(a[0]) && k.heart != null); g.button((a[0].equals(now) ? "\u2714 " : "") + a[1] + (ok ? "" : " (locked)"), ok ? col[i] : 0x808080, a[0].equals(now) ? "Wearing now." : ok ? a[2] : a[3], q -> { if (ok) coat(q, a[0]); else q.sendOverlayMessage(Component.literal(a[3]).withColor(0xE8D8B0)); wardrobe(q); }); }
 		boolean old = Classic.on(p, "axiom"); g.button("Style: " + (old ? "Classic" : "New"), 0xFFFFFF, "New: chunkier pixels. Classic: how he used to look. Works with every skin.", q -> Classic.turn(q, "axiom", !old));
 		if (Rooms.hasHome(p.getUUID().toString(), "axiom")) g.button("Accessories & more", 0xE8C8F0, "Hats, glasses and what changes by itself.", q -> { more = true; try { Dresser.instead(q, "axiom"); } finally { more = false; } });
 		for (Looks.Pick r : rows) {
@@ -676,7 +685,7 @@ public final class Axiom {
 	/** (Glue.beforeSend) 6.3, the owner: "Give Axiom a rusted "Autumn" skin that is unlocked by default": the pack's put its own plating on it; with none chosen, it's in its rust till it's been to the kingdom, and whichever you like after. At home as well */
 	public static void each(ServerLevel lv) {
 		for (Life.S st : Life.STATES.values()) {
-			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint) || "holy".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean bare = k != null && k.paint != null && !k.paint.equals("plate"); boolean mega = Grip.mega(st.f), fire = !mega && Grip.fire(st.f);
+			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint) || "holy".equals(k.paint) || "eth".equals(k.paint) || "wf".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean bare = k != null && k.paint != null && !k.paint.equals("plate"); boolean mega = Grip.mega(st.f), fire = !mega && Grip.fire(st.f);
 			// Read Axiom's active plating/shiny score (bm.cosxj: 1..6 plating, 7 shiny) so toggling Wraithfire never loses Shiny and falls back to Autumn!
 			int cos = 0;
 			ServerPlayer owner = st.owner;
@@ -685,17 +694,17 @@ public final class Axiom {
 			for (var d : b.parts) {
 				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_") && !p.startsWith("qw_") && !p.startsWith("qwo_")) continue; String b0 = p.replaceFirst("^(qw|qwo)_j", "qj_").replaceFirst("^(q[xw]|qwo)_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
 				if (!bare) {
-					b0 = b0.replaceFirst("_(rust|dread|vorn|holy)(_c\\d)$", "$2");
+					b0 = b0.replaceFirst("_(rust|dread|vorn|holy|eth|wf)(_c\\d)$", "$2");
 					if (cos >= 1 && cos <= 7 && !b0.matches(".*_c\\d$")) {
-						String stripped = b0.replaceFirst("_(rust|dread|vorn|holy)$", "");
+						String stripped = b0.replaceFirst("_(rust|dread|vorn|holy|eth|wf)$", "");
 						if (Seat.has(stripped + "_c" + cos)) b0 = stripped + "_c" + cos;
 					}
 				}
-				if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn|holy)$", "") : b0.replaceFirst("_(rust|dread|vorn|holy)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3);
+				if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn|holy|eth|wf)$", "") : b0.replaceFirst("_(rust|dread|vorn|holy|eth|wf)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3);
 				if (fire) {
-					// 8.0j/8.0k: New blocky speed Wraithfire model supports ALL 12 skins (including Shiny _c7 & Holy _holy); admin toggle switches between new (qw_) and legacy (qwo_).
-					String skinPart = to.substring(3); // keeps full skin suffix (_c7, _dread, _vorn, _holy, _rust, etc.)
-					String baseNoSkin = skinPart.replaceFirst("_c\\d$", "").replaceFirst("_(rust|dread|vorn|holy)$", "");
+					// 8.0j/8.1e: New blocky speed Wraithfire model supports ALL 14 skins (including Shiny _c7, Holy _holy, Ethereal _eth, Wraithfire _wf).
+					String skinPart = to.substring(3);
+					String baseNoSkin = skinPart.replaceFirst("_c\\d$", "").replaceFirst("_(rust|dread|vorn|holy|eth|wf)$", "");
 					if (wfNewModel) {
 						if (to.startsWith("qm_")) {
 							if (Seat.has("qw_" + skinPart)) to = "qw_" + skinPart;
@@ -791,7 +800,7 @@ public final class Axiom {
 		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Or sneak + left-click it. Hold jump and let go to leap where you look. Jump in the air to fly. Double-tap: jump to slam down (keep holding jump to brake and land softly; or grab a wall or ceiling), left or right to roll, back to loop. Left-click attacks. Swap hands (F) is the Skyfire. Get off in the air and it hovers.", 1));
 		a.add(b("Storage bin: " + in + "/54", 0xFFE08A, "Open Axiom's storage. It keeps this even while it's away.", 2));
 		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look straight down and he digs down by himself. B goes through his tools as you ride: the drill, and with all three of Ava's honors a leveler (a flat road through anything) and a pump (hold right-click: water and lava). It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
-		a.add(b("Skins", 0x4A92E0, "Blue Steel, Rusted Autumn, Dread, Vorn and plating colors.", 5));
+		a.add(b("Skins", 0x4A92E0, "Blue Steel, Rusted Autumn, Ethereal, Wraithfire, Dread, Vorn, Holy and plating colors.", 5));
 		String form = tier(p) < 3 ? "Locked" : k.mega && k.gem != null ? "Mega Axiom" : k.blaze && k.heart != null ? "Wraithfire Engine" : "Usual"; a.add(b("Form: " + form, tier(p) < 3 ? 0x808080 : 0xE8B0FF, tier(p) < 3 ? "Raise Axiom to Queen Ava's third honor, then give him an Ethereal Gem or a Wraithfire Heart." : "Mega Axiom, or the Wraithfire Engine. One at a time.", 6));
 		if (k.bottles > 0 || k.gem != null) a.add(b("Experience bottles: " + k.bottles, 0xC8FF7A, k.bottles > 0 ? "Click to take " + Math.min(16, k.bottles) + "." : "Mega Axiom makes these from weakened monsters he eats.", 8));
 		if (DRUNK.get(p.getUUID()) instanceof Drunk dr && !dr.was.isEmpty()) a.add(b("Undo the pump: " + String.format("%,d", dr.was.size()), 0x6AC8F8, "Puts back the water and lava he last drank, wherever the space is still empty.", 9));

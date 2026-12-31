@@ -120,12 +120,30 @@ public final class Shadows {
 		if (!LIVE || p.isSpectator() || p.isCreative() || !hard(s) && !moon || score(s, "#sw_shadow", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
 		// (8.0e: Overworld Dread Shadow battles are foreshadowed by silent Watchers on Dread Nights and unlock once the player survives a Dread Night)
 		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !DreadAtmosphere.hasSurvivedDreadNight(p)) return;
-		// (8.0, the owner: "Dread shadows can immediately spawn in front of me when I log in at nighttime. Pls add a cooldown ... And they don't have to spawn every night (50% chance)... However, having a shadow follower out at night gurantees a spawn")
-		if (p.tickCount < 6000) return; boolean drawn = OwnShadow.out(p); if (!moon) { long d = Ties.today(); if (drawn && lv.isDarkOutside() && !Long.valueOf(d).equals(DRAWN.put(p.getUUID(), d))) NEXT.put(p.getUUID(), Math.min(NEXT.getOrDefault(p.getUUID(), Integer.MAX_VALUE), Life.now + 600 + Rooms.rnd(2400))); if (!drawn && Math.floorMod((d * 31 + p.getUUID().hashCode()) * 2654435761L >>> 9, 2) == 0) return; }
+		// (8.0 / 8.1e: login grace + 50% night roll normally, but having The Shadow out at night guarantees a spawn!)
+		boolean drawn = OwnShadow.out(p);
+		if (p.tickCount < (drawn ? 400 : 6000)) return;
+		boolean dimNight = lv.dimension() == net.minecraft.world.level.Level.NETHER || lv.isDarkOutside();
+		if (!moon) {
+			long d = Ties.today();
+			if (drawn && dimNight && !Long.valueOf(d).equals(DRAWN.put(p.getUUID(), d))) {
+				NEXT.put(p.getUUID(), Math.min(NEXT.getOrDefault(p.getUUID(), Integer.MAX_VALUE), Life.now + 400 + Rooms.rnd(1000)));
+			}
+			if (!drawn && Math.floorMod((d * 31 + p.getUUID().hashCode()) * 2654435761L >>> 9, 2) == 0) return;
+		}
 		if (moon) { if (Life.chance(.0045)) NEXT.put(p.getUUID(), 0); else if (!hard(s)) return; }
-		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + 5000 + Rooms.rnd(7000)); if (Life.now < at) return;
-		if (!dark(lv, p.blockPosition()) || nearCross(lv, p.position(), 64.0) || Tethers.hasPackedCross(p) || Tethers.holdsCross(p) || !Duel.may(p, "duel") || Chatter.hushed(p) || p.isPassenger()) { NEXT.put(p.getUUID(), Life.now + 200); return; }
-		Life.S st = best(p); if (st == null) { NEXT.put(p.getUUID(), Life.now + 1200); return; }
+		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + (drawn ? 400 + Rooms.rnd(1000) : 5000 + Rooms.rnd(7000))); if (Life.now < at) return;
+		// (8.1e: with The Shadow out at night, don't fail just because the player stands near torches/lamps or rides Axiom — spot() still places the Shadow 28-40 blocks away in the dark, and Golden Crosses still ward normally.)
+		boolean canHere = drawn ? dimNight : dark(lv, p.blockPosition());
+		boolean ridingBlocked = p.isPassenger() && !(p.getVehicle() instanceof TamableAnimal ax && Axiom.is(ax));
+		if (!canHere || nearCross(lv, p.position(), 64.0) || Tethers.hasPackedCross(p) || Tethers.holdsCross(p) || !Duel.may(p, "duel") || Chatter.hushed(p) || ridingBlocked) { NEXT.put(p.getUUID(), Life.now + (drawn ? 100 : 200)); return; }
+		Life.S st = best(p);
+		if (st == null && drawn) {
+			for (Life.S cand : Life.crew(p)) {
+				if (!cand.r.key.equals("sovereign") && cand.f.isAlive() && !cand.f.isInvulnerable() && cand.f.level() == lv && cand.f.distanceTo(p) <= 32 && Bodies.of(cand.f) instanceof Bodies.Body) { st = cand; break; }
+			}
+		}
+		if (st == null) { NEXT.put(p.getUUID(), Life.now + (drawn ? 200 : 1200)); return; }
 		boolean up = rise(p, st, true); if (up) Duel.came(p, "duel");
 		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
 	}
