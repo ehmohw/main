@@ -223,8 +223,8 @@ public final class Outfits {
 		String on = WORN.getOrDefault(st.f, ""); if (!s.isEmpty() && (on.equals(s) || on.equals("cs") && easy.contains("cs"))) return on;
 		if (cal && s.isEmpty()) return "";
 		if (!s.isEmpty()) return d < 80 || easy.isEmpty() || s.equals("wi") ? s : easy.contains("cs") && s.equals("au") ? "cs" : s;
-		List<String> any = new ArrayList<>(has); any.remove("ho"); any.remove("wi"); any.addAll(easy); any.addAll(easy);
-		return d < 70 || any.isEmpty() ? "" : any.get(d % any.size());                              // (nowhere in particular: her own, mostly)
+		// (7.9b, the owner, of Leo in his flannel: "why autumn clothing in a plains style biome? it should just be their normal outfits": a season's outfit is for somewhere that has that season)
+		return "";
 	}
 	/** "a follower can equip any of the alien sets in the end, but it's weighed towards the normal end one"; "a chance to equip blood moon, Dread, or nether in the nether" */
 	private static String also(String owner, String key, String there, int d) {
