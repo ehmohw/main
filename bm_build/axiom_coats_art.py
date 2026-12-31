@@ -309,13 +309,15 @@ def _make_leaf(coat):
 
 
 def _make_face(coat, kind=None):
-    """Crisp 24x20 blocky Minecraft X-visor face with 4 glowing eyes (default, 6 moods, 11 ores)."""
+    """Crisp 32x32 blocky Minecraft X-visor texture matching Axiom's exact UV [0, 0, 12, 9.6] across Base, Mega & Wraithfire.
+    UV [0, 0, 12, 9.6] samples the top-left 24x19 region (x=0..23, y=0..18) of the 32x32 square canvas!"""
     p = PALETTES[coat]
-    W, H = 24, 20
+    CW, CH = 32, 32
+    W, H = 24, 19
     st = [_hex(c) for c in p['st']]
     dk = _hex(p['dk'][0])
     dk2 = _mix(dk, '#000000', 0.35)
-    rows = [[st[1] + (255,)] * W for _ in range(H)]
+    rows = [[st[1] + (255,)] * CW for _ in range(CH)]
 
     if kind in MOODS:
         hi, lo = (_hex(c) for c in MOODS[kind])
@@ -329,40 +331,42 @@ def _make_face(coat, kind=None):
 
     for y in range(H):
         for x in range(W):
-            # Subtle blocky visor bevel
+            # Crisp blocky visor plate bevel inside the exact 24x19 UV region
             if x == 0 or y == 0:
                 col = st[3]
             elif x == W - 1 or y == H - 1:
                 col = st[0]
             else:
                 col = st[2] if (x + y) % 5 == 0 else st[1]
-            # Deep carved X-groove
+            # Deep carved X-groove centered in 24x19
             u = (x - (W - 1) / 2.0) / (W / 2.0)
             v = (y - (H - 1) / 2.0) / (H / 2.0)
             a = min(abs(u - v), abs(u + v))
-            w = 0.28 + 0.10 * abs(u)
+            w = 0.27 + 0.11 * abs(u)
             if a < w:
-                col = dk if a < w - 0.08 else dk2
-            elif a < w + 0.09:
+                col = dk if a < w - 0.07 else dk2
+            elif a < w + 0.08:
                 col = st[3] if v < 0 else st[0]
             if a < 0.05 and abs(u) < 0.78:
                 col = _mix(dk, hi if not dual or x < W // 2 else lo, 0.5)
             rows[y][x] = col + (255,)
 
-    # Four glowing eyes at the tips of the X
-    sq = {'happy': (3, 2), 'sleepy': (3, 1), 'blink': (3, 1), 'surprised': (3, 3), 'serious': (4, 2)}.get(kind, (4, 2))
-    centers = ((5, 4), (18, 4), (6, 15), (17, 15))
+    # Four glowing eyes symmetrically placed inside the 4 arms of the X (matches axiom_art.py 48x38 halved to 24x19!)
+    sq = {'happy': (3, 1), 'sleepy': (3, 1), 'blink': (3, 1), 'surprised': (3, 3), 'serious': (4, 1)}.get(kind, (4, 2))
+    centers = ((5, 4), (18, 4), (6, 14), (17, 14))
     for i, (cx, cy) in enumerate(centers):
         up = i < 2
         rw = sq[0] if up else max(2, sq[0] - 1)
         rh = sq[1] if up else max(1, sq[1] - 1)
+        sl = (1 if cx < W // 2 else -1) * (0.38 if kind in (None, 'serious') or kind in ORES else -0.22 if kind in ('hurt', 'sleepy') else 0.0)
         eye_hi = (hi if cx < W // 2 else lo) if dual else hi
         eye_lo = _mix(eye_hi, '#081020', 0.45) if dual else lo
         for dx in range(-rw, rw + 1):
             for dy in range(-rh, rh + 1):
                 if (dx / (rw + 0.5)) ** 2 + (dy / (rh + 0.5)) ** 2 <= 1.0:
-                    xx, yy = cx + dx, cy + dy
-                    if 0 <= xx < W and 0 <= yy < H:
+                    xx = cx + dx
+                    yy = cy + dy + round(dx * sl)
+                    if 1 <= xx < W - 1 and 1 <= yy < H - 1:
                         if abs(dx) <= 1 and dy == 0 and kind != 'blink':
                             c = (255, 255, 255)
                         elif (dx / max(1, rw)) ** 2 + (dy / max(1, rh)) ** 2 < 0.65:
@@ -395,13 +399,13 @@ def generate_textures():
                 out[f'{folder}/nw_qm_{k}_{coat}.png'] = raw
                 out[f'{folder}/qm_{k}_{coat}.png'] = raw
 
-        face_def = _png_bytes(24, 20, _make_face(coat, None))
+        face_def = _png_bytes(32, 32, _make_face(coat, None))
         for folder in ('textures/item/b', 'textures/block'):
             out[f'{folder}/nw_qm_face_{coat}.png'] = face_def
             out[f'{folder}/qm_face_{coat}.png'] = face_def
 
         for fk in ALL_FACES:
-            fraw = _png_bytes(24, 20, _make_face(coat, fk))
+            fraw = _png_bytes(32, 32, _make_face(coat, fk))
             for folder in ('textures/item/b', 'textures/block'):
                 out[f'{folder}/qm_face_{fk}_{coat}.png'] = fraw
     return out
