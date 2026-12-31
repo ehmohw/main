@@ -111,6 +111,9 @@ def top(who, m):
         o.append(box((x0 + .1, max(min(span(els)[1], y0 - 2.4), y0 - 3.6), z0 + .05), (x1 - .1, y0 + .6, z1 - .05)))
     if who in GOWN:                                             # (no hem at the hip: it goes on down)
         full = span(els)[1]; o[1] = box((mid - 3.55, full - .3, (z0 + z1) / 2 - 2.55), (mid + 3.55, y0 + 1.2, (z0 + z1) / 2 + 2.55)); o.append(box((mid - .3, full, (z0 + z1) / 2 - 2.75), (mid + .3, y0, (z0 + z1) / 2 - 2.5), 't'))
+    if who == 'keeper':                                         # (8.0g: Keeper's normal hood rises from 17.8 to 20.2; add a cozy PJ neck & ruffled trim collar so her head stays connected!)
+        o += [box((mid - 2.4, y1 - .2, (z0 + z1) / 2 - 2.4), (mid + 2.4, max(y1 + 2.7, 20.5), (z0 + z1) / 2 + 2.4)),
+              box((mid - 3.6, y1 - .25, z0 - .05), (mid + 3.6, y1 + 1.25, z1 + .05), 't')]
     return keep, o
 
 

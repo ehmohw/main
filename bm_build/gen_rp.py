@@ -1069,6 +1069,7 @@ if __name__ == '__main__':
     import steve_art; steve_art.armor(OUTROOT + '/BlackMarket_RP')     # (5.8: the armor he can be given, on him)
     import men_shoes_art; men_shoes_art.apply(OUTROOT + '/BlackMarket_RP')     # (5.6: Emerson's, Axel's and Aristocratus's)
     import gemini43; gemini43.apply(OUTROOT + '/BlackMarket_RP')     # 4.4: what was only ever drawn into the jar (4.0 - 4.3o)
+    pajama_art.dennis(OUTROOT + '/BlackMarket_RP/assets/bm/'); pajama_art.democratus(OUTROOT + '/BlackMarket_RP/assets/bm/')     # (8.0g: re-apply after gemini43 unpacks relax_dm_head* so Democratus keeps his hair!)
     import vivi_art; vivi_art.things(OUTROOT + '/BlackMarket_RP')       # (6.5) Vivienne's safe, and her coin
     import touchup; print(touchup.apply(OUTROOT + '/BlackMarket_RP'))     # (7.1) the Chef's hairline, the Statue's ghost
     import minecrafty; print(minecrafty.apply(OUTROOT + '/BlackMarket_RP'))     # (7.1) the blocky ones, and one size of pixel to everybody

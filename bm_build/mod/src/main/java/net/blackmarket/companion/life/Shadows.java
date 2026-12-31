@@ -99,6 +99,13 @@ public final class Shadows {
 	/** somewhere a thing like that could be: dark, and wild */
 	static boolean dark(ServerLevel lv, BlockPos b) { boolean over = lv.dimension() == net.minecraft.world.level.Level.OVERWORLD; if (!over && lv.dimension() != net.minecraft.world.level.Level.NETHER) return false; if (lv.getBrightness(LightLayer.BLOCK, b) > 5) return false; return !over || lv.getBrightness(LightLayer.SKY, b) < 4 || lv.isDarkOutside(); }
 
+	/** (8.0g) A placed Golden Cross (bm.gcd) wards off Dread Shadow spawns within radius blocks (64 blocks keeps a base safe). */
+	static boolean nearCross(ServerLevel lv, Vec3 at, double radius) {
+		double r2 = radius * radius;
+		return !lv.getEntitiesOfClass(Display.ItemDisplay.class, new AABB(at, at).inflate(radius),
+			e -> e.entityTags().contains("bm.gcd") && e.position().distanceToSqr(at) <= r2).isEmpty();
+	}
+
 	/** what'd draw one: a boss's crown on your head, or its armor, or what it fought with */
 	static boolean bait(ServerPlayer p) { for (net.minecraft.world.entity.EquipmentSlot e : net.minecraft.world.entity.EquipmentSlot.values()) { String id = ChaosGem.bmId(p.getItemBySlot(e)); if (id != null && (id.startsWith("apo") || id.startsWith("dread_") || id.startsWith("hollow_") || id.contains("sovereign") || id.contains("unbound") || id.equals("admiral_crown"))) return true; } return false; }
 	/** (Life, each second, for each of you) */
@@ -115,7 +122,7 @@ public final class Shadows {
 		if (p.tickCount < 6000) return; boolean drawn = OwnShadow.out(p); if (!moon) { long d = Ties.today(); if (drawn && lv.isDarkOutside() && !Long.valueOf(d).equals(DRAWN.put(p.getUUID(), d))) NEXT.put(p.getUUID(), Math.min(NEXT.getOrDefault(p.getUUID(), Integer.MAX_VALUE), Life.now + 600 + Rooms.rnd(2400))); if (!drawn && Math.floorMod((d * 31 + p.getUUID().hashCode()) * 2654435761L >>> 9, 2) == 0) return; }
 		if (moon) { if (Life.chance(.0045)) NEXT.put(p.getUUID(), 0); else if (!hard(s)) return; }
 		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + 5000 + Rooms.rnd(7000)); if (Life.now < at) return;
-		if (!dark(lv, p.blockPosition()) || !Duel.may(p, "duel") || Chatter.hushed(p) || p.isPassenger()) { NEXT.put(p.getUUID(), Life.now + 200); return; }
+		if (!dark(lv, p.blockPosition()) || nearCross(lv, p.position(), 64.0) || !Duel.may(p, "duel") || Chatter.hushed(p) || p.isPassenger()) { NEXT.put(p.getUUID(), Life.now + 200); return; }
 		Life.S st = best(p); if (st == null) { NEXT.put(p.getUUID(), Life.now + 1200); return; }
 		boolean up = rise(p, st, true); if (up) Duel.came(p, "duel");
 		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
@@ -124,7 +131,7 @@ public final class Shadows {
 	static Vec3 spot(ServerLevel lv, ServerPlayer p, double near, double far, boolean must) {
 		for (int i = 0; i < 60; i++) {
 			double a = Rooms.rnd(628) / 100.0, r = near + Rooms.rnd(100) / 100.0 * (far - near); BlockPos q = BlockPos.containing(p.getX() + Math.cos(a) * r, p.getY() + 4, p.getZ() + Math.sin(a) * r);
-			for (int y = 0; y < 10; y++) { BlockPos b = q.below(y); if (!lv.isLoaded(b)) break; if (lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), net.minecraft.core.Direction.UP) && lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty() && lv.getFluidState(b).isEmpty() && (!must || dark(lv, b))) return Vec3.atBottomCenterOf(b); }
+			for (int y = 0; y < 10; y++) { BlockPos b = q.below(y); if (!lv.isLoaded(b)) break; if (lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), net.minecraft.core.Direction.UP) && lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty() && lv.getFluidState(b).isEmpty() && (!must || dark(lv, b)) && !nearCross(lv, Vec3.atBottomCenterOf(b), 64.0)) return Vec3.atBottomCenterOf(b); }
 		}
 		return null;
 	}
