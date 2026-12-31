@@ -228,8 +228,11 @@ public final class WorldEnd {
 	}
 
 	private static final class SaveBlob {
+		boolean disabled;
 		Map<String, Profile> players = new HashMap<>();
 	}
+
+	public static boolean isDisabled() { return DATA.disabled; }
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static SaveBlob DATA = new SaveBlob();
@@ -477,6 +480,10 @@ public final class WorldEnd {
 
 	public static void summonPet(ServerPlayer p) {
 		if (p == null || !(p.level() instanceof ServerLevel sl)) return;
+		if (DATA.disabled) {
+			p.sendOverlayMessage(Component.literal("World's End is currently disabled.").withColor(0xC8A880));
+			return;
+		}
 		if (isOut(p)) return;
 		if (!owns(p)) {
 			p.sendOverlayMessage(Component.literal("You need the Chronometer of World's End.").withColor(COLOR));
@@ -623,6 +630,7 @@ public final class WorldEnd {
 
 	// ================================================================ ROOM HOST (Rooms.java)
 	public static Wolf spawnRoomHost(ServerLevel sl, String ownerStr, Vec3 pos, float yaw) {
+		if (DATA.disabled) return null;
 		UUID ownerId;
 		try { ownerId = UUID.fromString(ownerStr); } catch (Exception e) { return null; }
 		Wolf w = EntityTypes.WOLF.create(sl, EntitySpawnReason.EVENT);
@@ -817,6 +825,11 @@ public final class WorldEnd {
 	// ================================================================ SERVER TICK
 	private static void tick(MinecraftServer s) {
 		globalTick++;
+		if (DATA.disabled) {
+			if (globalTick % 40 == 0) purgeAll(s);
+			if (globalTick % 600 == 0) save();
+			return;
+		}
 		tickRituals(s);
 		tickPets(s);
 		if (globalTick % 10 == 0) scanGroundForge(s);
@@ -825,6 +838,56 @@ public final class WorldEnd {
 			sweepOrphans(s);
 		}
 		if (globalTick % 600 == 0) save();
+	}
+
+	/** Removes every active World's End follower, room host, display model part, hitbox, and forge ritual prop across all loaded levels. */
+	public static int purgeAll(MinecraftServer s) {
+		if (s == null) return 0;
+		int removed = 0;
+		for (UUID u : new ArrayList<>(PETS.keySet())) {
+			PetState ps = PETS.remove(u);
+			Entity e = findEntity(s, u);
+			if (e instanceof Wolf w) {
+				Crew.release(w);
+				for (Entity pass : new ArrayList<>(w.getPassengers())) { pass.discard(); removed++; }
+				w.discard();
+				removed++;
+			}
+			if (ps != null) {
+				for (UUID pid : ps.parts.values()) {
+					Entity pe = findEntity(s, pid);
+					if (pe != null && !pe.isRemoved()) { pe.discard(); removed++; }
+				}
+			}
+		}
+		PETS.clear();
+		FAINT_RETURN.clear();
+		for (ForgeRitual r : new ArrayList<>(RITUALS)) {
+			if (r.orb != null && !r.orb.isRemoved()) removed++;
+			if (r.hand != null && !r.hand.isRemoved()) removed++;
+			if (r.pool != null && !r.pool.isRemoved()) removed++;
+			cleanupRitual(r);
+		}
+		RITUALS.clear();
+		// Sweep any stray/orphaned World's End entities across every loaded dimension
+		for (ServerLevel sl : s.getAllLevels()) {
+			List<Entity> stray = new ArrayList<>();
+			for (Entity e : sl.getAllEntities()) {
+				if (e.isRemoved()) continue;
+				var tags = e.entityTags();
+				if (tags.contains(HOST_TAG) || tags.contains("bm.wep_part") || tags.contains("bm.wehit") || tags.contains("bm.weforge")) {
+					stray.add(e);
+				}
+			}
+			for (Entity e : stray) {
+				if (e instanceof Wolf w) Crew.release(w);
+				for (Entity pass : new ArrayList<>(e.getPassengers())) {
+					if (!pass.isRemoved()) { pass.discard(); removed++; }
+				}
+				if (!e.isRemoved()) { e.discard(); removed++; }
+			}
+		}
+		return removed;
 	}
 
 	private static void tickPets(MinecraftServer s) {
@@ -1095,7 +1158,7 @@ public final class WorldEnd {
 	}
 
 	private static void scanGroundForge(MinecraftServer s) {
-		if (RITUALS.size() >= 3) return;
+		if (DATA.disabled || RITUALS.size() >= 3) return;
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			if (!(p.level() instanceof ServerLevel sl)) continue;
 			List<ItemEntity> drops = sl.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(10),
@@ -1130,6 +1193,10 @@ public final class WorldEnd {
 	}
 
 	public static void startForgeRitual(ServerLevel sl, Vec3 center, ServerPlayer p) {
+		if (DATA.disabled) {
+			if (p != null) p.sendOverlayMessage(Component.literal("World's End is currently disabled.").withColor(0xC8A880));
+			return;
+		}
 		ForgeRitual r = new ForgeRitual(sl, center, p != null ? p.getUUID() : null);
 		// Play our custom 13-second choreographed ritual music!
 		Shadows.run(sl, center, "playsound bmcompanion:worldsend.forge record @a[distance=..48] ~ ~ ~ 1.0 1.0");
@@ -1679,6 +1746,22 @@ public final class WorldEnd {
 	public static LiteralArgumentBuilder<CommandSourceStack> command() {
 		return Commands.literal("worldsend")
 			.requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+			.then(Commands.literal("disable").executes(ctx -> {
+				DATA.disabled = true; touch(); save();
+				int n = purgeAll(ctx.getSource().getServer());
+				ctx.getSource().sendSuccess(() -> Component.literal("World's End disabled for now (removed " + n + " active entities/model parts). Use /bmcompanion worldsend enable to re-enable.").withColor(0xFFB060), true);
+				return 1;
+			}))
+			.then(Commands.literal("enable").executes(ctx -> {
+				DATA.disabled = false; touch(); save();
+				ctx.getSource().sendSuccess(() -> Component.literal("World's End re-enabled.").withColor(0x8AE08A), true);
+				return 1;
+			}))
+			.then(Commands.literal("purge").executes(ctx -> {
+				int n = purgeAll(ctx.getSource().getServer());
+				ctx.getSource().sendSuccess(() -> Component.literal("Purged " + n + " active World's End follower/model/ritual entities across all loaded dimensions.").withColor(COLOR), true);
+				return 1;
+			}))
 			.then(Commands.literal("give").executes(ctx -> {
 				ServerPlayer p = ctx.getSource().getPlayerOrException();
 				of(p).owned = true; touch(); save();
