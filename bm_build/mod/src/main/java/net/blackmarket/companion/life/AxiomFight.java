@@ -67,8 +67,8 @@ final class AxiomFight {
 	// ================================================================ hurting
 	static List<LivingEntity> near(ServerPlayer p, ServerLevel lv, Vec3 c, double r) { return lv.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r), e -> Kit.hostile(e) && e.position().add(0, e.getBbHeight() * .5, 0).distanceTo(c) <= r + e.getBbWidth() * .5 && !Foes.spared(e, p)); }
 	static boolean big(LivingEntity e) { return e.entityTags().contains("bm.boss") || e.getMaxHealth() > 160; }
-	private static void hit(ServerPlayer p, TamableAnimal f, ServerLevel lv, LivingEntity e, double n, Vec3 way, double out, double up) {
-		if (e == null || !e.isAlive() || Foes.spared(e, p)) return; int tier = Axiom.tier(p); e.setInvulnerableTime(0); e.hurtServer(lv, f.damageSources().mobAttack(f), (float) (n * (1 + .18 * tier) * (e instanceof net.minecraft.world.entity.monster.warden.Warden ? 1.35 : 1)));
+	static void hit(ServerPlayer p, TamableAnimal f, ServerLevel lv, LivingEntity e, double n, Vec3 way, double out, double up) {
+		if (e == null || !e.isAlive() || Foes.spared(e, p)) return; n = AxiomFire.dealt(f, n); int tier = Axiom.tier(p); e.setInvulnerableTime(0); e.hurtServer(lv, f.damageSources().mobAttack(f), (float) (n * (1 + .18 * tier) * (e instanceof net.minecraft.world.entity.monster.warden.Warden ? 1.35 : 1)));
 		double k = (1 + .25 * tier) * (big(e) ? .25 : 1) * (1 - Math.min(1, e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) * .7); Vec3 d = way.multiply(1, 0, 1); d = d.lengthSqr() < 1e-4 ? new Vec3(0, 0, 0) : d.normalize();
 		e.setDeltaMovement(d.x * out * k, up * Math.sqrt(k), d.z * out * k); e.syncVelocity = true; e.needsSync = true;
 	}
@@ -215,6 +215,7 @@ final class AxiomFight {
 		if (Life.now % 10 == 0) for (String o : new String[] { "bm.xkmc", "bm.xkrc", "bm.xkbc", "bm.xkgc", "bm.xkk2" }) set(lv, f, o, 40);          // (the pack's own: never)
 		if (on != m.rode) { m.rode = on; if (!m.sky) { m.seq++; m.until = 0; m.dash = null; } }
 		if (m.sky) { sky(p, f, lv, a, on); return; }
+		if (AxiomFire.busy(f)) return; if (!on && AxiomFire.on(f) && st.lying == 0 && !f.isOrderedToSit() && !a.fly && !a.chase && !a.land && AxiomFire.mind(p, f, lv, f.getTarget() != null && !Foes.spared(f.getTarget(), p) ? f.getTarget() : null)) { m.seq++; m.until = 0; m.dash = null; return; }
 		if (Life.now < m.until) {
 			if (!on) { if (m.at != null && m.at.isAlive() && !m.move.equals("rush") && !m.move.equals("spin")) Axiom.turnTo(f, to(f, m.at), 26); f.getNavigation().stop(); }
 			if (m.dash != null) { f.setDeltaMovement(m.dash.x, Math.min(f.getDeltaMovement().y, .1) , m.dash.z); Axiom.turnTo(f, (float) Math.toDegrees(Math.atan2(-m.dash.x, m.dash.z)), 60); f.syncVelocity = true; f.needsSync = true; }
@@ -225,7 +226,7 @@ final class AxiomFight {
 		if (mega && Life.now > m.eatNext && Life.now % 4 == 0) { LivingEntity y = meal(p, f, lv, 5.5); if (y != null) { m.eatNext = Life.now + 70; m.seq++; move(p, f, lv, m, "devour", y); return; } }
 		if (Life.now % 5 == 0 && Life.now > m.gunsNext) {
 			LivingEntity u = above(p, f, lv, 34); if (u != null) {
-				if (Life.now > m.skyNext && (up(p, f, lv, 30) >= 2 || big(u)) && lv.canSeeSky(f.blockPosition().above(3))) { launch(p, f, lv, a); return; }
+				if (Life.now > m.skyNext && !AxiomFire.on(f) && (up(p, f, lv, 30) >= 2 || big(u)) && lv.canSeeSky(f.blockPosition().above(3))) { launch(p, f, lv, a); return; }
 				if (t == null || flying(lv, t) || Rooms.rnd(3) == 0) { m.gunsNext = Life.now + 60; move(p, f, lv, m, mega ? "barrage" : "guns", u); return; }
 			}
 		}
@@ -261,7 +262,7 @@ final class AxiomFight {
 		m.seq++; boolean mega = Grip.mega(f); LivingEntity y = mega && Life.now > m.eatNext ? meal(p, f, lv, 5.5) : null; if (y != null) { m.eatNext = Life.now + 50; m.clickNext = Life.now + move(p, f, lv, m, "devour", y); return; } String[] MINE = mega ? GREAT : AxiomFight.MINE; int n = move(p, f, lv, m, MINE[Life.now - m.since > 50 ? m.combo = 0 : ++m.combo % MINE.length], null); m.clickNext = Life.now + n - 2;
 	}
 	static void hands(ServerPlayer p, TamableAnimal f) {
-		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); if (a.mind.sky) return;
+		if (!(f.level() instanceof ServerLevel lv)) return; Axiom.At a = Axiom.at(f); if (AxiomFire.on(f)) { if (Life.now >= a.jam && !a.mind.sky) AxiomFire.key(p, f, lv); return; } if (a.mind.sky) return;
 		if (Life.now < a.mind.skyNext) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Skyfire: ready in " + (a.mind.skyNext - Life.now + 19) / 20 + "s").withColor(0x8AD4F8)); return; } launch(p, f, lv, a);
 	}
 

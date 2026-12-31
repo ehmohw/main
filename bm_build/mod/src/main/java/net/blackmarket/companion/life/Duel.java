@@ -36,7 +36,7 @@ public final class Duel {
 		return false;
 	}
 	static void init() {
-		Present.watch("bm.salboss");
+		Present.watch("bm.salboss"); net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> { if (e instanceof ServerPlayer p) snap(p, "You died: the winning streak's over."); });
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> { if (!e.entityTags().contains(IDLE)) return true; if (src.getEntity() instanceof ServerPlayer) { Shadows.poke(e); Elites.poke(e); } return src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL); });
 		// (the owner: "Life-leeching weapons and passives won't work on Elite Vorn or Dread Shadows": whatever a blow at one of them gives you back, you haven't got it. However it's given: an enchantment, the pack's own, a set)
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, base, took, blocked) -> { if ((e.entityTags().contains(Shadows.HOST) || e.entityTags().contains(Elites.HOST)) && src.getEntity() instanceof ServerPlayer p && DRY != null) DRY.computeIfAbsent(p.getUUID(), k -> new float[] { 0, p.getHealth(), p.getAbsorptionAmount() })[0] = Life.now + 3; if (src.getEntity() instanceof ServerPlayer p) Snare.felt(e, p); });
@@ -70,7 +70,7 @@ public final class Duel {
 	/** one's come */
 	static void came(ServerPlayer p, String who) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), night = now / 24000L; h.did.put(who + ".next", now + 6000 + Rooms.rnd(6000)); h.did.put(who + ".count", h.did.getOrDefault(who + ".night", -1L) == night ? h.did.getOrDefault(who + ".count", 0L) + 1 : 1L); h.did.put(who + ".night", night); Town.touch(); }
 	/** the owner: "Fleeing from a dread shadow/elite vorn fight you chose to start should not activate the 5-10 minute cooldown. It only activates if you receive the warning and choose not to engage": you went to it, and you got away: that one doesn't count, for the wait or for the night */
-	static void fled(ServerPlayer p, String who) { if (p.isRemoved()) return; Town.House h = Town.of(p.getUUID()); h.did.put(who + ".next", 0L); h.did.put(who + ".count", Math.max(0L, h.did.getOrDefault(who + ".count", 0L) - 1)); Town.touch(); }
+	static void fled(ServerPlayer p, String who) { if (p.isRemoved()) return; snap(p, "You ran: the winning streak's over."); Town.House h = Town.of(p.getUUID()); h.did.put(who + ".next", 0L); h.did.put(who + ".count", Math.max(0L, h.did.getOrDefault(who + ".count", 0L) - 1)); Town.touch(); }
 	/** and been beaten: that's the last, till it's dark again tomorrow. (And five to ten minutes from now, whatever sort of night it is) */
 	static void won(ServerPlayer p, String who) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), t = now % 24000L, dusk = now - t + 13000 + (t >= 13000 ? 24000 : 0); h.did.put(who + ".won", dusk); h.did.put(who + ".next", Math.max(h.did.getOrDefault(who + ".next", 0L), now + 6000 + Rooms.rnd(6000))); Town.touch(); }
 
@@ -177,15 +177,18 @@ public final class Duel {
 	 * "Only the followers u went into a dread shadow/elite vorn fight with at the beginning get the XP. No swapping mid-fight to get easy levels for multiple followers": who's there is taken down once, as it begins (and that's whoever fell in it, too). Anybody who came in later gets the usual, and no more.
 	 */
 	private static final Map<UUID, java.util.Set<String>> WITH = new HashMap<>();
-	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64) s.add(st.r.key); if (ChaosGem.isOut(p)) s.add("chaos"); }
+	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64) s.add(st.r.key); if (ChaosGem.isOut(p)) s.add("chaos");
+		Town.House h = Town.of(p.getUUID()); if (h.chain > 0 && !h.chained.containsAll(s)) snap(p, "Somebody new's with you: the winning streak starts over."); }
+	/** 8.0, the owner: "shadow dread/elite vorn victories in succession can chain (assuming u use the same followers). 1 win = 1 level, 2 wins = 2 levels, up to 5 wins in a row = 5 levels for the followers u kept using. Dying breaks the chain. So does fleeing a fight u started. using any 1 different follower ... also breaks the chain. The chain is shared between vorn elite and shadows" */
+	static void snap(ServerPlayer p, String why) { Town.House h = Town.of(p.getUUID()); if (h.chain == 0) return; h.chain = 0; h.chained.clear(); Town.touch(); p.sendSystemMessage(Component.literal(why).withColor(0xC08080)); }
 	static void honors(ServerPlayer p) {
-		java.util.Set<String> s = WITH.remove(p.getUUID()); if (s == null || s.isEmpty() || p.isRemoved()) return; net.minecraft.network.chat.MutableComponent out = Component.literal("Bond level up! ").withColor(0xFFE066); int n = 0;
+		java.util.Set<String> s = WITH.remove(p.getUUID()); if (s == null || s.isEmpty() || p.isRemoved()) return; net.minecraft.network.chat.MutableComponent out = Component.literal("Bond level up! ").withColor(0xFFE066); int n = 0; Town.House h = Town.of(p.getUUID()); int win = h.chain = Math.min(5, h.chain + 1); h.chained = new java.util.HashSet<>(s); Town.touch();
 		for (String k : s) {
-			Bonds.Memo m = Bonds.of(p.getUUID(), k); int l = Roster.bondLevel(m.pts); if (l + 1 >= Roster.bondAt.length) continue; int more = Math.max(1, Roster.bondAt[l + 1] - Roster.bondAt[l]); if (Roster.bondLevel(m.pts + more) <= l) more = Roster.bondAt[l + 1] - m.pts; Life.S st = null; for (Life.S q : Life.crew(p)) if (q.r.key.equals(k)) st = q;
+			Bonds.Memo m = Bonds.of(p.getUUID(), k); int l = Roster.bondLevel(m.pts); if (l + 1 >= Roster.bondAt.length) continue; int to = Math.min(Roster.bondAt.length - 1, l + win), more = Math.max(1, Roster.bondAt[to] - Roster.bondAt[l]); if (Roster.bondLevel(m.pts + more) < to) more = Roster.bondAt[to] - m.pts; Life.S st = null; for (Life.S q : Life.crew(p)) if (q.r.key.equals(k)) st = q;
 			if (st != null) Memory.gain(st, more); else Bonds.gain(p.getUUID(), k, more); String who = k.equals("chaos") ? "The Gem of Chaos" : Roster.get(k) == null ? k : Roster.get(k).name; int col = k.equals("chaos") ? 0xC084FC : Roster.get(k) == null ? 0xFFFFFF : Roster.get(k).col; out.append(Component.literal((n++ == 0 ? "" : ", ") + who + " ").withColor(col)).append(Component.literal("" + Roster.bondLevel(m.pts)).withColor(0xFFFFFF));
 		}
 		for (Life.S q : Life.crew(p)) if (!s.contains(q.r.key) && q.f.isAlive() && q.f.distanceTo(p) < 48) Memory.gain(q, 6);
-		if (n > 0) { p.sendSystemMessage(out); Life.at(p, "playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.8 0.9"); }
+		if (n > 0) { p.sendSystemMessage(out); p.sendSystemMessage(Component.literal(win >= 5 ? "Winning streak: 5. That's the most there is: 5 levels each win, for as long as you keep it." : "Winning streak: " + win + ". Win the next one with the same followers for " + (win + 1) + " levels each. Dying, running, or bringing somebody new ends it.").withColor(0xFFB04A)); Life.at(p, "playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.8 0.9"); }
 	}
 	/** 7.0, the owner: "need a victory tune for if u defeat one.. And a negative music tune if u flee after starting a battle, indicating there's no spawn cooldown": once, to whoever was in it; the victory one waits until what plays as it falls has nearly gone */
 	static void jingle(ServerPlayer p, String which) {

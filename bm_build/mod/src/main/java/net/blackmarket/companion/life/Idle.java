@@ -174,7 +174,7 @@ final class Idle {
 		return st.f.getBbWidth() <= 1.15f && st.f.getBbHeight() <= 2.2f;
 	}
 
-	static boolean canSleep(Life.S st) {
+	static boolean canSleep(Life.S st) { if (Footwear.swapping(st.f) || Barefoot.posed(st.f)) return false;          /* (8.0, the owner: "Emma fell asleep mid sock change") */
 		String k = st.r.kind;
 		return !k.equals("float") && !k.equals("fish") && !k.equals("serpent");
 	}

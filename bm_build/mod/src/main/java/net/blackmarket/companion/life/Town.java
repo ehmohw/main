@@ -33,7 +33,8 @@ final class Town {
 	private Town() {}
 
 	static final class Project { String a, b, what; int step; long day = -1; }
-	static final class House { long hunt = -1;                                   /* (Hunters: not before this day) */
+	static final class House { int chain; Set<String> chained = new java.util.HashSet<>();        /* (Duel: wins in a row, and who with) */
+		long hunt = -1;                                   /* (Hunters: not before this day) */
 		 Week.Plan plan; List<News.Item> news = new ArrayList<>(); List<Project> projects = new ArrayList<>(); Map<String, Long> did = new HashMap<>(); long day = -1; Map<String, Integer> habits = new HashMap<>(); long habitDay = -1, habitAt; }
 	private static final class Data { Map<String, House> houses = new HashMap<>(); }
 	private static Data data = new Data();

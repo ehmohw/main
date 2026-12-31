@@ -29,6 +29,7 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			if (v != null) { this.resultCallback.onResult(v == 1, v); ci.cancel(); return; }
 		}
 		String fn = this.function.id().getPath();
+		if (fn.startsWith("p201/pay/") && fn.endsWith("3") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) net.blackmarket.companion.life.Stash.before(q);          // (8.0: the third honor may be paid out of the Rat Pack)
 		if (fn.startsWith("p119/plain/") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q && net.blackmarket.companion.life.Dresser.instead(q, fn.substring(11))) {      // (4.4b: one wardrobe)
 			if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }
 			ci.cancel();

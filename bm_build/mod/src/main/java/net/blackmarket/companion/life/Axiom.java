@@ -85,7 +85,7 @@ public final class Axiom {
 		ORES.put("coal", new Ore("Coal", 0x8A8A92, "Furnace Breath: a cone of fire, 5 to all in it", Set.of("coal", "charcoal")));
 		ORES.put("netherite", new Ore("Netherite", 0xB07AE0, "Blackout: he goes up out of sight, and comes down on them. 24 damage, and all round it", Set.of("netherite_ingot", "netherite_scrap", "ancient_debris")));
 	}
-	private static final class Kept { boolean auto; int tool; Set<String> learned = new LinkedHashSet<>(); boolean dig; int take = 1; JsonElement bin; String paint; Set<String> coats = new LinkedHashSet<>(); boolean kingdom, mega; JsonElement gem; int bottles, xp; }
+	private static final class Kept { boolean auto; int tool; Set<String> learned = new LinkedHashSet<>(); boolean dig; int take = 1; JsonElement bin; String paint; Set<String> coats = new LinkedHashSet<>(); boolean kingdom, mega, blaze; JsonElement gem, heart; int bottles, xp; }
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
@@ -117,9 +117,15 @@ public final class Axiom {
 			Entity e = target instanceof net.minecraft.world.entity.Interaction i ? Touch.owner(i, p) : target;
 			if (!(e instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) return InteractionResult.PASS;
 			ItemStack held = p.getMainHandItem(); String bm = ChaosGem.bmId(held);
+			// (8.0: the Wraithfire Engine. AxiomFire)
+			if ("wraithfire_heart".equals(bm)) {
+				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.heart != null) { p.sendOverlayMessage(Component.literal("Axiom already has a Wraithfire Heart.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; }
+				SimpleContainer c = new SimpleContainer(1); c.setItem(0, held.copyWithCount(1)); k.heart = Bags.write(Life.server, c); held.shrink(1); k.blaze = true; k.mega = false; dirty = true; save(); p.sendSystemMessage(Component.literal("SECOND HEART DETECTED. IT IS LOUDER THAN MINE. ").withColor(0x5AD0FF).append(Component.literal("The Wraithfire Engine: On. Riding him, press F for the laser: it goes where you look. Up at the sky and it rains fire; down at your feet and the ground splits; F again and he spins. Turn it off under Axiom's works, Forms.").withColor(0xC8C8C8)));
+				AxiomFight.sound(f, "block.respawn_anchor.charge", 1.6, .5); AxiomFight.sound(f, "entity.warden.heartbeat", 2, .7); AxiomFight.sound(f, "item.firecharge.use", 1.4, .5); if (f.level() instanceof ServerLevel lv) { lv.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, f.getX(), f.getY() + 1.8, f.getZ(), 90, .9, .9, .9, .12); lv.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, f.getX(), f.getY() + 1.8, f.getZ(), 90, .9, .9, .9, .12); } Life.gesture(f, "ax_brace", 40, -1); return InteractionResult.SUCCESS;
+			}
 			if ("ethereal_gem".equals(bm)) {                                                     // (6.4, the owner: "This bad boi requires an ethereal gem to run")
 				if (tier(p) < 3) { p.sendOverlayMessage(Component.literal("Axiom needs Queen Ava's third honor before he can hold that much power.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; } Kept k = of(p); if (k.gem != null) { p.sendOverlayMessage(Component.literal("Axiom already has an Ethereal Gem.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; }
-				SimpleContainer c = new SimpleContainer(1); c.setItem(0, held.copyWithCount(1)); k.gem = Bags.write(Life.server, c); held.shrink(1); k.mega = true; dirty = true; save(); p.sendSystemMessage(Component.literal("Axiom took the Ethereal Gem. ").withColor(0xE8B0FF).append(Component.literal("Mega Axiom: On. Turn it off, or take the gem back, under Axiom's works.").withColor(0xC8C8C8))); return InteractionResult.SUCCESS;
+				SimpleContainer c = new SimpleContainer(1); c.setItem(0, held.copyWithCount(1)); k.gem = Bags.write(Life.server, c); held.shrink(1); k.mega = true; k.blaze = false; dirty = true; save(); p.sendSystemMessage(Component.literal("Axiom took the Ethereal Gem. ").withColor(0xE8B0FF).append(Component.literal("Mega Axiom: On. Turn it off, or take the gem back, under Axiom's works.").withColor(0xC8C8C8))); return InteractionResult.SUCCESS;
 			}
 			// (6.9, the owner: "Giving Axiom a drop from dread shadow or elite vorn unlocks a dread skin and vorn skin for both his forms")
 			if ("shadow_essence".equals(bm) || "vorn_dna".equals(bm)) {
@@ -166,7 +172,7 @@ public final class Axiom {
 		if (Life.STATES.get(f) instanceof Life.S st) Life.sayText(st, "ASSAY COMPLETE. " + o.name().toUpperCase(java.util.Locale.ROOT) + ": UNDERSTOOD. " + of(p).learned.size() + " OF " + ORES.size() + ".", Chatter.Kind.ANSWER);
 	}
 	/** (Elites) he can't move for so long, and nothing on him fires for so long */
-	static void jam(TamableAnimal f, int still, int guns) { At a = at(f); a.still = Life.now + still; a.jam = Life.now + guns; a.trig = false; f.getNavigation().stop(); }
+	static void jam(TamableAnimal f, int still, int guns) { At a = at(f); a.still = Life.now + still; a.jam = Life.now + guns; a.trig = false; f.getNavigation().stop(); if (guns != 90) AxiomFire.chill(f); }
 	/** (body/UfoWar) a Siegebreaker's pulse. His forcefield eats it; otherwise he's held for so long, his guns are dead for so long, and it's taken out of what he's got at his full, so the bigger he is the more it hurts. False: it did nothing */
 	public static boolean pulse(TamableAnimal f, int still, int guns, float share) {
 		if (!mine(f) || !f.isAlive()) return false;
@@ -243,7 +249,9 @@ public final class Axiom {
 	/** (the owner: "large enough to carry even big followers like Apophiss") */
 	static final Set<String> GREAT = Set.of("apo", "omega", "kw", "bloo", "sovereign", "lightbringer", "bones", "rex", "talus", "ferro", "trivyrn");
 	static boolean great(TamableAnimal q) { return q.getBbWidth() > 1.15f || q.getBbHeight() > 2.25f || GREAT.contains(Crewed.key(q)); }
-	private static boolean ready(ServerPlayer p) { Kept k = of(p); return k.mega && k.gem != null && tier(p) >= 3; }
+	private static boolean ready(ServerPlayer p) { Kept k = of(p); return k.mega && !k.blaze && k.gem != null && tier(p) >= 3; }
+	/** (AxiomFire) has he the other heart in, and is he using it? */
+	static boolean blazing(TamableAnimal f) { if (!mine(f) || !(f.getOwner() instanceof ServerPlayer p)) return false; Kept k = of(p); return k.blaze && k.heart != null && tier(p) >= 3 && !Grip.mega(f); }
 	private static void grow(ServerPlayer p, Life.S st, ServerLevel lv, At a, boolean up) {
 		TamableAnimal f = st.f; boolean is = Grip.mega(f), want = ready(p) && !f.entityTags().contains("bm.xjcz"); if (want == is) { a.change = 0; return; } if (f.isNoAi() || f.tickCount < 90 || a.mind.busy() && a.change == 0 || a.grip != 0 || st.lying != 0) return;
 		var sc = f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE); if (sc == null) return;
@@ -551,9 +559,9 @@ public final class Axiom {
 	}
 	/** its legs and its shard, for the air (jet_art.py's), or its own */
 	private static void shape(TamableAnimal f, boolean jets, boolean flat, String drill) {
-		var b = net.blackmarket.companion.body.Bodies.of(f); if (b == null) return; String coat = null; for (var d : b.parts) if (d instanceof Display.ItemDisplay i && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier q && Classic.plain(q.getPath()).matches("q[mx]_body.*")) coat = Classic.plain(q.getPath()).substring(7);        // (6.5: a tool's in whatever paint he is)
+		var b = net.blackmarket.companion.body.Bodies.of(f); if (b == null) return; String coat = null; for (var d : b.parts) if (d instanceof Display.ItemDisplay i && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier q && Classic.plain(q.getPath()).matches("q[mxw]_body.*")) coat = Classic.plain(q.getPath()).substring(7);        // (6.5: a tool's in whatever paint he is)
 		for (var d : b.parts) {
-			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p0 = Classic.plain(m.getPath()), p = p0.replaceFirst("^qx_", "qm_"), to = p;
+			if (!(d instanceof Display.ItemDisplay)) continue; var sl = d.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p0 = Classic.plain(m.getPath()), p = p0.replaceFirst("^q[xw]_", "qm_"), to = p;
 			if (p.startsWith("qm_shin") || p.startsWith("qj_shin")) to = (jets ? "qj" : "qm") + p.substring(2); else if (p.startsWith("qm_core") || p.startsWith("qj_core")) to = (flat ? "qj" : "qm") + p.substring(2);
 			else if (p.startsWith("qm_orbs") || p.startsWith("qj_drill")) { String sk = p.replaceFirst("^(qm_orbs|qj_drill_[a-z]+)", ""); if (coat != null && Seat.has("qj_drill_boat" + coat)) sk = coat; to = drill.isEmpty() ? "qm_orbs" + sk : "qj_drill_" + drill + sk; }
 			if (!to.equals(p)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
@@ -562,10 +570,10 @@ public final class Axiom {
 	/** (Glue.beforeSend) 6.3, the owner: "Give Axiom a rusted "Autumn" skin that is unlocked by default": the pack's put its own plating on it; with none chosen, it's in its rust till it's been to the kingdom, and whichever you like after. At home as well */
 	public static void each(ServerLevel lv) {
 		for (Life.S st : Life.STATES.values()) {
-			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean bare = k != null && k.paint != null && !k.paint.equals("plate"); boolean mega = Grip.mega(st.f);
+			if (!st.r.key.equals("axiom") || st.f.level() != lv || st.f.isRemoved()) continue; var b = net.blackmarket.companion.body.Bodies.of(st.f); if (b == null) continue; load(); String o = Footwear.who(st); Kept k = o == null ? null : data.get(o); boolean blue = k != null && "blue".equals(k.paint); String coat = k != null && ("dread".equals(k.paint) || "vorn".equals(k.paint)) ? "_" + k.paint : "_rust"; boolean bare = k != null && k.paint != null && !k.paint.equals("plate"); boolean mega = Grip.mega(st.f), fire = !mega && k != null && k.blaze && k.heart != null;
 			for (var d : b.parts) {
-				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_")) continue; String b0 = p.replaceFirst("^qx_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
-				if (!bare) b0 = b0.replaceFirst("_(rust|dread|vorn)(_c\\d)$", "$2"); if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
+				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_") && !p.startsWith("qw_")) continue; String b0 = p.replaceFirst("^q[xw]_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
+				if (!bare) b0 = b0.replaceFirst("_(rust|dread|vorn)(_c\\d)$", "$2"); if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn)$", "") : b0.replaceFirst("_(rust|dread|vorn)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3); if (fire && b0.startsWith("qm_")) { String w = "qw_" + b0.substring(3).replaceFirst("_c\\d$", "").replaceFirst("_(rust|dread|vorn)$", ""); if (Seat.has(w)) to = w; } if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }
 			}
 		}
 	}
@@ -616,7 +624,7 @@ public final class Axiom {
 	/** its eyes, in an ore's color ("": its own again): the head's model, whatever plating it has on */
 	static void eyes(TamableAnimal f, String ore) {
 		Display.ItemDisplay h = Seat.part(f, "head"); if (h == null) return;
-		ItemStack it = h.getSlot(0).get(); Identifier m = it.get(DataComponents.ITEM_MODEL); if (m == null || !Classic.plain(m.getPath()).matches("q[mx]_head.*")) return; String h0 = Classic.plain(m.getPath()).replaceFirst("^qx_", "qm_");
+		ItemStack it = h.getSlot(0).get(); Identifier m = it.get(DataComponents.ITEM_MODEL); if (m == null || !Classic.plain(m.getPath()).matches("q[mxw]_head.*")) return; String h0 = Classic.plain(m.getPath()).replaceFirst("^q[xw]_", "qm_");
 		String to = h0.replaceFirst("^qm_head(_x[a-z]+)?", ore.isEmpty() ? "qm_head" : "qm_head_x" + ore); if (to.equals(h0)) return;
 		ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); h.getSlot(0).set(c);
 	}
@@ -625,15 +633,23 @@ public final class Axiom {
 	private static ActionButton b(String t, int col, String tip, int n) { return Hearts.btn(Component.literal(t).withColor(col), tip, CODE + n, 200); }
 	static ActionButton front() { return b("Axiom's works", 0x8AD4F8, "Riding, digging, the storage bin and its ore attacks.", 0); }
 	private static TamableAnimal out(ServerPlayer p) { for (Life.S s : Life.crew(p)) if (s.r.key.equals("axiom")) return s.f; return null; }
+	/** 8.0: which he is */
+	private static void forms(ServerPlayer p) {
+		Kept k = of(p); var g = new net.blackmarket.companion.ui.Page("Axiom's Forms", 0xE8B0FF); boolean can = tier(p) >= 3; g.text(can ? "One form at a time. Both need Companion size off to be seen at their best." : "Axiom needs Queen Ava's third honor first.", 0xC8C8C8);
+		if (can) { boolean m = k.mega && k.gem != null, w = k.blaze && k.heart != null; g.button("Usual: " + (m || w ? "Off" : "On"), m || w ? 0xB0B0B0 : 0x7AFF7A, "Click for Axiom as he usually is.", q -> { k.mega = k.blaze = false; dirty = true; forms(q); });
+			g.button(k.gem == null ? "Mega Axiom: Needs a gem" : "Mega Axiom: " + (m ? "On" : "Off"), k.gem == null ? 0xE8B0FF : m ? 0x7AFF7A : 0xB0B0B0, k.gem == null ? "Right-click Axiom with an Ethereal Gem." : "Bigger, with rocket launchers, jaws and room for everyone, giants too. Click to turn it " + (m ? "off." : "on."), q -> { if (k.gem != null) { k.mega = !m; if (k.mega) k.blaze = false; dirty = true; } forms(q); });
+			g.button(k.heart == null ? "Wraithfire Engine: Needs a heart" : "Wraithfire Engine: " + (w ? "On" : "Off"), k.heart == null ? 0x5AD0FF : w ? 0x7AFF7A : 0xB0B0B0, k.heart == null ? "Right-click Axiom with a Wraithfire Heart." : "A huge laser (F while riding; it goes where you look), and heat that mends you all or makes him hit harder. Click to turn it " + (w ? "off." : "on."), q -> { if (k.heart != null) { k.blaze = !w; if (k.blaze) k.mega = false; dirty = true; } forms(q); });
+			if (k.gem != null) g.button("Take back the gem", 0xFFD098, "Take the Ethereal Gem out of Axiom.", q -> { com.google.gson.JsonElement was = k.gem; k.gem = null; k.mega = false; back(q, was); forms(q); }); if (k.heart != null) g.button("Take back the heart", 0xFFD098, "Take the Wraithfire Heart out of Axiom.", q -> { com.google.gson.JsonElement was = k.heart; k.heart = null; k.blaze = false; back(q, was); forms(q); }); }
+		g.button("← Axiom's works", 0xFFD098, "Go back.", Axiom::page); g.show(p, 1);
+	}
+	private static void back(ServerPlayer p, com.google.gson.JsonElement was) { SimpleContainer g = new SimpleContainer(1); Bags.read(Life.server, was, g); ItemStack it = g.getItem(0); dirty = true; save(); if (!it.isEmpty() && !p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); }
 	static void page(ServerPlayer p) {
 		Kept k = of(p); TamableAnimal f = out(p); List<ActionButton> a = new ArrayList<>(); int in = 0; for (int i = 0; i < 54; i++) if (!bin(p).getItem(i).isEmpty()) in++;
 		if (f != null) a.add(b(p.getVehicle() == f ? "Get off" : "Ride", 0x8AD4F8, "Or sneak + left-click it. Hold jump and let go to leap where you look. Jump in the air to fly. Double-tap: jump to slam down (keep holding jump to brake and land softly; or grab a wall or ceiling), left or right to roll, back to loop. Left-click attacks. Swap hands (F) is the Skyfire. Get off in the air and it hovers.", 1));
 		a.add(b("Storage bin: " + in + "/54", 0xFFE08A, "Open Axiom's storage. It keeps this even while it's away.", 2));
 		a.add(b("Digging: " + (k.dig ? "On" : "Off"), k.dig ? 0x7AFF7A : 0xB0B0B0, "While you ride, Axiom drills a 3x3 path wherever you walk or fly. Look straight down and he digs down by himself. B goes through his tools as you ride: the drill, and with all three of Ava's honors a leveler (a flat road through anything) and a pump (hold right-click: water and lava). It won't break chests, protected places or unbreakable blocks. Click to turn it " + (k.dig ? "off." : "on."), 3));
 		a.add(b("Skins", 0x4A92E0, "Blue Steel, Rusted Autumn, Dread, Vorn and plating colors.", 5));
-		if (tier(p) < 3) a.add(b("Mega Axiom: Locked", 0x808080, "Raise Axiom to Queen Ava's third honor, then give him an Ethereal Gem.", 6));
-		else if (k.gem == null) a.add(b("Mega Axiom: Needs a gem", 0xE8B0FF, "Right-click Axiom with an Ethereal Gem to power his Mega form.", 6));
-		else { a.add(b("Mega Axiom: " + (k.mega ? "On" : "Off"), k.mega ? 0x7AFF7A : 0xB0B0B0, "Bigger, with rocket launchers, jaws and room for everyone, giants too. Needs Companion size off. Click to turn it " + (k.mega ? "off." : "on."), 6)); a.add(b("Take back the gem", 0xE8B0FF, "Take the Ethereal Gem out. Axiom goes back to his usual form.", 7)); }
+		String form = tier(p) < 3 ? "Locked" : k.mega && k.gem != null ? "Mega Axiom" : k.blaze && k.heart != null ? "Wraithfire Engine" : "Usual"; a.add(b("Form: " + form, tier(p) < 3 ? 0x808080 : 0xE8B0FF, tier(p) < 3 ? "Raise Axiom to Queen Ava's third honor, then give him an Ethereal Gem or a Wraithfire Heart." : "Mega Axiom, or the Wraithfire Engine. One at a time.", 6));
 		if (k.bottles > 0 || k.gem != null) a.add(b("Experience bottles: " + k.bottles, 0xC8FF7A, k.bottles > 0 ? "Click to take " + Math.min(16, k.bottles) + "." : "Mega Axiom makes these from weakened monsters he eats.", 8));
 		if (DRUNK.get(p.getUUID()) instanceof Drunk dr && !dr.was.isEmpty()) a.add(b("Undo the pump: " + String.format("%,d", dr.was.size()), 0x6AC8F8, "Puts back the water and lava he last drank, wherever the space is still empty.", 9));
 		a.add(b("Collects: " + (k.take == 0 ? "Nothing" : k.take == 1 ? "Ores and metals" : "Ores, metals and stone"), 0xB8E0A0, "What Axiom pulls into its bin from the ground nearby. Click to change.", 4));
@@ -650,7 +666,7 @@ public final class Axiom {
 			case 2 -> { p.openMenu(new SimpleMenuProvider((id, inv, q) -> ChestMenu.sixRows(id, inv, bin(p)), Component.literal("Axiom's Bin"))); return true; }
 			case 3 -> tool(k, k.dig ? 0 : 1);
 			case 9 -> pour(p);
-			case 6 -> { if (k.gem != null && tier(p) >= 3) { k.mega = !k.mega; dirty = true; } }
+			case 6 -> { forms(p); return true; }
 			case 7 -> { if (k.gem != null) { SimpleContainer g = new SimpleContainer(1); Bags.read(Life.server, k.gem, g); ItemStack it = g.getItem(0); k.gem = null; k.mega = false; dirty = true; save(); if (!it.isEmpty() && !p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }
 			case 8 -> { int n = Math.min(16, k.bottles); if (n > 0) { k.bottles -= n; dirty = true; ItemStack it = new ItemStack(Items.EXPERIENCE_BOTTLE, n); if (!p.getInventory().add(it)) Block.popResource(p.level(), p.blockPosition(), it); } }
 			case 5 -> { wardrobe(p); return true; }

@@ -58,7 +58,7 @@ public final class Pack {
 				ENTRIES.add(en); BY.put(en.iid, en);
 				if (!en.iid.equals("bm_handbook") && en.real != null && !en.real.isEmpty()) PACKABLE.add(en.real);
 			}
-			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler", net.blackmarket.companion.life.Week.ID, "shadow_tether", "vorn_key")) PACKABLE.add(b);
+			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler", net.blackmarket.companion.life.Week.ID, "shadow_tether", "vorn_key", "wraithfire_heart", "shadow_essence", "vorn_dna")) PACKABLE.add(b);
 		} catch (Exception e) {
 			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: no Rat Pack data in the jar - the Pack's own menus stay", e);
 		}
@@ -88,6 +88,14 @@ public final class Pack {
 		return false;
 	}
 
+	/** (life/Stash) where the pack keeps that, and the score that says it has it */
+	public static String[] where(String real) { for (Entry e : ENTRIES) if (real.equals(e.real)) return new String[] { e.key, e.obj }; return null; }
+	private static String page(String real) { for (Entry e : ENTRIES) if (real.equals(e.real)) return e.cat; return ""; }
+	/** 8.0: as many as you like (life/Stash). @return it went on */
+	public static boolean more(ServerPlayer p, ItemStack it) { String id = bmId(it); if (it.isEmpty() || !net.blackmarket.companion.life.Stash.takes(id, page(id))) return false; net.blackmarket.companion.life.Stash.add(p, id, it); return true; }
+	public static boolean goes(ItemStack it) { String id = bmId(it); return !it.isEmpty() && net.blackmarket.companion.life.Stash.takes(id, page(id)); }
+	/** (life/Tethers) the Rat Pack used with it in your other hand */
+	public static void offhand(MinecraftServer s, ServerPlayer p) { ItemStack it = p.getInventory().getItem(Inventory.SLOT_OFFHAND); String id = bmId(it); if (where(id) != null) Ui.run(s, p, "THE RAT PACK", "function bm:p277/add"); more(p, p.getInventory().getItem(Inventory.SLOT_OFFHAND)); }
 	static CompoundTag snapshot(MinecraftServer s, ServerPlayer p) {
 		CompoundTag t = new CompoundTag();
 		t.putString("screen", "ratpack");
@@ -96,16 +104,17 @@ public final class Pack {
 		ListTag list = new ListTag();
 		for (Entry e : ENTRIES) {
 			int n = e.obj.equals("bm.pwhb") ? (score(s, p, "bm.pwhb") > 0 ? 1 : 0) : score(s, p, e.obj);
-			if (n <= 0) continue;
+			int extra = net.blackmarket.companion.life.Stash.count(p, e.real); n += extra; if (n <= 0) continue;
 			CompoundTag c = new CompoundTag();
 			c.putString("iid", e.iid); c.putString("cat", e.cat); c.putString("name", e.name); c.putInt("col", e.col); c.putInt("n", n);
 			c.putString("kind", e.kind); c.putBoolean("use", e.use);
 			c.putBoolean("takeOnly", TAKE_ONLY.contains(e.cat));
-			kept.getCompound(e.key).ifPresent(it -> c.put("item", it.copy()));
+			kept.getCompound(e.key).ifPresent(it -> c.put("item", it.copy())); if (!c.contains("item") && extra > 0) net.minecraft.world.item.ItemStack.CODEC.encodeStart(net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, s.registryAccess()), net.blackmarket.companion.life.Stash.show(p, e.real)).result().ifPresent(it -> c.put("item", it));
 			if (e.kind.equals("carry")) c.putBoolean("on", score(s, p, "bm.rqo_" + e.iid) != 1);
 			if (e.kind.equals("worn")) c.putBoolean("on", has(p, "bm.rqw_" + e.iid));
 			list.add(c);
 		}
+		for (var o : net.blackmarket.companion.life.Stash.OWN.entrySet()) { int n = net.blackmarket.companion.life.Stash.count(p, o.getKey()); if (n <= 0) continue; CompoundTag c = new CompoundTag(); c.putString("iid", o.getKey()); c.putString("cat", "rmat"); c.putString("name", o.getValue()); c.putInt("col", o.getKey().equals("vorn_dna") ? 0x5CFF70 : o.getKey().equals("shadow_essence") ? 0xC03050 : 0x5AD0FF); c.putInt("n", n); c.putString("kind", "item"); c.putBoolean("use", false); c.putBoolean("takeOnly", true); net.minecraft.world.item.ItemStack.CODEC.encodeStart(net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, s.registryAccess()), net.blackmarket.companion.life.Stash.show(p, o.getKey())).result().ifPresent(it -> c.put("item", it)); list.add(c); }
 		net.blackmarket.companion.life.Match.entries(p, list);                    // (3.7o: what your Kindred have given you to wear)
 		net.blackmarket.companion.life.Week.entry(p, list, CATS.isEmpty() ? "" : CATS.get(0));
 		net.blackmarket.companion.life.RoomManager.entry(p, list, CATS.isEmpty() ? "" : CATS.get(0));
@@ -131,6 +140,7 @@ public final class Pack {
 				if (e != null && count(s, p, e) > 0) Ui.run(s, p, e.iid.equals("pwheel") ? "" : "THE RAT PACK", "tag @s remove bm.rqtb", "function bm:p277/e/" + e.iid);      // (3.2n: the wheel opens its Partners page - not held back as the Pack's own)
 			}
 			case "rp_take" -> {
+				String ask0 = ask.getStringOr("iid", ""), real = BY.get(ask0) == null ? ask0 : BY.get(ask0).real; ItemStack out = net.blackmarket.companion.life.Stash.take(p, real, 64); if (!out.isEmpty()) { if (!p.getInventory().add(out) || !out.isEmpty()) net.blackmarket.companion.life.Stash.add(p, real, out); break; }
 				if (net.blackmarket.companion.life.Heirlooms.take(p, ask.getStringOr("iid", "")) || net.blackmarket.companion.life.Tethers.take(p, ask.getStringOr("iid", ""))) break;
 				if (net.blackmarket.companion.life.Week.take(p, ask.getStringOr("iid", ""))) break;
 				if (net.blackmarket.companion.life.RoomManager.take(p, ask.getStringOr("iid", ""))) break;
@@ -155,6 +165,7 @@ public final class Pack {
 		ItemStack st = inv.getItem(slot);
 		String bid = bmId(st);
 		if (net.blackmarket.companion.life.Heirlooms.put(p, st) || net.blackmarket.companion.life.Tethers.put(p, st)) return;
+		if (where(bid) == null && more(p, st)) return;
 		if (st.isEmpty() || !PACKABLE.contains(bid) && !net.blackmarket.companion.life.Week.ID.equals(bid) && !net.blackmarket.companion.life.RoomManager.ID.equals(bid) && !net.blackmarket.companion.life.RoomManager.isTool(st)) return;
 		if (net.blackmarket.companion.life.Week.put(p, st)) return;
 		if (net.blackmarket.companion.life.RoomManager.put(p, st)) return;
@@ -163,7 +174,7 @@ public final class Pack {
 		inv.setItem(slot, ItemStack.EMPTY);
 		Ui.run(s, p, "THE RAT PACK", "function bm:p277/add");
 		ItemStack left = inv.getItem(Inventory.SLOT_OFFHAND);
-		inv.setItem(Inventory.SLOT_OFFHAND, off);
+		more(p, left); inv.setItem(Inventory.SLOT_OFFHAND, off);
 		if (!left.isEmpty()) { if (inv.getItem(slot).isEmpty()) inv.setItem(slot, left); else inv.placeItemBackInInventory(left, net.minecraft.util.Prediction.SERVER_ONLY); }
 	}
 

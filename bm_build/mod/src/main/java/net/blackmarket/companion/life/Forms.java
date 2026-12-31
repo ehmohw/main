@@ -52,6 +52,7 @@ final class Forms {
 		MinecraftServer s = p.level().getServer();
 		String k = st.r.key;
 		if (k.equals("emma")) return Chase.active(p) || score(s, st.f, "bm.eme") < 2 ? "" : st.f.entityTags().contains("bm.emwfs") ? "wf" : "eth";
+		if (k.equals("axiom")) return AxiomFire.on(st.f) ? "wf" : "";
 		String t = TWELVE.get(k);
 		int v = switch (k) {
 			case "cecil" -> score(s, p, "bm.cpfo") == 1 ? 0 : score(s, p, "bm.cpel");

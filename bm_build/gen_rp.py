@@ -1072,6 +1072,7 @@ if __name__ == '__main__':
     import vivi_art; vivi_art.things(OUTROOT + '/BlackMarket_RP')       # (6.5) Vivienne's safe, and her coin
     import touchup; print(touchup.apply(OUTROOT + '/BlackMarket_RP'))     # (7.1) the Chef's hairline, the Statue's ghost
     import minecrafty; print(minecrafty.apply(OUTROOT + '/BlackMarket_RP'))     # (7.1) the blocky ones, and one size of pixel to everybody
+    import axiom4_art; axiom4_art.apply(OUTROOT + '/BlackMarket_RP')       # (8.0) the Wraithfire Engine, its beam and its cracks
     import shadow_art; shadow_art.apply(OUTROOT + '/BlackMarket_RP', os.path.dirname(os.path.abspath(__file__)) + '/mod/src/main/resources/assets/bmcompanion')     # (6.5) Dread Shadows: after everybody else's models, since it takes their shapes
     import ferro2_art; ferro2_art.apply(OUTROOT + '/BlackMarket_RP')                                              # (7.6: what the Ferro makes; after the Shadow's, whose parts some of it is)
     import elite_art; elite_art.apply(OUTROOT + '/BlackMarket_RP', os.path.dirname(os.path.abspath(__file__)) + '/mod/src/main/resources')     # (6.8) the Elite Vorn
