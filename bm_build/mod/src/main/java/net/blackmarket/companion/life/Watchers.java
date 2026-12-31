@@ -43,7 +43,7 @@ public final class Watchers {
 	static void tick(MinecraftServer s) {
 		if (Life.now % 20 == 7) for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			if (!(p.level() instanceof ServerLevel lv) || !dread(lv) || p.isSpectator() || Shadows.score(s, "#sw_shadow", "bm.cfg") == 1) continue;
-			if (ALL.containsKey(p.getUUID()) || Life.now < NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + 500 + Rooms.rnd(900))) continue; NEXT.put(p.getUUID(), Life.now + (now(p) ? 1500 + Rooms.rnd(1800) : 160));
+			if (ALL.containsKey(p.getUUID()) || Life.now < NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + 360 + Rooms.rnd(600))) continue; NEXT.put(p.getUUID(), Life.now + (now(p) ? 950 + Rooms.rnd(1150) : 140));
 		}
 		for (Haunt h : List.copyOf(ALL.values())) try { one(h); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: a haunting", e); h.u.gone(); ALL.remove(h.p.getUUID(), h); }
 	}

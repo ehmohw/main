@@ -35,7 +35,10 @@ final class Offerings {
 			}
 			ItemStack held = p.getMainHandItem(); String id = ChaosGem.bmId(held); boolean dark = "shadow_essence".equals(id); if (!dark && !"vorn_dna".equals(id)) return InteractionResult.PASS;
 			if (p.level().getServer().getFunctions().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", dark ? "p313/enc/place" : "p314/enc/place")).isEmpty()) return InteractionResult.PASS; TamableAnimal f = GemSongs.resolveTarget(lv, target); if (f == null) return InteractionResult.PASS; String k = GemSongs.keyOf(f); if (!k.equals(dark ? "chaos" : "gem")) return InteractionResult.PASS; if (Life.now < BUSY.getOrDefault(p.getUUID(), 0)) return InteractionResult.SUCCESS;
-			if (p.entityTags().contains(dark ? "bm.wzmet" : "bm.wymet")) { p.sendOverlayMessage(Component.literal(dark ? "The Gem of Chaos turns away from it. It's done that once." : "The Gem of Creativity shakes its head. One baby's enough.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS; }
+			if (p.entityTags().contains(dark ? "bm.wzmet" : "bm.wymet")) {
+				if (dark) return InteractionResult.PASS; // (8.0f: allow Shadow Essence bond boost on Gem of Chaos once Fractured Light is already made)
+				p.sendOverlayMessage(Component.literal("The Gem of Creativity shakes its head. One baby's enough.").withColor(0xE8D8B0)); return InteractionResult.SUCCESS;
+			}
 			if (!light(p, lv)) { p.sendOverlayMessage(Component.literal(dark ? "The Gem of Chaos won't take it without the Lightbringer there." : "The Gem of Creativity won't touch it without the Lightbringer there.").withColor(0xE8D8B0)); Life.gesture(f, "shake", 20, p.getId()); return InteractionResult.SUCCESS; }
 			held.consume(1, p); BUSY.put(p.getUUID(), Life.now + 200); if (dark) chaos(p, lv, f); else gem(p, lv, f); return InteractionResult.SUCCESS;
 		});
@@ -61,17 +64,24 @@ final class Offerings {
 
 	private static void ensureVesperTrades(net.minecraft.world.entity.npc.villager.AbstractVillager v) {
 		var offers = v.getOffers();
-		boolean hasDna = false, hasEssence = false;
+		boolean hasDna = false, hasEssence = false, hasBell = false;
 		for (var o : offers) {
 			String c = ChaosGem.bmId(o.getCostA());
-			if ("vorn_dna".equals(c)) hasDna = true;
-			else if ("shadow_essence".equals(c)) hasEssence = true;
+			String r = ChaosGem.bmId(o.getResult());
+			if ("vorn_dna".equals(c) && "dread_token".equals(r)) hasDna = true;
+			else if ("shadow_essence".equals(c) && "dread_token".equals(r)) hasEssence = true;
+			else if ("shadow_essence".equals(c) && "dread_bell".equals(r)) hasBell = true;
 		}
-		if (hasDna && hasEssence) return;
+		if (hasDna && hasEssence && hasBell) return;
 		ItemStack token = ChaosGem.stock("dread_token");
-		if (token.isEmpty()) return;
-		if (!hasDna) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnElite.dna(1)), token.copy(), 999999, 0, 0f));
-		if (!hasEssence) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnShadow.essence(1)), token.copy(), 999999, 0, 0f));
+		if (!token.isEmpty()) {
+			if (!hasDna) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnElite.dna(1)), token.copy(), 999999, 0, 0f));
+			if (!hasEssence) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnShadow.essence(1)), token.copy(), 999999, 0, 0f));
+		}
+		if (!hasBell) {
+			ItemStack bell = ChaosGem.stock("dread_bell");
+			if (!bell.isEmpty()) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnShadow.essence(3)), bell.copy(), 999999, 0, 0f));
+		}
 	}
 
 	private static net.minecraft.world.item.trading.ItemCost bmCost(ItemStack sample) {

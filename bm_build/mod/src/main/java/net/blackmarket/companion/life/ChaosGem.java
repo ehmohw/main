@@ -1051,6 +1051,11 @@ public final class ChaosGem {
 
 	private static final Map<UUID, Long> FAINT_RETURN = new HashMap<>();
 
+	static boolean clearFaintCooldown(ServerPlayer p) {
+		Long prev = FAINT_RETURN.remove(p.getUUID());
+		return prev != null && prev > Life.now;
+	}
+
 	private static void tickPets(MinecraftServer s) {
 		if (!FAINT_RETURN.isEmpty() && globalTick % 20 == 0) {
 			var fit = FAINT_RETURN.entrySet().iterator();

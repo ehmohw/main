@@ -13,6 +13,7 @@ import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.trading.MerchantOffer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -28,8 +29,22 @@ import java.util.Set;
 @Mixin(MerchantScreen.class)
 public abstract class MerchantScreenMixin extends AbstractContainerScreen<MerchantMenu> {
 	@Shadow private ScrollableLayout tradeArea;      // (3.3a: 26.4 lists the trades as buttons in a scroll area - no more scrollOff)
+	@Unique private double bm$savedScroll;
 
 	protected MerchantScreenMixin() { super(null, null, null); }
+
+	/** Preserve trade list scroll position when MerchantScreen rebuilds tradeArea on offer updates (e.g. Vesper & BM traders). */
+	@Inject(method = "tradesChanged", at = @At("HEAD"))
+	private void bm$saveTradeScroll(CallbackInfo ci) {
+		this.bm$savedScroll = this.tradeArea != null ? this.tradeArea.getScrollAmount() : 0.0;
+	}
+
+	@Inject(method = "tradesChanged", at = @At("TAIL"))
+	private void bm$restoreTradeScroll(CallbackInfo ci) {
+		if (this.tradeArea != null && this.bm$savedScroll > 0.0) {
+			this.tradeArea.setScrollAmount(this.bm$savedScroll);
+		}
+	}
 
 	@Inject(method = "extractContents", at = @At("TAIL"))
 	private void bm$bankMarks(GuiGraphicsExtractor g, CallbackInfo ci) {

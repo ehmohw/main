@@ -185,7 +185,7 @@ public final class OwnShadow {
 	static void init() {
 		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p) || p.isSpectator()) return InteractionResult.PASS; ItemStack it = p.getMainHandItem(); String id = ChaosGem.bmId(it); if (id == null) return InteractionResult.PASS;
-			if (id.equals("shadow_essence")) { rite(p, it); return InteractionResult.SUCCESS; }
+			if (id.equals("shadow_essence")) { if (p.isShiftKeyDown()) return InteractionResult.PASS; rite(p, it); return InteractionResult.SUCCESS; }
 			if (!id.equals("shadow_tether")) return InteractionResult.PASS;
 			if (p.isShiftKeyDown()) { page(p); return InteractionResult.SUCCESS; }
 			toggle(p); return InteractionResult.SUCCESS;
@@ -257,6 +257,7 @@ public final class OwnShadow {
 	public static final String KEY = "shadow", PET = "bm.zqpet"; public static final int TOGGLE = 100790, MENU = 100791, BACKT = 100792, SHAPE = 100793, SWAP = 100794;
 	public static boolean owns(ServerPlayer p) { return has(p) || !of(p).shapes.isEmpty(); }
 	public static boolean out(ServerPlayer p) { return ALL.containsKey(p.getUUID()); }
+	static boolean clearFaintCooldown(ServerPlayer p) { Integer prev = BACK.remove(p.getUUID()); return prev != null && prev > Life.now; }
 	public static void dismiss(ServerPlayer p) { if (ALL.get(p.getUUID()) instanceof Own o) { whisper(o, "sh.home"); gone(o, true); } }
 	public static boolean action(ServerPlayer p, int c) {
 		if (c < TOGGLE || c > SWAP) return false; if (c == SWAP) { dismiss(p); p.removeTag("bm.fhcard"); ChaosGem.runAs(p.level().getServer(), p, "scoreboard players operation #me bm.pid = @s bm.pid"); ChaosGem.runAs(p.level().getServer(), p, "function bm:p282/call"); return true; } if (!has(p)) { p.sendOverlayMessage(Component.literal("You need the Shadow Tether.").withColor(0xE04060)); return true; }

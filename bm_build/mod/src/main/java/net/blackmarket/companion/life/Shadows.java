@@ -104,7 +104,10 @@ public final class Shadows {
 	/** (Life, each second, for each of you) */
 	static void look(MinecraftServer s, ServerPlayer p) {
 		// (6.7, the owner: "Shadow followers can spawn on blood moon nights": hard mode or not. And when there may be another at all, Duel.may says)
-		boolean moon = p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD && Nightfall.which(s).equals("blood");
+		// (8.0f: never spawn hostile Dread Shadows on custom nights outside of Blood Moons — blocks Invasion, Lucky, Dread, etc.)
+		String night = p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD ? Nightfall.which(s) : "";
+		if (!night.isEmpty() && !night.equals("blood")) return;
+		boolean moon = night.equals("blood");
 		if (!LIVE || p.isSpectator() || p.isCreative() || !hard(s) && !moon || score(s, "#sw_shadow", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
 		// (8.0e: Overworld Dread Shadow battles are foreshadowed by silent Watchers on Dread Nights and unlock once the player survives a Dread Night)
 		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !DreadAtmosphere.hasSurvivedDreadNight(p)) return;

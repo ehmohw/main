@@ -26,6 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.TamableAnimal;
@@ -919,7 +920,14 @@ public final class Rooms {
 		if (l.visiting != null) { visit(lv, l, st, near, close); return; }
 		if (trance) return;
 		if (st != null && Life.isSinging(f)) return;
-		if (dread && st != null) { night(lv, l, st, own != null ? own : near); return; }
+		Display.ItemDisplay cross = roomCross(lv, l);
+		boolean villain = isVillainRoom(l);
+		if (dread && st != null) {
+			if (!villain && cross == null) { night(lv, l, st, own != null ? own : near); return; }
+			dreadCalmOrVillain(lv, l, st, own != null ? own : near, villain, cross);
+		} else if (villain && cross != null && st != null) {
+			glareAtCross(lv, l, st, own != null ? own : near, cross, false);
+		}
 		if (st != null && Footwear.handing(l)) return;   // [feet]
 		if (own != null && st != null && home(l, st, own)) return;
 		if (own != null && st != null && RoomDays.enter(lv, l, st, own)) return;
@@ -965,6 +973,126 @@ public final class Rooms {
 		boolean in = l.scan.cells.contains(p.blockPosition()) || l.scan.cells.contains(p.blockPosition().above());
 		if (p.distanceTo(f) < 16) { st.lookId = p.getId(); st.lookUntil = Life.now + 40; f.getLookControl().setLookAt(p, 30, 30); }
 		if (in && Life.now >= l.nextDread && Words.say(p, f, Dangers.word(l.r.key, "r.dread"), l.nextDread == 0 || Life.now - l.nextDread > 1200 ? Chatter.Kind.ANSWER : Chatter.Kind.REACT, "", "")) l.nextDread = Life.now + 700 + rnd(500);
+	}
+
+	private static final Set<String> SILENT_CROSS = Set.of("gem", "chaos", "wil", "stalker", "mireling", "spawner", "bones", "lantern", "shadow");
+
+	/** Finds a placed Golden Cross (bm.gcd) inside or mounted on the walls of this follower's room. */
+	private static Display.ItemDisplay roomCross(ServerLevel lv, Live l) {
+		if (l.scan == null || l.scan.cells.isEmpty()) return null;
+		BlockPos door = new BlockPos(l.r.x, l.r.y, l.r.z);
+		Display.ItemDisplay best = null;
+		double bestDist = Double.MAX_VALUE;
+		for (Display.ItemDisplay d : lv.getEntitiesOfClass(Display.ItemDisplay.class, new AABB(door).inflate(14, 8, 14), e -> e.entityTags().contains("bm.gcd"))) {
+			BlockPos bp = d.blockPosition();
+			boolean inside = l.scan.cells.contains(bp) || l.scan.cells.contains(bp.above());
+			if (!inside) {
+				for (Direction dir : Direction.Plane.HORIZONTAL) {
+					if (l.scan.cells.contains(bp.relative(dir))) { inside = true; break; }
+				}
+			}
+			if (!inside) continue;
+			double dist = l.host != null ? d.distanceToSqr(l.host) : d.distanceToSqr(door.getX(), door.getY(), door.getZ());
+			if (dist < bestDist) { bestDist = dist; best = d; }
+		}
+		return best;
+	}
+
+	private static boolean isVillainRoom(Live l) {
+		if (OwnShadow.KEY.equals(l.r.key)) {
+			return !(l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf w && OwnShadow.pure(w));
+		}
+		return Temper.villainCombat(l.r.key);
+	}
+
+	/** On a Dread Night: good/neutral followers with a Golden Cross stay calm & unafraid; villains enjoy Dread Nights (unless a Golden Cross angers them). */
+	private static void dreadCalmOrVillain(ServerLevel lv, Live l, Life.S st, ServerPlayer p, boolean villain, Display.ItemDisplay cross) {
+		TamableAnimal f = l.host;
+		if (villain && cross != null) {
+			glareAtCross(lv, l, st, p, cross, true);
+			return;
+		}
+		boolean in = l.scan != null && (l.scan.cells.contains(p.blockPosition()) || l.scan.cells.contains(p.blockPosition().above()));
+		boolean silent = st.r.animal() || SILENT_CROSS.contains(l.r.key);
+		if (villain) {
+			// Villainous followers actually like Dread Nights
+			if (Life.now % 100 < 20 && st.lying == 0) {
+				Life.face(f, st.r, "happy", 120);
+				if (Life.free(st) && Life.chance(0.35)) Life.gesture(f, "laugh", 36, -1);
+			}
+			if (in && !silent && Life.now >= l.nextDread) {
+				String[] lines = {
+					"Now THIS is my kind of night.",
+					"Do you feel that air? Dread Nights have the best atmosphere.",
+					"Finally, a little darkness worth staying up for.",
+					"Let the Dread howl. I'm enjoying every second of it."
+				};
+				if (Words.say(p, f, lines[rnd(lines.length)], Chatter.Kind.REACT, "happy", "")) {
+					l.nextDread = Life.now + 900 + rnd(600);
+				}
+			}
+		} else if (cross != null) {
+			// Good/neutral follower protected by a Golden Cross — not scared at all!
+			if (l.task.equals("dread")) stop(l);
+			if (Life.now % 120 < 20 && st.lying == 0) {
+				Life.face(f, st.r, "happy", 120);
+				if (Life.free(st) && f.distanceTo(cross) < 12) {
+					f.getLookControl().setLookAt(cross.getX(), cross.getY() + 0.5, cross.getZ(), 20, 20);
+				}
+			}
+			if (in && !silent && Life.now >= l.nextDread) {
+				String line;
+				if ("leo".equals(l.r.key)) {
+					line = rnd(2) == 0 ? "The cross holds. Rest easy." : "The light keeps this room.";
+				} else {
+					String[] lines = {
+						"That golden cross in here makes all the difference tonight.",
+						"With the cross watching over this room, the Dread doesn't bother me.",
+						"I feel safe in here with the cross up. Stay careful out there."
+					};
+					line = lines[rnd(lines.length)];
+				}
+				if (Words.say(p, f, line, Chatter.Kind.REACT, "happy", "")) {
+					l.nextDread = Life.now + 900 + rnd(600);
+				}
+			}
+		}
+	}
+
+	/** Villainous followers look with anger at a Golden Cross in their room and what it represents. */
+	private static void glareAtCross(ServerLevel lv, Live l, Life.S st, ServerPlayer p, Display.ItemDisplay cross, boolean dreadNight) {
+		TamableAnimal f = l.host;
+		if (st.lying != 0) return;
+		int period = dreadNight ? 80 : 180;
+		if (Life.now % period < 20) {
+			Life.face(f, st.r, "angry", 140);
+			f.getLookControl().setLookAt(cross.getX(), cross.getY() + 0.5, cross.getZ(), 35, 35);
+			if (Life.free(st)) {
+				Life.hold(st, Care.toward(f.position(), cross.position()), 70);
+				if (Life.chance(dreadNight ? 0.65 : 0.4)) {
+					Life.gesture(f, Life.chance(0.5) ? "shake" : "point", 26, -1);
+				}
+			}
+			lv.sendParticles(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, f.getX(), f.getY() + f.getBbHeight() + 0.2, f.getZ(), 2, 0.25, 0.15, 0.25, 0);
+		}
+		boolean in = l.scan != null && (l.scan.cells.contains(p.blockPosition()) || l.scan.cells.contains(p.blockPosition().above()));
+		boolean silent = st.r.animal() || SILENT_CROSS.contains(l.r.key);
+		if (in && !silent && Life.now >= l.nextDread) {
+			String[] lines = dreadNight
+				? new String[] {
+					"Ruining a perfectly good Dread Night with that golden cross. I despise what it stands for.",
+					"Get that gilded thing out of my sight. I know what that cross represents.",
+					"A golden cross in my room, on a night like this? Take it down."
+				}
+				: new String[] {
+					"A golden cross in my room? You know I despise what that represents.",
+					"That symbol makes my skin crawl. Take it down.",
+					"Don't leave that cross staring at me. I hate everything it stands for."
+				};
+			if (Words.say(p, f, lines[rnd(lines.length)], Chatter.Kind.REACT, "angry", "shake")) {
+				l.nextDread = Life.now + 900 + rnd(600);
+			}
+		}
 	}
 
 	/** you've come in; you've done it up; what's wanting */
