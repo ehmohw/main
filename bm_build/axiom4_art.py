@@ -14,7 +14,10 @@ def fire(n, a, b, seed):
     return im
 
 
-def box(a, b, t, light=15): return {'from': [round(v, 3) for v in a], 'to': [round(v, 3) for v in b], 'light_emission': light, 'shade': False, 'faces': {f: {'uv': [0, 0, min(16, max(1, w)), min(16, max(1, h))], 'texture': '#' + t} for f, w, h in (('north', b[0] - a[0], b[1] - a[1]), ('south', b[0] - a[0], b[1] - a[1]), ('east', b[2] - a[2], b[1] - a[1]), ('west', b[2] - a[2], b[1] - a[1]), ('up', b[0] - a[0], b[2] - a[2]), ('down', b[0] - a[0], b[2] - a[2]))}}
+def box(a, b, t, light=15):
+    a = [round(max(-15.95, min(31.95, v)), 3) for v in a]
+    b = [round(max(-15.95, min(31.95, v)), 3) for v in b]
+    return {'from': a, 'to': b, 'light_emission': light, 'shade': False, 'faces': {f: {'uv': [0, 0, min(16, max(1, w)), min(16, max(1, h))], 'texture': '#' + t} for f, w, h in (('north', b[0] - a[0], b[1] - a[1]), ('south', b[0] - a[0], b[1] - a[1]), ('east', b[2] - a[2], b[1] - a[1]), ('west', b[2] - a[2], b[1] - a[1]), ('up', b[0] - a[0], b[2] - a[2]), ('down', b[0] - a[0], b[2] - a[2]))}}
 
 
 def apply(rp):
@@ -69,10 +72,10 @@ def apply(rp):
                     es += [box((wx0, wy0, wz0), (wx1, wy1, wz1), 'qm_dk' if i % 2 == 0 else 'qm_st2', 0)]
                     # Glowing cyan soulfire plasma edge along the swept leading/trailing ridge
                     es += [box((wx0 + .35, wy1 - .2, wz0 + 1.2), (wx1 - .35, wy1 + .45, wz1 - .4), 'fb' if i < 4 else 'fo')]
-                # Razor wingtip plasma trail fin
+                # Razor wingtip plasma trail fin (kept strictly <= 31.9 inside Minecraft's [-16, 32] element bounds)
                 tx = bx + sx * 8.2
-                es += [box((tx, 19.2, 24.5), (tx + 1.1, 20.1, 31.8), 'fb'),
-                       box((tx + .2, 19.4, 31.6), (tx + .9, 19.9, 34.8), 'fo')]
+                es += [box((tx, 19.2, 23.0), (tx + 1.1, 20.1, 29.6), 'fb'),
+                       box((tx + .2, 19.4, 29.4), (tx + .9, 19.9, 31.9), 'fo')]
             # Predatory tapered arrowhead nose-prow & chin splitter with cyan intake vents
             es += [box((5.6, 3.0, lo[2] - 3.8), (10.4, 5.4, lo[2] + 1.2), 'qm_dk', 0),
                    box((6.5, 3.4, lo[2] - 6.4), (9.5, 4.9, lo[2] - 3.6), 'qm_st2', 0),
@@ -115,8 +118,9 @@ def apply(rp):
         j = json.load(open(f'{M}/{jq}.json')); j['textures'] = {**{k: v + '_wf' if v.split('/')[-1] in have else v for k, v in j['textures'].items()}, **F}
         es = j['elements']; lo = [min(e['from'][i] for e in es) for i in range(3)]; hi = [max(e['to'][i] for e in es) for i in range(3)]; mid = [(a + b) / 2 for a, b in zip(lo, hi)]
         if jq.startswith('qj_shin'):
-            es += [box((mid[0] - 1.6, lo[1] - 1.4, mid[2] - 1.6), (mid[0] + 1.6, lo[1] + .4, mid[2] + 1.6), 'fo'),
-                   box((mid[0] - 1.0, lo[1] - 3.6, mid[2] - 1.0), (mid[0] + 1.0, lo[1] - 1.2, mid[2] + 1.0), 'fb')]
+            y_hi = max(-14.6, lo[1] + .4); y_mid = max(-15.3, lo[1] - 1.2); y_lo = max(-15.95, lo[1] - 2.4)
+            es += [box((mid[0] - 1.6, y_mid, mid[2] - 1.6), (mid[0] + 1.6, y_hi, mid[2] + 1.6), 'fo'),
+                   box((mid[0] - 1.0, y_lo, mid[2] - 1.0), (mid[0] + 1.0, y_mid + .2, mid[2] + 1.0), 'fb')]
         nm = 'qw_j' + jq[3:]; json.dump(j, open(f'{M}/{nm}.json', 'w'), separators=(',', ':')); json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{nm}'}}, open(f'{I}/{nm}.json', 'w')); n += 1
     # the beam: down its length, his blue, and white where they meet, and orange. A hot middle, and two skins to it you can see through
     for s, al, a, b in (('0', 255, '#f4feff', '#fff6dc'), ('1', 205, '#2a9aff', '#ff8420'), ('2', 105, '#1a50ff', '#ff4a0c')):
