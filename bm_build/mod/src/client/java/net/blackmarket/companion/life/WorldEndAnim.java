@@ -94,8 +94,8 @@ public final class WorldEndAnim {
 
 		// Serene mythological hover bob (slower & lower when sitting in lotus meditation)
 		float hover = sit
-			? -0.22f + 0.035f * (float) Math.sin(t * 0.08f)
-			: 0.08f * (float) Math.sin(t * 0.11f) + (happy ? 0.06f * (float) Math.abs(Math.sin(t * 0.28f)) : 0f);
+			? -0.14f + 0.03f * (float) Math.sin(t * 0.08f)
+			: 0.09f * (float) Math.sin(t * 0.10f) + (happy ? 0.06f * (float) Math.abs(Math.sin(t * 0.28f)) : 0f);
 		float leanX = walk ? 10f * D : sit ? 4f * D : (dread ? 5f * D : 0f);
 		float swayZ = dread
 			? (float) Math.sin(t * 0.17f) * 2.6f * D + ((int) (t * 0.4f) % 29 == 0 ? 4.5f * D : 0f)
@@ -127,8 +127,8 @@ public final class WorldEndAnim {
 					.rotate(new Quaternionf().rotateZ(angle))
 					.scale(sc, sc, sc);
 			}
-			case 4, 5 -> { // Wings (4 = right, 5 = left)
-				float side = role == 4 ? 1f : -1f;
+			case 4, 5 -> { // Wings (4 = right on -X, 5 = left on +X)
+				float side = role == 4 ? -1f : 1f;
 				float flap;
 				float foldY;
 				if (sit) {

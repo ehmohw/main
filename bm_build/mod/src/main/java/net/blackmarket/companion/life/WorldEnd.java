@@ -120,25 +120,33 @@ public final class WorldEnd {
 	static final int ST_TWILIGHT = 1 << 5;
 	static final int ST_CAST     = 1 << 6;
 
-	// Collision-free trigger codes (99700..99729)
-	public static final int CODE_MIN      = 99700;
-	public static final int CODE_MAX      = 99729;
-	public static final int CODE_TOGGLE   = 99700;
-	public static final int CODE_MENU     = 99701;
-	public static final int CODE_TAKEBACK = 99702;
-	public static final int CODE_SIT      = 99703;
-	public static final int CODE_WAYS     = 99704;
-	public static final int CODE_WARDROBE = 99705;
-	public static final int CODE_SETTINGS = 99706;
-	public static final int CODE_ROOM     = 99707;
-	public static final int CODE_DISMISS  = 99708;
-	public static final int CODE_SHINY    = 99709;
-	public static final int CODE_AURA     = 99710;
-	public static final int CODE_QUIET    = 99711;
-	public static final int CODE_KEEPUP   = 99712;
-	public static final int CODE_FAINTRET = 99713;
-	public static final int CODE_ASPECT_0 = 99714; // 99714..99717 (Adaptive, Divine, Twilight, Dreadful)
-	public static final int CODE_COSM_0   = 99720; // 99720..99724 (None, c1..c4)
+	// Collision-free trigger codes (100850..100889 — avoids Travelling Jukebox 99680..99799!)
+	public static final int CODE_MIN      = 100850;
+	public static final int CODE_MAX      = 100889;
+	public static final int CODE_TOGGLE   = 100850;
+	public static final int CODE_MENU     = 100851;
+	public static final int CODE_TAKEBACK = 100852;
+	public static final int CODE_SIT      = 100853;
+	public static final int CODE_WAYS     = 100854;
+	public static final int CODE_WARDROBE = 100855;
+	public static final int CODE_SETTINGS = 100856;
+	public static final int CODE_ROOM     = 100857;
+	public static final int CODE_DISMISS  = 100858;
+	public static final int CODE_SHINY    = 100859;
+	public static final int CODE_AURA     = 100860;
+	public static final int CODE_QUIET    = 100861;
+	public static final int CODE_KEEPUP   = 100862;
+	public static final int CODE_FAINTRET = 100863;
+	public static final int CODE_PARTS    = 100864;
+	public static final int CODE_ASPECT_0 = 100865; // 100865..100868 (Adaptive, Divine, Twilight, Dreadful)
+	public static final int CODE_COSM_0   = 100870; // 100870..100874 (None, c1..c4)
+	public static final int CODE_SWAP     = 100880; // Full House swap (send World's End home & call pending follower)
+
+	private static final Set<String> EXTRA_VILLAINS = Set.of(
+		"kw", "demo", "count", "eggbert", "batty", "omega", "sovereign", "bones", "stalker",
+		"wil", "lantern", "mireling", "ratking", "spawner", "chaos", "vexis", "vornsuit",
+		"glitch", "mimic", "cairn", "knight"
+	);
 
 	private static final String[] PART_ROLES = { "body", "head", "halo", "wingr", "wingl", "armr", "arml" };
 	private static final String[] COSM_NAMES = {
@@ -224,6 +232,7 @@ public final class WorldEnd {
 		boolean auraOn;
 		boolean quiet;
 		boolean keepUp = true;
+		boolean particles = true;
 		boolean backAfterFaint = true;
 	}
 
@@ -278,7 +287,7 @@ public final class WorldEnd {
 		final UUID owner;
 		final boolean roomHome;
 		final Map<String, UUID> parts = new HashMap<>();
-		double height = 1.05;
+		double height = 1.48;
 		float yaw;
 		String pal = "div";
 		int aspect = 1; // 1=div, 2=twi, 3=drd
@@ -468,7 +477,7 @@ public final class WorldEnd {
 				Vec3 to = spawnSpot(p);
 				existing.setOrderedToSit(false); existing.setInSittingPose(false);
 				existing.teleportTo(to.x, to.y, to.z);
-				sayWE(p, "A step across the minute. I am here.");
+				sayWE(existing, p, "A step across the minute. I am here.", Chatter.Kind.ANSWER);
 			} else {
 				dismissAllFor(p);
 				summonPet(p);
@@ -527,6 +536,12 @@ public final class WorldEnd {
 		w.setHealth(w.getMaxHealth());
 
 		if (!sl.addFreshEntity(w)) return;
+		MinecraftServer srv = sl.getServer();
+		if (srv != null) {
+			int pid = ChaosGem.score(srv, p, "bm.pid");
+			if (pid < 1) { ChaosGem.runAs(srv, p, "function bm:p21/pid"); pid = ChaosGem.score(srv, p, "bm.pid"); }
+			if (pid > 0) ChaosGem.setScore(srv, w, "bm.pid", pid);
+		}
 
 		int aspect = computeAspect(p, sl);
 		String pal = paletteFor(pr, aspect);
@@ -534,7 +549,7 @@ public final class WorldEnd {
 		ps.aspect = aspect;
 		ps.pal = pal;
 		int stBits = aspectBits(aspect);
-		spawnRigParts(sl, w, ps.parts, 1.08f, pal, stBits);
+		spawnRigParts(sl, w, ps.parts, 1.65f, pal, stBits);
 		ps.lastSyncedState = stBits;
 		ps.lastSyncedPal = pal;
 		ensureHitbox(sl, w);
@@ -542,13 +557,14 @@ public final class WorldEnd {
 		FAINT_RETURN.remove(p.getUUID());
 
 		// Entrance shimmer
-		sl.sendParticles(ParticleTypes.END_ROD, spot.x, spot.y + 1.2, spot.z, 26, 0.45, 0.6, 0.45, 0.06);
-		sl.sendParticles(aspect == 3 ? DUST_DREAD : aspect == 2 ? DUST_DIAM : DUST_GOLD, spot.x, spot.y + 1.1, spot.z, 20, 0.5, 0.5, 0.5, 0.02);
-		sl.playSound(null, BlockPos.containing(spot), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.7f, aspect == 3 ? 0.65f : 1.15f);
+		sl.sendParticles(ParticleTypes.END_ROD, spot.x, spot.y + 1.5, spot.z, 32, 0.55, 0.8, 0.55, 0.06);
+		sl.sendParticles(aspect == 3 ? DUST_DREAD : aspect == 2 ? DUST_DIAM : DUST_GOLD, spot.x, spot.y + 1.4, spot.z, 26, 0.6, 0.7, 0.6, 0.02);
+		sl.playSound(null, BlockPos.containing(spot), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.75f, aspect == 3 ? 0.65f : 1.15f);
 
-		if (aspect == 3) sayWE(p, "The dial turns backward. World's End stands at your side.");
-		else if (aspect == 2) sayWE(p, "Twilight holds the scale. World's End answers.");
-		else sayWE(p, "The pendulum steadies in golden light. World's End is with you.");
+		String hello = aspect == 3 ? "The dial turns backward. World's End stands at your side."
+			: aspect == 2 ? "Twilight holds the scale. World's End answers."
+			: "The pendulum steadies in golden light. World's End is with you.";
+		Duo.later(10, () -> { if (w.isAlive() && !p.isRemoved()) sayWE(w, p, hello, Chatter.Kind.ANSWER); });
 	}
 
 	private static boolean hasSlot(ServerPlayer p) {
@@ -562,6 +578,7 @@ public final class WorldEnd {
 		int most = vault ? Math.max(1, ChaosGem.score(s, net.minecraft.world.scores.ScoreHolder.forNameOnly("#lim"), "bm.rng")) : 3;
 		if (n < most) return true;
 		p.sendOverlayMessage(Component.literal(vault ? "Your crew is full." : "You already have 3 followers with you. Send one home first.").withColor(0xFF9A5A));
+		if (!vault) ChaosGem.runAs(s, p, "function bm:p282/ask/worldsend");
 		return false;
 	}
 
@@ -598,7 +615,7 @@ public final class WorldEnd {
 		Crew.release(w);
 		for (Entity pass : new ArrayList<>(w.getPassengers())) pass.discard();
 		w.discard();
-		if (msg && p != null) sayWE(p, "(its halo stills, folding into a single golden chime)");
+		if (msg && p != null) p.sendOverlayMessage(Component.literal("World's End folds away into a quiet chime.").withColor(COLOR));
 	}
 
 	public static void dismissAllFor(ServerPlayer p) {
@@ -653,7 +670,7 @@ public final class WorldEnd {
 		PetState ps = new PetState(ownerId, yaw, true);
 		ps.aspect = aspect;
 		ps.pal = pal;
-		spawnRigParts(sl, w, ps.parts, 1.02f, pal, aspectBits(aspect));
+		spawnRigParts(sl, w, ps.parts, 1.55f, pal, aspectBits(aspect));
 		ps.lastSyncedState = aspectBits(aspect);
 		ps.lastSyncedPal = pal;
 		ensureHitbox(sl, w);
@@ -667,33 +684,53 @@ public final class WorldEnd {
 	}
 
 	// ================================================================ DYNAMIC ALIGNMENT ASPECTS
-	/** Computes 1=Divine, 2=Twilight, 3=Dreadful based on nearby active followers & Dread Night! */
+	private static boolean isVillainFollower(String key, Entity f) {
+		if (key == null) return false;
+		if ("shadow".equals(key)) return !(f instanceof Wolf sw && OwnShadow.pure(sw));
+		return Temper.villainCombat(key) || EXTRA_VILLAINS.contains(key);
+	}
+
+	/** Computes 1=Divine, 2=Twilight, 3=Dreadful based on ALL active followers & Dread Night! */
 	private static int computeAspect(ServerPlayer owner, ServerLevel sl) {
 		Profile pr = of(owner);
 		if (pr.aspectMode >= 1 && pr.aspectMode <= 3) return pr.aspectMode;
 		boolean hasKind = false;
 		boolean hasVillain = false;
-		for (Life.S st : Life.crew(owner)) {
-			if (!st.f.isAlive() || st.f.level() != sl || st.f.distanceTo(owner) > 40) continue;
-			String k = st.r.key;
-			if (KEY.equals(k)) continue;
-			if (Temper.villainCombat(k) || "chaos".equals(k)) hasVillain = true;
-			else if ("shadow".equals(k)) {
-				if (st.f instanceof Wolf sw && OwnShadow.pure(sw)) hasKind = true;
-				else hasVillain = true;
-			} else {
-				hasKind = true;
-			}
-		}
-		// Check ChaosGem / OwnShadow directly too (since ChaosGem uses its own tracker)
-		for (TamableAnimal f : Crew.mine(owner, 40)) {
-			if (f.entityTags().contains(ChaosGem.HOST_TAG)) hasVillain = true;
-			else if (f.entityTags().contains(OwnShadow.PET)) {
+		Set<UUID> seen = new HashSet<>();
+
+		// 1. Check EVERY active follower in Crew.mine (catches all 75+ followers, ChaosGem, OwnShadow, OwnElite, etc.)
+		for (TamableAnimal f : Crew.mine(owner, 64)) {
+			if (!f.isAlive() || f.level() != sl || f.entityTags().contains(HOST_TAG)) continue;
+			seen.add(f.getUUID());
+			if (f.entityTags().contains(ChaosGem.HOST_TAG) || f.entityTags().contains("bm.velown")) {
+				hasVillain = true;
+			} else if (f.entityTags().contains(OwnShadow.PET)) {
 				if (f instanceof Wolf sw && OwnShadow.pure(sw)) hasKind = true;
 				else hasVillain = true;
+			} else {
+				Crew.Info ci = Crew.info(f);
+				String k = ci != null ? ci.key() : null;
+				if (KEY.equals(k)) continue;
+				if (k != null && isVillainFollower(k, f)) hasVillain = true;
+				else if (k != null) hasKind = true;
 			}
 		}
-		if (hasKind && hasVillain) return 2; // Twilight / Neutral
+		// 2. Also check Life.crew(owner) for any follower not yet matched by Crew.mine
+		for (Life.S st : Life.crew(owner)) {
+			if (!st.f.isAlive() || st.f.level() != sl || st.f.distanceTo(owner) > 64 || seen.contains(st.f.getUUID())) continue;
+			String k = st.r.key;
+			if (KEY.equals(k)) continue;
+			if (isVillainFollower(k, st.f)) hasVillain = true;
+			else hasKind = true;
+		}
+		// 3. Direct check on OwnShadow body just in case
+		TamableAnimal sh = OwnShadow.body(owner);
+		if (sh != null && sh.isAlive() && sh.level() == sl && !seen.contains(sh.getUUID())) {
+			if (sh instanceof Wolf sw && OwnShadow.pure(sw)) hasKind = true;
+			else hasVillain = true;
+		}
+
+		if (hasKind && hasVillain) return 2; // Twilight / Neutral (split right down the middle!)
 		if (hasVillain) return 3;            // Dreadful
 		if (hasKind) return 1;               // Divine
 		// Alone with player: Dreadful during Dread Night, Divine otherwise
@@ -728,7 +765,7 @@ public final class WorldEnd {
 		for (String role : PART_ROLES) {
 			Display.ItemDisplay d = EntityTypes.ITEM_DISPLAY.create(sl, EntitySpawnReason.EVENT);
 			if (d == null) continue;
-			d.setPos(host.getX(), host.getY() + 1.05, host.getZ());
+			d.setPos(host.getX(), host.getY() + 1.48, host.getZ());
 			d.setYRot(host.getYRot()); d.setXRot(0f);
 			d.setItemTransform(ItemDisplayContext.FIXED);
 			d.setPosRotInterpolationDuration(2);
@@ -769,8 +806,8 @@ public final class WorldEnd {
 		for (Entity p : w.getPassengers()) if (p.entityTags().contains("bm.wehit")) return;
 		Interaction hit = EntityTypes.INTERACTION.create(sl, EntitySpawnReason.EVENT);
 		if (hit == null) return;
-		hit.setWidth(1.05f);
-		hit.setHeight(2.05f);
+		hit.setWidth(1.35f);
+		hit.setHeight(2.75f);
 		hit.setResponse(true);
 		hit.addTag("bm.wehit");
 		hit.setPos(w.getX(), w.getY(), w.getZ());
@@ -784,8 +821,8 @@ public final class WorldEnd {
 			Entity e = level.getEntity(entry.getKey());
 			if (!(e instanceof Wolf w) || !w.isAlive()) continue;
 			PetState ps = entry.getValue();
-			double targetH = w.isOrderedToSit() ? 0.72 : 1.05;
-			ps.height += Math.clamp(targetH - ps.height, -0.014, 0.014);
+			double targetH = w.isOrderedToSit() ? 1.02 : 1.48;
+			ps.height += Math.clamp(targetH - ps.height, -0.018, 0.018);
 
 			float targetYaw = w.getYRot();
 			LivingEntity tgt = w.getTarget();
@@ -804,11 +841,12 @@ public final class WorldEnd {
 				if (!(level.getEntity(pe.getValue()) instanceof Display.ItemDisplay d)) continue;
 				double localL = 0, localU = ps.height, localF = 0;
 				switch (pe.getKey()) {
-					case "halo"  -> { localU = ps.height + 0.56; localF = -0.30; }
-					case "wingr" -> { localL = -0.22; localU = ps.height + 0.24; localF = -0.20; }
-					case "wingl" -> { localL =  0.22; localU = ps.height + 0.24; localF = -0.20; }
-					case "armr"  -> { localL = -0.38; localU = ps.height + 0.02; localF =  0.08; }
-					case "arml"  -> { localL =  0.38; localU = ps.height + 0.02; localF =  0.08; }
+					case "head"  -> { localU = ps.height + 0.68; localF =  0.00; }
+					case "halo"  -> { localU = ps.height + 0.86; localF = -0.46; }
+					case "wingr" -> { localL = -0.40; localU = ps.height + 0.34; localF = -0.34; }
+					case "wingl" -> { localL =  0.40; localU = ps.height + 0.34; localF = -0.34; }
+					case "armr"  -> { localL = -0.56; localU = ps.height + 0.08; localF =  0.08; }
+					case "arml"  -> { localL =  0.56; localU = ps.height + 0.08; localF =  0.08; }
 					default -> {}
 				}
 				d.setPos(hx + lx * localL + fx * localF, hy + localU, hz + lz * localL + fz * localF);
@@ -831,6 +869,15 @@ public final class WorldEnd {
 			return;
 		}
 		tickRituals(s);
+		// Full House pending call hook (bm.we_call set by p282/call after sending one of the 3 followers home)
+		for (ServerPlayer pl : s.getPlayerList().getPlayers()) {
+			if (pl.entityTags().contains("bm.we_call")) {
+				pl.removeTag("bm.we_call");
+				if (!isOut(pl) && owns(pl)) {
+					Duo.later(1, () -> { if (!isOut(pl) && !pl.isRemoved()) summonPet(pl); });
+				}
+			}
+		}
 		tickPets(s);
 		if (globalTick % 10 == 0) scanGroundForge(s);
 		if (globalTick % 20 == 0) {
@@ -923,7 +970,7 @@ public final class WorldEnd {
 						boolean died = ent instanceof Wolf w0 && !w0.isAlive();
 						if (died && pr.backAfterFaint) {
 							FAINT_RETURN.put(left.getUUID(), Life.now + 2400L);
-							sayWE(left, "(the chronometer shatters into silver dust — reforming in 2 minutes)");
+							left.sendOverlayMessage(Component.literal("World's End shatters into silver dust — reforming in 2 minutes.").withColor(COLOR));
 						} else if (!died && pr.keepUp && (left.onGround() || left.isInWater())) {
 							across.add(left);
 						}
@@ -974,6 +1021,26 @@ public final class WorldEnd {
 				w.teleportTo(spot.x, spot.y, spot.z);
 			}
 
+			// Dynamic alignment aspect check every 10 ticks (0.5s) for crisp live form-shifting!
+			if (ps.tick % 10 == 0) {
+				int nextAspect = computeAspect(owner, sl);
+				String nextPal = paletteFor(pr, nextAspect);
+				if (nextAspect != ps.aspect) {
+					ps.aspect = nextAspect;
+					sl.sendParticles(nextAspect == 3 ? DUST_DREAD : nextAspect == 2 ? DUST_DIAM : DUST_GOLD,
+						w.getX(), w.getY() + 1.5, w.getZ(), 28, 0.65, 0.85, 0.65, 0.03);
+					sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 1.6, w.getZ(), 12, 0.5, 0.6, 0.5, 0.05);
+					sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.75f, nextAspect == 3 ? 0.62f : 1.35f);
+					if (!pr.quiet) {
+						String shiftLine = nextAspect == 3 ? "Dark company... the clock turns backward."
+							: nextAspect == 2 ? "Light and shadow in equal measure. Twilight takes the dial."
+							: "Kind company warms the pendulum. Radiance returns.";
+						sayWE(w, owner, shiftLine, Chatter.Kind.REACT);
+					}
+				}
+				ps.pal = nextPal;
+			}
+
 			if (ps.tick % 20 == 0) {
 				w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 				ensureHitbox(sl, w);
@@ -988,33 +1055,22 @@ public final class WorldEnd {
 						owner.sendSystemMessage(Component.literal("Your bond with World's End is now level " + after + ".").withColor(COLOR));
 					}
 				}
-				// Dynamic alignment aspect check
-				int nextAspect = computeAspect(owner, sl);
-				String nextPal = paletteFor(pr, nextAspect);
-				if (nextAspect != ps.aspect) {
-					ps.aspect = nextAspect;
-					sl.sendParticles(nextAspect == 3 ? DUST_DREAD : nextAspect == 2 ? DUST_DIAM : DUST_GOLD,
-						w.getX(), w.getY() + 1.2, w.getZ(), 18, 0.45, 0.55, 0.45, 0.02);
-					sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6f, nextAspect == 3 ? 0.65f : 1.3f);
-				}
-				ps.pal = nextPal;
-
 				// Waiting out Dread Nights — steady time aura grants owner subtle Resistance I nearby
 				if (Watchers.dread(sl) && owner.distanceTo(w) <= 14) {
 					owner.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 0, true, false, true));
 				}
 			}
 
-			// Ambient particles & rare "Sands of Eternity" aura
-			if (ps.tick % 6 == 0) {
+			// Ambient particles & rare "Sands of Eternity" aura (respects Settings -> Particles!)
+			if (pr.particles && ps.tick % 6 == 0) {
 				if (pr.auraOwned && pr.auraOn) {
 					double ang = ps.tick * 0.18;
-					sl.sendParticles(DUST_GOLD, w.getX() + Math.cos(ang) * 0.9, w.getY() + 0.9 + Math.sin(ang * 0.7) * 0.4, w.getZ() + Math.sin(ang) * 0.9, 1, 0, 0, 0, 0);
-					sl.sendParticles(DUST_DIAM, w.getX() - Math.cos(ang) * 0.9, w.getY() + 1.2 - Math.sin(ang * 0.7) * 0.4, w.getZ() - Math.sin(ang) * 0.9, 1, 0, 0, 0, 0);
+					sl.sendParticles(DUST_GOLD, w.getX() + Math.cos(ang) * 1.15, w.getY() + 1.35 + Math.sin(ang * 0.7) * 0.5, w.getZ() + Math.sin(ang) * 1.15, 1, 0, 0, 0, 0);
+					sl.sendParticles(DUST_DIAM, w.getX() - Math.cos(ang) * 1.15, w.getY() + 1.75 - Math.sin(ang * 0.7) * 0.5, w.getZ() - Math.sin(ang) * 1.15, 1, 0, 0, 0, 0);
 				} else if (ps.tick % 12 == 0) {
 					DustParticleOptions d = pr.shinyOwned && pr.shinyOn ? DUST_STAR
 						: ps.aspect == 3 ? DUST_DREAD : ps.aspect == 2 ? DUST_VORN : DUST_GOLD;
-					sl.sendParticles(d, w.getX(), w.getY() + 1.15, w.getZ(), 1, 0.35, 0.35, 0.35, 0.01);
+					sl.sendParticles(d, w.getX(), w.getY() + 1.55, w.getZ(), 1, 0.45, 0.45, 0.45, 0.01);
 				}
 			}
 
@@ -1035,7 +1091,7 @@ public final class WorldEnd {
 					if (!tryPlayfulDuo(owner, w)) {
 						String[] pool = Watchers.dread(sl) ? DREAD_NIGHT_QUIPS
 							: ps.aspect == 3 ? DREAD_QUIPS : ps.aspect == 2 ? TWILIGHT_QUIPS : DIVINE_QUIPS;
-						sayWE(owner, pool[ThreadLocalRandom.current().nextInt(pool.length)]);
+						sayWE(w, owner, pool[ThreadLocalRandom.current().nextInt(pool.length)], Chatter.Kind.IDLE);
 					}
 				}
 			}
@@ -1483,12 +1539,12 @@ public final class WorldEnd {
 		w.setOrderedToSit(sit); w.setInSittingPose(sit); w.getNavigation().stop();
 		if (ps != null) ps.lastSyncedState = -1;
 		w.level().playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7f, sit ? 0.8f : 1.25f);
-		sayWE(p, sit ? "(its wings fold inward like a mantle as it drifts into quiet meditation)" : "(its wings unfurl and the clockwork halo resumes its turn)");
+		sayWE(w, p, sit ? "(its wings fold inward like a mantle as it drifts into quiet meditation)" : "(its wings unfurl and the clockwork halo resumes its turn)", Chatter.Kind.ANSWER);
 	}
 
 	private static void petWorldEnd(ServerPlayer p, Wolf w, PetState ps) {
 		if (!(w.level() instanceof ServerLevel sl)) return;
-		sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 1.5, w.getZ(), 5, 0.35, 0.25, 0.35, 0.02);
+		sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 2.1, w.getZ(), 5, 0.4, 0.3, 0.4, 0.02);
 		sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.65f, 1.45f);
 		if (ps != null) { ps.happyAnim = 40; ps.lastSyncedState = -1; }
 		Bonds.gain(p.getUUID(), KEY, 2); Bonds.touch();
@@ -1497,7 +1553,7 @@ public final class WorldEnd {
 			"(its hourglass shimmers with warm golden sand)",
 			"Even the end of time appreciates a gentle hand."
 		};
-		sayWE(p, lines[ThreadLocalRandom.current().nextInt(lines.length)]);
+		sayWE(w, p, lines[ThreadLocalRandom.current().nextInt(lines.length)], Chatter.Kind.ANSWER);
 	}
 
 	// ================================================================ PARTNERS PAGE ROW & NATIVE MENUS
@@ -1518,6 +1574,11 @@ public final class WorldEnd {
 			Optional.of(new StaticAction(new ClickEvent.RunCommand("/trigger bm.act set " + code))));
 	}
 
+	private static Component pageTitle(String sub) {
+		var base = Component.literal("World's End").withColor(COLOR);
+		return sub == null || sub.isEmpty() ? base : base.append(Component.literal("  \u00b7  " + sub).withColor(0xAAAAAA));
+	}
+
 	public static void openMenu(ServerPlayer p) {
 		if (!owns(p)) {
 			p.sendOverlayMessage(Component.literal("You need the Chronometer of World's End.").withColor(COLOR));
@@ -1528,24 +1589,25 @@ public final class WorldEnd {
 		int bond = Roster.bondLevel(Bonds.of(p.getUUID(), KEY).pts);
 		Profile pr = of(p);
 		String aspectName = pr.aspectMode == 0 ? "Adaptive" : pr.aspectMode == 1 ? "Divine" : pr.aspectMode == 2 ? "Twilight" : "Dreadful";
-		String header = "Bond Lv." + bond + " / 100  |  Tier III (Innate)  |  Aspect: " + aspectName;
+		String header = "Bond Lv." + bond + " / 100  \u00b7  Tier III (Innate)  \u00b7  Aspect: " + aspectName;
 
 		List<ActionButton> acts = new ArrayList<>();
+		// Standard tab buttons lifted cleanly by BmDialogScreen into top Wardrobe / Settings tabs!
+		acts.add(btn("Wardrobe", 0xFFE08A, "Switch Aspects, Heist Cosmetics, Shiny & Sands of Eternity aura.", CODE_WARDROBE));
+		acts.add(btn("Settings", 0x9AD0FF, "Chatter, Keep up, Particles, and Return after fainting.", CODE_SETTINGS));
 		acts.add(btn(out ? "Send home" : "Call World's End", out ? 0xD0A8A8 : 0x90E890,
 			out ? "Send World's End home." : "Call World's End to your side.", CODE_TOGGLE));
 		if (active != null) {
 			acts.add(btn(active.isOrderedToSit() ? "Follow me" : "Sit / Meditate", 0xA8E0FF,
 				active.isOrderedToSit() ? "Unfold its wings and follow." : "Fold its wings in serene meditation.", CODE_SIT));
 		}
-		acts.add(btn("Wardrobe & Aspects", 0xFFE08A, "Switch Aspects, Heist Cosmetics, Shiny & Sands of Eternity aura.", CODE_WARDROBE));
 		acts.add(btn("Its Ways", 0xD8C0FF, "Learn about World's End's abilities, aspects & Timepiece Sanctuary.", CODE_WAYS));
-		acts.add(btn("Settings", 0x9AD0FF, "Chatter, Keep Up, and Back After Fainting.", CODE_SETTINGS));
 		if (findRoom(p) != null) {
 			acts.add(btn("Room", 0xB8E0A0, "Open World's End's Room menu.", CODE_ROOM));
 		}
 
 		p.openDialog(Holder.direct(new MultiActionDialog(
-			new CommonDialogData(Component.literal("World's End").withColor(COLOR), Optional.empty(), true, false, DialogAction.CLOSE,
+			new CommonDialogData(pageTitle(""), Optional.empty(), true, false, DialogAction.CLOSE,
 				List.of(new PlainMessage(Component.literal(header).withColor(0xD8D8D8), 320)), List.of()),
 			acts, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
@@ -1554,6 +1616,7 @@ public final class WorldEnd {
 		Profile pr = of(p);
 		int coins = countGutterCoins(p);
 		List<ActionButton> acts = new ArrayList<>();
+		acts.add(btn("Settings", 0x9AD0FF, "Settings for World's End.", CODE_SETTINGS));
 		String[] aspLabels = { "Adaptive (Auto)", "Divine Aspect", "Twilight Aspect", "Dreadful Aspect" };
 		int[] aspCols = { 0xE8D48A, 0xFFF2B0, 0x98E0FF, 0xE84868 };
 		for (int i = 0; i < 4; i++) {
@@ -1579,10 +1642,10 @@ public final class WorldEnd {
 		acts.add(btn(auraLbl, 0xFFE680,
 			pr.auraOwned ? "Toggle orbiting gold & diamond time motes." : "Buy rare particle aura for " + AURA_COST + " Gutter Coins.",
 			CODE_AURA));
-		acts.add(btn("\u2190 Back", 0xC8C8C8, "Back to World's End's menu.", CODE_MENU));
+		acts.add(btn("\u00ab Back", 0xC8C8C8, "Back to World's End's menu.", CODE_MENU));
 
 		p.openDialog(Holder.direct(new MultiActionDialog(
-			new CommonDialogData(Component.literal("World's End — Wardrobe").withColor(COLOR), Optional.empty(), true, false, DialogAction.CLOSE,
+			new CommonDialogData(pageTitle("wardrobe"), Optional.empty(), true, false, DialogAction.CLOSE,
 				List.of(new PlainMessage(Component.literal("Gutter Coins carried: " + coins + ". Heist cosmetics & alignment aspects.").withColor(0xD8D8D8), 320)), List.of()),
 			acts, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
@@ -1590,17 +1653,20 @@ public final class WorldEnd {
 	private static void openSettings(ServerPlayer p) {
 		Profile pr = of(p);
 		List<ActionButton> acts = new ArrayList<>();
-		acts.add(btn("Chatter: " + (pr.quiet ? "Off" : "On"), pr.quiet ? 0xD0A8A8 : 0x90E890,
+		acts.add(btn("Wardrobe", 0xFFE08A, "Switch Aspects, Heist Cosmetics, Shiny & aura.", CODE_WARDROBE));
+		acts.add(btn("Chatter: " + (pr.quiet ? "off" : "on"), pr.quiet ? 0xD0A8A8 : 0x9AD0FF,
 			"Toggle World's End's ambient speech & playful nicknames.", CODE_QUIET));
-		acts.add(btn("Keep Up: " + (pr.keepUp ? "On" : "Off"), pr.keepUp ? 0x90E890 : 0xD0A8A8,
+		acts.add(btn("Keep up: " + (pr.keepUp ? "on" : "off"), pr.keepUp ? 0x9AD0FF : 0xD0A8A8,
 			"Teleport to your side if left more than 30 blocks behind.", CODE_KEEPUP));
-		acts.add(btn("Back After Fainting: " + (pr.backAfterFaint ? "On" : "Off"), pr.backAfterFaint ? 0x90E890 : 0xD0A8A8,
+		acts.add(btn("Particles: " + (pr.particles ? "on" : "off"), pr.particles ? 0x9AD0FF : 0xD0A8A8,
+			"Toggle World's End's ambient time-dust & aura particles.", CODE_PARTS));
+		acts.add(btn("Return after fainting: " + (pr.backAfterFaint ? "on" : "off"), pr.backAfterFaint ? 0xFFE08A : 0xD0A8A8,
 			"Automatically reform 2 minutes after fainting in battle.", CODE_FAINTRET));
-		acts.add(btn("\u2190 Back", 0xC8C8C8, "Back to World's End's menu.", CODE_MENU));
+		acts.add(btn("\u00ab Back", 0xC8C8C8, "Back to World's End's menu.", CODE_MENU));
 
 		p.openDialog(Holder.direct(new MultiActionDialog(
-			new CommonDialogData(Component.literal("World's End — Settings").withColor(COLOR), Optional.empty(), true, false, DialogAction.CLOSE,
-				List.of(new PlainMessage(Component.literal("Configure how World's End travels and speaks with you.").withColor(0xD8D8D8), 320)), List.of()),
+			new CommonDialogData(pageTitle("settings"), Optional.empty(), true, false, DialogAction.CLOSE,
+				List.of(new PlainMessage(Component.literal("Settings for World's End.").withColor(0xD8D8D8), 320)), List.of()),
 			acts, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
 
@@ -1611,11 +1677,15 @@ public final class WorldEnd {
 			+ "• Combat: Pendulum Cleave (scythe arc), Chrono Stasis (freezes normal foes, briefly slows bosses), and Eclipse Hourglass (burst + self-mend).\n"
 			+ "• Timepiece Sanctuary: Place the Chronometer in an Item Frame to slow nearby foes and mend worn gear every 15s.\n"
 			+ "• Playful followers like Emma, Cecil, Capshun & Ashur affectionately call it \"The End\" or \"Mr. End\".";
+		List<ActionButton> acts = List.of(
+			btn("Wardrobe", 0xFFE08A, "World's End's wardrobe & aspects.", CODE_WARDROBE),
+			btn("Settings", 0x9AD0FF, "Settings for World's End.", CODE_SETTINGS),
+			btn("\u00ab Back", 0xC8C8C8, "Back to World's End's menu.", CODE_MENU)
+		);
 		p.openDialog(Holder.direct(new MultiActionDialog(
-			new CommonDialogData(Component.literal("World's End — Its Ways").withColor(COLOR), Optional.empty(), true, false, DialogAction.CLOSE,
+			new CommonDialogData(pageTitle("its ways"), Optional.empty(), true, false, DialogAction.CLOSE,
 				List.of(new PlainMessage(Component.literal(body).withColor(0xE8E4D8), 340)), List.of()),
-			List.of(btn("\u2190 Back", 0xC8C8C8, "Back to World's End's menu.", CODE_MENU)),
-			Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 1)));
+			acts, Optional.of(new ActionButton(new CommonButtonData(Component.literal("Close"), 150), Optional.empty())), 2)));
 	}
 
 	public static boolean handleAction(MinecraftServer s, ServerPlayer p, int code) {
@@ -1669,7 +1739,14 @@ public final class WorldEnd {
 			}
 			case CODE_QUIET -> { pr.quiet = !pr.quiet; touch(); save(); openSettings(p); }
 			case CODE_KEEPUP -> { pr.keepUp = !pr.keepUp; touch(); save(); openSettings(p); }
+			case CODE_PARTS -> { pr.particles = !pr.particles; touch(); save(); openSettings(p); }
 			case CODE_FAINTRET -> { pr.backAfterFaint = !pr.backAfterFaint; touch(); save(); openSettings(p); }
+			case CODE_SWAP -> {
+				dismissAllFor(p);
+				p.removeTag("bm.fhcard");
+				ChaosGem.runAs(s, p, "scoreboard players operation #me bm.pid = @s bm.pid");
+				ChaosGem.runAs(s, p, "function bm:p282/call");
+			}
 			default -> {
 				if (code >= CODE_ASPECT_0 && code <= CODE_ASPECT_0 + 3) {
 					pr.aspectMode = code - CODE_ASPECT_0;
@@ -1803,9 +1880,12 @@ public final class WorldEnd {
 	}
 
 	// ================================================================ HELPERS
-	private static void sayWE(ServerPlayer p, String text) {
-		p.sendSystemMessage(Component.literal("[World's End] ").withColor(COLOR)
-			.append(Component.literal(text).withStyle(Style.EMPTY.withColor(0xE8E2D4).withItalic(text.startsWith("(")))));
+	private static void sayWE(Entity host, ServerPlayer p, String text, Chatter.Kind kind) {
+		if (host != null && host.isAlive()) {
+			Speech.say(host, KEY, "World's End", COLOR, text, p, kind);
+		} else if (p != null) {
+			p.sendOverlayMessage(Component.literal(text).withColor(COLOR));
+		}
 	}
 
 	private static Entity findEntity(MinecraftServer s, UUID id) {

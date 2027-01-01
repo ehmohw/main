@@ -28,7 +28,10 @@ public final class Liftoff {
 			int k = i; Duo.later(i, () -> {
 				double y = k < 14 ? -.75 * Math.sin(Math.PI / 2 * k / 13.0) : -.75 + .035 * (k - 14) * (k - 14); for (int j = 0; j < l.size(); j++) { Vec3 q = at.get(j); l.get(j).setPos(q.x, q.y + y, q.z); }
 				if (k >= 8) { double fy = c.y + Math.max(.1, y + .6); for (int m = 0; m < 4; m++) { double a = Math.PI / 4 + m * Math.PI / 2; lv.sendParticles(ParticleTypes.FLAME, c.x + Math.cos(a) * 1.5, fy, c.z + Math.sin(a) * 1.5, 5, .12, .1, .12, .05); lv.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x + Math.cos(a) * 1.5, fy - .2, c.z + Math.sin(a) * 1.5, k < 30 ? 2 : 1, .3, .05, .3, .03); } if (k < 24) for (int m = 0; m < 14; m++) { double a = m * Math.PI / 7; lv.sendParticles(ParticleTypes.POOF, c.x + Math.cos(a) * 2, c.y + .15, c.z + Math.sin(a) * 2, 0, Math.cos(a), .05, Math.sin(a), .35); } }
-				if (k == 14) { Shadows.run(lv, c, "playsound minecraft:entity.firework_rocket.launch neutral @a[distance=..48] ~ ~ ~ 1.4 0.5"); Shadows.run(lv, c, "playsound minecraft:entity.generic.explode neutral @a[distance=..48] ~ ~ ~ 0.8 0.7"); } if (k >= 14 && k % 8 == 0) Shadows.run(lv, c.add(0, y, 0), "playsound minecraft:item.elytra.flying neutral @a[distance=..48] ~ ~ ~ 0.4 1.6"); if (k == 56) l.forEach(Entity::discard);
+				if (k == 14) { Shadows.run(lv, c, "playsound minecraft:entity.firework_rocket.launch neutral @a[distance=..48] ~ ~ ~ 1.4 0.5"); Shadows.run(lv, c, "playsound minecraft:entity.generic.explode neutral @a[distance=..48] ~ ~ ~ 0.8 0.7"); }
+				if (k == 24) Shadows.run(lv, c.add(0, y, 0), "playsound minecraft:entity.breeze.wind_burst neutral @a[distance=..48] ~ ~ ~ 0.35 1.15");
+				if (k == 34) Shadows.run(lv, c.add(0, y, 0), "playsound minecraft:item.firecharge.use neutral @a[distance=..48] ~ ~ ~ 0.25 0.9");
+				if (k == 56) l.forEach(Entity::discard);
 			});
 		}
 		return true;
