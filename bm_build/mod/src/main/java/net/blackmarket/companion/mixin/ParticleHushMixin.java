@@ -36,11 +36,12 @@ public abstract class ParticleHushMixin {
 		}
 		if (net.blackmarket.companion.life.Handover.hushed() || !Life.speaking && Rooms.resting(e, src.getLevel(), at)) { cir.setReturnValue(0); return; }
 		if (Life.speaking) return;
-		// Honor Particle Toggler ("Armour" / "Everything") for Apophiss's Unbound Crown soul_fire_flame & player gear particles
+		// Honor Particle Toggler ("Armour" / "Everything") ONLY for tight player-body gear auras — never cancel wide world/special-night ambience!
 		if (e instanceof ServerPlayer sp) {
 			boolean npArmor = sp.entityTags().contains("bm.np_armor");
 			boolean npAll = npArmor && sp.entityTags().contains("bm.np_charm") && sp.entityTags().contains("bm.np_weap");
-			if (npAll || npArmor && (what == ParticleTypes.SOUL_FIRE_FLAME || what == ParticleTypes.SOUL)) { cir.setReturnValue(0); return; }
+			boolean tightOnPlayer = !force && spread.x <= 1.5 && spread.y <= 2.2 && spread.z <= 1.5 && at.distanceToSqr(sp.position()) <= 6.25;
+			if (tightOnPlayer && (npAll || npArmor && (what == ParticleTypes.SOUL_FIRE_FLAME || what == ParticleTypes.SOUL))) { cir.setReturnValue(0); return; }
 		}
 	}
 }
