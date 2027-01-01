@@ -850,21 +850,21 @@ public final class Anim {
 			case "pocket_r" -> { float k = (float) Math.sin(Math.PI * u); ar.rotateX(-24 * D * k).rotateZ(-16 * D * k); }
 			case "pocket_l" -> { float k = (float) Math.sin(Math.PI * u); al.rotateX(-24 * D * k).rotateZ(16 * D * k); }
 			case "playbow", "pounce" -> { if (quad) { ar.rotateX(-55 * D * e); al.rotateX(-55 * D * e); } }
-			// 8.1l: Cecil braces crooked staff forward two-handed like a magic rifle / energy cannon; Wraithfire Emma whips axe & dives
+			// 8.1l / 8.2a: Cecil braces crooked staff forward two-handed (staff crystal tip is +Y in cec2_arm.json, so POSITIVE rotateX aims the crystal tip forward!)
 			case "cecil_mg" -> {
-				float kick = 8f * (float) Math.abs(Math.sin(el * 1.15f));
-				ar.rotateX((-78 - kick) * D * e).rotateY(18 * D * e).rotateZ(-10 * D * e);
-				al.rotateX((-72 - kick * 0.6f) * D * e).rotateY(-36 * D * e).rotateZ(18 * D * e);
+				float kick = 7f * (float) Math.abs(Math.sin(el * 1.15f));
+				ar.rotateX((80 + kick) * D * e).rotateY(-16 * D * e).rotateZ(8 * D * e);
+				al.rotateX((-72 - kick * 0.5f) * D * e).rotateY(-34 * D * e).rotateZ(18 * D * e);
 			}
 			case "cecil_charge" -> {
-				float vib = 3f * (float) Math.sin(t * 7.5f);
-				ar.rotateX((-95 + vib) * D * e).rotateY(14 * D * e);
-				al.rotateX((-85 - vib) * D * e).rotateY(-28 * D * e);
+				float vib = 2.5f * (float) Math.sin(t * 7.5f);
+				ar.rotateX((88 + vib) * D * e).rotateY(-12 * D * e);
+				al.rotateX((-82 - vib) * D * e).rotateY(-28 * D * e);
 			}
 			case "cecil_blast" -> {
-				float vib = 2.5f * (float) Math.sin(t * 9.0f);
-				ar.rotateX((-92 + vib) * D * e).rotateY(16 * D * e).rotateZ(-8 * D * e);
-				al.rotateX((-86 - vib) * D * e).rotateY(-32 * D * e).rotateZ(16 * D * e);
+				float vib = 2.2f * (float) Math.sin(t * 9.0f);
+				ar.rotateX((86 + vib) * D * e).rotateY(-14 * D * e).rotateZ(6 * D * e);
+				al.rotateX((-84 - vib) * D * e).rotateY(-30 * D * e).rotateZ(14 * D * e);
 			}
 			case "emma_axethrow" -> {
 				if (u < 0.22f) {
@@ -889,6 +889,41 @@ public final class Anim {
 				float imp = u < 0.25f ? smooth(u / 0.25f) : 1 - 0.35f * smooth((u - 0.25f) / 0.75f);
 				ar.rotateX((-150 + 132 * imp) * D).rotateZ(-10 * D);
 				al.rotateX((-120 + 90 * imp) * D).rotateZ(36 * D);
+			}
+			// 8.2a: Smooth 60fps choreographed HeroArts poses (clean & non-jittery)
+			case "ha_leap" -> {
+				ar.rotateX(-145 * D * e).rotateZ(-16 * D * e);
+				al.rotateX(-130 * D * e).rotateZ(22 * D * e);
+			}
+			case "ha_slam" -> {
+				float imp = u < 0.30f ? smooth(u / 0.30f) : 1 - 0.30f * smooth((u - 0.30f) / 0.70f);
+				ar.rotateX((-140 + 125 * imp) * D).rotateZ(-12 * D);
+				al.rotateX((-135 + 115 * imp) * D).rotateZ(12 * D);
+			}
+			case "ha_spin" -> {
+				float sw = (float) Math.sin(el * 0.9f);
+				ar.rotateZ(-(88 + 18 * sw) * D * e).rotateX(-28 * D * e);
+				al.rotateZ((88 - 18 * sw) * D * e).rotateX(-28 * D * e);
+			}
+			case "ha_cast" -> {
+				float pulse = 5f * (float) Math.sin(t * 2.4f);
+				ar.rotateX((-112 + pulse) * D * e).rotateZ(-24 * D * e);
+				al.rotateX((-112 - pulse) * D * e).rotateZ(24 * D * e);
+			}
+			case "ha_hover" -> {
+				float fl = 8f * (float) Math.sin(t * 1.4f);
+				ar.rotateZ(-(65 + fl) * D * e).rotateX(-22 * D * e);
+				al.rotateZ((65 + fl) * D * e).rotateX(-22 * D * e);
+			}
+			case "ha_flurry" -> {
+				float k = (float) Math.sin(el * 1.65f);
+				ar.rotateX((-85 + 48 * k) * D * e).rotateZ(-18 * D * e);
+				al.rotateX((-85 - 48 * k) * D * e).rotateZ(18 * D * e);
+			}
+			case "ha_drag" -> {
+				float lift = smooth(Math.min(1f, u * 1.6f));
+				ar.rotateX((-45 - 88 * lift) * D * e).rotateY(14 * D * e);
+				al.rotateX(-35 * D * e).rotateZ(16 * D * e);
 			}
 			default -> {}
 		}

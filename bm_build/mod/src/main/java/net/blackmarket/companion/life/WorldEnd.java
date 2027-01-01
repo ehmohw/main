@@ -594,6 +594,18 @@ public final class WorldEnd {
 		return null;
 	}
 
+	/** 8.2a: Current aspect of World's End (1=Divine, 2=Twilight, 3=Dreadful) + trigger cast pose for HeroArts. */
+	public static int activeAspect(Wolf w) {
+		if (w == null) return 1;
+		PetState ps = PETS.get(w.getUUID());
+		return ps != null ? ps.aspect : 1;
+	}
+	public static void setCastPose(Wolf w, int ticks) {
+		if (w == null) return;
+		PetState ps = PETS.get(w.getUUID());
+		if (ps != null) ps.castAnim = Math.max(ps.castAnim, ticks);
+	}
+
 	public static void dismissPet(ServerPlayer p, Wolf w, boolean msg) {
 		if (w == null) return;
 		PetState ps = PETS.remove(w.getUUID());
@@ -1129,13 +1141,16 @@ public final class WorldEnd {
 			w.setTarget(null); tgt = null;
 		}
 		if (tgt == null && ps.tick % 10 == 0) {
-			LivingEntity cand = owner.getLastHurtMob();
+			LivingEntity cand = (owner.tickCount - owner.getLastHurtMobTimestamp() <= 160) ? owner.getLastHurtMob() : null;
 			if (cand != null && (!cand.isAlive() || cand.level() != sl || cand.distanceTo(owner) > 22 || Foes.spared(cand, owner))) cand = null;
-			if (cand == null) {
+			if (cand == null && (owner.tickCount - owner.getLastHurtByMobTimestamp() <= 160)) {
+				LivingEntity h = owner.getLastHurtByMob();
+				if (h != null && h.isAlive() && h.level() == sl && h.distanceTo(owner) <= 22 && !Foes.spared(h, owner)) cand = h;
+			}
+			if (cand == null && fmode == 0) {
 				for (Mob m : sl.getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(16),
 					m -> m.isAlive() && !Foes.spared(m, owner) && (m.getTarget() == owner
-						|| (fmode == 0 && net.blackmarket.companion.gear.Kit.hostile(m))
-						|| m.entityTags().contains(Shadows.HOST) || m.entityTags().contains(Elites.HOST)
+						|| net.blackmarket.companion.gear.Kit.hostile(m)
 						|| (m.getTarget() instanceof TamableAnimal ta && ta.getOwner() == owner)))) {
 					cand = m; break;
 				}

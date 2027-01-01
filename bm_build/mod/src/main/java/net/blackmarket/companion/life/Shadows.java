@@ -133,25 +133,29 @@ public final class Shadows {
 		}
 		if (moon) { if (Life.chance(.0045)) NEXT.put(p.getUUID(), 0); else if (!hard(s)) return; }
 		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + (drawn ? 400 + Rooms.rnd(800) : Rooms.rnd(1200))); if (Life.now < at) return;
-		// (8.1e: with The Shadow out at night, don't fail just because the player stands near torches/lamps or rides Axiom — spot() still places the Shadow 28-40 blocks away in the dark, and Golden Crosses still ward normally.)
-		boolean canHere = drawn ? dimNight : dark(lv, p.blockPosition());
+		// (8.1e / 8.2a: at night outdoors in the Overworld, don't fail just because the player stands near torches/lamps — spot() still places the Shadow 28-40 blocks away in the dark, and Golden Crosses still ward normally.)
+		boolean canHere = (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && lv.isDarkOutside())
+			|| (drawn ? dimNight : dark(lv, p.blockPosition()));
 		boolean ridingBlocked = p.isPassenger() && !(p.getVehicle() instanceof TamableAnimal ax && Axiom.is(ax));
 		if (!canHere || nearCross(lv, p.position(), 64.0) || Tethers.hasPackedCross(p) || Tethers.holdsCross(p) || !Duel.may(p, "duel") || Chatter.hushed(p) || ridingBlocked) { NEXT.put(p.getUUID(), Life.now + (drawn ? 100 : 200)); return; }
 		Life.S st = best(p);
-		if (st == null && drawn) {
+		if (st == null && (drawn || WorldEnd.findActivePet(p) != null)) {
 			for (Life.S cand : Life.crew(p)) {
 				if (!cand.r.key.equals("sovereign") && cand.f.isAlive() && !cand.f.isInvulnerable() && cand.f.level() == lv && cand.f.distanceTo(p) <= 32 && Bodies.of(cand.f) instanceof Bodies.Body) { st = cand; break; }
 			}
 		}
-		if (st == null) { NEXT.put(p.getUUID(), Life.now + (drawn ? 200 : 1200)); return; }
-		boolean up = rise(p, st, true); if (up) Duel.came(p, "duel");
+		if (st == null && !drawn && WorldEnd.findActivePet(p) == null) { NEXT.put(p.getUUID(), Life.now + 1200); return; }
+		boolean up = rise(p, st, true, false); if (up) Duel.came(p, "duel");
 		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
 	}
 	/** a bit of floor, out of the light, some way off */
 	static Vec3 spot(ServerLevel lv, ServerPlayer p, double near, double far, boolean must) {
-		for (int i = 0; i < 60; i++) {
-			double a = Rooms.rnd(628) / 100.0, r = near + Rooms.rnd(100) / 100.0 * (far - near); BlockPos q = BlockPos.containing(p.getX() + Math.cos(a) * r, p.getY() + 4, p.getZ() + Math.sin(a) * r);
-			for (int y = 0; y < 10; y++) { BlockPos b = q.below(y); if (!lv.isLoaded(b)) break; if (lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), net.minecraft.core.Direction.UP) && lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty() && lv.getFluidState(b).isEmpty() && (!must || dark(lv, b)) && !nearCross(lv, Vec3.atBottomCenterOf(b), 64.0)) return Vec3.atBottomCenterOf(b); }
+		return spot(lv, p, near, far, must, false);
+	}
+	static Vec3 spot(ServerLevel lv, ServerPlayer p, double near, double far, boolean must, boolean ignoreCross) {
+		for (int i = 0; i < 80; i++) {
+			double a = Rooms.rnd(628) / 100.0, r = near + Rooms.rnd(100) / 100.0 * (far - near); BlockPos q = BlockPos.containing(p.getX() + Math.cos(a) * r, p.getY() + 14, p.getZ() + Math.sin(a) * r);
+			for (int y = 0; y < 28; y++) { BlockPos b = q.below(y); if (!lv.isLoaded(b)) break; if (lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), net.minecraft.core.Direction.UP) && lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty() && lv.getFluidState(b).isEmpty() && (!must || dark(lv, b)) && (ignoreCross || !nearCross(lv, Vec3.atBottomCenterOf(b), 64.0))) return Vec3.atBottomCenterOf(b); }
 		}
 		return null;
 	}
@@ -159,22 +163,36 @@ public final class Shadows {
 	/** whose shape it's come in: anybody's that you've ever had, by lot, and never the last one's again; and, if you've got them any other form, as often as not in that. (The owner: "both Dread Shadows I've fought have taken on Axiom's form by default. It's meant to be random every time. And they have access to Mega/Ethereal/Wraithfire forms too, *if* you have unlocked them.") "": the first's, just as it is */
 	private static final Map<UUID, String> LAST = new HashMap<>();
 	private static String as(ServerPlayer p, Life.S st) {
-		List<String> all = OwnShadow.could(p); java.util.LinkedHashSet<String> who = new java.util.LinkedHashSet<>(); for (String k : all) { String w = k.contains(":") ? k.substring(0, k.indexOf(':')) : k; if (!SMALL.contains(w)) who.add(w); } who.add(st.r.key); if (who.size() > 1) who.remove(LAST.getOrDefault(p.getUUID(), ""));
-		String w = List.copyOf(who).get(Rooms.rnd(who.size())); LAST.put(p.getUUID(), w); List<String> f = new ArrayList<>(); for (String k : all) if (k.startsWith(w + ":")) f.add(k); if (!f.isEmpty() && Rooms.rnd(100) < 55) return f.get(Rooms.rnd(f.size())); return w.equals(st.r.key) || !all.contains(w) ? "" : w;
+		List<String> all = OwnShadow.could(p); java.util.LinkedHashSet<String> who = new java.util.LinkedHashSet<>(); for (String k : all) { String w = k.contains(":") ? k.substring(0, k.indexOf(':')) : k; if (!SMALL.contains(w)) who.add(w); } if (st != null) who.add(st.r.key); if (who.isEmpty()) who.add("emma"); if (who.size() > 1) who.remove(LAST.getOrDefault(p.getUUID(), ""));
+		String w = List.copyOf(who).get(Rooms.rnd(who.size())); LAST.put(p.getUUID(), w); List<String> f = new ArrayList<>(); for (String k : all) if (k.startsWith(w + ":")) f.add(k); if (!f.isEmpty() && Rooms.rnd(100) < 55) return f.get(Rooms.rnd(f.size())); return st != null && (w.equals(st.r.key) || !all.contains(w)) ? "" : w;
 	}
 	private static final java.util.Set<String> SMALL = java.util.Set.of("cursor", "speech", "eraser", "inkblot", "sapling", "cake", "spawner", "frog", "batty", "don", "wil");
 	/** and who isn't frightened of it (the owner: "Lightbringer is one of the few followers not afraid.") */
 	static final java.util.Set<String> BRAVE = java.util.Set.of("fract", "lightbringer", "axiom", "omega", "sovereign", "leo");
 	/** up out of the ground */
 	/** far: 6.9, the owner: "They should never spawn on top of the player. They should spawn at a distance where they can't lock on to the player, with a warning appearing to the player so they can choose to engage or flee" */
-	static boolean rise(ServerPlayer p, Life.S st, boolean far) {
-		if (!(p.level() instanceof ServerLevel lv) || !(Bodies.of(st.f) instanceof Bodies.Body body)) return false; Vec3 at = far ? spot(lv, p, 28, 40, true) : spot(lv, p, 9, 14, true); if (at == null) at = far ? spot(lv, p, 24, 42, false) : spot(lv, p, 8, 14, false); if (at == null || at.distanceTo(p.position()) < (far ? 22 : 7)) return false;
-		Mob h = EntityTypes.HUSK.create(lv, EntitySpawnReason.EVENT); if (h == null) return false; int tier = Math.max(1, tier(p, st.r.key)); Sh x = new Sh(); x.host = h; x.of = st.f; x.p = p; x.name = st.r.name;
+	static boolean rise(ServerPlayer p, Life.S st, boolean far) { return rise(p, st, far, false); }
+	static boolean rise(ServerPlayer p, Life.S st, boolean far, boolean ignoreCross) {
+		if (!(p.level() instanceof ServerLevel lv)) return false;
+		Bodies.Body body = st != null && st.f.isAlive() ? Bodies.of(st.f) : null;
+		Vec3 at = far ? spot(lv, p, 28, 40, true, ignoreCross) : spot(lv, p, 9, 14, true, ignoreCross);
+		if (at == null) at = far ? spot(lv, p, 24, 42, false, ignoreCross) : spot(lv, p, 8, 16, false, ignoreCross);
+		if (at == null && ignoreCross) at = floor(lv, p.position().add(-Math.sin(Math.toRadians(p.getYRot())) * (far ? 28 : 10), 0, Math.cos(Math.toRadians(p.getYRot())) * (far ? 28 : 10)));
+		if (at == null || (!ignoreCross && at.distanceTo(p.position()) < (far ? 22 : 7))) return false;
+		Mob h = EntityTypes.HUSK.create(lv, EntitySpawnReason.EVENT); if (h == null) return false;
+		int tier = st != null ? Math.max(1, tier(p, st.r.key)) : 3;
+		TamableAnimal ref = st != null ? st.f : WorldEnd.findActivePet(p);
+		if (ref == null) ref = OwnShadow.body(p);
+		Sh x = new Sh(); x.host = h; x.of = ref; x.p = p; x.name = st != null ? st.r.name : "Emma";
 		h.setPos(at.x, at.y, at.z); h.setYRot((float) Math.toDegrees(Math.atan2(-(p.getX() - at.x), p.getZ() - at.z))); made(h); h.addTag(HOST); h.addTag("bm.seen"); h.addTag("bm.elite"); h.setPersistenceRequired(); h.setSilent(true); h.setCanPickUpLoot(false); h.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0);
 		h.setCustomName(Component.literal("Dread Shadow of " + (x.name.startsWith("The ") ? "the " + x.name.substring(4) : x.name)).withColor(0xB01838)); h.setCustomNameVisible(false);
-		double hp = Duel.health(p, 700 + st.f.getMaxHealth() * .8, 230); set(h, Attributes.MAX_HEALTH, hp); h.setHealth((float) hp); set(h, Attributes.ATTACK_DAMAGE, 6 + 3 * tier); set(h, Attributes.MOVEMENT_SPEED, .23); set(h, Attributes.FOLLOW_RANGE, 48); set(h, Attributes.KNOCKBACK_RESISTANCE, .6); set(h, Attributes.ARMOR, 4 + 3 * tier); set(h, Attributes.STEP_HEIGHT, 1.2); set(h, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
-		var sc = h.getAttribute(Attributes.SCALE); if (sc != null) sc.setBaseValue(Math.clamp(st.f.getBbHeight() / 1.95 * (Grip.mega(st.f) ? 1.6 : 1), .5, 2.6)); h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setInvisible(true);
-		var u = body.bounds(); x.tall = Math.clamp(u.maxY - st.f.getY(), .8, 6); lv.addFreshEntity(h); h.setTarget(st.f); String as = as(p, st); if (as.isEmpty()) { film(x); dress(lv, x); } else { x.as = as; x.pup = new OwnShadow.Puppet(lv, p, as, at); x.name = OwnShadow.label(as); h.setCustomName(Component.literal("Dread Shadow of " + (x.name.startsWith("The ") ? "the " + x.name.substring(4) : x.name)).withColor(0xB01838)); }
+		double refHp = ref != null ? ref.getMaxHealth() : 160.0;
+		double hp = Duel.health(p, 700 + refHp * .8, 230); set(h, Attributes.MAX_HEALTH, hp); h.setHealth((float) hp); set(h, Attributes.ATTACK_DAMAGE, 6 + 3 * tier); set(h, Attributes.MOVEMENT_SPEED, .23); set(h, Attributes.FOLLOW_RANGE, 48); set(h, Attributes.KNOCKBACK_RESISTANCE, .6); set(h, Attributes.ARMOR, 4 + 3 * tier); set(h, Attributes.STEP_HEIGHT, 1.2); set(h, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
+		var sc = h.getAttribute(Attributes.SCALE); if (sc != null) sc.setBaseValue(Math.clamp((ref != null ? ref.getBbHeight() : 1.95) / 1.95 * (ref != null && Grip.mega(ref) ? 1.6 : 1), .5, 2.6)); h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setInvisible(true);
+		x.tall = body != null ? Math.clamp(body.bounds().maxY - st.f.getY(), .8, 6) : 1.9; lv.addFreshEntity(h); if (ref != null) h.setTarget(ref); else h.setTarget(p);
+		String as = as(p, st);
+		if (body == null && as.isEmpty()) as = "emma";
+		if (as.isEmpty()) { film(x); dress(lv, x); } else { x.as = as; x.pup = new OwnShadow.Puppet(lv, p, as, at); x.name = OwnShadow.label(as); h.setCustomName(Component.literal("Dread Shadow of " + (x.name.startsWith("The ") ? "the " + x.name.substring(4) : x.name)).withColor(0xB01838)); }
 		x.bar = new ServerBossEvent(UUID.randomUUID(), h.getCustomName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6); ALL.add(x);
 		x.first = st; x.tier = tier; x.eager = bait(p); x.sink = (float) x.tall + .4f; h.setPermanentlyInvulnerable(true);
 		if (!far) return begin(lv, x);
@@ -283,7 +301,7 @@ public final class Shadows {
 		for (int i = 0; i < 24; i++) { int q = i; Vec3 c = at; Duo.later(i, () -> { for (int j = 0; j < 6; j++) { double a = q * .5 + j * Math.PI / 3, r = 1.9 - q * .06; lv.sendParticles(ParticleTypes.LARGE_SMOKE, c.x + Math.cos(a) * r, c.y + q * .05, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); lv.sendParticles(new DustParticleOptions(0x2A0410, 2.2f), c.x + Math.cos(a) * r, c.y + .1 + q * .07, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0); } }); }
 		snd(lv, at, "wake", .4, .9); Duo.later(50, () -> snd(lv, at0, "whisper", .45, 1));
 		p.sendSystemMessage(Component.literal("Something gets up out of the dark. It has " + x.name + "'s shape.").withColor(0xB01838).withStyle(z -> z.withItalic(true)));
-		Life.face(st.f, st.r, BRAVE.contains(st.r.key) ? "serious" : "surprised", 90); Duo.later(COMES - 14, () -> { if (x.host.isAlive()) others(p, x, st); }); Duo.later(COMES + 4, () -> { if (st.f.isAlive() && x.host.isAlive()) Words.say(p, st.f, Dangers.word(st.r.key, "ds.me"), Chatter.Kind.URGENT, BRAVE.contains(st.r.key) ? "serious" : "panic", BRAVE.contains(st.r.key) ? "point" : "flinch"); });
+		if (st != null) { Life.face(st.f, st.r, BRAVE.contains(st.r.key) ? "serious" : "surprised", 90); Duo.later(COMES - 14, () -> { if (x.host.isAlive()) others(p, x, st); }); Duo.later(COMES + 4, () -> { if (st.f.isAlive() && x.host.isAlive()) Words.say(p, st.f, Dangers.word(st.r.key, "ds.me"), Chatter.Kind.URGENT, BRAVE.contains(st.r.key) ? "serious" : "panic", BRAVE.contains(st.r.key) ? "point" : "flinch"); }); }
 		return true;
 	}
 	private static boolean Present0(ServerLevel lv, Vec3 at) { return lv.getEntitiesOfClass(Entity.class, new AABB(at, at).inflate(48), e -> e.entityTags().contains("bm.mire")).isEmpty(); }
@@ -802,9 +820,9 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 	// ================================================================ and that's the end of it
 	private static void fell(ServerLevel lv, Sh x) {
 		if (!x.p.isRemoved()) Duel.honors(x.p); Duel.won(x.p, "duel"); Duel.jingle(x.p, "shadow.victory");
-		Vec3 at = x.host.position(); int tier = Math.max(1, tier(x.p, Roster.of(x.of) == null ? "" : Roster.of(x.of).key)); if (x.dying == 0) { lv.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y + x.tall * .5, at.z, 50, .5, x.tall * .3, .5, .06); snd(lv, at, "die", 2.4, 1); } stop(x);
+		Vec3 at = x.host.position(); int tier = Math.max(1, x.of != null && Roster.of(x.of) != null ? tier(x.p, Roster.of(x.of).key) : x.tier); if (x.dying == 0) { lv.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y + x.tall * .5, at.z, 50, .5, x.tall * .3, .5, .06); snd(lv, at, "die", 2.4, 1); } stop(x);
 		run(lv, at, "summon minecraft:experience_orb ~ ~0.6 ~ {Value:" + (120 + 60 * tier) + "s}"); run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:entities/champion/zombie"); for (int i = 0; i < tier; i++) run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:items/dread_token"); net.minecraft.world.entity.item.ItemEntity es = new net.minecraft.world.entity.item.ItemEntity(lv, at.x, at.y + .6, at.z, OwnShadow.essence(1)); lv.addFreshEntity(es);
-		if (x.of.isAlive() && Life.STATES.get(x.of) instanceof Life.S st && x.p.level() == lv) { Bonds.of(x.p.getUUID(), st.r.key); Memory.gain(st, 6); OwnShadow.beat(x.p, st.r.key); st.f.heal(st.f.getMaxHealth() * .5f); st.f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 2400, 0, true, false)); Life.face(st.f, st.r, "happy", 60); x.p.sendSystemMessage(Component.literal("The light closes, and there's nothing where it stood. That one won't be back. " + st.r.name + " stands a little taller.").withColor(0xE8B0C0).withStyle(z -> z.withItalic(true))); Duo.later(26, () -> { if (st.f.isAlive()) Words.say(x.p, st.f, Dangers.word(st.r.key, "ds.won"), Chatter.Kind.SCENE, "happy", "cheer"); }); relief(x.p, st, "ds.slain", 140); }
+		if (x.of != null && x.of.isAlive() && Life.STATES.get(x.of) instanceof Life.S st && x.p.level() == lv) { Bonds.of(x.p.getUUID(), st.r.key); Memory.gain(st, 6); OwnShadow.beat(x.p, st.r.key); st.f.heal(st.f.getMaxHealth() * .5f); st.f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 2400, 0, true, false)); Life.face(st.f, st.r, "happy", 60); x.p.sendSystemMessage(Component.literal("The light closes, and there's nothing where it stood. That one won't be back. " + st.r.name + " stands a little taller.").withColor(0xE8B0C0).withStyle(z -> z.withItalic(true))); Duo.later(26, () -> { if (st.f.isAlive()) Words.say(x.p, st.f, Dangers.word(st.r.key, "ds.won"), Chatter.Kind.SCENE, "happy", "cheer"); }); relief(x.p, st, "ds.slain", 140); }
 		end(x, false);
 	}
 	/** the owner: "Followers are greatly relieved when these things are slain (maybe minus some of the villainous ones or the dread sovereign)": two or three of them say so, one after another */
@@ -884,7 +902,33 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 	/** (/bmcompanion town shadowsun, and so on) whatever it's at, it does this next */
 	static boolean turn(ServerPlayer p) { for (Sh x : ALL) if (x.p == p && Life.now - x.born > COMES && x.dying == 0 && x.rageAt == 0) { x.host.setHealth(x.host.getMaxHealth() * .5f); x.hide.skip(x.host); worse(x); return true; } return false; }
 	static boolean force(ServerPlayer p, int k) { for (Sh x : ALL) if (x.p == p && Life.now - x.born > COMES && x.dying == 0) { x.verse.clear(); x.verse.add(k); x.second = 2; x.rest = 0; return true; } return false; }
-	/** (/bmcompanion town shadow) */
+	/** (/bmcompanion town shadow) — admin force-summon bypasses Golden Cross ward & works even with no crew nearby */
 	static boolean now(ServerPlayer p) { return now(p, false); }
-	static boolean now(ServerPlayer p, boolean far) { Life.S b = best(p); if (b == null) for (Life.S st : Life.crew(p)) if (st.f.isAlive() && Bodies.of(st.f) instanceof Bodies.Body) b = st; return b != null && rise(p, b, far); }
+	static boolean now(ServerPlayer p, boolean far) {
+		Life.S b = best(p);
+		if (b == null) for (Life.S st : Life.crew(p)) if (st.f.isAlive() && Bodies.of(st.f) instanceof Bodies.Body) { b = st; break; }
+		if (b == null) for (Life.S st : Life.crew(p)) if (st.f.isAlive()) { b = st; break; }
+		return rise(p, b, far, true);
+	}
+	/** (/bmcompanion town shadowcheck) — report why natural Dread Shadow spawns are or aren't eligible right now */
+	static String diagnose(ServerPlayer p) {
+		if (!(p.level() instanceof ServerLevel lv)) return "not in level";
+		MinecraftServer s = lv.getServer();
+		List<String> reasons = new ArrayList<>();
+		String night = lv.dimension() == net.minecraft.world.level.Level.OVERWORLD ? Nightfall.which(s) : "";
+		if (!night.isEmpty() && !night.equals("blood")) reasons.add("custom night=" + night);
+		if (p.isCreative() || p.isSpectator()) reasons.add("creative/spectator");
+		if (!hard(s) && !night.equals("blood")) reasons.add("not hard mode");
+		if (score(s, "#sw_shadow", "bm.cfg") == 1) reasons.add("switch dreadshadows=off");
+		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !DreadAtmosphere.hasSurvivedDreadNight(p)) reasons.add("need to survive a Dread Night first");
+		if (Tethers.hasPackedCross(p)) reasons.add("Golden Cross packed on Rat Pack");
+		if (Tethers.holdsCross(p)) reasons.add("holding Golden Cross");
+		if (nearCross(lv, p.position(), 64.0)) reasons.add("placed Golden Cross within 64 blocks");
+		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !lv.isDarkOutside() && !dark(lv, p.blockPosition())) reasons.add("daytime / too bright");
+		if (!Duel.may(p, "duel")) reasons.add("Duel cooldown/boss/active duel");
+		if (Chatter.hushed(p)) reasons.add("hushed/low-HP/vault");
+		if (best(p) == null && !OwnShadow.out(p) && WorldEnd.findActivePet(p) == null) reasons.add("no Tier 1+ follower out");
+		int wait = Math.max(0, (NEXT.getOrDefault(p.getUUID(), 0) - Life.now) / 20);
+		return reasons.isEmpty() ? "eligible (next check in ~" + wait + "s, shadowOut=" + OwnShadow.out(p) + ")" : "blocked by: " + String.join(", ", reasons);
+	}
 }

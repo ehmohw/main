@@ -92,7 +92,12 @@ public final class DreadAtmosphere {
 	public static boolean hasSurvivedDreadNight(ServerPlayer p) {
 		Town.House h = Town.of(p.getUUID());
 		if (h.did.getOrDefault("dread.survived", 0L) >= 1L) return true;
-		if (h.did.containsKey("duel.won") || OwnShadow.owns(p)) return true;
+		if (h.did.containsKey("duel.won") || h.did.containsKey("duel.night") || h.did.containsKey("duel.count") || OwnShadow.owns(p)) return true;
+		if (Stash.count(p, "dread_essence") > 0 || Stash.count(p, "shadow_essence") > 0) {
+			h.did.put("dread.survived", 1L);
+			Town.touch();
+			return true;
+		}
 		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
 			String id = ChaosGem.bmId(p.getInventory().getItem(i));
 			if ("dread_essence".equals(id) || "shadow_essence".equals(id)) {

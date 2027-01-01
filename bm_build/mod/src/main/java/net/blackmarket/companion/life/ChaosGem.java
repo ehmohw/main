@@ -210,6 +210,19 @@ public final class ChaosGem {
 		}
 		return out;
 	}
+	public static Wolf findActivePet(ServerPlayer p) {
+		if (p == null) return null;
+		MinecraftServer s = p.level().getServer();
+		if (s == null || PETS.isEmpty()) return null;
+		for (var e : PETS.entrySet()) {
+			PetState ps = e.getValue();
+			if (ps.frameId == null && !ps.roomHome && p.getUUID().equals(ps.owner)) {
+				Entity ent = findEntity(s, e.getKey());
+				if (ent instanceof Wolf w && !w.isRemoved() && w.isAlive()) return w;
+			}
+		}
+		return null;
+	}
 	private static final Map<UUID, PetState> PETS = new HashMap<>();
 	private static final Map<UUID, UUID> FRAME_PETS = new HashMap<>();
 	private static final List<Crystal> CRYSTALS = new ArrayList<>();
@@ -1226,7 +1239,10 @@ public final class ChaosGem {
 
 			if (ps.attackCd > 0) ps.attackCd--;
 			if (ps.specialCd > 0) ps.specialCd--;
-			LivingEntity foe = w.getTarget();
+			int fm = Math.clamp(score(s, owner, "bm.fmode"), 0, 2);
+			setScore(s, w, "bm.fmode", fm);
+			LivingEntity foe = fm == 2 ? null : w.getTarget();
+			if (fm == 2 && w.getTarget() != null) w.setTarget(null);
 			if (foe != null && foe.isAlive() && !w.isOrderedToSit() && foe.distanceToSqr(w) <= 18 * 18 && ps.attackCd <= 0) {
 				ps.attackCd = ps.overdrive ? 26 : 36;
 				fireEntropyFracture(sl, w, ps, owner, foe);

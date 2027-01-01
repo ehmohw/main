@@ -140,7 +140,16 @@ final class AxiomFight {
 		}
 		e.setDeltaMovement(d.x * out * k, up * Math.sqrt(k), d.z * out * k); e.syncVelocity = true; e.needsSync = true;
 	}
-	private static int mode(ServerPlayer p) { var b = p.level().getScoreboard(); var o = b.getObjective("bm.fmode"); var i = o == null ? null : b.getPlayerScoreInfo(p, o); return i == null ? 0 : i.value(); }
+	static int mode(ServerPlayer p) { var b = p.level().getScoreboard(); var o = b.getObjective("bm.fmode"); var i = o == null ? null : b.getPlayerScoreInfo(p, o); return i == null ? 0 : i.value(); }
+	static boolean provoked(ServerPlayer p, TamableAnimal f) {
+		int fm = mode(p);
+		if (fm == 2) return false;
+		if (fm == 0) return true;
+		if (f.getTarget() != null && f.getTarget().isAlive() && !Foes.spared(f.getTarget(), p)) return true;
+		if (p.getLastHurtMob() != null && p.getLastHurtMob().isAlive() && (p.tickCount - p.getLastHurtMobTimestamp()) <= 160 && !Foes.spared(p.getLastHurtMob(), p)) return true;
+		if (p.getLastHurtByMob() != null && p.getLastHurtByMob().isAlive() && (p.tickCount - p.getLastHurtByMobTimestamp()) <= 160 && !Foes.spared(p.getLastHurtByMob(), p)) return true;
+		return false;
+	}
 	/** 6.4, the owner: "Can Axiom run into and ram enemies? It'd be sick if he could!": at a sprint, head down, whatever's in the way of him isn't (Axiom.walk) */
 	static void ram(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, int run) {
 		double z = k(f); Vec3 w = fw(f); boolean mega = Grip.mega(f), any = false; if (run % 4 == 0) { dust(lv, f.position(), .9 * z, 8); sound(f, "entity.iron_golem.step", .8, .55); }
@@ -169,9 +178,15 @@ final class AxiomFight {
 	static boolean flying(ServerLevel lv, LivingEntity e) { if (e.onGround() || e.isInWater() || e.isPassenger()) return false; for (int i = 1; i <= 3; i++) { BlockPos b = BlockPos.containing(e.getX(), e.getY() - i, e.getZ()); if (!lv.getBlockState(b).getCollisionShape(lv, b).isEmpty()) return false; } return true; }
 	/** what it may shoot at up there: something that's after one of you, or that you've gone for, or that's only ever trouble */
 	private static LivingEntity above(ServerPlayer p, TamableAnimal f, ServerLevel lv, double r) {
+		int fm = mode(p);
+		if (fm == 2) return null;
 		LivingEntity best = null; double bd = 1e9;
 		for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, f.getBoundingBox().inflate(r), e -> Kit.hostile(e) && !Foes.spared(e, p))) {
-			if (!flying(lv, e)) continue; boolean ours = e == f.getTarget() || e == p.getLastHurtMob() || e == p.getLastHurtByMob() || e instanceof net.minecraft.world.entity.monster.Phantom || e instanceof Mob m && (m.getTarget() == p || m.getTarget() != null && Followers.isPackFollower(m.getTarget())); if (!ours || !f.hasLineOfSight(e)) continue; double d = e.distanceTo(f); if (d < bd) { bd = d; best = e; }
+			if (!flying(lv, e)) continue;
+			boolean ours = fm == 0
+				? (e == f.getTarget() || e == p.getLastHurtMob() || e == p.getLastHurtByMob() || e instanceof net.minecraft.world.entity.monster.Phantom || e instanceof Mob m && (m.getTarget() == p || m.getTarget() != null && Followers.isPackFollower(m.getTarget())))
+				: (e == f.getTarget() || (e == p.getLastHurtMob() && (p.tickCount - p.getLastHurtMobTimestamp()) <= 160) || (e == p.getLastHurtByMob() && (p.tickCount - p.getLastHurtByMobTimestamp()) <= 160));
+			if (!ours || !f.hasLineOfSight(e)) continue; double d = e.distanceTo(f); if (d < bd) { bd = d; best = e; }
 		}
 		return best;
 	}
@@ -299,8 +314,10 @@ final class AxiomFight {
 			return;
 		}
 		if (on || st.lying != 0 || f.isOrderedToSit() || Trance.active(f) || a.fly || a.chase || a.land) return;
+		int fm = mode(p);
+		if (fm == 2) return;
 		LivingEntity t = f.getTarget(); if (t != null && (!t.isAlive() || Foes.spared(t, p))) t = null; boolean mega = Grip.mega(f);
-		if (mega && Life.now > m.eatNext && Life.now % 4 == 0) { LivingEntity y = meal(p, f, lv, 5.5); if (y != null) { m.eatNext = Life.now + 70; m.seq++; move(p, f, lv, m, "devour", y); return; } }
+		if (mega && (fm == 0 || t != null) && Life.now > m.eatNext && Life.now % 4 == 0) { LivingEntity y = meal(p, f, lv, 5.5); if (y != null && (fm == 0 || y == t)) { m.eatNext = Life.now + 70; m.seq++; move(p, f, lv, m, "devour", y); return; } }
 		if (Life.now % 5 == 0 && Life.now > m.gunsNext) {
 			LivingEntity u = above(p, f, lv, 34); if (u != null) {
 				if (Life.now > m.skyNext && !AxiomFire.on(f) && (up(p, f, lv, 30) >= 2 || big(u)) && lv.canSeeSky(f.blockPosition().above(3))) { launch(p, f, lv, a); return; }

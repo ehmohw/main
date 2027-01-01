@@ -461,6 +461,7 @@ public final class AxiomPlus {
 	/** (AxiomFight.run) */
 	static void mind(ServerPlayer p, TamableAnimal f, ServerLevel lv, Axiom.At a, boolean on) {
 		adopt(f, lv); Shield s = UP.get(f); if (s != null) keep(s); if (on || Life.now % 20 != 0 || a.mind.sky || AxiomFire.busy(f) || f.isOrderedToSit() || Trance.active(f) || Life.STATES.get(f) instanceof Life.S st && st.lying != 0) return;
+		if (!AxiomFight.provoked(p, f)) return; // 8.2a: Never auto-trigger AxiomPlus attacks in Passive or unprovoked Neutral mode!
 		List<LivingEntity> close = AxiomFight.near(p, lv, f.position(), 24);
 		if (s == null && !close.isEmpty() && Axiom.knows(p, "vorn") && NEXT.getOrDefault(whose(f), 0) < Life.now && (f.getHealth() < f.getMaxHealth() * .55 || p.getHealth() < p.getMaxHealth() * .45 && p.distanceTo(f) < 5 || close.size() >= 6)) shield(p, f, false);
 		if (Axiom.knows(p, "holy")) {
