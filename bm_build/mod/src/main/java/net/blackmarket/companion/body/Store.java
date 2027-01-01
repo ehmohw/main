@@ -112,16 +112,60 @@ public final class Store {
 	/** (3.7c) a function's lines: the models' done by the mod (Rig), the rest as the game reads them. One with a macro line, or a line carried over, is the game's whole */
 	static CommandFunction<CommandSourceStack> parse(Identifier id, CommandParser.Provider<CommandSourceStack> parser, List<String> ls) {
 		// 4.1g: Gate Emma's cutesy jump-and-wave fidget (fid1 = 11) so random idle rolls only play look-around (fid0 = 10); fid1 plays only when tagged bm.emgreet!
-		if (id.getNamespace().equals("bm") && id.getPath().equals("life/emma/fidget")) {
-			List<String> patched = new ArrayList<>(ls.size() + 2);
-			for (String l : ls) {
-				if (l.contains("random value 10..11")) {
-					patched.add("execute unless entity @s[tag=bm.emgreet] run scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.lfm 10");
-					patched.add("execute if entity @s[tag=bm.emgreet] run scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.lfm 11");
-					patched.add("tag @s remove bm.emgreet");
-				} else patched.add(l);
+		if (id.getNamespace().equals("bm")) {
+			String path = id.getPath();
+			if (path.equals("life/emma/fidget")) {
+				List<String> patched = new ArrayList<>(ls.size() + 2);
+				for (String l : ls) {
+					if (l.contains("random value 10..11")) {
+						patched.add("execute unless entity @s[tag=bm.emgreet] run scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.lfm 10");
+						patched.add("execute if entity @s[tag=bm.emgreet] run scoreboard players set @e[type=minecraft:marker,tag=bm.lfnew,distance=..1] bm.lfm 11");
+						patched.add("tag @s remove bm.emgreet");
+					} else patched.add(l);
+				}
+				ls = patched;
+			} else if (path.startsWith("p176/broll/")) {
+				// 8.2i: Hard Mode Blood Moon rebalance — trim Dread Mob pre-roll from 15% -> 8% so Blood Moon mobs aren't starved out.
+				List<String> patched = new ArrayList<>(ls.size());
+				for (String l : ls) patched.add(l.replace("matches 1..150 ", "matches 1..80 "));
+				ls = patched;
+			} else if (path.startsWith("mobs/blood_roll/")) {
+				// 8.2i: Rebalance Blood Moon rolls so Blood Moon mobs are the star of the night across all mob types:
+				//   Lucky 0.6% (1..6), Blood Moon 40% (7..406 -> 36.8% effective in Hard Mode, up from 6.8%),
+				//   Champion 13% (407..536 -> 12.0% Hard), Elite 20% (537..736 -> 18.4% Hard), Vanilla 26.4%.
+				List<String> patched = new ArrayList<>(ls.size());
+				for (String l : ls) {
+					l = l.replace("matches 7..86 ", "matches 7..406 ");
+					l = l.replace("matches 87..286 ", "matches 407..536 ");
+					l = l.replace("matches 287..636 ", "matches 537..736 ");
+					patched.add(l);
+				}
+				ls = patched;
+			} else if (path.equals("p19/surge_at")) {
+				// 8.2i: Overworld Blood Moon surge rift mobs (zombie/skeleton/spider) convert into Blood Moon mobs instead of staying plain vanilla.
+				List<String> patched = new ArrayList<>(ls.size() + 9);
+				for (String l : ls) {
+					if (l.contains("matches 59..66 run return run summon minecraft:zombie ")) {
+						patched.add("execute if score #r bm.rng matches 59..66 run summon minecraft:zombie ~ ~ ~ {Tags:[\"bm.surge_mob\",\"bm.seen\",\"bm.snew\"]}");
+						patched.add("execute if score #r bm.rng matches 59..66 as @e[type=minecraft:zombie,tag=bm.snew,distance=..2,limit=1] at @s run function bm:mobs/blood/zombie");
+						patched.add("execute if score #r bm.rng matches 59..66 run tag @e[type=minecraft:zombie,tag=bm.snew,distance=..2] remove bm.snew");
+						patched.add("execute if score #r bm.rng matches 59..66 run return 1");
+					} else if (l.contains("matches 67..73 run return run summon minecraft:skeleton ")) {
+						patched.add("execute if score #r bm.rng matches 67..73 run summon minecraft:skeleton ~ ~ ~ {Tags:[\"bm.surge_mob\",\"bm.seen\",\"bm.snew\"]}");
+						patched.add("execute if score #r bm.rng matches 67..73 as @e[type=minecraft:skeleton,tag=bm.snew,distance=..2,limit=1] at @s run function bm:mobs/blood/skeleton");
+						patched.add("execute if score #r bm.rng matches 67..73 run tag @e[type=minecraft:skeleton,tag=bm.snew,distance=..2] remove bm.snew");
+						patched.add("execute if score #r bm.rng matches 67..73 run return 1");
+					} else if (l.contains("matches 74..78 run return run summon minecraft:spider ")) {
+						patched.add("execute if score #r bm.rng matches 74..78 run summon minecraft:spider ~ ~ ~ {Tags:[\"bm.surge_mob\",\"bm.seen\",\"bm.snew\"]}");
+						patched.add("execute if score #r bm.rng matches 74..78 as @e[type=minecraft:spider,tag=bm.snew,distance=..2,limit=1] at @s run function bm:mobs/blood/spider");
+						patched.add("execute if score #r bm.rng matches 74..78 run tag @e[type=minecraft:spider,tag=bm.snew,distance=..2] remove bm.snew");
+						patched.add("execute if score #r bm.rng matches 74..78 run return 1");
+					} else {
+						patched.add(l);
+					}
+				}
+				ls = patched;
 			}
-			ls = patched;
 		}
 		if (NORIG) return CommandFunction.fromLines(id, parser, ls);
 		List<net.minecraft.commands.execution.UnboundEntryAction<CommandSourceStack>> es = new ArrayList<>(ls.size());
