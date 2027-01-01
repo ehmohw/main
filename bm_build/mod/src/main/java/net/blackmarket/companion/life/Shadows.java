@@ -120,19 +120,19 @@ public final class Shadows {
 		if (!LIVE || p.isSpectator() || p.isCreative() || !hard(s) && !moon || score(s, "#sw_shadow", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
 		// (8.0e: Overworld Dread Shadow battles are foreshadowed by silent Watchers on Dread Nights and unlock once the player survives a Dread Night)
 		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !DreadAtmosphere.hasSurvivedDreadNight(p)) return;
-		// (8.0 / 8.1e: login grace + 50% night roll normally, but having The Shadow out at night guarantees a spawn!)
+		// (8.0 / 8.1m: 1-2 minute login grace normally, or ~20-60s when The Shadow is out at night)
 		boolean drawn = OwnShadow.out(p);
-		if (p.tickCount < (drawn ? 400 : 6000)) return;
+		if (p.tickCount < (drawn ? 400 : 1200)) return;
 		boolean dimNight = lv.dimension() == net.minecraft.world.level.Level.NETHER || lv.isDarkOutside();
 		if (!moon) {
 			long d = Ties.today();
 			if (drawn && dimNight && !Long.valueOf(d).equals(DRAWN.put(p.getUUID(), d))) {
-				NEXT.put(p.getUUID(), Math.min(NEXT.getOrDefault(p.getUUID(), Integer.MAX_VALUE), Life.now + 400 + Rooms.rnd(1000)));
+				NEXT.put(p.getUUID(), Math.min(NEXT.getOrDefault(p.getUUID(), Integer.MAX_VALUE), Life.now + 400 + Rooms.rnd(800)));
 			}
 			if (!drawn && Math.floorMod((d * 31 + p.getUUID().hashCode()) * 2654435761L >>> 9, 2) == 0) return;
 		}
 		if (moon) { if (Life.chance(.0045)) NEXT.put(p.getUUID(), 0); else if (!hard(s)) return; }
-		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + (drawn ? 400 + Rooms.rnd(1000) : 5000 + Rooms.rnd(7000))); if (Life.now < at) return;
+		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + (drawn ? 400 + Rooms.rnd(800) : Rooms.rnd(1200))); if (Life.now < at) return;
 		// (8.1e: with The Shadow out at night, don't fail just because the player stands near torches/lamps or rides Axiom — spot() still places the Shadow 28-40 blocks away in the dark, and Golden Crosses still ward normally.)
 		boolean canHere = drawn ? dimNight : dark(lv, p.blockPosition());
 		boolean ridingBlocked = p.isPassenger() && !(p.getVehicle() instanceof TamableAnimal ax && Axiom.is(ax));
