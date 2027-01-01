@@ -20,11 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GoneHomeMixin {
 	@Inject(method = "performTeleport", at = @At("HEAD"))
 	private static void bmcompanion$off(CommandSourceStack src, Entity e, ServerLevel level, double x, double y, double z, Set<Relative> rel, float yaw, float pitch, @org.jspecify.annotations.Nullable @org.spongepowered.asm.mixin.injection.Coerce Object look, CallbackInfo ci) {
-		if (!(e instanceof TamableAnimal) || y > level.getMinY() - 64 && y > -300 || !e.isVehicle()) return;
-		for (Entity r : List.copyOf(e.getPassengers())) {
-			if (!(r instanceof ServerPlayer) && !(r instanceof TamableAnimal)) continue; double px = r.getX(), py = Math.max(r.getY(), e.getY()), pz = r.getZ(); r.stopRiding(); if (r instanceof TamableAnimal t) { t.setOrderedToSit(false); t.setInSittingPose(false); }
-			BlockPos b = BlockPos.containing(px, py + 0.5, pz); for (int i = 0; i < 400 && b.getY() > level.getMinY() && level.getBlockState(b.below()).getCollisionShape(level, b.below()).isEmpty() && level.getFluidState(b.below()).isEmpty(); i++) b = b.below(); double to = b.getY() <= level.getMinY() ? py : b.getY();
-			if (r instanceof ServerPlayer p) p.connection.teleport(px, to, pz, p.getYRot(), p.getXRot()); else r.setPos(px, to, pz); r.resetFallDistance(); r.setDeltaMovement(0, 0, 0);
-		}
+		if (!(e instanceof TamableAnimal f) || y > level.getMinY() - 64 && y > -300 || !e.isVehicle()) return;
+		net.blackmarket.companion.life.Axiom.ejectRiders(f);
 	}
 }

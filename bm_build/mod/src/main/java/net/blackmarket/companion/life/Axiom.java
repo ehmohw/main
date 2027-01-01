@@ -669,7 +669,74 @@ public final class Axiom {
 	}
 	private static void seated(TamableAnimal q, boolean on) { if (q.isRemoved()) return; q.setOrderedToSit(on); q.setInSittingPose(on); q.getNavigation().stop(); }
 	private static void off(TamableAnimal f, At a) {
-		int i = 0; for (TamableAnimal q : List.copyOf(a.riders)) { seated(q, false); if (q.getVehicle() == f) { q.stopRiding(); double r = Math.toRadians(f.getYRot()), sd = i++ == 0 ? -1.9 : 1.9; Vec3 to = new Vec3(f.getX() + Math.cos(r) * sd, f.getY() + 0.1, f.getZ() + Math.sin(r) * sd); q.setPos(q.level().noCollision(q, q.getBoundingBox().move(to.subtract(q.position()))) ? to : f.position().add(0, 0.1, 0)); q.resetFallDistance(); } } a.riders.clear();
+		int i = 0; ServerLevel lv = f.level() instanceof ServerLevel s ? s : null;
+		for (TamableAnimal q : List.copyOf(a.riders)) {
+			seated(q, false);
+			if (q.getVehicle() == f) {
+				double px = q.getX(), py = Math.max(q.getY(), f.getY()), pz = q.getZ();
+				q.stopRiding();
+				if (lv != null && f.getY() < lv.getMinY() - 16) {
+					placeSafely(lv, q, px, py, pz, f.getOwner() instanceof ServerPlayer own ? own : null);
+				} else {
+					double r = Math.toRadians(f.getYRot()), sd = i++ == 0 ? -1.9 : 1.9;
+					Vec3 to = new Vec3(f.getX() + Math.cos(r) * sd, f.getY() + 0.1, f.getZ() + Math.sin(r) * sd);
+					q.setPos(q.level().noCollision(q, q.getBoundingBox().move(to.subtract(q.position()))) ? to : f.position().add(0, 0.1, 0));
+					q.resetFallDistance();
+				}
+			}
+		}
+		a.riders.clear();
+	}
+	private static void placeSafely(ServerLevel lv, Entity r, double px, double py, double pz, ServerPlayer fallbackOwner) {
+		if (py < lv.getMinY()) {
+			if (fallbackOwner != null && fallbackOwner.level() == lv && fallbackOwner.isAlive()) {
+				px = fallbackOwner.getX(); py = fallbackOwner.getY(); pz = fallbackOwner.getZ();
+			} else py = lv.getMinY() + 1;
+		}
+		BlockPos b = BlockPos.containing(px, py + 0.5, pz);
+		for (int i = 0; i < 400 && b.getY() > lv.getMinY() && lv.getBlockState(b.below()).getCollisionShape(lv, b.below()).isEmpty() && lv.getFluidState(b.below()).isEmpty(); i++) b = b.below();
+		double to = b.getY() <= lv.getMinY() ? py : b.getY();
+		if (b.getY() <= lv.getMinY() && r instanceof TamableAnimal t) {
+			if (fallbackOwner != null && fallbackOwner.level() == lv && fallbackOwner.isAlive()) {
+				px = fallbackOwner.getX(); to = fallbackOwner.getY(); pz = fallbackOwner.getZ();
+			} else {
+				t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 120, 0, true, false));
+			}
+		}
+		if (r instanceof ServerPlayer p) p.connection.teleport(px, to, pz, p.getYRot(), p.getXRot());
+		else r.setPos(px, to, pz);
+		r.resetFallDistance(); r.setDeltaMovement(0, 0, 0);
+	}
+	/** 8.1i: safely dismount every riding follower and player before a host goes home (so p308/dismiss's `on passengers run kill` or void-tp can never kill mounted followers) */
+	public static void ejectRiders(TamableAnimal f) {
+		if (f == null || !(f.level() instanceof ServerLevel lv)) return;
+		At a = ALL.get(f);
+		List<Entity> riders = new ArrayList<>(f.getPassengers());
+		if (a != null) {
+			undeck(a);
+			for (TamableAnimal q : a.riders) if (!riders.contains(q)) riders.add(q);
+			a.riders.clear();
+		}
+		if (riders.isEmpty()) return;
+		ServerPlayer hostOwner = f.getOwner() instanceof ServerPlayer own ? own : null;
+		int idx = 0;
+		for (Entity r : riders) {
+			if (r.isRemoved() || (!(r instanceof ServerPlayer) && !(r instanceof TamableAnimal))) continue;
+			double px = r.getX(), py = Math.max(r.getY(), f.getY()), pz = r.getZ();
+			if (r.getVehicle() == f) r.stopRiding();
+			if (r instanceof TamableAnimal t) {
+				seated(t, false);
+				double yaw = Math.toRadians(f.getYRot());
+				double sd = idx == 0 ? -1.4 : idx == 1 ? 1.4 : (idx - 1) * 0.9;
+				idx++;
+				double tx = f.getX() + Math.cos(yaw) * sd, tz = f.getZ() + Math.sin(yaw) * sd;
+				if (!lv.noCollision(t, t.getBoundingBox().move(tx - t.getX(), py - t.getY(), tz - t.getZ()))) { tx = px; tz = pz; }
+				ServerPlayer own = t.getOwner() instanceof ServerPlayer o ? o : hostOwner;
+				placeSafely(lv, t, tx, py, tz, own);
+			} else {
+				placeSafely(lv, r, px, py, pz, hostOwner);
+			}
+		}
 	}
 	/** its legs and its shard, for the air (jet_art.py's), or its own */
 	private static void shape(TamableAnimal f, boolean jets, boolean flat, String drill) {
@@ -749,7 +816,7 @@ public final class Axiom {
 	}
 
 	// ================================================================ the bin
-	private static final Set<String> STONE = Set.of("cobblestone", "stone", "cobbled_deepslate", "deepslate", "granite", "diorite", "andesite", "tuff", "calcite", "smooth_basalt", "basalt", "blackstone", "netherrack", "end_stone", "dripstone_block", "gravel", "sandstone", "red_sandstone");
+	private static final Set<String> STONE = Set.of("cobblestone", "stone", "cobbled_deepslate", "deepslate", "granite", "diorite", "andesite", "tuff", "calcite", "smooth_basalt", "basalt", "blackstone", "netherrack", "end_stone", "dripstone_block", "gravel", "sandstone", "red_sandstone", "cinnabar", "sulfur", "potent_sulfur");
 	private static final Set<String> GEMS = Set.of("coal", "charcoal", "redstone", "lapis_lazuli", "emerald", "diamond", "amethyst_shard", "quartz", "netherite_scrap", "ancient_debris", "echo_shard", "prismarine_shard", "prismarine_crystals", "glowstone_dust", "flint", "resin_clump");
 	private static boolean wants(ServerPlayer p, ItemStack it) {
 		int t = of(p).take; if (t == 0 || it.isEmpty() || ChaosGem.bmId(it) != null || it.has(DataComponents.CUSTOM_NAME)) return false;

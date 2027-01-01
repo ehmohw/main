@@ -76,6 +76,7 @@ public final class OneOfEach {
 		if (i == null) {
 			i = HOMES.get(id);
 			if (i != null) { for (TamableAnimal f : Crew.mine(p, 128)) if (Crew.info(f) == i) {
+				net.blackmarket.companion.life.Axiom.ejectRiders(f);
 				net.blackmarket.companion.life.Footwear.captureDismiss(p.getUUID().toString(), i.key(), f);
 				net.blackmarket.companion.life.HomeWear.captureDismiss(p.getUUID().toString(), i.key(), f);
 				LEFT.put(key(p.getUUID(), i), now);
