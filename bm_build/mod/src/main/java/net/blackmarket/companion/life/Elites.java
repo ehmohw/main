@@ -157,13 +157,23 @@ public final class Elites {
 	private static String any() { return new String[] { "fl", "vo", "sp" }[Rooms.rnd(3)]; }
 
 	/** far: it's marked where it's coming down, a good way off, and it doesn't till somebody goes there */
-	static boolean rise(ServerPlayer p, String k, boolean far) {
-		if (!(p.level() instanceof ServerLevel lv)) return false; Vec3 at = far ? Shadows.spot(lv, p, 28, 42, false) : Shadows.spot(lv, p, 10, 16, false); if (at == null || at.distanceTo(p.position()) < (far ? 24 : 8) || (far && Wards.nearPlacedJammer(lv, at, Wards.SAFE_RADIUS))) return false; Mob h = EntityTypes.HUSK.create(lv, EntitySpawnReason.EVENT); if (h == null) return false; El x = new El(); x.k = k; x.col = COL.get(k); x.host = h; x.p = p; x.eager = bait(p);
+	static boolean rise(ServerPlayer p, String k, boolean far) { return rise(p, k, far, false); }
+	static boolean rise(ServerPlayer p, String k, boolean far, boolean cmdIdle) {
+		if (!(p.level() instanceof ServerLevel lv)) return false;
+		Vec3 at;
+		if (cmdIdle) {
+			at = Shadows.commandSpot(lv, p);
+		} else {
+			at = far ? Shadows.spot(lv, p, 28, 42, false) : Shadows.spot(lv, p, 10, 16, false);
+			if (at == null || at.distanceTo(p.position()) < (far ? 24 : 8) || (far && Wards.nearPlacedJammer(lv, at, Wards.SAFE_RADIUS))) return false;
+		}
+		if (at == null) return false;
+		Mob h = EntityTypes.HUSK.create(lv, EntitySpawnReason.EVENT); if (h == null) return false; El x = new El(); x.k = k; x.col = COL.get(k); x.host = h; x.p = p; x.eager = bait(p);
 		int tier = 0; for (Life.S st : Life.crew(p)) tier = Math.max(tier, Shadows.tier(p, st.r.key)); h.setPos(at.x, at.y, at.z); face(h, p.position()); Shadows.made(h); for (String t : new String[] { HOST, "bm.seen", "bm.elite", "bm.vorn", "bm.avorn" }) h.addTag(t); h.setPersistenceRequired(); h.setSilent(true); h.setCanPickUpLoot(false); h.setPermanentlyInvulnerable(true);
 		h.setCustomName(Component.literal(NAME.get(k) + ", Elite of the Vorn").withColor(x.col)); h.setCustomNameVisible(false); double hp = Duel.health(p, 1000, 260) * (k.equals("sp") ? 1.15 : k.equals("vo") ? .92 : 1); Shadows.set(h, Attributes.MAX_HEALTH, hp); h.setHealth((float) hp); Shadows.set(h, Attributes.ATTACK_DAMAGE, 10 + 3 * tier); Shadows.set(h, Attributes.MOVEMENT_SPEED, k.equals("sp") ? .21 : .24); Shadows.set(h, Attributes.FOLLOW_RANGE, 56); Shadows.set(h, Attributes.KNOCKBACK_RESISTANCE, 1); Shadows.set(h, Attributes.ARMOR, k.equals("sp") ? 18 : 12); Shadows.set(h, Attributes.STEP_HEIGHT, 1.3); Shadows.set(h, Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0);
 		var sc = h.getAttribute(Attributes.SCALE); if (sc != null) sc.setBaseValue(1.72); h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setInvisible(true); lv.addFreshEntity(h); x.busy = Life.now + COMES; x.sky = 26;
 		x.bar = new ServerBossEvent(UUID.randomUUID(), h.getCustomName(), k.equals("fl") ? BossEvent.BossBarColor.GREEN : k.equals("vo") ? BossEvent.BossBarColor.PURPLE : BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10); ALL.add(x); if (DEBUG) BMCompanion.LOG.info("ELITE {} at {}", k, at);
-		if (!far) { p.sendSystemMessage(Component.literal("The sky hums. Something up there has picked you out.").withColor(x.col).withStyle(z -> z.withItalic(true))); begin(lv, x); return true; }
+		if (!far && !cmdIdle) { p.sendSystemMessage(Component.literal("The sky hums. Something up there has picked you out.").withColor(x.col).withStyle(z -> z.withItalic(true))); begin(lv, x); return true; }
 		x.wait = x.idled = true; h.setPermanentlyInvulnerable(false); h.addTag(Duel.IDLE); h.addTag("bm.named"); x.sky = 0; x.rig = new Rig(lv, k, at); x.rig.set("kneel", 1); x.rig.light(3); x.sign = put(lv, x, at, "beam", .01f, 0); x.held.remove(x.sign); column(x.sign, .5f, 3.4f, 20); snd(lv, p.position(), "drop", 1.4, .8); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 70, 20)); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("Approach to fight, or walk away").withColor(0xB8C8C0))); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(NAME.get(k)).withColor(x.col)));
 		p.sendSystemMessage(Component.literal("The sky hums. An Elite of the Vorn is down, and its lights are off, " + (int) at.distanceTo(p.position()) + " blocks to the " + Shadows.wind(p, at) + ". ").withColor(x.col).append(Component.literal("It won't move till you do. Come close and you've ten seconds to back away; shoot it, and you've none. Keep away, and in a minute it'll be gone.").withColor(0xC8C8C8))); return true;
 	}
@@ -534,7 +544,8 @@ public final class Elites {
 		Mob h = x.host; x.busy = Life.now + 60; snd(lv, h.position(), "laugh", 1.6, .8); for (int k = 0; k < 40; k++) then(x, k, () -> { if (!t.isAlive()) return; Vec3 v = t.position().subtract(h.position()).multiply(1, 0, 1); double d = v.length(); if (d > 2.8) { h.move(MoverType.SELF, v.scale(Math.min(.55, d - 2.6) / d).add(0, -.1, 0)); h.needsSync = true; } face(h, t.position()); }); then(x, 24, () -> x.rig.set("wind3", .2f)); then(x, 43, () -> x.rig.set("hit3", .85f)); then(x, 44, () -> { arc(lv, x, 1.45f, 2.2f); if (x.snare != null) x.snare.blow(lv, h); }); then(x, 56, () -> x.rig.set("", .2f));
 	}
 	/** (/bmcompanion town flayer ...) */
-	static boolean now(ServerPlayer p, String k) { return !on(p) && rise(p, k, false); }
+	/** 8.2q: /bmcompanion town flayer|voice|splicer spawns ~17 blocks away (outside the 15-block countdown zone) in idle mode so you can initiate normally. */
+	static boolean now(ServerPlayer p, String k) { return !on(p) && rise(p, k, false, true); }
 	static boolean turn(ServerPlayer p) { for (El x : ALL) if (x.p == p && Life.now - x.born > COMES && x.dying == 0 && x.rageAt == 0) { x.host.setHealth(x.host.getMaxHealth() * .5f); x.hide.skip(x.host); worse(x); return true; } return false; }
 	static boolean force(ServerPlayer p, int k) { for (El x : ALL) if (x.p == p && x.dying == 0) { x.verse.clear(); x.verse.add(k); x.second = 2; x.rest = 0; return true; } return false; }
 }

@@ -170,15 +170,50 @@ public final class Shadows {
 	/** and who isn't frightened of it (the owner: "Lightbringer is one of the few followers not afraid.") */
 	static final java.util.Set<String> BRAVE = java.util.Set.of("fract", "lightbringer", "axiom", "omega", "sovereign", "leo");
 	/** up out of the ground */
+	/** 8.2q: Find clear ground ~17 blocks ahead of the player (strictly outside the 15-block countdown ring) for summon commands. */
+	static Vec3 commandSpot(ServerLevel lv, ServerPlayer p) {
+		double baseYaw = Math.toRadians(p.getYRot());
+		double[] offsets = { 0, 15, -15, 30, -30, 45, -45, 70, -70, 105, -105, 145, -145, 180 };
+		double[] dists = { 17.0, 18.0, 16.5, 19.0 };
+		for (double deg : offsets) {
+			double a = baseYaw + Math.toRadians(deg);
+			double fx = -Math.sin(a), fz = Math.cos(a);
+			for (double dist : dists) {
+				BlockPos q = BlockPos.containing(p.getX() + fx * dist, p.getY() + 14, p.getZ() + fz * dist);
+				for (int y = 0; y < 28; y++) {
+					BlockPos b = q.below(y);
+					if (!lv.isLoaded(b)) break;
+					if (lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), net.minecraft.core.Direction.UP)
+							&& lv.getBlockState(b).getCollisionShape(lv, b).isEmpty()
+							&& lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty()
+							&& lv.getFluidState(b).isEmpty()) {
+						Vec3 cand = Vec3.atBottomCenterOf(b);
+						if (cand.distanceTo(p.position()) >= 16.0) return cand;
+					}
+				}
+			}
+		}
+		Vec3 any = spot(lv, p, 16.5, 20.0, false, true);
+		if (any != null && any.distanceTo(p.position()) >= 16.0) return any;
+		return floor(lv, p.position().add(-Math.sin(baseYaw) * 17.0, 0, Math.cos(baseYaw) * 17.0));
+	}
+
 	/** far: 6.9, the owner: "They should never spawn on top of the player. They should spawn at a distance where they can't lock on to the player, with a warning appearing to the player so they can choose to engage or flee" */
-	static boolean rise(ServerPlayer p, Life.S st, boolean far) { return rise(p, st, far, false); }
-	static boolean rise(ServerPlayer p, Life.S st, boolean far, boolean ignoreCross) {
+	static boolean rise(ServerPlayer p, Life.S st, boolean far) { return rise(p, st, far, false, false); }
+	static boolean rise(ServerPlayer p, Life.S st, boolean far, boolean ignoreCross) { return rise(p, st, far, ignoreCross, false); }
+	static boolean rise(ServerPlayer p, Life.S st, boolean far, boolean ignoreCross, boolean cmdIdle) {
 		if (!(p.level() instanceof ServerLevel lv)) return false;
 		Bodies.Body body = st != null && st.f.isAlive() ? Bodies.of(st.f) : null;
-		Vec3 at = far ? spot(lv, p, 28, 40, true, ignoreCross) : spot(lv, p, 9, 14, true, ignoreCross);
-		if (at == null) at = far ? spot(lv, p, 24, 42, false, ignoreCross) : spot(lv, p, 8, 16, false, ignoreCross);
-		if (at == null && ignoreCross) at = floor(lv, p.position().add(-Math.sin(Math.toRadians(p.getYRot())) * (far ? 28 : 10), 0, Math.cos(Math.toRadians(p.getYRot())) * (far ? 28 : 10)));
-		if (at == null || (!ignoreCross && at.distanceTo(p.position()) < (far ? 22 : 7))) return false;
+		Vec3 at;
+		if (cmdIdle) {
+			at = commandSpot(lv, p);
+		} else {
+			at = far ? spot(lv, p, 28, 40, true, ignoreCross) : spot(lv, p, 9, 14, true, ignoreCross);
+			if (at == null) at = far ? spot(lv, p, 24, 42, false, ignoreCross) : spot(lv, p, 8, 16, false, ignoreCross);
+			if (at == null && ignoreCross) at = floor(lv, p.position().add(-Math.sin(Math.toRadians(p.getYRot())) * (far ? 28 : 10), 0, Math.cos(Math.toRadians(p.getYRot())) * (far ? 28 : 10)));
+			if (at == null || (!ignoreCross && at.distanceTo(p.position()) < (far ? 22 : 7))) return false;
+		}
+		if (at == null) return false;
 		Mob h = EntityTypes.HUSK.create(lv, EntitySpawnReason.EVENT); if (h == null) return false;
 		int tier = st != null ? Math.max(1, tier(p, st.r.key)) : 3;
 		TamableAnimal ref = st != null ? st.f : WorldEnd.findActivePet(p);
@@ -195,7 +230,7 @@ public final class Shadows {
 		if (as.isEmpty()) { film(x); dress(lv, x); } else { x.as = as; x.pup = new OwnShadow.Puppet(lv, p, as, at); x.name = OwnShadow.label(as); h.setCustomName(Component.literal("Dread Shadow of " + (x.name.startsWith("The ") ? "the " + x.name.substring(4) : x.name)).withColor(0xB01838)); }
 		x.bar = new ServerBossEvent(UUID.randomUUID(), h.getCustomName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6); ALL.add(x);
 		x.first = st; x.tier = tier; x.eager = bait(p); x.sink = (float) x.tall + .4f; h.setPermanentlyInvulnerable(true);
-		if (!far) return begin(lv, x);
+		if (!far && !cmdIdle) return begin(lv, x);
 		x.wait = x.idled = true; x.sink = 0; h.setPermanentlyInvulnerable(false); h.addTag(Duel.IDLE); h.addTag("bm.named"); h.setTarget(null); x.rift = show(lv, at.add(0, .06, 0), "dsh_rift", 2.1f, 0); int d = (int) at.distanceTo(p.position()); snd(lv, p.position(), "whisper", .3, .8); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(40, 60, 30));          /* (7.9c, the owner: "a bit loud ... so I don't get jump scurt lol") */ p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("A Dread Shadow is near. Approach to fight, or walk away").withColor(0xB07080))); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(" ")));
 		p.sendSystemMessage(Component.literal("A Dread Shadow is waiting, " + d + " blocks to the " + wind(p, at) + ". It has " + x.name + "'s shape. ").withColor(0xB01838).append(Component.literal("It won't move till you do. Enter its outer ring and you've ten seconds to back away; step too close or attack it, and battle begins immediately. Keep away, and in a minute it'll be gone.").withColor(0xC8C8C8)));
 		return true;
@@ -903,12 +938,13 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 	static boolean turn(ServerPlayer p) { for (Sh x : ALL) if (x.p == p && Life.now - x.born > COMES && x.dying == 0 && x.rageAt == 0) { x.host.setHealth(x.host.getMaxHealth() * .5f); x.hide.skip(x.host); worse(x); return true; } return false; }
 	static boolean force(ServerPlayer p, int k) { for (Sh x : ALL) if (x.p == p && Life.now - x.born > COMES && x.dying == 0) { x.verse.clear(); x.verse.add(k); x.second = 2; x.rest = 0; return true; } return false; }
 	/** (/bmcompanion town shadow) — admin force-summon bypasses Golden Cross ward & works even with no crew nearby */
+	/** 8.2q: /bmcompanion town shadow spawns ~17 blocks away (outside the 15-block countdown zone) in idle mode so you can initiate normally. */
 	static boolean now(ServerPlayer p) { return now(p, false); }
 	static boolean now(ServerPlayer p, boolean far) {
 		Life.S b = best(p);
 		if (b == null) for (Life.S st : Life.crew(p)) if (st.f.isAlive() && Bodies.of(st.f) instanceof Bodies.Body) { b = st; break; }
 		if (b == null) for (Life.S st : Life.crew(p)) if (st.f.isAlive()) { b = st; break; }
-		return rise(p, b, far, true);
+		return rise(p, b, far, true, !far);
 	}
 	/** (/bmcompanion town shadowcheck) — report why natural Dread Shadow spawns are or aren't eligible right now */
 	static String diagnose(ServerPlayer p) {
