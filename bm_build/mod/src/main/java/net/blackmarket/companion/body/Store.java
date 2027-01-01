@@ -142,21 +142,28 @@ public final class Store {
 				}
 				ls = patched;
 			} else if (path.equals("p130/carry/start")) {
-				// 8.2k: Update Wraithfire Emma carry hint for Shift-descent + Shift+Space dismount
+				// 8.2l: Update Wraithfire Emma carry hint for WASD, sprint boost, ground Space charge launch, Shift descent, Shift+Space land
 				List<String> patched = new ArrayList<>(ls.size());
-				for (String l : ls) patched.add(l.replace("Sneak to land.", "Hold Shift to sink; Shift + Space to land."));
+				for (String l : ls) {
+					l = l.replace("Walk forward to fly; look up (or jump) to rise, down to sink; let go to hover. ",
+						"WASD to fly, Sprint to boost, Space to rise (hold on ground to charge launch!), Shift to sink. ");
+					l = l.replace("Sneak to land.", "Shift + Space to land.");
+					patched.add(l);
+				}
 				ls = patched;
 			} else if (path.equals("p130/carry/tick")) {
-				// 8.2k: Hold Shift (without Space) descends smoothly while carried by Wraithfire Emma; Shift+Space dismounts without a stray jump tick.
-				List<String> patched = new ArrayList<>(ls.size() + 1);
+				// 8.2l: Wraithfire Emma carry movement (equal-speed WASD, sprint boost, Shift descent, ground Space charge launch)
+				// is now driven natively in Java by life/Mounts.emmaCarry; keep only passenger/form guards, pose flags, and ambient flame here.
+				List<String> patched = new ArrayList<>(8);
 				for (String l : ls) {
-					if (l.contains("if predicate bm:p26/jump_key run scoreboard players set #jp bm.rng 1")) {
-						patched.add(l.replace("if predicate bm:p26/jump_key run ", "if predicate bm:p26/jump_key unless predicate bm:p2/ht_sneak_key run "));
-					} else {
+					if (l.startsWith("scoreboard players set #rid ")
+						|| l.contains("scoreboard players set #rid ")
+						|| l.contains("function bm:p130/carry/end")
+						|| l.contains("function bm:p130/carry/drop")
+						|| l.contains("Sitting set value 1b")
+						|| l.contains("NoGravity set value 1b")
+						|| l.contains("particle minecraft:soul_fire_flame")) {
 						patched.add(l);
-						if (l.contains("if score #pitch bm.rng matches 40.. run scoreboard players set #vy bm.rng -1")) {
-							patched.add("execute on passengers if predicate bm:p2/ht_sneak_key unless predicate bm:p26/jump_key run scoreboard players set #vy bm.rng -1");
-						}
 					}
 				}
 				ls = patched;
