@@ -224,7 +224,7 @@ def generate(G):
             'active_effects': [{'id': 'minecraft:invisibility', 'amplifier': B(0), 'duration': Int(-1), 'show_particles': B(0)},
                                {'id': 'minecraft:resistance', 'amplifier': B(10), 'duration': Int(-1), 'show_particles': B(0)},
                                {'id': 'minecraft:fire_resistance', 'amplifier': B(0), 'duration': Int(-1), 'show_particles': B(0)}],
-            'attributes': [{'id': 'minecraft:max_health', 'base': 1024.0}, {'id': 'minecraft:movement_speed', 'base': 0.33},
+            'attributes': [{'id': 'minecraft:max_health', 'base': 1024.0}, {'id': 'minecraft:movement_speed', 'base': 0.385},
                            {'id': 'minecraft:follow_range', 'base': 72.0}, {'id': 'minecraft:attack_damage', 'base': 0.0},
                            {'id': 'minecraft:attack_knockback', 'base': 0.0}, {'id': 'minecraft:knockback_resistance', 'base': 1.0},
                            {'id': 'minecraft:step_height', 'base': 1.1}, {'id': 'minecraft:safe_fall_distance', 'base': 64.0},

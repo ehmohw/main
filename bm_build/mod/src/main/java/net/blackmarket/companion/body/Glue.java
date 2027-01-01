@@ -83,6 +83,7 @@ public final class Glue {
 		net.blackmarket.companion.life.WorldEnd.syncParts(level);
 		net.blackmarket.companion.life.MireGround.place(level);
 		DreadStalker.syncParts(level);
+		net.blackmarket.companion.life.DreadChains.sync(level);
 		net.blackmarket.companion.life.Life.worn(level);
 		net.blackmarket.companion.life.Shadows.each(level); net.blackmarket.companion.life.OwnShadow.each(level); net.blackmarket.companion.life.Watchers.each(level); net.blackmarket.companion.life.Ferro.each(level); net.blackmarket.companion.life.Elites.each(level); net.blackmarket.companion.life.OwnElite.each(level);
 		net.blackmarket.companion.life.Classic.each(level);

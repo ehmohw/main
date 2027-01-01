@@ -27,6 +27,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -174,6 +175,13 @@ public final class DreadStalker {
 			if (!mob.entityTags().contains("bm.stk_ai")) {
 				mob.addTag("bm.stk_ai");
 				((MobGoalsAccess) mob).bm$targets().removeAllGoals(g -> true);
+			}
+
+			// 8.2h: Faster Dread Night Stalkers (~5.0 b/s: faster than walking 4.32 b/s, still cleanly out-sprintable at 5.61 b/s)
+			if (!mob.entityTags().contains("bm.stk_spd")) {
+				mob.addTag("bm.stk_spd");
+				var spd = mob.getAttribute(Attributes.MOVEMENT_SPEED);
+				if (spd != null && spd.getBaseValue() < 0.385) spd.setBaseValue(0.385);
 			}
 
 			// Suppress datapack's 3-second fake player_attack hurt stutter; we maintain quarry targeting cleanly in Java

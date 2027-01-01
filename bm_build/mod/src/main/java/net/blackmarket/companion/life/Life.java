@@ -168,6 +168,7 @@ public final class Life {
 		Barefoot.init();   // [feet]
 		Essences.init();
 		Wards.init();
+		DreadChains.init();
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Pranks::load);
 		net.blackmarket.companion.body.Present.watch("bm.apend"); net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((e, lv) -> Shadows.load(e));
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(sv -> { if (Roster.ready()) { Pranks.run(); Radiance.run(); Cosmos.run(); Mending.run(); AxiomPlus.sweep(); Shadows.sweep(sv); Pocket.run(); GameFight.run(); Heiress.run(); Duel.tick(sv); Wards.tick(sv); Shadows.tick(sv); Elites.tick(sv); OwnElite.tick(sv); Hunters.tick(sv); AxiomFire.tick(); Watchers.tick(sv); OwnShadow.tick(sv); Ferro.tick(sv); Dragging.tick(sv); HeroFlight.run(); try { Duo.run(); Zoomies.run(); Outside.run(); Concert.run(); Museum.run(sv); Steve.run(); Heirlooms.tick(sv); Smudge.run(); Axiom.run(); HeroArts.run(sv); Buddies.run(); Baking.saved(); Lounge.run(); Care.run(); Band.play(); Holidays.run(); Nights.run(); Tricks.run(); Trimmings.run(); Decor.doors(); Quiet.doors(sv); for (ServerPlayer q : sv.getPlayerList().getPlayers()) March.run(q); } catch (Exception x) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the household", x); } } });

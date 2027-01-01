@@ -227,7 +227,7 @@ public final class Duel {
 	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); }
 	/** (Life, every tick, before the fights) */
 	static void tick(MinecraftServer s) {
-		Nulls.tick(s); Riders.tick(); DreadAtmosphere.tick(s);
+		Nulls.tick(s); Riders.tick(); DreadAtmosphere.tick(s); DreadChains.tick(s);
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) { float[] a = ARM.computeIfAbsent(p.getUUID(), k -> new float[] { 0, -1000, 0 }); float w = p.isSwinging() ? p.getSwingAnimation(1f) : 0; boolean sw = p.isSwinging(), bl = p.isBlocking(); if (sw && (a[0] <= 0 || w < a[0] - .01f) || bl && a[2] == 0) a[1] = Life.now; a[0] = sw ? Math.max(.001f, w) : 0; a[2] = bl ? 1 : 0; dry(p); }
 		NUL.entrySet().removeIf(e -> Life.now - e.getValue().at > 30);
 	}
