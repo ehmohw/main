@@ -89,7 +89,8 @@
 		"HeldMixin",
 		"PortalMixin",
 		"GoneHomeMixin",
-		"RideHandsMixin"
+		"RideHandsMixin",
+		"FlightDismountMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

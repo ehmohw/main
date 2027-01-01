@@ -66,6 +66,13 @@ public final class Mounts {
 			if (box.contains(a) || box.clip(a, a.add(p.getLookAngle().scale(5.5))).isPresent()) { WAIT.put(p.getUUID(), new Up(st.f, Life.now + 100)); p.sendOverlayMessage(Component.literal("Let go of sneak to climb on.").withColor(0xE8D8B0)); return; }
 		}
 	}
+	/** 8.2k: Riding Axiom (as owner) or carried by Wraithfire Emma uses Shift to descend and Shift + Space to dismount. */
+	public static boolean usesShiftDescent(ServerPlayer p) {
+		if (!(p.getVehicle() instanceof TamableAnimal f)) return false;
+		if (f.entityTags().contains("bm.emmapet") && f.entityTags().contains("bm.emcar")) return true;
+		return Crewed.key(f).equals("axiom") && f.getOwner() == p;
+	}
+
 	/** (Axiom.run: each tick, before it's sent) */
 	static void run(MinecraftServer s) {
 		if (!WAIT.isEmpty()) for (ServerPlayer p : s.getPlayerList().getPlayers()) {

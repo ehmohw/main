@@ -141,6 +141,25 @@ public final class Store {
 					patched.add(l);
 				}
 				ls = patched;
+			} else if (path.equals("p130/carry/start")) {
+				// 8.2k: Update Wraithfire Emma carry hint for Shift-descent + Shift+Space dismount
+				List<String> patched = new ArrayList<>(ls.size());
+				for (String l : ls) patched.add(l.replace("Sneak to land.", "Hold Shift to sink; Shift + Space to land."));
+				ls = patched;
+			} else if (path.equals("p130/carry/tick")) {
+				// 8.2k: Hold Shift (without Space) descends smoothly while carried by Wraithfire Emma; Shift+Space dismounts without a stray jump tick.
+				List<String> patched = new ArrayList<>(ls.size() + 1);
+				for (String l : ls) {
+					if (l.contains("if predicate bm:p26/jump_key run scoreboard players set #jp bm.rng 1")) {
+						patched.add(l.replace("if predicate bm:p26/jump_key run ", "if predicate bm:p26/jump_key unless predicate bm:p2/ht_sneak_key run "));
+					} else {
+						patched.add(l);
+						if (l.contains("if score #pitch bm.rng matches 40.. run scoreboard players set #vy bm.rng -1")) {
+							patched.add("execute on passengers if predicate bm:p2/ht_sneak_key unless predicate bm:p26/jump_key run scoreboard players set #vy bm.rng -1");
+						}
+					}
+				}
+				ls = patched;
 			} else if (path.equals("p152/tick") || path.equals("p152/near")) {
 				// 8.2j: Scorching Arachno-Lantern battle music (bm:music.boss_blood) is now driven smoothly by life/ArachnoLantern + BattleMusic.
 				List<String> patched = new ArrayList<>(ls.size());
