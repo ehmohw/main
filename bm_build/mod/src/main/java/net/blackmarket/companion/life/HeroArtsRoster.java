@@ -328,25 +328,22 @@ final class HeroArtsRoster {
 		DustParticleOptions d2 = new DustParticleOptions("wf".equals(m.form) ? 0x1A78F0 : 0xC6F4FF, 1.15f);
 
 		if (m.tick == 1) {
-			m.caster.setNoGravity(true);
-			m.movedAir = true;
 			m.anchor = m.caster.position();
 		}
+		// 8.2e: Grounded trident charge & heroic shockwave slam (eliminates diagonal no-gravity flight desync that separated Leo's rig!)
 		if (m.tick <= 14) {
-			double u = m.tick / 14.0;
-			Vec3 p = m.anchor.lerp(m.aim, u * 0.72).add(0, Math.sin(u * Math.PI) * 2.6, 0);
-			m.caster.setDeltaMovement(p.subtract(m.caster.position()).scale(0.55));
-			HeroArts.syncVel(m.caster);
+			m.caster.getNavigation().stop();
+			m.caster.setDeltaMovement(0, Math.min(0, m.caster.getDeltaMovement().y), 0);
 			HeroArts.lockYaw(m.caster, m.yaw);
-			m.lv.sendParticles(d1, m.caster.getX(), m.caster.getY() + 0.6, m.caster.getZ(), 4, 0.3, 0.3, 0.3, 0);
+			double a = m.tick * 0.55;
+			m.lv.sendParticles(d1, m.caster.getX() + Math.cos(a) * 0.85, m.caster.getY() + 0.4 + m.tick * 0.08, m.caster.getZ() + Math.sin(a) * 0.85, 3, 0.15, 0.15, 0.15, 0);
+			m.lv.sendParticles(ParticleTypes.SPLASH, m.caster.getX(), m.caster.getY() + 0.8, m.caster.getZ(), 4, 0.35, 0.3, 0.35, 0.04);
 			return false;
 		}
 		if (m.tick == 15) {
-			m.caster.setNoGravity(false);
-			m.caster.resetFallDistance();
 			m.caster.setDeltaMovement(Vec3.ZERO);
-			HeroArts.syncVel(m.caster);
-			if (m.lifeState != null) Life.gesture(m.caster, "ha_slam", 20, -1);
+			HeroArts.lockYaw(m.caster, m.yaw);
+			if (m.lifeState != null) Life.gesture(m.caster, "ha_slam", 22, -1);
 			double rad = Math.toRadians(m.yaw);
 			Vec3 fwd = new Vec3(-Math.sin(rad), 0, Math.cos(rad));
 			Vec3 base = m.caster.position();

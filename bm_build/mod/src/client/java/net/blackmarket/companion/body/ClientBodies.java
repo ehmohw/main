@@ -108,6 +108,17 @@ public final class ClientBodies {
 
 	/** is this a custom host, or one of its click boxes? (its plain box no longer counts: its body does) */
 	public static boolean member(Entity e) { return MEMBERS.contains(e.getId()); }
+	/** 8.2e: true ONLY if this member's body actually has pickable Geom shapes — otherwise keep vanilla raycast on its click box (e.g. World's End bm.wehit)! */
+	public static boolean pickableMember(ClientLevel level, Entity e) {
+		if (!MEMBERS.contains(e.getId())) return false;
+		int hid = hostOf(e);
+		Ref r = hid >= 0 ? BY_HOST.get(hid) : null;
+		if (r == null) return false;
+		for (int pid : r.parts) {
+			if (level.getEntity(pid) instanceof Display d && !d.isRemoved() && Geom.boxesOf(d) != null) return true;
+		}
+		return false;
+	}
 
 	/** 3.2n: a custom mob's host - never drawn: its body is the model (the owner: "I still see invisible wolves") */
 	/** whose click box that is (or itself): its host's id, or -1 */

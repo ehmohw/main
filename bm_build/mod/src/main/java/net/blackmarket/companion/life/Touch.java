@@ -98,8 +98,8 @@ final class Touch {
 			Entity e = target instanceof Interaction i ? owner(i, p) : target;
 			if (!p.isShiftKeyDown() && !(e instanceof TamableAnimal t && Crew.info(t) instanceof Crew.Info who && FEMALE_FOLLOWERS.contains(who.key()) && ChaosGem.bmId(p.getMainHandItem()) == null && isFlower(p.getMainHandItem(), BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).toString()))) return InteractionResult.PASS;      // (flowers are only ever for giving: no need to sneak)
 			if (!(e instanceof TamableAnimal f) || f.getOwner() != p && !Rooms.yours(p, f)) return InteractionResult.PASS;      // (at home it's its stand's, and yours all the same)
-			// ChaosGem handles its own Sneak+Right-Click (wardrobe/mineral feed/pet)
-			if (f.entityTags().contains(ChaosGem.HOST_TAG)) return InteractionResult.PASS;
+			// ChaosGem & WorldEnd handle their own right-clicks (pet / feed / sit / menu)
+			if (f.entityTags().contains(ChaosGem.HOST_TAG) || f.entityTags().contains(WorldEnd.HOST_TAG)) return InteractionResult.PASS;
 			Life.S st = Life.state(f);
 			Life.stopHum(f);
 			ItemStack held = p.getMainHandItem();

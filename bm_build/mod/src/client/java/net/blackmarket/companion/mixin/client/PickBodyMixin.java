@@ -24,7 +24,7 @@ public class PickBodyMixin {
 		LocalPlayer self = (LocalPlayer) (Object) this;
 		if (camera == null || !(camera.level() instanceof net.minecraft.client.multiplayer.ClientLevel level)) return;
 		HitResult got = cir.getReturnValue();
-		boolean plain = got instanceof EntityHitResult eh && ClientBodies.member(eh.getEntity());
+		boolean plain = got instanceof EntityHitResult eh && ClientBodies.pickableMember(level, eh.getEntity());
 		Vec3 eye = camera.getEyePosition(pt);
 		double range = self.entityInteractionRange();
 		Vec3 to = eye.add(camera.getViewVector(pt).scale(range));

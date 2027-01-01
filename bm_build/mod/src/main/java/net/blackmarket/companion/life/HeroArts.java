@@ -187,6 +187,10 @@ public final class HeroArts {
 	}
 	private static final Map<UUID, FrozenMob> FROZEN = new HashMap<>();
 
+	static boolean isBusy(UUID id) {
+		return ACTIVE.containsKey(id) || HeroArtsRoster.isBusy(id) || HeroArtsRoster2.isBusy(id);
+	}
+
 	public static void stopping() {
 		for (Act a : List.copyOf(ACTIVE.values())) cleanup(a);
 		ACTIVE.clear();

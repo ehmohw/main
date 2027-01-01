@@ -445,7 +445,7 @@ public final class WorldEnd {
 			return InteractionResult.SUCCESS;
 		});
 
-		// Right-click World's End (Normal -> Sit/Stand, Shift+Right-click -> Pet!) or pick up placed doll
+		// Right-click World's End (Normal -> Sit/Stand, Food/Offering -> Feed, Shift+Right-click -> Pet / Menu) or pick up placed doll
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
 			if (!(level instanceof ServerLevel sl)) return InteractionResult.PASS;
@@ -456,8 +456,18 @@ public final class WorldEnd {
 			if (w == null) return InteractionResult.PASS;
 			PetState ps = PETS.get(w.getUUID());
 			if (ps == null || !p.getUUID().equals(ps.owner)) return InteractionResult.PASS;
+			ItemStack held = p.getMainHandItem();
+			String bm = ChaosGem.bmId(held);
 			if (p.isShiftKeyDown()) {
-				petWorldEnd(p, w, ps);
+				if (ITEM_ID.equals(bm)) {
+					openMenu(p);
+				} else if (!held.isEmpty() && tryFeed(p, w, ps, held)) {
+					return InteractionResult.SUCCESS;
+				} else {
+					petWorldEnd(p, w, ps);
+				}
+			} else if (!held.isEmpty() && tryFeed(p, w, ps, held)) {
+				return InteractionResult.SUCCESS;
 			} else {
 				toggleSit(p, w, ps);
 			}
@@ -472,6 +482,40 @@ public final class WorldEnd {
 			}
 			return InteractionResult.PASS;
 		});
+	}
+
+	/** 8.2e: Feeding & offerings for World's End (any vanilla food, gold, diamond, amethyst, clock, or star; blocks Bond 100 heirlooms). */
+	private static boolean tryFeed(ServerPlayer p, Wolf w, PetState ps, ItemStack held) {
+		if (held == null || held.isEmpty()) return false;
+		if (Bond100.is(held)) {
+			p.sendOverlayMessage(Component.literal("You can't give away a Bond 100 Heirloom.").withColor(0xFFE08A));
+			return true;
+		}
+		String bm = ChaosGem.bmId(held);
+		boolean isFood = held.has(DataComponents.FOOD) && (bm == null || held.is(Items.GOLDEN_APPLE) || held.is(Items.ENCHANTED_GOLDEN_APPLE));
+		boolean isTreasure = bm == null && (held.is(Items.GOLD_INGOT) || held.is(Items.DIAMOND) || held.is(Items.AMETHYST_SHARD) || held.is(Items.CLOCK) || held.is(Items.NETHER_STAR) || held.is(Items.GLOWSTONE_DUST));
+		if (!isFood && !isTreasure) return false;
+		if (!(w.level() instanceof ServerLevel sl)) return false;
+
+		int xp = held.is(Items.NETHER_STAR) || held.is(Items.ENCHANTED_GOLDEN_APPLE) ? 45
+			: held.is(Items.DIAMOND) || held.is(Items.GOLDEN_APPLE) || held.is(Items.CLOCK) ? 24
+			: isTreasure ? 16 : 12;
+		float healAmt = isTreasure ? 40.0f : 28.0f;
+		if (!p.getAbilities().instabuild) held.shrink(1);
+
+		w.heal(healAmt);
+		ps.happyAnim = 36;
+		Bonds.gain(p.getUUID(), KEY, xp);
+		Bonds.touch();
+		sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 2.35, w.getZ(), 7, 0.45, 0.35, 0.45, 0.02);
+		sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 1.8, w.getZ(), 14, 0.4, 0.45, 0.4, 0.05);
+		sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.35f);
+		String reply = held.is(Items.CLOCK) ? "A tiny sibling of my own dial. I will treasure every tick."
+			: isTreasure ? "Refined matter, polished by eras. Thank you, mortal."
+			: ps.aspect == 3 ? "A small warmth against the dark. ...Accepted."
+			: "Sweetness offered in good faith. My gratitude, friend.";
+		sayWE(w, p, reply, Chatter.Kind.ANSWER);
+		return true;
 	}
 
 	private static Wolf resolveHost(Entity target) {
