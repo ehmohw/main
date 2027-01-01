@@ -66,6 +66,7 @@ public final class Glue {
 
 	/** 3.5i: invoked from SyncBodiesMixin right before ChunkMap.sendEntityChanges() so all parts go out in sync */
 	public static void beforeSend(ServerLevel level) {
+		if (net.blackmarket.companion.Perf.enabled && level.players().isEmpty()) return;
 		net.blackmarket.companion.life.Life.holdSleepers();
 		Places.run(level);
 		glue(level);

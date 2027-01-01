@@ -36,6 +36,7 @@ public class BMCompanion implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		Park.init();                                        // (3.4m: nobody is saved inside the pack's worlds - Park)
+		Perf.init();                                        // (8.2g: server-tick performance optimizations & runtime failsafe)
 		ServerTickEvents.START_SERVER_TICK.register(BMCompanion::markPresent);
 		net.blackmarket.companion.body.Slim.init();        // (3.6t: the datapack takes a gigabyte less memory)
 		net.blackmarket.companion.body.Clicks.init();      // (3.4n: clicks on the pack's interactions answered as they happen - modclick.py)
@@ -104,7 +105,7 @@ public class BMCompanion implements ModInitializer {
 				.append(b.targets.size() == 1 && b.targets.get(0) == b.host ? "it" : b.targets.size() + " click box" + (b.targets.size() == 1 ? "" : "es"));
 			src.sendSuccess(() -> Component.literal(sb.toString()), false);
 			return near.size();
-		})).then(net.blackmarket.companion.body.Switches.command()).then(net.blackmarket.companion.body.Ufos.command()).then(net.blackmarket.companion.life.Axiom.command()).then(net.blackmarket.companion.life.WorldEnd.command()).then(net.blackmarket.companion.life.Heirlooms.command()).then(net.blackmarket.companion.life.Barefoot.command()).then(net.blackmarket.companion.life.Barefoot.polishMenuCommand()).then(net.blackmarket.companion.life.Barefoot.unlockShoesCommand()).then(net.blackmarket.companion.life.RoomManager.command()).then(Commands.literal("bond100").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN))).then(Commands.literal("chef").executes(ctx -> {
+		})).then(net.blackmarket.companion.body.Switches.command()).then(net.blackmarket.companion.body.Ufos.command()).then(Perf.command()).then(net.blackmarket.companion.life.WorldEnd.command()).then(net.blackmarket.companion.life.Heirlooms.command()).then(net.blackmarket.companion.life.Barefoot.command()).then(net.blackmarket.companion.life.Barefoot.polishMenuCommand()).then(net.blackmarket.companion.life.Barefoot.unlockShoesCommand()).then(net.blackmarket.companion.life.RoomManager.command()).then(Commands.literal("bond100").requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN))).then(Commands.literal("chef").executes(ctx -> {
 			net.minecraft.server.level.ServerPlayer p = ctx.getSource().getPlayerOrException();
 			net.blackmarket.companion.life.Bond100.giveChefCarrot(p);
 			ctx.getSource().sendSuccess(() -> Component.literal("Gave Chef's Endless Golden Carrot."), false);

@@ -52,7 +52,7 @@ public final class OwnElite {
 		MinecraftServer s = p.level().getServer(); if (from != s) { from = s; known = new HashMap<>(); file = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data").resolve("bmcompanion_suits.json"); try { if (java.nio.file.Files.exists(file)) { Map<String, Known> k = new com.google.gson.Gson().fromJson(java.nio.file.Files.readString(file), new com.google.gson.reflect.TypeToken<Map<String, Known>>() {}.getType()); if (k != null) known = k; } } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: bmcompanion_suits.json", e); } }
 		return known.computeIfAbsent(p.getStringUUID(), k -> new Known());
 	}
-	private static void save() { try { java.nio.file.Files.createDirectories(file.getParent()); java.nio.file.Files.writeString(file, new com.google.gson.Gson().toJson(known)); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: your suit wasn't kept", e); } }
+	private static void save() { if (file != null) net.blackmarket.companion.Perf.writeAtomic(file, new com.google.gson.Gson().toJson(known)); }
 	private static ItemStack thing(String id, String name, int col, int n, String... lore) {
 		ItemStack it = new ItemStack(Items.PAPER, n); it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", id)); it.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(s -> s.withColor(col).withItalic(false))); it.set(DataComponents.LORE, new ItemLore(java.util.Arrays.stream(lore).map(l -> (Component) Component.literal(l).withStyle(s -> s.withColor(0xA0B0A8).withItalic(false))).toList()));
 		CompoundTag t = new CompoundTag(); t.putString("bm", id); it.set(DataComponents.CUSTOM_DATA, CustomData.of(t)); return it;

@@ -134,7 +134,7 @@ public final class Keep {
 	}
 
 	static void tick(MinecraftServer s) {
-		if (s.getTickCount() % 20 != 0 || Glue.flag(s, "#nokeep")) return;
+		if (!net.blackmarket.companion.Perf.every(s.getTickCount(), 20, 4) || Glue.flag(s, "#nokeep")) return;
 		sb = s.getScoreboard();
 		pid = sb.getObjective("bm.pid");
 		CommandSourceStack base = s.getFunctions().getGameLoopSender();

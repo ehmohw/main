@@ -124,8 +124,8 @@ public final class Heirlooms {
 		if (from == null) return;
 		for (var e : STASH.entrySet()) data.stash.put(e.getKey().toString(), write(e.getValue()));
 		if (!dirty && STASH.isEmpty() || file == null) return;
-		try { Files.createDirectories(file.getParent()); Path t = file.resolveSibling(file.getFileName() + ".tmp"); Files.writeString(t, GSON.toJson(data)); Files.move(t, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE); dirty = false; }
-		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: heirlooms didn't save", e); }
+		net.blackmarket.companion.Perf.writeAtomic(file, GSON.toJson(data));
+		dirty = false;
 	}
 	static void stopping() {
 		save(); STASH.clear(); for (Hound h : HOUNDS) { h.w.discard(); h.d.discard(); } HOUNDS.clear(); for (Entity e : MARKS.keySet()) e.discard(); MARKS.clear(); USED.clear(); WAS.clear(); FIRM.clear(); from = null;

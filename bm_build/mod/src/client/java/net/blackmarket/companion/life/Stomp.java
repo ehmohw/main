@@ -133,7 +133,7 @@ public final class Stomp {
 		for (int i = 0; i < b.parts.length && i < b.roles.length; i++) {
 			Display.RenderState rs = Anim.raw(b.parts[i]); if (b.roles[i].isEmpty() || rs == null || !(mc.level.getEntity(b.parts[i]) instanceof Display d)) continue;
 			part.put(b.roles[i], d); raw.put(b.roles[i], rs.transformation().get(d.calculateInterpolationProgress(pt)));
-			if ((b.roles[i].equals("shinfr") || b.roles[i].equals("orbs")) && d.getSlot(0) != null && d.getSlot(0).get().get(DataComponents.ITEM_MODEL) instanceof net.minecraft.resources.Identifier m) { if (m.getPath().startsWith("qj_drill_")) drill = m.getPath().substring(9).replaceFirst("_.*", ""); else if (m.getPath().startsWith("qj_") || m.getPath().startsWith("qw_j") || m.getPath().startsWith("qwo_j")) jets = true; }
+			if ((b.roles[i].equals("shinfr") || b.roles[i].equals("orbs")) && d.getSlot(0) != null && d.getSlot(0).get().get(DataComponents.ITEM_MODEL) instanceof net.minecraft.resources.Identifier m) { if (m.getPath().startsWith("qj_drill_")) drill = m.getPath().substring(9).replaceFirst("_.*", ""); else if (m.getPath().startsWith("qj_") || m.getPath().startsWith("qw_j")) jets = true; }
 		}
 		Display torso = part.get("body"); if (torso == null || part.get("legfr") == null || part.get("shinfr") == null) return; size = Math.max(.1f, raw.get("body").scale().x());
 		Vec3 root = torso.getPosition(pt), hp = h.getPosition(pt); float yaw = torso.getYRot(pt), dt = (now - s.last) / 20f; boolean fresh = !s.init || dt < 0 || dt > 0.6f; s.last = now; int grip = Grip.on(h);

@@ -249,14 +249,37 @@ public final class HeroArts {
 		return false;
 	}
 
+	/** 8.2g: Per-tick per-player foe scan cache (shares ONE 24-block entity scan across all of a player's followers on a scan tick). */
+	private static int FOE_CACHE_TICK = -1;
+	private static final Map<UUID, List<LivingEntity>> FOE_CACHE = new HashMap<>();
+
 	/** Returns sorted valid foes within radius respecting Aggressive / Neutral / Passive battle mode. */
 	static List<LivingEntity> eligibleFoes(ServerPlayer p, TamableAnimal caster, ServerLevel lv, Vec3 center, double r) {
 		int mode = battleMode(lv.getServer(), p, caster);
 		if (mode == 2) return List.of(); // Passive: NEVER attack
-		AABB box = new AABB(center, center).inflate(r);
+		List<LivingEntity> pool;
+		if (net.blackmarket.companion.Perf.enabled && center.distanceToSqr(p.position()) <= 16.0 * 16.0 && r <= 22.0) {
+			if (FOE_CACHE_TICK != Life.now) {
+				FOE_CACHE.clear();
+				FOE_CACHE_TICK = Life.now;
+			}
+			List<LivingEntity> cached = FOE_CACHE.get(p.getUUID());
+			if (cached == null) {
+				AABB pbox = p.getBoundingBox().inflate(24.0);
+				cached = lv.getEntitiesOfClass(LivingEntity.class, pbox, x -> x.isAlive() && Foes.caught(x, p) && !x.entityTags().contains(Duel.IDLE));
+				FOE_CACHE.put(p.getUUID(), cached);
+			} else {
+				net.blackmarket.companion.Perf.foeCacheHits.incrementAndGet();
+			}
+			pool = cached;
+		} else {
+			AABB box = new AABB(center, center).inflate(r);
+			pool = lv.getEntitiesOfClass(LivingEntity.class, box, x -> x.isAlive() && Foes.caught(x, p));
+		}
 		List<LivingEntity> out = new ArrayList<>();
-		for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, box, x -> x.isAlive() && Foes.caught(x, p))) {
-			if (e.position().distanceToSqr(center) > r * r) continue;
+		double r2 = r * r;
+		for (LivingEntity e : pool) {
+			if (!e.isAlive() || e.position().distanceToSqr(center) > r2) continue;
 			if (e.entityTags().contains(Duel.IDLE)) continue;
 			if (mode == 1 && !isProvoked(p, caster, e)) continue;
 			out.add(e);
@@ -436,13 +459,15 @@ public final class HeroArts {
 
 	// ================================================================ CECIL TRIGGERS & CHOREOGRAPHY
 	private static void tryStartCecil(ServerPlayer p, Life.S st, ServerLevel lv) {
+		UUID id = st.f.getUUID();
+		boolean t3 = isTier3(p, "cecil");
+		boolean canBlast = t3 && Life.now >= CD_BLAST.getOrDefault(id, 0);
+		boolean canMg = Life.now >= CD_MG.getOrDefault(id, 0);
+		if (net.blackmarket.companion.Perf.enabled && !canBlast && !canMg) return;
 		List<LivingEntity> foes = eligibleFoes(p, st.f, lv, st.f.position(), 20.0);
 		if (foes.isEmpty()) return;
 		LivingEntity primary = pickBestTarget(foes, st.f);
 		if (primary == null || !st.f.hasLineOfSight(primary)) return;
-
-		UUID id = st.f.getUUID();
-		boolean t3 = isTier3(p, "cecil");
 		boolean blastReady = t3 && Life.now >= CD_BLAST.getOrDefault(id, 0);
 		boolean mgReady = Life.now >= CD_MG.getOrDefault(id, 0);
 		if (!blastReady && !mgReady) return;
@@ -686,12 +711,13 @@ public final class HeroArts {
 		if (!"wf".equals(Forms.of(p, st))) return;
 		if (score(lv.getServer(), st.f, "bm.emxa") > 0) return;
 
-		List<LivingEntity> foesNearEmma = eligibleFoes(p, st.f, lv, st.f.position(), 16.0);
-		if (foesNearEmma.isEmpty()) return;
-
 		UUID id = st.f.getUUID();
 		boolean cycReady = Life.now >= CD_CYCLONE.getOrDefault(id, 0);
 		boolean slamReady = Life.now >= CD_SLAM.getOrDefault(id, 0);
+		if (net.blackmarket.companion.Perf.enabled && !cycReady && !slamReady) return;
+
+		List<LivingEntity> foesNearEmma = eligibleFoes(p, st.f, lv, st.f.position(), 16.0);
+		if (foesNearEmma.isEmpty()) return;
 		if (!cycReady && !slamReady) return;
 
 		int crowded = 0;

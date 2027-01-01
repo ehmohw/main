@@ -94,13 +94,8 @@ public final class Arms {
 	}
 	static void save() {
 		if (!dirty || file == null) return;
-		try {
-			java.nio.file.Files.createDirectories(file.getParent());
-			java.nio.file.Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-			java.nio.file.Files.writeString(tmp, GSON.toJson(SAVED));
-			java.nio.file.Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
-			dirty = false;
-		} catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: saved arm spots didn't save: {}", e.toString()); }
+		net.blackmarket.companion.Perf.writeAtomic(file, GSON.toJson(SAVED));
+		dirty = false;
 	}
 	private static Spot savedSpot(ServerLevel lv, Rooms.Live l) {
 		SavedSpot ss = SAVED.get(l.r.owner + "|" + l.r.key);

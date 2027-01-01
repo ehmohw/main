@@ -107,7 +107,7 @@ public final class Regalia {
 		boolean on = pid != null && chcd != null && !Glue.flag(s, "#noregalia");
 		Faces.sb = sb;
 		Faces.set(REGALIA, mod, on ? 1 : 0);
-		if (!on || s.getTickCount() % 20 != 0) return;
+		if (!on || !net.blackmarket.companion.Perf.every(s.getTickCount(), 20, 12)) return;
 		try { second(s); }
 		catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the regalia failed", ex); }
 	}

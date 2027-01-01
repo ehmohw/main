@@ -39,7 +39,7 @@ public final class Stash {
 		MinecraftServer s = p.level().getServer(); if (from != s) { from = s; data = new HashMap<>(); file = s.getWorldPath(LevelResource.ROOT).resolve("data").resolve("bmcompanion_stash.json"); try { if (Files.exists(file)) { Map<String, Map<String, One>> d = new Gson().fromJson(Files.readString(file), new TypeToken<Map<String, Map<String, One>>>() {}.getType()); if (d != null) data = d; } } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: bmcompanion_stash.json", e); } }
 		return data.computeIfAbsent(p.getStringUUID(), k -> new HashMap<>());
 	}
-	private static void save() { try { Files.createDirectories(file.getParent()); Path t = file.resolveSibling(file.getFileName() + ".tmp"); Files.writeString(t, new Gson().toJson(data)); Files.move(t, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the stash wasn't kept", e); } }
+	private static void save() { if (file != null) net.blackmarket.companion.Perf.writeAtomic(file, new Gson().toJson(data)); }
 	public static int count(ServerPlayer p, String id) { One o = of(p).get(id); return o == null ? 0 : o.n; }
 	/** 8.2f: list all stashed IDs for a player matching a prefix (only called when opening Rat Pack UI). */
 	public static List<String> keys(ServerPlayer p, String prefix) {

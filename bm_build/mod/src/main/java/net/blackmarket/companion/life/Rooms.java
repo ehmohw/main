@@ -179,13 +179,8 @@ public final class Rooms {
 
 	static void save() {
 		if (!dirty || file == null) return;
-		try {
-			Files.createDirectories(file.getParent());
-			Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-			Files.writeString(tmp, GSON.toJson(data));
-			Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
-			dirty = false;
-		} catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' rooms didn't save: {}", e.toString()); }
+		net.blackmarket.companion.Perf.writeAtomic(file, GSON.toJson(data));
+		dirty = false;
 	}
 
 	/** (Outlive, before the pack's own stop): nobody's saved standing in a room */

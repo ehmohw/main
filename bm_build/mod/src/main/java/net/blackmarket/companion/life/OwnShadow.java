@@ -197,7 +197,7 @@ public final class OwnShadow {
 		MinecraftServer s = p.level().getServer(); if (from != s) { from = s; known = new HashMap<>(); file = s.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data").resolve("bmcompanion_shadows.json"); try { if (java.nio.file.Files.exists(file)) { Map<String, Known> k = new com.google.gson.Gson().fromJson(java.nio.file.Files.readString(file), new com.google.gson.reflect.TypeToken<Map<String, Known>>() {}.getType()); if (k != null) known = k; } } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: bmcompanion_shadows.json", e); } }
 		return known.computeIfAbsent(p.getStringUUID(), k -> new Known());
 	}
-	private static void save() { try { java.nio.file.Files.createDirectories(file.getParent()); java.nio.file.Files.writeString(file, new com.google.gson.Gson().toJson(known)); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: your shadow wasn't kept", e); } }
+	private static void save() { if (file != null) net.blackmarket.companion.Perf.writeAtomic(file, new com.google.gson.Gson().toJson(known)); }
 	/** (Shadows.fell) */
 	static void beat(ServerPlayer p, String key) { Known k = of(p); k.shapes.add(key); if (k.shapes.size() == 1) k.now = key; save(); }
 	/** 7.3, the owner: "Can't add the shadow tether to the ratpack". (Tethers) */

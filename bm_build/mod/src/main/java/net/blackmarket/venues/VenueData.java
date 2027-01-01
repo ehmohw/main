@@ -179,13 +179,8 @@ public final class VenueData {
 
 	public static void save() {
 		if (file == null || !dirty) return;
-		try {
-			Files.createDirectories(file.getParent());
-			Files.writeString(file, GSON.toJson(state), StandardCharsets.UTF_8);
-			dirty = false;
-		} catch (IOException e) {
-			LOG.warn("BMVenues: failed saving {}: {}", file, e.getMessage());
-		}
+		net.blackmarket.companion.Perf.writeAtomic(file, GSON.toJson(state));
+		dirty = false;
 	}
 
 	public static void log(long day, String who, String text, int delta) {

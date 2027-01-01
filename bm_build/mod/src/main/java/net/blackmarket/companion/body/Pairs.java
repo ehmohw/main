@@ -124,7 +124,7 @@ public final class Pairs {
 		Faces.sb = sb;
 		Faces.set(PAIRS, mod, pOn ? 1 : 0);
 		Faces.set(STRIKES, mod, sOn ? 1 : 0);
-		if (s.getTickCount() % 20 != 0) return;
+		if (!net.blackmarket.companion.Perf.every(s.getTickCount(), 20, 8)) return;
 		CommandSourceStack base = s.getFunctions().getGameLoopSender();
 		if (pOn) for (Pair p : pairs) {
 			Set<Entity> hosts = Present.entities(p.tag);

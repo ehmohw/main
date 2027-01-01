@@ -55,7 +55,7 @@ public final class FollowerAI {
 	static final double NEAR = 16;            // (how far round you a follower looks for a foe, in Aggressive)
 
 	public static void init() {
-		ServerTickEvents.END_SERVER_TICK.register(s -> { if (s.getTickCount() % 10 == 0) tick(s); });
+		ServerTickEvents.END_SERVER_TICK.register(s -> { if (net.blackmarket.companion.Perf.every(s.getTickCount(), 10, 7)) tick(s); });
 	}
 
 	static void tick(MinecraftServer s) {

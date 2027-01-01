@@ -78,15 +78,8 @@ public final class Bonds {
 
 	public static void save() {
 		if (!dirty || file == null) return;
-		try {
-			Files.createDirectories(file.getParent());
-			Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-			Files.writeString(tmp, GSON.toJson(data));
-			Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
-			dirty = false;
-		} catch (Exception e) {
-			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: follower memories didn't save: {}", e.toString());
-		}
+		net.blackmarket.companion.Perf.writeAtomic(file, GSON.toJson(data));
+		dirty = false;
 	}
 
 	public static Memo of(UUID player, String key) {

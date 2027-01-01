@@ -105,7 +105,7 @@ public final class Bodies {
 	public static void soon() { soon = true; }
 
 	public static void init() {
-		ServerTickEvents.END_SERVER_TICK.register(s -> { if (soon || s.getTickCount() % 10 == 0) { soon = false; refresh(s); } });
+		ServerTickEvents.END_SERVER_TICK.register(s -> { if (soon || net.blackmarket.companion.Perf.every(s.getTickCount(), 10, 3)) { soon = false; refresh(s); } });
 		// (a player who joins - or comes back - has none of the bodies yet: send them all afresh)
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((h, sender, s) -> SENT.remove(h.getPlayer().getUUID()));
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> SENT.remove(h.getPlayer().getUUID()));

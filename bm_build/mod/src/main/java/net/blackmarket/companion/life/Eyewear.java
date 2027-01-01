@@ -70,8 +70,8 @@ public final class Eyewear {
 	}
 	private static void save() {
 		if (!dirty || file == null) return;
-		try { Files.createDirectories(file.getParent()); Path t = file.resolveSibling(file.getFileName() + ".tmp"); Files.writeString(t, GSON.toJson(worn)); Files.move(t, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE); dirty = false; }
-		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: followers' glasses didn't save: {}", e.toString()); }
+		net.blackmarket.companion.Perf.writeAtomic(file, GSON.toJson(worn));
+		dirty = false;
 	}
 	static void stopping() { save(); for (On o : ON.values()) if (o.p != null) o.p.discard(); ON.clear(); RETRY.clear(); PAGE.clear(); from = null; }
 

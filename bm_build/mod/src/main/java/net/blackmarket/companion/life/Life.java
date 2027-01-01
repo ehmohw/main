@@ -246,12 +246,25 @@ public final class Life {
 			}
 			Outdoors.run(p, fight);
 			Sights.night(p);
-			if (now % 10 == 0) { boolean war = p.tickCount - p.getLastHurtByMobTimestamp() < 100 || p.tickCount - p.getLastHurtMobTimestamp() < 100; Blasts.tick(p); Away.tick(p, war); Bits.tick(p, war); }
-			if (now % 20 == 0) { net.blackmarket.companion.body.HeistSize.tick(p); if (p.level() instanceof ServerLevel here && !pp.sleeping) { Shadows.look(here.getServer(), p); Elites.look(here.getServer(), p); Hunters.look(here.getServer(), p); Dangers.tick(here, p, crew, fight); Dress.tick(p, crew, fight); Quirks.tick(p, crew, fight); Ensemble.tick(p, crew); Outdoors.tick(here, p, pp, crew, fight); Haunts.tick(here, p, pp, crew, fight); Vistas.tick(here, p, pp, crew, fight); Forms.tick(here, p, crew, fight); Rooms.abroad(p, crew, fight); Gear.tick(here, p, crew, fight); Perils.tick(p); Opinions.tick(here, p, fight); Homecoming.tick(here, p, crew, fight); Doubles.tick(here, p, crew, fight); Wardrobe.tick(p, crew, fight); Doings.tick(p, crew, fight); Temper.tick(here, p, fight); } }
+			if (net.blackmarket.companion.Perf.every(now, 10, 5)) { boolean war = p.tickCount - p.getLastHurtByMobTimestamp() < 100 || p.tickCount - p.getLastHurtMobTimestamp() < 100; Blasts.tick(p); Away.tick(p, war); Bits.tick(p, war); }
+			// 8.2g: Stagger once-per-second subsystems across 4 buckets (ticks 2, 6, 10, 14) to eliminate Tick-0 spikes; reverts to tick 0 if /bmcompanion perf off.
+			if (net.blackmarket.companion.Perf.every(now, 20, 2)) {
+				net.blackmarket.companion.body.HeistSize.tick(p);
+				if (p.level() instanceof ServerLevel here && !pp.sleeping) { Shadows.look(here.getServer(), p); Elites.look(here.getServer(), p); Hunters.look(here.getServer(), p); Dangers.tick(here, p, crew, fight); Perils.tick(p); }
+			}
+			if (net.blackmarket.companion.Perf.every(now, 20, 6)) {
+				if (p.level() instanceof ServerLevel here && !pp.sleeping) { Dress.tick(p, crew, fight); Wardrobe.tick(p, crew, fight); Forms.tick(here, p, crew, fight); Gear.tick(here, p, crew, fight); Ensemble.tick(p, crew); }
+			}
+			if (net.blackmarket.companion.Perf.every(now, 20, 10)) {
+				if (p.level() instanceof ServerLevel here && !pp.sleeping) { Quirks.tick(p, crew, fight); Outdoors.tick(here, p, pp, crew, fight); Haunts.tick(here, p, pp, crew, fight); Vistas.tick(here, p, pp, crew, fight); Opinions.tick(here, p, fight); }
+			}
+			if (net.blackmarket.companion.Perf.every(now, 20, 14)) {
+				if (p.level() instanceof ServerLevel here && !pp.sleeping) { Rooms.abroad(p, crew, fight); Homecoming.tick(here, p, crew, fight); Doubles.tick(here, p, crew, fight); Doings.tick(p, crew, fight); Temper.tick(here, p, fight); }
+			}
 			Scenes.tick(p, pp, crew, fight);                   // (with none of them left near, a scene still ends - and its props go)
 			states(p);
 		}
-		if (now % 20 == 0) HomeLife.tick(s);               // (3.5o: Living Base Hangout Mode for Item Frame home followers)
+		if (net.blackmarket.companion.Perf.every(now, 20, 18)) HomeLife.tick(s);               // (3.5o: Living Base Hangout Mode for Item Frame home followers)
 		Props.sweep(s);
 		// (a follower gone - fainted, sent home, unloaded - drops what it carried where it was; 4.1e: capture field wear/footwear before removal so it arrives home wearing exact field clothes!)
 		STATES.entrySet().removeIf(e -> {

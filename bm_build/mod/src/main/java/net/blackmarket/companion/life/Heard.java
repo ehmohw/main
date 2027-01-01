@@ -41,8 +41,8 @@ public final class Heard {
 
 	static void save() {
 		if (!dirty || file == null) return;
-		try { Files.createDirectories(file.getParent()); Files.writeString(file, new Gson().toJson(data)); dirty = false; }
-		catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: what's been said didn't save: {}", e.toString()); }
+		net.blackmarket.companion.Perf.writeAtomic(file, new Gson().toJson(data));
+		dirty = false;
 	}
 
 	private static int minute() { return (int) (System.currentTimeMillis() / 60000L); }

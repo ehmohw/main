@@ -272,12 +272,8 @@ public final class WorldEnd {
 
 	private static void save() {
 		if (SAVE_PATH == null || !dirty) return;
-		try {
-			Files.writeString(SAVE_PATH, GSON.toJson(DATA), StandardCharsets.UTF_8);
-			dirty = false;
-		} catch (Exception e) {
-			BMCompanion.LOG.warn("WorldEnd: failed saving file", e);
-		}
+		net.blackmarket.companion.Perf.writeAtomic(SAVE_PATH, GSON.toJson(DATA));
+		dirty = false;
 	}
 
 	private static void touch() { dirty = true; }
@@ -959,11 +955,9 @@ public final class WorldEnd {
 			}
 		}
 		tickPets(s);
-		if (globalTick % 10 == 0) scanGroundForge(s);
-		if (globalTick % 20 == 0) {
-			tickFrameSanctuary(s);
-			sweepOrphans(s);
-		}
+		if (net.blackmarket.companion.Perf.every(globalTick, 10, 5)) scanGroundForge(s);
+		if (net.blackmarket.companion.Perf.enabled ? (globalTick % 60 == 29) : (globalTick % 20 == 0)) tickFrameSanctuary(s);
+		if (net.blackmarket.companion.Perf.every(globalTick, 20, 9)) sweepOrphans(s);
 		if (globalTick % 600 == 0) save();
 	}
 

@@ -130,7 +130,7 @@ public final class DreadStalker {
 
 		// 2. Clean up orphaned parts when a Stalker disappears + non-Dread-Night sweep
 		ServerTickEvents.END_SERVER_TICK.register(s -> {
-			if (s.getTickCount() % 20 == 0) {
+			if (net.blackmarket.companion.Perf.every(s.getTickCount(), 20, 15)) {
 				Set<UUID> live = new HashSet<>();
 				for (Entity st : Present.watched("bm.stalker")) {
 					if (!st.isRemoved() && st instanceof Mob m && m.isAlive()) live.add(st.getUUID());

@@ -94,7 +94,7 @@ public final class Orphans {
 		boolean on = pid != null && orph != null && drop != null && !Glue.flag(s, "#noorphans");
 		Faces.sb = sb;
 		Faces.set(ORPHANS, mod, on ? 1 : 0);
-		if (!on || s.getTickCount() % 20 != 0) return;
+		if (!on || !net.blackmarket.companion.Perf.every(s.getTickCount(), 20, 16)) return;
 		CommandSourceStack base = s.getFunctions().getGameLoopSender();
 		for (Host h : hosts) {
 			Set<Entity> set = Present.entities(h.tag);
@@ -105,10 +105,26 @@ public final class Orphans {
 				catch (Exception ex) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: an orphan check failed ({})", h.k, ex); }
 			}
 		}
-		if (s.getTickCount() % 10 == 0) sweepLimbs(s);                       // (6.9, the owner, of a torso of Leo's stood in a field: "WHAT HAPPENED TO LEO": a part that's been left behind was there for six seconds. A second and a half, now)
+		sweepLimbs(s);                       // (6.9/8.2g: runs on the same staggered 20-tick slot as Orphans)
 	}
 
 	private static final java.util.Map<java.util.UUID, Integer> LIMB_MISS = new java.util.HashMap<>();
+	/** 8.2g: Precomputed O(1) follower part tag prefixes (e.g. "bm.ep_", "bm.lp_") avoiding 44-entry Roster loops per ItemDisplay. */
+	private static java.util.Set<String> PART_PREFIXES;
+	public static void clearCache() { PART_PREFIXES = null; }
+	private static boolean hasFollowerPartPrefix(Entity d) {
+		java.util.Set<String> pre = PART_PREFIXES;
+		if (pre == null) {
+			pre = new java.util.HashSet<>();
+			for (var rf : net.blackmarket.companion.life.Roster.all()) if (rf.pre != null && !rf.pre.isEmpty()) pre.add(rf.pre);
+			PART_PREFIXES = pre;
+		}
+		for (String t : d.entityTags()) {
+			int u = t.indexOf('_');
+			if (u > 3 && t.startsWith("bm.") && pre.contains(t.substring(0, u + 1))) return true;
+		}
+		return false;
+	}
 
 	/** 4.1e: Sweep orphaned or duplicate follower ItemDisplay limb parts left behind after dismiss/chunk-unload/handover */
 	private static final class FabricLoaderDev { static final boolean DEV = net.fabricmc.loader.api.FabricLoader.getInstance().isDevelopmentEnvironment(); }
@@ -133,9 +149,14 @@ public final class Orphans {
 					if (liveParts.contains(d.getUUID())) { LIMB_MISS.remove(d.getUUID()); continue; }
 					if (Bodies.skipPart(d)) continue;
 					// Check if this display carries a roster follower body-part prefix (e.g. bm.ch_armr, bm.ep_body)
-					boolean isFollowerPart = false;
-					for (var rf : net.blackmarket.companion.life.Roster.all()) {
-						if (net.blackmarket.companion.life.Roster.role(rf, d) != null) { isFollowerPart = true; break; }
+					boolean isFollowerPart;
+					if (net.blackmarket.companion.Perf.enabled) {
+						isFollowerPart = hasFollowerPartPrefix(d);
+					} else {
+						isFollowerPart = false;
+						for (var rf : net.blackmarket.companion.life.Roster.all()) {
+							if (net.blackmarket.companion.life.Roster.role(rf, d) != null) { isFollowerPart = true; break; }
+						}
 					}
 					if (!isFollowerPart) continue;
 					if (liveParts.contains(d.getUUID())) { LIMB_MISS.remove(d.getUUID()); continue; }

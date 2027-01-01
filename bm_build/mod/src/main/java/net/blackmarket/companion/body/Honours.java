@@ -78,7 +78,8 @@ public final class Honours {
 				sb.addObjective("bm.hn_chaos", net.minecraft.world.scores.criteria.ObjectiveCriteria.DUMMY,
 					net.minecraft.network.chat.Component.literal("bm.hn_chaos"), net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType.INTEGER, false, null);
 		});
-		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> load(s));
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, rm, ok) -> { clearCache(); load(s); });
+		ServerLifecycleEvents.SERVER_STOPPED.register(s -> clearCache());
 		ServerTickEvents.START_SERVER_TICK.register(Honours::tick);
 	}
 
@@ -207,10 +208,16 @@ public final class Honours {
 		try { regalia(level); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: regalia failed", e); }
 	}
 
+	/** 8.2g: O(1) cache from regalia piece UUID -> its bound bone Display UUID (avoids 20Hz 17x17x17 entity searches per regalia piece). */
+	private static final java.util.Map<java.util.UUID, java.util.UUID> BONE_CACHE = new java.util.HashMap<>();
+	public static void clearCache() { BONE_CACHE.clear(); }
+
 	/** the Champion's regalia onto the bone each piece is worn on (null level = all levels) */
 	static void regalia(ServerLevel onlyLevel) {
 		Set<Entity> pieces = Present.entities("bm.chp");
-		if (pieces == null || pieces.isEmpty()) return;
+		if (pieces == null || pieces.isEmpty()) { if (!BONE_CACHE.isEmpty()) BONE_CACHE.clear(); return; }
+		boolean opt = net.blackmarket.companion.Perf.enabled;
+		if (opt && BONE_CACHE.size() > 512) BONE_CACHE.clear();
 		for (Entity e : pieces.toArray(Entity[]::new)) {
 			if (e.isRemoved() || !(e instanceof Display.ItemDisplay d) || d.entityTags().contains("bm.chp_wil") || !(d.level() instanceof ServerLevel lvl)) continue;
 			if (onlyLevel != null && lvl != onlyLevel) continue;
@@ -218,17 +225,27 @@ public final class Honours {
 			String a = cd == null ? "" : cd.copyTag().getStringOr("a", "");
 			if (a.isEmpty()) continue;                            // (the pack's macro can't run without it either)
 			Display.ItemDisplay bone = null;
-			double best = 1064.0001;
-			Objective ids = sb.getObjective("bm.pid");
-			Integer mine = OneOfEach.val(sb, d, ids);
-			for (Display.ItemDisplay o : lvl.getEntitiesOfClass(Display.ItemDisplay.class, d.getBoundingBox().inflate(8.5), x -> x != d && x.entityTags().contains(a))) {
-				// (3.6a: its own wearer's bone - the nearest of anybody's, and a crown hopped onto the framed Emma its Emma walked past)
-				Integer whose = mine == null ? null : OneOfEach.val(sb, o, ids);
-				if (whose != null && !whose.equals(mine)) continue;
-				double q = o.distanceToSqr(d) + (mine != null && whose == null ? 1000 : 0);      // (a bone with no owner's mark: only if there's no other)
-				if (q <= best) { best = q; bone = o; }
+			if (opt) {
+				java.util.UUID cachedId = BONE_CACHE.get(d.getUUID());
+				if (cachedId != null && lvl.getEntity(cachedId) instanceof Display.ItemDisplay cb && !cb.isRemoved() && cb.entityTags().contains(a) && cb.distanceToSqr(d) <= 72.25) {
+					bone = cb;
+					net.blackmarket.companion.Perf.regaliaHits.incrementAndGet();
+				}
 			}
-			if (bone == null) { d.kill(lvl); continue; }
+			if (bone == null) {
+				double best = 1064.0001;
+				Objective ids = sb.getObjective("bm.pid");
+				Integer mine = OneOfEach.val(sb, d, ids);
+				for (Display.ItemDisplay o : lvl.getEntitiesOfClass(Display.ItemDisplay.class, d.getBoundingBox().inflate(8.5), x -> x != d && x.entityTags().contains(a))) {
+					// (3.6a: its own wearer's bone - the nearest of anybody's, and a crown hopped onto the framed Emma its Emma walked past)
+					Integer whose = mine == null ? null : OneOfEach.val(sb, o, ids);
+					if (whose != null && !whose.equals(mine)) continue;
+					double q = o.distanceToSqr(d) + (mine != null && whose == null ? 1000 : 0);      // (a bone with no owner's mark: only if there's no other)
+					if (q <= best) { best = q; bone = o; }
+				}
+				if (opt && bone != null) BONE_CACHE.put(d.getUUID(), bone.getUUID());
+			}
+			if (bone == null) { BONE_CACHE.remove(d.getUUID()); d.kill(lvl); continue; }
 			if (d.getX() != bone.getX() || d.getY() != bone.getY() || d.getZ() != bone.getZ() || d.getYRot() != bone.getYRot() || d.getXRot() != bone.getXRot())
 				d.teleportTo(lvl, bone.getX(), bone.getY(), bone.getZ(), Set.of(), bone.getYRot(), bone.getXRot(), false);
 			var tb = DisplayAccess.bm$transformation(bone.getEntityData());

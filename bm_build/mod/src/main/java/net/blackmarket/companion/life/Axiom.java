@@ -89,33 +89,6 @@ public final class Axiom {
 	private static Map<String, Kept> data = new HashMap<>(); private static MinecraftServer from; private static Path file; private static boolean dirty;
 	private static final Gson GSON = new Gson();
 	private static final Map<UUID, SimpleContainer> BIN = new HashMap<>();
-	/** 8.0j: admin testing toggle — true uses the new blocky speed Wraithfire model (qw_*), false uses the legacy model (qwo_*). */
-	public static boolean wfNewModel = true;
-	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> command() {
-		return net.minecraft.commands.Commands.literal("axiom")
-			.requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_ADMIN)))
-			.then(net.minecraft.commands.Commands.literal("wfmodel")
-				.executes(ctx -> {
-					wfNewModel = !wfNewModel;
-					ctx.getSource().sendSuccess(() -> Component.literal("Wraithfire Axiom model: " + (wfNewModel ? "NEW (blocky speed)" : "OLD (legacy)")).withColor(wfNewModel ? 0x5AD0FF : 0xFFB04A), false);
-					return 1;
-				})
-				.then(net.minecraft.commands.Commands.literal("new").executes(ctx -> {
-					wfNewModel = true;
-					ctx.getSource().sendSuccess(() -> Component.literal("Wraithfire Axiom model: NEW (blocky speed)").withColor(0x5AD0FF), false);
-					return 1;
-				}))
-				.then(net.minecraft.commands.Commands.literal("old").executes(ctx -> {
-					wfNewModel = false;
-					ctx.getSource().sendSuccess(() -> Component.literal("Wraithfire Axiom model: OLD (legacy)").withColor(0xFFB04A), false);
-					return 1;
-				}))
-				.then(net.minecraft.commands.Commands.literal("toggle").executes(ctx -> {
-					wfNewModel = !wfNewModel;
-					ctx.getSource().sendSuccess(() -> Component.literal("Wraithfire Axiom model: " + (wfNewModel ? "NEW (blocky speed)" : "OLD (legacy)")).withColor(wfNewModel ? 0x5AD0FF : 0xFFB04A), false);
-					return 1;
-				})));
-	}
 	static final class At { int tapS = -100, rush = -100, tapSG = -100; boolean inS, inSG; int still, jam; int markAt = -1, rest; double walked; float spun, face = Float.NaN; Vec3 mark, last; int picked = -100; Vec3 out; int foot, roar; int flat = Integer.MIN_VALUE, drunk, drank; int sea, charge2, seaAt, auto; boolean sub; Vec3 swim = Vec3.ZERO; int toFly; boolean trig; int trigAt, heat, cool; final Map<UUID, Integer> rammed = new HashMap<>(); int run; int change, blazeChange; double high; boolean dive; double top; int chain, bounce = -1000, tapB; boolean inB; int grip, charge, tap, tapL, tapR, leap = -1000, drillTill, hint, trick, mantle; boolean inL, inR, sky; String drill = ""; Direction wall = Direction.NORTH; final AxiomFight.Mind mind = new AxiomFight.Mind(); int next, over, dug, air, flew, off, said, stuck, near; boolean fly, held, chase, land, moored; Vec3 hover, way = Vec3.ZERO, was; float yaw; net.minecraft.world.entity.Interaction deck; final List<TamableAnimal> riders = new ArrayList<>(); String ore = ""; boolean full; }
 	private static final Map<TamableAnimal, At> ALL = new java.util.WeakHashMap<>();
 
@@ -128,8 +101,8 @@ public final class Axiom {
 	private static void save() {
 		if (from == null || !dirty) return;
 		for (var e : BIN.entrySet()) data.computeIfAbsent(e.getKey().toString(), k -> new Kept()).bin = Bags.write(from, e.getValue());
-		try { Files.createDirectories(file.getParent()); Path t = file.resolveSibling(file.getFileName() + ".tmp"); Files.writeString(t, GSON.toJson(data)); Files.move(t, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE); dirty = false; }
-		catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: Axiom's bin didn't save", e); }
+		net.blackmarket.companion.Perf.writeAtomic(file, GSON.toJson(data));
+		dirty = false;
 	}
 	static void stopping() { for (var e : ALL.entrySet()) { undeck(e.getValue()); off(e.getKey(), e.getValue()); e.getKey().setNoGravity(false); } save(); BIN.clear(); ALL.clear(); from = null; }
 	private static Kept of(ServerPlayer p) { load(); return data.computeIfAbsent(p.getStringUUID(), k -> new Kept()); }
@@ -763,7 +736,7 @@ public final class Axiom {
 			if (owner == null && o != null) try { owner = lv.getServer().getPlayerList().getPlayer(UUID.fromString(o)); } catch (Exception ignored) {}
 			if (owner != null) cos = ChaosGem.score(lv.getServer(), owner, "bm.cosxj");
 			for (var d : b.parts) {
-				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_") && !p.startsWith("qw_") && !p.startsWith("qwo_")) continue; String b0 = p.replaceFirst("^(qw|qwo)_j", "qj_").replaceFirst("^(q[xw]|qwo)_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
+				if (!(d instanceof Display.ItemDisplay q)) continue; var sl = q.getSlot(0); ItemStack it = sl == null ? null : sl.get(); Identifier m = it == null ? null : it.get(DataComponents.ITEM_MODEL); if (m == null || !m.getNamespace().equals("bm")) continue; String p = Classic.plain(m.getPath()); if (!p.startsWith("qm_") && !p.startsWith("qj_") && !p.startsWith("qx_") && !p.startsWith("qw_")) continue; String b0 = p.replaceFirst("^qw_j", "qj_").replaceFirst("^q[xw]_", "qm_"); if (mega && b0.startsWith("qj_core")) b0 = "qm_core" + b0.substring(7);
 				if (!bare) {
 					b0 = b0.replaceFirst("_(rust|dread|vorn|holy|eth|wf)(_c\\d)$", "$2");
 					if (cos >= 1 && cos <= 7 && !b0.matches(".*_c\\d$")) {
@@ -773,25 +746,15 @@ public final class Axiom {
 				}
 				if (bare) b0 = b0.replaceFirst("_c\\d$", ""); String to = b0.matches(".*_c\\d$") ? b0 : blue ? b0.replaceFirst("_(rust|dread|vorn|holy|eth|wf)$", "") : b0.replaceFirst("_(rust|dread|vorn|holy|eth|wf)$", "") + coat; if (mega && to.startsWith("qm_") && Seat.has("qx_" + to.substring(3))) to = "qx_" + to.substring(3);
 				if (fire) {
-					// 8.0j/8.1e: New blocky speed Wraithfire model supports ALL 14 skins (including Shiny _c7, Holy _holy, Ethereal _eth, Wraithfire _wf).
+					// 8.0j/8.1e/8.2g: Blocky speed Wraithfire model supports ALL 14 skins (including Shiny _c7, Holy _holy, Ethereal _eth, Wraithfire _wf).
 					String skinPart = to.substring(3);
 					String baseNoSkin = skinPart.replaceFirst("_c\\d$", "").replaceFirst("_(rust|dread|vorn|holy|eth|wf)$", "");
-					if (wfNewModel) {
-						if (to.startsWith("qm_")) {
-							if (Seat.has("qw_" + skinPart)) to = "qw_" + skinPart;
-							else if (Seat.has("qw_" + baseNoSkin)) to = "qw_" + baseNoSkin;
-						} else if (to.startsWith("qj_")) {
-							if (Seat.has("qw_j" + skinPart)) to = "qw_j" + skinPart;
-							else if (Seat.has("qw_j" + baseNoSkin)) to = "qw_j" + baseNoSkin;
-						}
-					} else {
-						if (to.startsWith("qm_")) {
-							if (Seat.has("qwo_" + baseNoSkin)) to = "qwo_" + baseNoSkin;
-							else if (Seat.has("qw_" + baseNoSkin)) to = "qw_" + baseNoSkin;
-						} else if (to.startsWith("qj_")) {
-							if (Seat.has("qwo_j" + baseNoSkin)) to = "qwo_j" + baseNoSkin;
-							else if (Seat.has("qw_j" + baseNoSkin)) to = "qw_j" + baseNoSkin;
-						}
+					if (to.startsWith("qm_")) {
+						if (Seat.has("qw_" + skinPart)) to = "qw_" + skinPart;
+						else if (Seat.has("qw_" + baseNoSkin)) to = "qw_" + baseNoSkin;
+					} else if (to.startsWith("qj_")) {
+						if (Seat.has("qw_j" + skinPart)) to = "qw_j" + skinPart;
+						else if (Seat.has("qw_j" + baseNoSkin)) to = "qw_j" + baseNoSkin;
 					}
 				}
 				if (!to.equals(p) && Seat.has(to)) { ItemStack c = it.copy(); c.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", to)); sl.set(c); }

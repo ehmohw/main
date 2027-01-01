@@ -1027,8 +1027,10 @@ public final class ChaosGem {
 		tickShards(s);
 		tickCrystals(s);
 		tickScenes(s);
-		if (globalTick % 20 == 0) {
+		if (net.blackmarket.companion.Perf.enabled ? (globalTick % 60 == 41) : (globalTick % 20 == 0)) {
 			tickWorldItems(s);
+		}
+		if (net.blackmarket.companion.Perf.every(globalTick, 20, 11)) {
 			sweepOrphanParts(s);
 		}
 	}

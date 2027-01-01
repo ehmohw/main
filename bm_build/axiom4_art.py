@@ -1,9 +1,7 @@
-"""8.0j: THE WRAITHFIRE ENGINE — Minecraft-aesthetic blocky speed chassis + full 11-skin palette support.
+"""8.0j / 8.2g: THE WRAITHFIRE ENGINE — Minecraft-aesthetic blocky speed chassis + full 14-skin palette support.
 Builds crisp voxel-cuboid speed parts on Axiom's exact joints (`axiom_art.PIVOT`):
-  - `qw_<part><skin>` and `qw_j<part><skin>` for ALL 11 skins (Blue Steel `''`, Platings `_c1.._c6`,
-    Shiny `_c7`, Rusted Autumn `_rust`, Dread `_dread`, Vorn `_vorn`) and every face/ore visor variant.
-  - Preserves the previous Wraithfire model under `qwo_<part>` and `qwo_j<part>` for the admin toggle
-    (`/bmcompanion axiom wfmodel [new|old|toggle]`).
+  - `qw_<part><skin>` and `qw_j<part><skin>` for ALL 14 skins (Blue Steel `''`, Platings `_c1.._c6`,
+    Shiny `_c7`, Rusted Autumn `_rust`, Dread `_dread`, Vorn `_vorn`, Holy `_holy`, Ethereal `_eth`, Wraithfire `_wf`) and every face/ore visor variant.
   - `axf_laser`: blue-white-orange gradient beam; `axf_crack`: glowing split ground fissure.
 Pure Python stdlib (no Pillow required), so it runs cleanly in both Linux `gen_rp.py` and Windows packaging."""
 import copy, glob, json, math, os, random, re, struct, sys, zlib
@@ -411,21 +409,6 @@ def apply(rp):
 
     fire_tx = {'fb': f'{pfx}axf_fb', 'fo': f'{pfx}axf_fo', 'fm': f'{pfx}axf_fm'}
 
-    # Preserve any existing pre-8.0j qw_* / qw_j* models under qwo_* / qwo_j* for admin testing toggle
-    preserved = 0
-    for fp in sorted(glob.glob(os.path.join(M, 'qw_*.json'))):
-        bn = os.path.basename(fp)[:-5]
-        if any(bn.endswith(s) for s in SKINS[1:]):
-            continue
-        old_nm = 'qwo_' + bn[3:]
-        old_mp = os.path.join(M, f'{old_nm}.json')
-        if not os.path.exists(old_mp):
-            with open(fp, 'r') as src, open(old_mp, 'w') as dst:
-                dst.write(src.read())
-            json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{old_nm}'}},
-                      open(os.path.join(I, f'{old_nm}.json'), 'w'), separators=(',', ':'))
-            preserved += 1
-
     body_els = _build_body()
     core_els = _build_core(flat=False)
     jcore_els = _build_core(flat=True)
@@ -539,7 +522,7 @@ def apply(rp):
         json.dump(j, open(f, 'w'), separators=(',', ':'))
         json.dump({'model': {'type': 'minecraft:model', 'model': f'bm:item/{q}'}}, open(os.path.join(I, f'{q}.json'), 'w'))
 
-    print(f'axiom4_art: {n} blocky speed wraithfire models across {len(SKINS)} skins ({preserved} legacy qwo_ preserved)')
+    print(f'axiom4_art: {n} blocky speed wraithfire models across {len(SKINS)} skins')
 
 
 if __name__ == '__main__':

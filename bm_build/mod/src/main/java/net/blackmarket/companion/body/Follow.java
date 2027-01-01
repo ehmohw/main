@@ -99,7 +99,7 @@ public final class Follow {
 		if (pid == null || fmis == null) on = false;            // (not the pack these rules came from: let it run its own)
 		Faces.sb = sb;
 		Faces.set(FOLLOW, mod, on ? 1 : 0);
-		if (!on || s.getTickCount() % 20 != 0) return;
+		if (!on || !net.blackmarket.companion.Perf.every(s.getTickCount(), 20, 1)) return;
 		Faces.rng = sb.getObjective("bm.rng"); Faces.pid = pid; Faces.fmode = sb.getObjective("bm.fmode");
 		if (Faces.rng == null) return;
 		// (each owner's pockets read once a second, not once per follower)
