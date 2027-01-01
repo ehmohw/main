@@ -514,6 +514,8 @@ def generate(G):
                'if predicate bm:sees_sky run function bm:p97/enc/roll']
     fn('p97/enc/roll', ['execute store result score #r bm.rng run random value 1..1500', 'execute unless score #r bm.rng matches 1 run return 0',
                         f'execute if items entity @s container.* {holds} run return 0',
+                        f'execute if items entity @s weapon.offhand {holds} run return 0',
+                        'execute if score @s bm.pw6 matches 1.. run return 0',
                         'execute if entity @e[type=minecraft:interaction,tag=bm.dmenc,distance=..160] run return 0',
                         'execute store result storage bm:tmp dme.a int 1 run random value 0..359', 'function bm:p97/enc/place with storage bm:tmp dme'])
     fn('p97/enc/place', ['$execute rotated $(a) 0 positioned ^ ^ ^14 positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ minecraft:water '
@@ -550,6 +552,8 @@ def generate(G):
     fn('p97/enc/poke', ['execute on attacker run ' + dsay("You strike a kneeling man? ...Hah. You have nerve. Walk with me first - then I'll show you a real fight."),
                         'data remove entity @s attack'])
     fn('p97/enc/talk', [f'execute if items entity @s container.* {holds} run return run ' + dsay('We have an accord already. Call, and I will come.'),
+                        f'execute if items entity @s weapon.offhand {holds} run return run ' + dsay('We have an accord already. Call, and I will come.'),
+                        'execute if score @s bm.pw6 matches 1.. run return run ' + dsay('We have an accord already. Call, and I will come.'),
                         dchat('You walk out into the storm, and you do not run from it. Good.'),
                         dchat('I am Democratus. I have reaped storms older than your kingdoms. Walk with me - and when you want to know how strong you really are, ask.'),
                         tellraw('@s', PREFIX + [T('Democratus joins you! ', STORM, bold=True),

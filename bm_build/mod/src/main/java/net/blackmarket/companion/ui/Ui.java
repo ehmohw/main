@@ -55,6 +55,7 @@ public final class Ui {
 					else if (op.equals("cmd") && msg.tag().getStringOr("c", "").startsWith("axplus_")) net.blackmarket.companion.life.Axiom.plusKey(p, msg.tag().getStringOr("c", "").endsWith("shield"));
 					else if (op.equals("cmd") && msg.tag().getStringOr("c", "").equals("autoguns")) net.blackmarket.companion.life.Axiom.autoKey(p);
 					else if (op.equals("front")) net.blackmarket.companion.life.Front.pick(p, msg.tag().getIntOr("id", -1));      // (4.4c: the pick key)
+					else if (op.equals("front_key")) net.blackmarket.companion.life.Front.openKey(p, msg.tag().getStringOr("k", "")); // (8.1k: Menu tab on follower Wardrobe/Settings)
 					else if (op.equals("life_opt")) net.blackmarket.companion.life.Life.options(p, msg.tag());     // (3.4a: your follower-life settings)
 					else if (op.equals("emote")) net.blackmarket.companion.life.Life.emote(p, msg.tag().getStringOr("e", ""));   // (3.4a: the wheel's emote ring)
 					else if (op.equals("cmd")) net.blackmarket.companion.body.Crew.command(s, p, msg.tag());     // (3.2r: your orders)

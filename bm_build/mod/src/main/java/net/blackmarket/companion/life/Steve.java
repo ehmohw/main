@@ -213,13 +213,13 @@ public final class Steve {
 			for (String part : ON[i]) { ItemStack q = Props.stack("bm:sa_" + m + "_" + SLOT[i] + "_" + part); if (it.has(DataComponents.DYED_COLOR)) q.set(DataComponents.DYED_COLOR, it.get(DataComponents.DYED_COLOR)); if (it.hasFoil()) q.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true); want.put(SLOT[i] + ":" + part, q); }
 		}
 		ItemStack hand = sleeping ? ItemStack.EMPTY : a.fishing ? c.getItem(ROD) : a.ore != null ? c.getItem(PICK) : home ? ItemStack.EMPTY : c.getItem(WEAPON);
-		if (!hand.isEmpty() && st.sat == null) want.put("hand:armr", hand.copyWithCount(1)); if (!sleeping && !home && !c.getItem(SHIELD).isEmpty()) want.put("off:arml", c.getItem(SHIELD).copyWithCount(1));
+		if (!hand.isEmpty() && st.sat.isEmpty()) want.put("hand:armr", hand.copyWithCount(1)); if (!sleeping && !home && !c.getItem(SHIELD).isEmpty()) want.put("off:arml", c.getItem(SHIELD).copyWithCount(1));
 		for (String k : List.copyOf(a.on.keySet())) { Props.Prop q = a.on.get(k); if (!want.containsKey(k) || q.done || q.e == null || q.e.isRemoved() || q.bone == null || q.bone.isRemoved()) { q.discard(); a.on.remove(k); a.what.remove(k); } }
 		for (var e : want.entrySet()) {
 			String part = e.getKey().substring(e.getKey().indexOf(':') + 1), look = e.getValue().toString() + e.getValue().get(DataComponents.ITEM_MODEL) + e.getValue().hasFoil() + e.getValue().get(DataComponents.DYED_COLOR); if (look.equals(a.what.get(e.getKey()))) continue;
 			Display.ItemDisplay bone = Seat.part(st.f, part); if (bone == null) continue;
 			ItemStack it = e.getValue(); CompoundTag t = new CompoundTag(); boolean held = e.getKey().startsWith("hand") || e.getKey().startsWith("off"), shield = e.getKey().startsWith("off");
-			t.putString("a", "bm.sv_" + part); t.putBoolean("bmwear", true); t.putFloat("s", held ? shield ? 0.95f : 0.9f : 1f); t.putFloat("x", shield ? -0.17f : 0f); t.putFloat("y", held ? shield ? -0.42f : -0.60f : 0f); t.putFloat("z", held ? shield ? 0f : -0.20f : 0f); if (held && !shield) t.putFloat("rx", -90f);
+			t.putString("a", st.r.pre + part); t.putBoolean("bmwear", true); t.putFloat("s", held ? shield ? 0.95f : 0.9f : 1f); t.putFloat("x", shield ? -0.17f : 0f); t.putFloat("y", held ? shield ? -0.42f : -0.60f : 0f); t.putFloat("z", held ? shield ? 0f : -0.20f : 0f); if (held && !shield) t.putFloat("rx", -90f);
 			it = it.copy(); CustomData.set(DataComponents.CUSTOM_DATA, it, t); it.remove(DataComponents.LORE);
 			Props.Prop q = a.on.get(e.getKey());
 			if (q == null) { q = new Props.Prop(); q.bone = bone; q.landed = true; q.t0 = Life.now; q.dur = Integer.MAX_VALUE; q.from = bone.position(); q.e = Props.spawn(lv, bone.position(), held ? Props.WORN.replace("item_display:\"none\"", shield ? "item_display:\"thirdperson_lefthand\"" : "item_display:\"thirdperson_righthand\"") : Props.WORN); if (q.e == null) continue; q.e.setYRot(bone.getYRot()); Props.ALL.add(q); a.on.put(e.getKey(), q); Bodies.soon(); }

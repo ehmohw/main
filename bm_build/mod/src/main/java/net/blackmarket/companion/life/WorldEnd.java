@@ -575,6 +575,7 @@ public final class WorldEnd {
 		ChaosGem.runAs(s, p, "scoreboard players operation #me bm.pid = @s bm.pid");
 		ChaosGem.runAs(s, p, vault ? "function bm:p98/count" : "function bm:p58/count");
 		int n = ChaosGem.score(s, net.minecraft.world.scores.ScoreHolder.forNameOnly("#fc"), "bm.rng");
+		if (!vault) n = Math.max(n, Crew.mine(p, 96).size());
 		int most = vault ? Math.max(1, ChaosGem.score(s, net.minecraft.world.scores.ScoreHolder.forNameOnly("#lim"), "bm.rng")) : 3;
 		if (n < most) return true;
 		p.sendOverlayMessage(Component.literal(vault ? "Your crew is full." : "You already have 3 followers with you. Send one home first.").withColor(0xFF9A5A));

@@ -41,6 +41,13 @@ public final class Front {
 	public static boolean zib(ServerPlayer p) { if (direct) return false; for (TamableAnimal f : Crew.mine(p, 64)) if (Crew.info(f) instanceof Crew.Info i && i.key().equals("zib")) { page(p, i); return true; } return false; }
 	/** (CallFunctionMixin: what's in its own item's menu) true: it's out, and this is its page */
 	public static boolean instead(ServerPlayer p, String key) { for (Life.S s : Life.crew(p)) if (s.r.key.equals(key) && Crew.info(s.f) instanceof Crew.Info i) { page(p, i); return true; } return false; }
+	/** (Ui, "front_key": Menu tab on any follower's Wardrobe/Settings screen returns to their main menu) */
+	public static void openKey(ServerPlayer p, String key) {
+		if (key == null || key.isEmpty()) return;
+		Crew.Info i = Rooms.info(key);
+		if (i == null) i = Crew.named(key);
+		if (i != null) page(p, i);
+	}
 	/** (OwnShadow) */
 	static void shadow(ServerPlayer p) { if (Crew.named("shadow") instanceof Crew.Info i) page(p, i); }
 	static void page(ServerPlayer p, Crew.Info i) {

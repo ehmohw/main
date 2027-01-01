@@ -1,6 +1,9 @@
 package net.blackmarket.companion.menu;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import net.blackmarket.companion.net.BmPayload;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -171,12 +174,30 @@ public class BmDialogScreen extends MultiButtonDialogScreen {
 			if (tabSet == null && t.equals("Settings")) tabSet = b;
 			else if (tabWd == null && t.startsWith("Wardrobe")) tabWd = b;
 		}
-		if (tabSet == null && tabWd == null) return;                  // (not one of their pages: no tabs)
+		if (tabSet == null && tabWd == null && !(titleWho != null && page != 0)) return;                  // (not one of their pages: no tabs)
 		btns.remove(tabSet); btns.remove(tabWd);
-		if (page != 0) for (Btn b : btns) if (b.kind == Kind.NAV && b.text.getString().contains("Back")) { tabBack = b; break; }
+		if (page != 0) {
+			if (titleWho != null) {
+				String key = titleWho.key();
+				Runnable goFront = () -> {
+					CompoundTag t = new CompoundTag();
+					t.putString("op", "front_key");
+					t.putString("k", key);
+					ClientPlayNetworking.send(new BmPayload.ToServer(t));
+				};
+				Btn frontBtn = new Btn(null, Kind.NAV, -1);
+				frontBtn.text = Component.literal("Menu");
+				frontBtn.run = goFront;
+				tabBack = frontBtn;
+				// Also fix the datapack "« Back" button on Wardrobe/Settings so it lands cleanly on the follower's main menu
+				for (Btn b : btns) if (b.kind == Kind.NAV && b.text.getString().contains("Back")) { b.run = goFront; break; }
+			} else {
+				for (Btn b : btns) if (b.kind == Kind.NAV && b.text.getString().contains("Back")) { tabBack = b; break; }
+			}
+		}
 	}
 
-	private boolean tabbed() { return tabSet != null || tabWd != null; }
+	private boolean tabbed() { return tabSet != null || tabWd != null || tabBack != null; }
 
 	/** a tab's button: its page's own (null where it isn't here, or it's this page) */
 	private Btn tabBtn(int i) { return i == page ? null : i == 0 ? tabBack : i == 1 ? tabSet : tabWd; }
