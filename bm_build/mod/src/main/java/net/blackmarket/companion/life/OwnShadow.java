@@ -320,7 +320,7 @@ public final class OwnShadow {
 	}
 	private static final Map<Wolf, UUID> OWNER = new java.util.WeakHashMap<>();
 	/** (Ensemble) the one that's out with you */
-	static net.minecraft.world.entity.TamableAnimal body(ServerPlayer p) { return ALL.get(p.getUUID()) instanceof Own o && o.w.isAlive() ? o.w : null; }
+	public static net.minecraft.world.entity.TamableAnimal body(ServerPlayer p) { return ALL.get(p.getUUID()) instanceof Own o && o.w.isAlive() ? o.w : null; }
 	/** the owner: "The shadow should use a follower slot." Three out already (or your crew's full, in the vault): who's to go home for it is asked, as it is for anybody (p282/ask/shadow; bm.zq_call: they've gone) */
 	private static boolean room(ServerPlayer p) {
 		MinecraftServer s = p.level().getServer(); if (ChaosGem.score(s, p, "bm.pid") < 1) ChaosGem.runAs(s, p, "function bm:p21/pid"); boolean vault = p.level().dimension().identifier().toString().equals("bm:gutter") && p.entityTags().contains("bm.gvp"); ChaosGem.runAs(s, p, "scoreboard players operation #me bm.pid = @s bm.pid");

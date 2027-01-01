@@ -73,6 +73,11 @@ public final class FormButtons {
 			out.add(buildBtn);
 			any = true;
 		}
+		List<ActionButton> extraHonours = ExtraHonours.buttons(p, title);
+		if (!extraHonours.isEmpty()) {
+			out.addAll(extraHonours);
+			any = true;
+		}
 		return any && !out.isEmpty() ? Holder.direct(new MultiActionDialog(m.common(), out, m.exitAction(), m.columns())) : d;
 	}
 }
