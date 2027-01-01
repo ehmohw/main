@@ -42,8 +42,8 @@ public final class BuildMode {
 
 	public static final String TAG_EMMA = "bm.bmode_emma";
 	public static final String TAG_AXIOM = "bm.bmode_axiom";
-	public static final int CODE_EMMA = 100650;
-	public static final int CODE_AXIOM = 100651;
+	public static final int CODE_EMMA = 100910;
+	public static final int CODE_AXIOM = 100911;
 	private static final double RANGE_SQ = 48.0 * 48.0;
 
 	private enum Mode { NONE, EMMA, AXIOM }
