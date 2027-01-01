@@ -613,6 +613,16 @@ public final class Anim {
 			case "throw" -> { float k = u < 0.55f ? -smooth(u / 0.55f) : (u < 0.75f ? -1 + 2 * smooth((u - 0.55f) / 0.2f) : 1 - smooth((u - 0.75f) / 0.25f)); gq.rotateX(10 * D * k); }
 			case "fist" -> { gt.x += 0.012f * (float) Math.sin(t * 7) * e; gt.y += 0.04f * e; }
 			case "block" -> gt.z -= 0.05f * e;
+			// 8.1l: Cecil's staff machine-gun & charged blast + Wraithfire Emma's axe cyclone & aerial spike slam
+			case "cecil_mg" -> { float rec = (float) Math.abs(Math.sin(el * 1.15f)); gt.z -= 0.06f * rec * e; gq.rotateX((4 - 3 * rec) * D * e); }
+			case "cecil_charge" -> { float jit = (float) Math.sin(t * 8.5f); gt.x += 0.018f * jit * e; gq.rotateX(-8 * D * e); }
+			case "cecil_blast" -> { float sh = (float) Math.sin(t * 6.0f); gt.z -= 0.14f * e; gt.x += 0.02f * sh * e; gq.rotateX(-12 * D * e); }
+			case "emma_axethrow" -> {
+				float spin = u < 0.22f ? -26 * smooth(u / 0.22f) : (u < 0.38f ? -26 + 56 * smooth((u - 0.22f) / 0.16f) : 30 * (1 - smooth((u - 0.38f) / 0.62f)));
+				gq.rotateY(spin * D); gt.y += 0.09f * e;
+			}
+			case "emma_slamup" -> { gq.rotateX(-14 * D * e); gt.y += 0.12f * e; }
+			case "emma_slamdn" -> { float imp = u < 0.30f ? smooth(u / 0.30f) : 1 - 0.45f * smooth((u - 0.30f) / 0.70f); gq.rotateX(34 * D * imp); gt.y -= 0.14f * imp; }
 			default -> {}
 		}
 		if (sp != null) gt.y += sp.shift.y * spw;   // [skirts]
@@ -694,6 +704,12 @@ public final class Anim {
 				case "playbow" -> h.rotateX(-20 * D * e).rotateZ(12 * D * (float) Math.sin(t * 0.5) * e);
 				case "fist" -> h.rotateX(-8 * D * e);
 				case "block" -> h.rotateX(10 * D * e);
+				case "cecil_mg" -> h.rotateX(8 * D * e).rotateY(-10 * D * e);
+				case "cecil_charge" -> h.rotateX(-10 * D * e);
+				case "cecil_blast" -> h.rotateX(-6 * D * e);
+				case "emma_axethrow" -> h.rotateY((u < 0.22f ? 18 : -10) * D * e);
+				case "emma_slamup" -> h.rotateX(-18 * D * e);
+				case "emma_slamdn" -> h.rotateX(18 * D * e);
 				default -> {}
 			}
 			if (sleep) {
@@ -834,6 +850,46 @@ public final class Anim {
 			case "pocket_r" -> { float k = (float) Math.sin(Math.PI * u); ar.rotateX(-24 * D * k).rotateZ(-16 * D * k); }
 			case "pocket_l" -> { float k = (float) Math.sin(Math.PI * u); al.rotateX(-24 * D * k).rotateZ(16 * D * k); }
 			case "playbow", "pounce" -> { if (quad) { ar.rotateX(-55 * D * e); al.rotateX(-55 * D * e); } }
+			// 8.1l: Cecil braces crooked staff forward two-handed like a magic rifle / energy cannon; Wraithfire Emma whips axe & dives
+			case "cecil_mg" -> {
+				float kick = 8f * (float) Math.abs(Math.sin(el * 1.15f));
+				ar.rotateX((-78 - kick) * D * e).rotateY(18 * D * e).rotateZ(-10 * D * e);
+				al.rotateX((-72 - kick * 0.6f) * D * e).rotateY(-36 * D * e).rotateZ(18 * D * e);
+			}
+			case "cecil_charge" -> {
+				float vib = 3f * (float) Math.sin(t * 7.5f);
+				ar.rotateX((-95 + vib) * D * e).rotateY(14 * D * e);
+				al.rotateX((-85 - vib) * D * e).rotateY(-28 * D * e);
+			}
+			case "cecil_blast" -> {
+				float vib = 2.5f * (float) Math.sin(t * 9.0f);
+				ar.rotateX((-92 + vib) * D * e).rotateY(16 * D * e).rotateZ(-8 * D * e);
+				al.rotateX((-86 - vib) * D * e).rotateY(-32 * D * e).rotateZ(16 * D * e);
+			}
+			case "emma_axethrow" -> {
+				if (u < 0.22f) {
+					float w = smooth(u / 0.22f);
+					ar.rotateX(-135 * D * w).rotateZ(-42 * D * w);
+					al.rotateZ(58 * D * w).rotateX(-24 * D * w);
+				} else if (u < 0.42f) {
+					float w = smooth((u - 0.22f) / 0.20f);
+					ar.rotateX((-135 + 115 * w) * D).rotateY((65 * w) * D).rotateZ((-42 + 28 * w) * D);
+					al.rotateZ(68 * D).rotateX(-20 * D);
+				} else {
+					float w = 1 - smooth((u - 0.42f) / 0.58f);
+					ar.rotateX(-35 * D * w).rotateZ(-45 * D * w);
+					al.rotateZ(55 * D * w).rotateX(-18 * D * w);
+				}
+			}
+			case "emma_slamup" -> {
+				ar.rotateX(-162 * D * e).rotateZ(-14 * D * e);
+				al.rotateX(-146 * D * e).rotateZ(18 * D * e);
+			}
+			case "emma_slamdn" -> {
+				float imp = u < 0.25f ? smooth(u / 0.25f) : 1 - 0.35f * smooth((u - 0.25f) / 0.75f);
+				ar.rotateX((-150 + 132 * imp) * D).rotateZ(-10 * D);
+				al.rotateX((-120 + 90 * imp) * D).rotateZ(36 * D);
+			}
 			default -> {}
 		}
 		// (3.6e, the owner: "Leo's trident clips into his body when he waves" - mirror single-hand gestures onto the free hand when holding a weapon, umbrella, or lantern)
@@ -947,6 +1003,15 @@ public final class Anim {
 		// 3.4e: the Keeper of Bonds - always a little alive: its two rings of motes tipping and settling (out of step with each
 		// other), its six wings breathing open and shut in a slow ripple from the top pair down, the loom at its heart swaying;
 		// spread wide on "spread", working on "weave"
+		// 8.1l: Wraithfire Emma wing choreography during Axe Cyclone & Aerial Ethereal Spike Slam
+		if ("emma".equals(who.key) && e > 0.001f && (g.equals("emma_axethrow") || g.equals("emma_slamup") || g.equals("emma_slamdn"))) {
+			float flap = g.equals("emma_slamup") ? (28f + 22f * (float) Math.sin(t * 0.95f))
+				: g.equals("emma_slamdn") ? -36f : (24f + 12f * (float) Math.sin(t * 0.55f));
+			m.rot.merge("wingr", new Quaternionf().rotateY(flap * D * e).rotateZ(-14 * D * e), (a, c) -> a.mul(c));
+			m.rot.merge("wingl", new Quaternionf().rotateY(-flap * D * e).rotateZ(14 * D * e), (a, c) -> a.mul(c));
+			m.rot.merge("wingro", new Quaternionf().rotateY((flap * 0.7f) * D * e), (a, c) -> a.mul(c));
+			m.rot.merge("winglo", new Quaternionf().rotateY((-flap * 0.7f) * D * e), (a, c) -> a.mul(c));
+		}
 		if ("keeper".equals(who.key)) {
 			float spread = g.equals("spread") ? e : 0, weave = g.equals("weave") ? e : 0;
 			m.rot.merge("motes", new Quaternionf().rotateX(5 * D * (float) Math.sin(t * 0.05)).rotateZ(4 * D * (float) Math.sin(t * 0.037)), (a, c) -> a.mul(c));

@@ -248,15 +248,16 @@ public final class Axiom {
 			if (!st.r.key.equals("axiom") || !st.f.isAlive() || !(st.f.level() instanceof ServerLevel lv) || !(st.f.getOwner() instanceof ServerPlayer p)) continue;
 			At a = at(st.f);
 			boolean up = p.getVehicle() == st.f; adopt(p, st.f, a); stride(st.f, up && a.grip == 0 && !a.fly && of(p).tool != 2);
-			if (a.mind.sky) { a.chase = a.land = false; if (a.grip != 0) let(st.f, a); } else if (up) { a.chase = false; steer(p, st.f, lv, a); } else { a.charge = 0; if (a.grip != 0) let(st.f, a); fly(p, st.f, lv, a, st); }
+			if (a.mind.sky) { a.chase = a.land = false; if (a.grip != 0) let(st.f, a); if (!up && !a.riders.isEmpty()) off(st.f, a); } else if (up) { a.chase = false; steer(p, st.f, lv, a); } else { a.charge = 0; if (a.grip != 0) let(st.f, a); fly(p, st.f, lv, a, st); }
 			boolean jets = a.fly || a.chase || a.land || a.mind.sky; if (!jets && !up && !a.riders.isEmpty()) off(st.f, a);
+			boolean canBoard = !a.mind.sky && ((up && a.fly) || a.chase);
 			Mounts.mark(st.f, Mounts.ROOF, up || jets || Mounts.guests(st.f) || !a.riders.isEmpty()); Mounts.mark(st.f, Grip.WALL, a.grip == 1); Mounts.mark(st.f, Grip.CEIL, a.grip == 2);
 			if (a.trig && !up) a.trig = false; if (a.heat > 0 && !(a.trig && Life.now - a.trigAt >= 7)) a.heat--; boolean pumps = of(p).tool == 3; if (a.trig && !pumps && Life.now - a.trigAt >= 7) AxiomFight.turrets(p, st.f, lv, a);
 			if (up && pumps && a.trig && Life.now - a.trigAt >= 10 && Life.now % 4 == 0) pump(p, st.f, lv, a); if (!up && of(p).tool > 1 && !(p.getVehicle() instanceof TamableAnimal v && mine(v))) tool(of(p), 0);                    // (6.5b: put away as you get off)
 			if (up && !(a.trig && Life.now - a.trigAt >= 7) && of(p).auto) AxiomFight.auto(p, st.f, lv, a); if (!up && a.sea > 0) { boolean afloat = !a.sub; ashore(st.f, a); if (afloat && p.isAlive() && p.level() == lv && p.distanceTo(st.f) < 8) { a.fly = a.moored = true; a.hover = null; a.flew = Life.now; } }          // (8.0, the owner: "I can't stand on Axiom as a portable platform if I dismount him in boat form")
 			if (Life.now > a.drillTill) a.drill = ""; shape(st.f, jets && !a.mind.sky || a.mind.sky && Life.now - a.mind.since > 16, up || jets, a.drill);
 			if (jets != st.f.entityTags().contains("bm.xjet")) { if (jets) st.f.addTag("bm.xjet"); else { st.f.removeTag("bm.xjet"); st.f.setNoGravity(false); if (!up) off(st.f, a); } }
-			if (jets && Life.now % 20 == 0 && a.sea == 0) { board(p, st.f, a); Life.at(st.f, "playsound minecraft:block.blastfurnace.fire_crackle neutral @a[distance=..24] ~ ~ ~ 1 0.6"); }
+			if (jets && Life.now % 20 == 0 && a.sea == 0) { if (canBoard) board(p, st.f, a); Life.at(st.f, "playsound minecraft:block.blastfurnace.fire_crackle neutral @a[distance=..24] ~ ~ ~ 1 0.6"); }
 			if (Life.now % 20 == 0 && !of(p).kingdom && Outfits.kingdom(st.f)) {                  // (the owner: "The blue is actually the paint job he receives from Emma and her people when he visits")
 				of(p).kingdom = true; if (of(p).paint == null) of(p).paint = "blue"; dirty = true; Life.particles(st.f, "minecraft:splash", 30); Life.at(st.f, "playsound minecraft:item.dye.use neutral @a[distance=..20] ~ ~ ~ 1 0.7");
 				p.sendSystemMessage(Component.literal("The people of the Underwater Kingdom gave Axiom a fresh coat of blue! ").withColor(0x4A92E0).append(Component.literal("Change it in his Wardrobe.").withColor(0xC8C8C8)));
@@ -652,7 +653,10 @@ public final class Axiom {
 
 	// ---- who comes along: two at most, of a size to
 	private static void board(ServerPlayer p, TamableAnimal f, At a) {
-		a.riders.removeIf(q -> { if (q.isAlive() && q.getVehicle() == f) return false; seated(q, false); return true; }); if (a.riders.size() >= (Grip.mega(f) ? 7 : 2) || a.land) return; boolean mega = Grip.mega(f);
+		a.riders.removeIf(q -> { if (q.isAlive() && q.getVehicle() == f) return false; seated(q, false); return true; });
+		// 8.1l: followers ONLY mount Axiom when he activates flight to catch up (a.chase) OR the player mounted him to fly (p.getVehicle()==f && a.fly) — never during flying combat spins!
+		if (a.mind.sky || a.land || (!a.chase && !(p.getVehicle() == f && a.fly))) return;
+		if (a.riders.size() >= (Grip.mega(f) ? 7 : 2)) return; boolean mega = Grip.mega(f);
 		for (Life.S o : Life.crew(p)) {
 			if (a.riders.size() >= (mega ? 7 : 2)) return; if (o.f == f || o.f.isPassenger() || o.f.distanceTo(f) > 18 || Crew.post(o.f) != null) continue;
 			boolean awake = o.lying == 0 && !o.f.isOrderedToSit() && o.f.getTarget() == null && !Trance.active(o.f) && !o.r.key.equals("axiom"), light = o.r.kind.equals("float") && !great(o.f);                    // (the owner: "the Gem of Creativity seems unable to mount Axiom in his base form"; "In Mega form, every follower can fit")
