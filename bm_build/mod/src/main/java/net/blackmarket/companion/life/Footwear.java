@@ -456,7 +456,14 @@ public final class Footwear {
 			return;
 		}
 		fs.cur = ph;
-		for (int n = 0; n < 2; n++) if (fs.foot[n] != null) { String on = fs.foot[n]; boolean off = on.startsWith("__"); ph.did[n] = switch (ph.kind) { case REMOVE_SHOE -> off; case REMOVE_SOCK -> !off || on.equals("__bare"); case PUT_SOCK -> !off || on.equals("__socks"); default -> on.equals(ph.to); }; }      // (going on with one it was called away from: that foot's been seen to)
+		for (int n = 0; n < 2; n++) {
+			int foot = ph.mirror ? (1 - n) : n;
+			if (fs.foot[foot] != null) {
+				String on = fs.foot[foot];
+				boolean off = on.startsWith("__");
+				ph.did[n] = switch (ph.kind) { case REMOVE_SHOE -> off; case REMOVE_SOCK -> !off || on.equals("__bare"); case PUT_SOCK -> !off || on.equals("__socks"); default -> on.equals(ph.to); };
+			}
+		}      // (going on with one it was called away from: that foot's been seen to)
 		ph.start = Life.now;
 		fs.swapping = true;
 		st.moveTo = null; st.moveToE = null; st.later = "";
@@ -470,13 +477,14 @@ public final class Footwear {
 			String legR = Seat.part(f, "legr") instanceof Display.ItemDisplay ld ? Seat.plain(ld) : key.substring(0, 2) + "_legr";
 			SitPose.Rig rig = SitPose.rig(key, legR);
 			for (int n = 0; n < 2; n++) {
+				int foot = ph.mirror ? (1 - n) : n;
 				if (!ph.mirror && fs.dropped[n] != null && fs.dropped[n].e != null && !fs.dropped[n].e.isRemoved()) {
 					fs.hand[n] = fs.dropped[n];
 					fs.dropped[n] = null;
 				} else {
 					ShoePose.Shoe rest = ShoePose.rest(rig, false, n, true);
 					if (ph.mirror) rest = ShoePose.mirror(rest);
-					fs.hand[n] = spawnShoeAt(lv, f, rig, ph.to, who, key, n, rest, yaw);
+					fs.hand[n] = spawnShoeAt(lv, f, rig, ph.to, who, key, foot, rest, yaw);
 				}
 			}
 		}
@@ -685,6 +693,7 @@ public final class Footwear {
 					float back = tm.end - t * ShoePose.BACK;
 					for (int n = 0; n < 2; n++) {
 						if (ph.did[n]) continue;
+						int foot = ph.mirror ? (1 - n) : n;
 						ShoePose.Shoe sh = ShoePose.shoe(rig, false, n, back);
 						if (ph.mirror && sh != null) sh = ShoePose.mirror(sh);
 						if (sh != null) {
@@ -692,7 +701,7 @@ public final class Footwear {
 						} else {
 							ph.did[n] = true;
 							if (fs.hand[n] != null) { fs.hand[n].discard(); fs.hand[n] = null; }
-							fs.foot[n] = ph.to;
+							fs.foot[foot] = ph.to;
 							Life.at(f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..14] ~ ~ ~ 0.7 " + (n == 0 ? "1.25" : "1.1"));
 						}
 					}
@@ -703,6 +712,7 @@ public final class Footwear {
 					int st0 = t + offset;
 					int s = Math.floorDiv(st0 - ShoePose.SOCK0, ShoePose.SOCK), u = Math.floorMod(st0 - ShoePose.SOCK0, ShoePose.SOCK);
 					if (s >= 0 && s < 2) {
+						int foot = ph.mirror ? (1 - s) : s;
 						SitPose.Pose sp = SitPose.read(ph.g, key, t, lv.getGameTime() % 100000L);
 						Vec3 handPos = sp != null ? f.position().add(Seat.turned(new org.joml.Vector3f(sp.hand[ph.mirror ? 1 : 0]), yaw)) : f.position().add(0, 0.5, 0);
 						if (putting) {
@@ -712,13 +722,13 @@ public final class Footwear {
 							if (u >= ShoePose.TOE_ON && !ph.did[s]) {
 								ph.did[s] = true;
 								if (fs.hand[s] != null) { fs.hand[s].discard(); fs.hand[s] = null; }
-								fs.foot[s] = "__socks";
+								fs.foot[foot] = "__socks";
 								Life.at(f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.4 1.6");
 							}
 						} else {
 							if (u >= ShoePose.TOE_OFF && !ph.did[s]) {
 								ph.did[s] = true;
-								fs.foot[s] = "__bare";
+								fs.foot[foot] = "__bare";
 								fs.hand[s] = Seat.prop(lv, handPos, yaw, item(currentSock(who, key, legR), grime(who, key)));
 								Life.at(f, "playsound minecraft:block.wool.hit neutral @a[distance=..10] ~ ~ ~ 0.4 1.6");
 							}

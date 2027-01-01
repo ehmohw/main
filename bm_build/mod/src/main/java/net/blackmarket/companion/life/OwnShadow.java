@@ -224,7 +224,7 @@ public final class OwnShadow {
 	private static void call(ServerPlayer p) {
 		ServerLevel lv = p.level(); if (ALL.containsKey(p.getUUID()) || shape("emma") == null) return; Wolf w = EntityTypes.WOLF.create(lv, EntitySpawnReason.EVENT); if (w == null) return; double r = Math.toRadians(p.getYRot()); Vec3 at = p.position().add(Math.sin(r) * 1.4, 0, -Math.cos(r) * 1.4); if (!lv.noCollision(w, w.getDimensions(w.getPose()).makeBoundingBox(at))) at = p.position(); w.setPos(at.x, at.y, at.z); w.setYRot(p.getYRot());
 		w.addTag(HOST); w.addTag(PET); w.addTag("bm.seen"); w.addTag("bm.ally"); w.addTag("bm.named"); w.tame(p); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal("The Shadow").withColor(0xE04060)); Shadows.set(w, Attributes.MAX_HEALTH, 160); w.setHealth(160); Shadows.set(w, Attributes.ATTACK_DAMAGE, 14); Shadows.set(w, Attributes.MOVEMENT_SPEED, .36); Shadows.set(w, Attributes.ARMOR, 10); Shadows.set(w, Attributes.FOLLOW_RANGE, 32); Shadows.set(w, Attributes.STEP_HEIGHT, 1.1); lv.addFreshEntity(w);
-		int pid = ChaosGem.score(p.level().getServer(), p, "bm.pid"); if (pid > 0) ChaosGem.setScore(p.level().getServer(), w, "bm.pid", pid); Own o = new Own(); o.p = p; o.w = w; o.bond = level(p) / 10; String k = of(p).now; if (!could(p).contains(k)) k = "emma"; int c = k.indexOf(':'); o.form = c < 0 ? "" : k.substring(c + 1); o.u = new Puppet(lv, p, k, at, of(p).bright); ALL.put(p.getUUID(), o); Duo.later(24, () -> { if (ALL.containsValue(o)) whisper(o, "sh.call"); }); double hp = 160 + (o.u.loom > 1.2f ? 60 : 0) + o.power() * 15; Shadows.set(w, Attributes.MAX_HEALTH, hp); w.setHealth((float) hp);
+		int pid = ChaosGem.score(p.level().getServer(), p, "bm.pid"); if (pid > 0) ChaosGem.setScore(p.level().getServer(), w, "bm.pid", pid); Own o = new Own(); o.p = p; o.w = w; o.bond = level(p) / 10; String k = of(p).now; if (!could(p).contains(k)) k = "emma"; int c = k.indexOf(':'); o.form = c < 0 ? "" : k.substring(c + 1); o.u = new Puppet(lv, p, k, at, of(p).bright); ALL.put(p.getUUID(), o); Duo.later(24, () -> { if (ALL.containsValue(o)) { if (!Modes.sayRemembered(p, w, KEY)) whisper(o, "sh.call"); } }); double hp = 160 + (o.u.loom > 1.2f ? 60 : 0) + o.power() * 15; Shadows.set(w, Attributes.MAX_HEALTH, hp); w.setHealth((float) hp);
 		if (o.u.pure) { comes(lv, o.u, at); return; } Shadows.snd(lv, at, "rise", .3, 1.4); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + .6, at.z, 26, .3, .6, .3, .02);
 	}
 	// ---- 7.5, purified. The owner: "calming, nice sound effects (when summoned and departed too. This is one of the few shinies to have its own entrance and exit animation)"
@@ -354,8 +354,30 @@ public final class OwnShadow {
 	/** (body/Glue.beforeSend) you, a third of a second ago */
 	public static void each(ServerLevel lv) {
 		leave(lv);
-		for (var e : HOMES.entrySet()) { Wolf w = e.getKey(); if (w.level() == lv && !w.isRemoved()) { if (Shade.of(w) instanceof LivingEntity who && w.getNavigation().isDone()) { e.getValue().each(lv, w.position(), who.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(who.getYHeadRot() - who.yBodyRot), -60, 60) * (float) Math.PI / 180, false, w.isOrderedToSit(), w.isPassenger()); continue; } e.getValue().each(lv, w.position(), w.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(w.getYHeadRot() - w.yBodyRot), -60, 60) * (float) Math.PI / 180, false, w.isOrderedToSit(), w.isPassenger()); } }
-		for (Own o : ALL.values()) { if (o.w.level() != lv) continue; LivingEntity t = o.w.getTarget(); boolean still = t == null && o.w.getDeltaMovement().horizontalDistanceSqr() < .001; float look = Math.clamp(net.minecraft.util.Mth.wrapDegrees((still ? o.p.getYHeadRot() : o.w.getYHeadRot()) - o.w.yBodyRot), -60, 60) * (float) Math.PI / 180; o.u.each(lv, o.w.position(), o.w.yBodyRot, look, t != null && o.w.distanceTo(t) < 2.8 && Life.now % 4 == 0 && !o.u.belly.on(), o.w.isOrderedToSit() || o.w.isPassenger(), o.w.isPassenger()); }
+		for (var e : HOMES.entrySet()) {
+			Wolf w = e.getKey();
+			if (w.level() == lv && !w.isRemoved()) {
+				if (Shade.of(w) instanceof LivingEntity who && w.getNavigation().isDone()) {
+					e.getValue().each(lv, w.position(), who.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(who.getYHeadRot() - who.yBodyRot), -60, 60) * (float) Math.PI / 180, false, w.isOrderedToSit(), w.isPassenger());
+					continue;
+				}
+				float aimHead = w.getYHeadRot();
+				if (OWNER.get(w) instanceof UUID oid && lv.getServer().getPlayerList().getPlayer(oid) instanceof ServerPlayer op && op.level() == lv && op.distanceToSqr(w) <= 100 && !op.isSpectator()) {
+					aimHead = (float) Math.toDegrees(Math.atan2(-(op.getX() - w.getX()), op.getZ() - w.getZ()));
+				}
+				e.getValue().each(lv, w.position(), w.yBodyRot, Math.clamp(net.minecraft.util.Mth.wrapDegrees(aimHead - w.yBodyRot), -60, 60) * (float) Math.PI / 180, false, w.isOrderedToSit(), w.isPassenger());
+			}
+		}
+		for (Own o : ALL.values()) {
+			if (o.w.level() != lv) continue;
+			LivingEntity t = o.w.getTarget();
+			boolean still = t == null && o.w.getDeltaMovement().horizontalDistanceSqr() < .001;
+			// 8.2b: Turn head toward the player's actual position (not o.p.getYHeadRot() crosshair direction!)
+			float toPlayer = (float) Math.toDegrees(Math.atan2(-(o.p.getX() - o.w.getX()), o.p.getZ() - o.w.getZ()));
+			float desiredYaw = still && !o.p.isSpectator() ? toPlayer : o.w.getYHeadRot();
+			float look = Math.clamp(net.minecraft.util.Mth.wrapDegrees(desiredYaw - o.w.yBodyRot), -60, 60) * (float) Math.PI / 180;
+			o.u.each(lv, o.w.position(), o.w.yBodyRot, look, t != null && o.w.distanceTo(t) < 2.8 && Life.now % 4 == 0 && !o.u.belly.on(), o.w.isOrderedToSit() || o.w.isPassenger(), o.w.isPassenger());
+		}
 	}
 	private static final java.util.Set<String> HELD = java.util.Set.of("weapon", "trident", "scythe", "mace", "spear", "harpoon", "wrench", "gun", "axe", "staff", "sword");
 }

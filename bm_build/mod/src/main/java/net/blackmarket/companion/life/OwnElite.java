@@ -77,6 +77,9 @@ public final class OwnElite {
 	public static final int TOGGLE = 100795, MENU = 100796, BACKT = 100797;
 	public static boolean owns(ServerPlayer p) { return has(p); }
 	public static boolean out(ServerPlayer p) { return p != null && ALL.containsKey(p.getUUID()); }
+	public static Wolf body(ServerPlayer p) { return p != null && ALL.get(p.getUUID()) instanceof Own o && o.w.isAlive() ? o.w : null; }
+	public static String suitKind(Wolf w) { if (w == null) return "fl"; for (Own o : ALL.values()) if (o.w == w) return o.k; return "fl"; }
+	public static void dismiss(ServerPlayer p) { if (p != null && ALL.get(p.getUUID()) instanceof Own o) gone(o, true); }
 	private static boolean has(ServerPlayer p) { if (packed(p)) return true; for (int i = 0; i < p.getInventory().getContainerSize(); i++) if ("vorn_key".equals(ChaosGem.bmId(p.getInventory().getItem(i)))) return true; return false; }
 	public static boolean action(ServerPlayer p, int c) {
 		if (c < TOGGLE || c > BACKT) return false; if (!has(p)) { p.sendOverlayMessage(Component.literal("You need the Vorn Command Key.").withColor(0x5CFF70)); return true; }
@@ -104,7 +107,7 @@ public final class OwnElite {
 		ServerLevel lv = p.level(); if (ALL.containsKey(p.getUUID())) return; Wolf w = EntityTypes.WOLF.create(lv, EntitySpawnReason.EVENT); if (w == null) return; double r = Math.toRadians(p.getYRot()); Vec3 at = p.position().add(-Math.sin(r) * 3.4, 0, Math.cos(r) * 3.4); if (!lv.noCollision(w, w.getDimensions(w.getPose()).makeBoundingBox(at))) at = p.position(); w.setPos(at.x, at.y, at.z); w.setYRot(p.getYRot() + 180);
 		Own o = new Own(); o.p = p; o.w = w; o.k = of(p).now; o.col = Elites.COL.get(o.k); boolean wall = o.k.equals("sp"); double hp = wall ? 320 : o.k.equals("fl") ? 220 : 180;
 		w.addTag(HOST); w.addTag("bm.ally"); w.addTag("bm.named"); w.tame(p); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal(p.getGameProfile().name() + "'s " + Elites.NAME.get(o.k).substring(4)).withColor(o.col)); Shadows.set(w, Attributes.MAX_HEALTH, hp); w.setHealth((float) hp); Shadows.set(w, Attributes.ATTACK_DAMAGE, wall ? 15 : o.k.equals("fl") ? 16 : 9); Shadows.set(w, Attributes.MOVEMENT_SPEED, wall ? .32 : .38); Shadows.set(w, Attributes.ARMOR, wall ? 20 : 12); Shadows.set(w, Attributes.FOLLOW_RANGE, 36); Shadows.set(w, Attributes.STEP_HEIGHT, 1.2); Shadows.set(w, Attributes.KNOCKBACK_RESISTANCE, .8); lv.addFreshEntity(w);
-		o.u = new Elites.Rig(lv, o.k, at.add(0, o.sky, 0)); o.u.set("crouch", 1); ALL.put(p.getUUID(), o); Elites.snd(lv, at, "drop", 1.2, 1.5);
+		o.u = new Elites.Rig(lv, o.k, at.add(0, o.sky, 0)); o.u.set("crouch", 1); ALL.put(p.getUUID(), o); Elites.snd(lv, at, "drop", 1.2, 1.5); Duo.later(34, () -> { if (ALL.get(p.getUUID()) == o && w.isAlive()) Modes.sayRemembered(p, w, KEY); });
 	}
 	private static void gone(Own o, boolean seen) { ALL.remove(o.p.getUUID()); if (seen && o.w.level() instanceof ServerLevel lv) { Vec3 at = o.w.position(); Elites.snd(lv, at, "drop", 1, 1.8); Display.ItemDisplay b = Shadows.show(lv, at, "vel_" + o.k + "_beam", .01f, 0); ((DisplayAccess) b).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); Elites.column(b, 1.6f, 3.2f, 3); Duo.later(10, () -> Elites.column(b, .02f, 3.2f, 5)); Duo.later(17, b::discard); } o.u.gone(); if (!o.w.isRemoved()) o.w.discard(); }
 

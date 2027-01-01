@@ -53,7 +53,7 @@ public final class Barefoot {
 		int wade, waded;                                                                 // (paddling: how many bits of the water's edge it's still got to walk along; when it was last splashed)
 		int wig, wigEnds, wigTicks, wigMode; long wigAt;                                           // (toes: when next, till when, for how long, mode; and since when)
 		boolean isSun() { return now == At.SUN; }
-		final Footwear.Sock[] on = new Footwear.Sock[2]; Footwear.Sock next, fell; int grime, fresh; String socks = ""; int sockAt, fellAt; final Props.Prop[] floor = new Props.Prop[2]; final net.minecraft.world.entity.Interaction[] box = new net.minecraft.world.entity.Interaction[2]; Props.Prop held;      // (on its right foot and its left; what's going on, what's on the floor, and since when)
+		final Footwear.Sock[] on = new Footwear.Sock[2]; Footwear.Sock next, fell; int grime, fresh; String socks = ""; boolean sockMirror; int sockAt, fellAt; final Props.Prop[] floor = new Props.Prop[2]; final net.minecraft.world.entity.Interaction[] box = new net.minecraft.world.entity.Interaction[2]; Props.Prop held;      // (on its right foot and its left; what's going on, what's on the floor, and since when)
 		boolean sits() { return nails >= 0 || !socks.isEmpty(); }
 		final int[] len = new int[2]; boolean trim;                                      // (how long its nails have grown; and that it's shears in its hand, and not a brush)
 	}
@@ -654,23 +654,25 @@ public final class Barefoot {
 		f.setInSittingPose(false);
 		f.addTag("bm.lfz");
 		// When continuing seated straight after removing shoes, mirror socks onto the opposite side from her shoes so they never clip!
-		boolean sockMirror = down && !a.left;
-		Life.gesture(f, ShoePose.name(a.socks + (down ? "+" : ""), false, sockMirror, a.r), ShoePose.sockEnd(a.socks) + SitPose.UP - (down ? ShoePose.SAT : 0), -1);
+		a.sockMirror = down && !a.left;
+		Life.gesture(f, ShoePose.name(a.socks + (down ? "+" : ""), false, a.sockMirror, a.r), ShoePose.sockEnd(a.socks) + SitPose.UP - (down ? ShoePose.SAT : 0), -1);
 		return true;
 	}
 	private static void socking(Pair a, ServerLevel level) {
 		int t = Life.now - a.sockAt, s = Math.floorDiv(t - ShoePose.SOCK0, ShoePose.SOCK), u = Math.floorMod(t - ShoePose.SOCK0, ShoePose.SOCK);
 		if (s >= 0 && s < ShoePose.feet(a.socks)) {
 			int i = s % 2; boolean puts = ShoePose.puts(a.socks, s);
-			boolean sockMirror = a.shoe[0] != null && !a.left;
+			boolean sockMirror = a.sockMirror;
+			int foot = sockMirror ? (1 - i) : i;
+			String lr = legRole(a.st.r.key, foot);
 			SitPose.Pose p = SitPose.read(ShoePose.name(a.socks, false, sockMirror, a.r), a.st.r.key, t, level.getGameTime() % 100000L);
 			Vec3 hand = a.f.position().add(Seat.turned(new Vector3f(p.hand[sockMirror ? 1 : 0]), a.faces));
 			if (puts) {
 				if (u == 0) { boolean again = a.socks.equals("sockon"); if (again) { if (a.floor[i] != null) a.floor[i].discard(); if (a.box[i] != null) a.box[i].discard(); a.box[i] = null; a.floor[i] = null; } a.held = null;      // (the old pair stays where it was dropped)
 					 a.held = sock(a, level, hand, a.next); }
-				if (u == ShoePose.TOE_ON) { a.on[i] = a.next; dress(a, i == 0 ? "legr" : "legl", i); drop(a); Life.at(a.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.35 1.6"); }
+				if (u == ShoePose.TOE_ON) { a.on[foot] = a.next; dress(a, lr, foot); drop(a); Life.at(a.f, "playsound minecraft:item.armor.equip_leather neutral @a[distance=..10] ~ ~ ~ 0.35 1.6"); }
 			} else {
-				if (u == ShoePose.TOE_OFF && a.on[i] != null) { a.held = sock(a, level, hand, a.on[i]); if (a.fell == null) { a.fell = a.on[i]; a.fellAt = Life.now; } a.on[i] = null; dress(a, i == 0 ? "legr" : "legl", i); Life.at(a.f, "playsound minecraft:block.wool.hit neutral @a[distance=..10] ~ ~ ~ 0.4 1.6"); }
+				if (u == ShoePose.TOE_OFF && a.on[foot] != null) { a.held = sock(a, level, hand, a.on[foot]); if (a.fell == null) { a.fell = a.on[foot]; a.fellAt = Life.now; } a.on[foot] = null; dress(a, lr, foot); Life.at(a.f, "playsound minecraft:block.wool.hit neutral @a[distance=..10] ~ ~ ~ 0.4 1.6"); }
 				if (u == 25 && a.held != null) {                                                             // (let go of: it lies where it falls)
 					Vector3f dropOff = new Vector3f(ShoePose.aside(i));
 					if (sockMirror) dropOff.x = -dropOff.x;
@@ -765,8 +767,7 @@ public final class Barefoot {
 	private static Props.Prop sock(Pair a, ServerLevel level, Vec3 at, Footwear.Sock s) {
 		drop(a);
 		ItemStack it = Footwear.item(s, s == a.next && !a.socks.equals("sockoff") ? a.fresh : a.grime);
-		boolean leftHand = a.shoe[0] != null && !a.left;
-		Props.Prop g = handGlue(a, level, leftHand, it, a.r.k() * 16f, 72f);
+		Props.Prop g = handGlue(a, level, a.sockMirror, it, a.r.k() * 16f, 72f);
 		return g != null ? g : Seat.prop(level, at, a.faces, it);
 	}
 	private static void drop(Pair a) { if (a.held != null) a.held.discard(); a.held = null; }

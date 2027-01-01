@@ -557,7 +557,7 @@ public final class WorldEnd {
 		String hello = aspect == 3 ? "The dial turns backward. World's End stands at your side."
 			: aspect == 2 ? "Twilight holds the scale. World's End answers."
 			: "The pendulum steadies in golden light. World's End is with you.";
-		Duo.later(10, () -> { if (w.isAlive() && !p.isRemoved()) sayWE(w, p, hello, Chatter.Kind.ANSWER); });
+		Duo.later(10, () -> { if (w.isAlive() && !p.isRemoved()) { if (!Modes.sayRemembered(p, w, KEY)) sayWE(w, p, hello, Chatter.Kind.ANSWER); } });
 	}
 
 	private static boolean hasSlot(ServerPlayer p) {

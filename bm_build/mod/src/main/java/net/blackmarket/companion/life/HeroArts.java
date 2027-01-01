@@ -201,6 +201,7 @@ public final class HeroArts {
 		FROZEN.clear();
 		CD_MG.clear(); CD_BLAST.clear(); CD_CYCLONE.clear(); CD_SLAM.clear(); LAST_QUIP.clear();
 		HeroArtsRoster.stopping();
+		HeroArtsRoster2.stopping();
 	}
 
 	// ================================================================ SHARED SAFETY & MODE HELPERS
@@ -354,6 +355,7 @@ public final class HeroArts {
 		tickBolts();
 		tickSpikes();
 		HeroArtsRoster.tickAll();
+		HeroArtsRoster2.tickAll();
 
 		// Tick active Cecil & Emma moves
 		for (UUID id : List.copyOf(ACTIVE.keySet())) {
@@ -385,7 +387,7 @@ public final class HeroArts {
 			if (!f.isAlive() || f.isRemoved() || f.isOrderedToSit() || f.isPassenger()) continue;
 			if (f.entityTags().contains(Rooms.PET) || f.entityTags().contains("bm.emcar")) continue;
 			if (st.lying != 0 || st.scene != null || Trance.active(f)) continue;
-			if (ACTIVE.containsKey(f.getUUID()) || HeroArtsRoster.isBusy(f.getUUID())) continue;
+			if (ACTIVE.containsKey(f.getUUID()) || HeroArtsRoster.isBusy(f.getUUID()) || HeroArtsRoster2.isBusy(f.getUUID())) continue;
 			if (!(f.level() instanceof ServerLevel lv) || !(f.getOwner() instanceof ServerPlayer p)) continue;
 			if (p.isRemoved() || p.level() != lv) continue;
 			if (battleMode(lv.getServer(), p, f) == 2) continue;
@@ -397,11 +399,14 @@ public final class HeroArts {
 				tryStartWraithEmma(p, st, lv);
 			} else if (HeroArtsRoster.supports(key) && isTier3(p, key)) {
 				HeroArtsRoster.tryStartLife(p, st, lv);
+			} else if (HeroArtsRoster2.supports(key) && isTier3(p, key)) {
+				HeroArtsRoster2.tryStartLife(p, st, lv);
 			}
 		}
 
-		// Scan non-Life.STATES special followers: The Shadow, The Gem of Chaos, World's End!
+		// Scan non-Life.STATES special followers: The Shadow, The Gem of Chaos, World's End, and Elite Vorn Suit!
 		HeroArtsRoster.scanSpecialFollowers(srv);
+		HeroArtsRoster2.scanEliteVorn(srv);
 	}
 
 	static int score(MinecraftServer s, Entity e, String obj) {
