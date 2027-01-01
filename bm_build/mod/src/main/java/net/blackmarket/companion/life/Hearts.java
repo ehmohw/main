@@ -629,6 +629,63 @@ public final class Hearts {
 		return it;
 	}
 
+	// ================================================================ 8.2f: Kindred Keepsakes on the Rat Pack (Passives tab)
+	public static final String KEEPSAKE_PRE = "keepsake:";
+
+	public static String keepsakeKey(ItemStack st) {
+		if (st == null || st.isEmpty()) return "";
+		var cd = st.get(DataComponents.CUSTOM_DATA);
+		return cd == null ? "" : cd.copyTag().getStringOr("bm_keepsake", "");
+	}
+
+	public static boolean isKeepsake(ItemStack st) { return !keepsakeKey(st).isEmpty(); }
+
+	public static boolean putKeepsake(ServerPlayer p, ItemStack it) {
+		String key = keepsakeKey(it);
+		if (key.isEmpty()) return false;
+		String sid = KEEPSAKE_PRE + key;
+		if (Stash.count(p, sid) > 0) {
+			p.sendOverlayMessage(Component.literal("That Kindred keepsake is already on your Rat Pack.").withColor(0xE8D8B0));
+			return true;
+		}
+		Stash.add(p, sid, it.split(1));
+		return true;
+	}
+
+	public static boolean takeKeepsake(ServerPlayer p, String iid) {
+		if (iid == null || !iid.startsWith(KEEPSAKE_PRE)) return false;
+		ItemStack out = Stash.take(p, iid, 1);
+		if (out.isEmpty()) return false;
+		if (!p.getInventory().add(out) || !out.isEmpty()) Stash.add(p, iid, out);
+		return true;
+	}
+
+	public static void keepsakeEntries(ServerPlayer p, net.minecraft.nbt.ListTag list) {
+		List<String> keys = Stash.keys(p, KEEPSAKE_PRE);
+		if (keys.isEmpty()) return;
+		var ops = net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, p.level().getServer().registryAccess());
+		for (String sid : keys) {
+			int n = Stash.count(p, sid);
+			if (n <= 0) continue;
+			ItemStack shown = Stash.show(p, sid);
+			if (shown.isEmpty()) continue;
+			var tc = shown.getHoverName().getStyle().getColor();
+			int col = tc != null ? tc.getValue() : 0xFFE066;
+			CompoundTag c = new CompoundTag();
+			c.putString("iid", sid);
+			c.putString("cat", "rpas");
+			c.putString("name", shown.getHoverName().getString());
+			c.putInt("col", col);
+			c.putInt("n", n);
+			c.putString("kind", "item");
+			c.putBoolean("use", false);
+			c.putBoolean("takeOnly", true);
+			c.putBoolean("on", true);
+			ItemStack.CODEC.encodeStart(ops, shown).result().ifPresent(t -> c.put("item", t));
+			list.add(c);
+		}
+	}
+
 	/** 4.1d: Animal Crossing-style Framed Self-Portrait (vanilla Painting with custom ITEM_MODEL; harmlessly reverts to a vanilla Painting if mod/RP removed) */
 	private static ItemStack portrait(Roster.F r, Gift g, ServerPlayer p) {
 		ItemStack it = new ItemStack(Items.PAINTING);

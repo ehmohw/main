@@ -71,8 +71,9 @@ public final class Tethers {
 			}
 			if (!wheel && net.blackmarket.companion.ui.Pack.goes(it)) { if (player instanceof ServerPlayer p) { net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount(); net.blackmarket.companion.ui.Pack.offhand(p.level().getServer(), p); p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(" x" + n + " is on your Rat Pack.").withColor(0xFFE08A))); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); } return net.minecraft.world.InteractionResult.SUCCESS; }
 			boolean ward = !wheel && (CROSS.equals(id) || JAMMER.equals(id));
-			if (!(id != null && IDS.contains(id)) && !ward && (wheel || !Bond100.is(it))) return net.minecraft.world.InteractionResult.PASS;
-			if (player instanceof ServerPlayer p) { net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount(); if ((put(p, it) || Heirlooms.put(p, it)) && it.getCount() < n) { p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(wheel ? " is on your Partner Wheel." : " is on your Rat Pack.").withColor(0xFFE08A))); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); } }
+			boolean keepsake = !wheel && Hearts.isKeepsake(it);
+			if (!(id != null && IDS.contains(id)) && !ward && !keepsake && (wheel || !Bond100.is(it))) return net.minecraft.world.InteractionResult.PASS;
+			if (player instanceof ServerPlayer p) { net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount(); if ((put(p, it) || Heirlooms.put(p, it) || Hearts.putKeepsake(p, it)) && it.getCount() < n) { p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(wheel ? " is on your Partner Wheel." : " is on your Rat Pack.").withColor(0xFFE08A))); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); } }
 			return net.minecraft.world.InteractionResult.SUCCESS;
 		});
 	}

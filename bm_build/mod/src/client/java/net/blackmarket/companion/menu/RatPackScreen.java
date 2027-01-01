@@ -270,7 +270,7 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 			if (st.isEmpty()) continue;
 			g.item(st, sx + 1, sy + 1);
 			g.itemDecorations(f, st, sx + 1, sy + 1);
-			boolean ok = packable.contains(bmId(st)) || net.blackmarket.companion.life.Bond100.is(st);
+			boolean ok = packable.contains(bmId(st)) || net.blackmarket.companion.life.Bond100.is(st) || net.blackmarket.companion.life.Hearts.isKeepsake(st);
 			if (!ok) over.add(shade(g, sx, sy, 0xB0241710));
 			if (in(mx, my, sx, sy, 18, 18)) { over.add(shade(g, sx, sy, ok ? 0x80FFFFFF : 0x30FFFFFF)); invHover = st; invHoverSlot = ok ? slot : -2; }
 			hits.add(sx, sy, 18, 18, () -> {

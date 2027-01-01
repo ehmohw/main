@@ -107,6 +107,7 @@ public final class Pack {
 			return;
 		}
 		boolean javaItem = net.blackmarket.companion.life.Bond100.is(st)
+			|| net.blackmarket.companion.life.Hearts.isKeepsake(st)
 			|| net.blackmarket.companion.life.Tethers.handles(bid)
 			|| net.blackmarket.companion.life.Week.ID.equals(bid)
 			|| net.blackmarket.companion.life.RoomManager.ID.equals(bid)
@@ -159,6 +160,7 @@ public final class Pack {
 		net.blackmarket.companion.life.Week.entry(p, list, CATS.isEmpty() ? "" : CATS.get(0));
 		net.blackmarket.companion.life.RoomManager.entry(p, list, CATS.isEmpty() ? "" : CATS.get(0));
 		net.blackmarket.companion.life.Heirlooms.entries(p, list, CATS.isEmpty() ? "" : CATS.get(0)); net.blackmarket.companion.life.Tethers.entries(p, list, CATS.isEmpty() ? "" : CATS.get(0));
+		net.blackmarket.companion.life.Hearts.keepsakeEntries(p, list);
 		t.put("entries", list);
 		ListTag cats = new ListTag(); CATS.forEach(c -> cats.add(StringTag.valueOf(c))); t.put("cats", cats);
 		ListTag pk = new ListTag(); PACKABLE.forEach(c -> pk.add(StringTag.valueOf(c))); t.put("packable", pk);
@@ -181,7 +183,7 @@ public final class Pack {
 			}
 			case "rp_take" -> {
 				String ask0 = ask.getStringOr("iid", ""), real = BY.get(ask0) == null ? ask0 : BY.get(ask0).real; ItemStack out = net.blackmarket.companion.life.Stash.take(p, real, 64); if (!out.isEmpty()) { if (!p.getInventory().add(out) || !out.isEmpty()) net.blackmarket.companion.life.Stash.add(p, real, out); break; }
-				if (net.blackmarket.companion.life.Heirlooms.take(p, ask.getStringOr("iid", "")) || net.blackmarket.companion.life.Tethers.take(p, ask.getStringOr("iid", ""))) break;
+				if (net.blackmarket.companion.life.Heirlooms.take(p, ask.getStringOr("iid", "")) || net.blackmarket.companion.life.Tethers.take(p, ask.getStringOr("iid", "")) || net.blackmarket.companion.life.Hearts.takeKeepsake(p, ask.getStringOr("iid", ""))) break;
 				if (net.blackmarket.companion.life.Week.take(p, ask.getStringOr("iid", ""))) break;
 				if (net.blackmarket.companion.life.RoomManager.take(p, ask.getStringOr("iid", ""))) break;
 				Entry e = BY.get(ask.getStringOr("iid", ""));
@@ -204,7 +206,7 @@ public final class Pack {
 		if (slot < 0 || slot >= 36) return;
 		ItemStack st = inv.getItem(slot);
 		String bid = bmId(st);
-		if (net.blackmarket.companion.life.Heirlooms.put(p, st) || net.blackmarket.companion.life.Tethers.put(p, st)) return;
+		if (net.blackmarket.companion.life.Heirlooms.put(p, st) || net.blackmarket.companion.life.Tethers.put(p, st) || net.blackmarket.companion.life.Hearts.putKeepsake(p, st)) return;
 		if (where(bid) == null && more(p, st)) return;
 		if (st.isEmpty() || !PACKABLE.contains(bid) && !net.blackmarket.companion.life.Week.ID.equals(bid) && !net.blackmarket.companion.life.RoomManager.ID.equals(bid) && !net.blackmarket.companion.life.RoomManager.isTool(st)) return;
 		if (net.blackmarket.companion.life.Week.put(p, st)) return;

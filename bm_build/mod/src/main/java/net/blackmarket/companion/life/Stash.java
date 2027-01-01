@@ -41,6 +41,13 @@ public final class Stash {
 	}
 	private static void save() { try { Files.createDirectories(file.getParent()); Path t = file.resolveSibling(file.getFileName() + ".tmp"); Files.writeString(t, new Gson().toJson(data)); Files.move(t, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: the stash wasn't kept", e); } }
 	public static int count(ServerPlayer p, String id) { One o = of(p).get(id); return o == null ? 0 : o.n; }
+	/** 8.2f: list all stashed IDs for a player matching a prefix (only called when opening Rat Pack UI). */
+	public static List<String> keys(ServerPlayer p, String prefix) {
+		List<String> out = new ArrayList<>();
+		for (var e : of(p).entrySet()) if (e.getValue() != null && e.getValue().n > 0 && e.getKey().startsWith(prefix)) out.add(e.getKey());
+		out.sort(String::compareTo);
+		return out;
+	}
 	/** all of it */
 	public static void add(ServerPlayer p, String id, ItemStack it) { if (it.isEmpty()) return; One o = of(p).computeIfAbsent(id, k -> new One()); if (o.item == null) { SimpleContainer c = new SimpleContainer(1); c.setItem(0, it.copyWithCount(1)); o.item = Bags.write(p.level().getServer(), c); } o.n += it.getCount(); it.setCount(0); save(); }
 	public static ItemStack show(ServerPlayer p, String id) { One o = of(p).get(id); if (o == null || o.item == null) return ItemStack.EMPTY; SimpleContainer c = new SimpleContainer(1); Bags.read(p.level().getServer(), o.item, c); return c.getItem(0); }
