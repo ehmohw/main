@@ -32,7 +32,9 @@ public final class Front {
 
 	/** (Ui, "front": the pick key, on that one) */
 	public static void pick(ServerPlayer p, int id) {
-		if (!(p.level().getEntity(id) instanceof TamableAnimal f) || f.distanceTo(p) > 24) return;
+		var ent = p.level().getEntity(id);
+		if (ent instanceof net.minecraft.world.entity.Interaction inter && inter.getVehicle() instanceof TamableAnimal veh) ent = veh;
+		if (!(ent instanceof TamableAnimal f) || f.distanceTo(p) > 24) return;
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) { if (l.r.owner.equals(p.getUUID().toString()) && Rooms.idOf(l.r) instanceof String i) Rooms.page(p, i, l.r); return; }      // (at home: its room's page is that)
 		if (f.getOwner() == p && Crew.info(f) instanceof Crew.Info i) page(p, i);
 	}

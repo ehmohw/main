@@ -17,7 +17,12 @@ public class PickKeyMixin {
 	@Inject(method = "pickBlockOrEntity", at = @At("HEAD"), cancellable = true)
 	private void bm$front(CallbackInfo ci) {
 		Minecraft mc = (Minecraft) (Object) this;
-		if (!(mc.hitResult instanceof EntityHitResult h) || mc.level == null || !(mc.level.getEntity(ClientBodies.hostOf(h.getEntity())) instanceof net.minecraft.world.entity.TamableAnimal f) || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) return;
+		if (!(mc.hitResult instanceof EntityHitResult h) || mc.level == null || !ClientPlayNetworking.canSend(BmPayload.ToServer.TYPE)) return;
+		var hitEnt = h.getEntity();
+		var resolved = mc.level.getEntity(ClientBodies.hostOf(hitEnt));
+		if (!(resolved instanceof net.minecraft.world.entity.TamableAnimal) && hitEnt.getVehicle() instanceof net.minecraft.world.entity.TamableAnimal v) resolved = v;
+		if (!(resolved instanceof net.minecraft.world.entity.TamableAnimal) && hitEnt instanceof net.minecraft.world.entity.TamableAnimal t0) resolved = t0;
+		if (!(resolved instanceof net.minecraft.world.entity.TamableAnimal f)) return;
 		CompoundTag t = new CompoundTag(); t.putString("op", "front"); t.putInt("id", f.getId());
 		ClientPlayNetworking.send(new BmPayload.ToServer(t)); ci.cancel();
 	}

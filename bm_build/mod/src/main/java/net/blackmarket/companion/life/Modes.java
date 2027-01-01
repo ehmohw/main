@@ -123,6 +123,7 @@ final class Modes {
 				if (i == null) continue;
 				if (home(f) != null) { if (Life.STATES.get(f) instanceof Life.S st) { Life.gesture(f, stern(f) ? "shake" : "shrug", 30, -1); Life.face(f, st.r, stern(f) ? "serious" : "sad", 100); } continue; }      // (it's home already)
 				if (i.key().equals("chaos")) { ChaosGem.dismissAllFor(p); continue; }
+				if (i.key().equals("worldsend")) { WorldEnd.dismissAllFor(p); continue; }
 				if (i.home().isEmpty()) continue;
 				var src = s.createCommandSourceStack().withSuppressedOutput();
 				for (String c : new String[] { "scoreboard players operation #me bm.pid = @s bm.pid", "function bm:" + i.home() }) s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + c);

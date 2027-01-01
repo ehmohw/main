@@ -425,7 +425,7 @@ public final class WorldEnd {
 			return InteractionResult.SUCCESS;
 		});
 
-		// Right-click World's End (Sneak -> Menu, Normal -> Pet / Sit toggle) or pick up placed doll
+		// Right-click World's End (Normal -> Sit/Stand, Shift+Right-click -> Pet!) or pick up placed doll
 		UseEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer p)) return InteractionResult.PASS;
 			if (!(level instanceof ServerLevel sl)) return InteractionResult.PASS;
@@ -436,17 +436,10 @@ public final class WorldEnd {
 			if (w == null) return InteractionResult.PASS;
 			PetState ps = PETS.get(w.getUUID());
 			if (ps == null || !p.getUUID().equals(ps.owner)) return InteractionResult.PASS;
-			if (ps.roomHome) {
-				if (p.isShiftKeyDown()) openMenu(p);
-				else petWorldEnd(p, w, ps);
-				return InteractionResult.SUCCESS;
-			}
 			if (p.isShiftKeyDown()) {
-				openMenu(p);
-			} else if (p.getMainHandItem().isEmpty()) {
-				toggleSit(p, w, ps);
-			} else {
 				petWorldEnd(p, w, ps);
+			} else {
+				toggleSit(p, w, ps);
 			}
 			return InteractionResult.SUCCESS;
 		});
@@ -842,12 +835,12 @@ public final class WorldEnd {
 				if (!(level.getEntity(pe.getValue()) instanceof Display.ItemDisplay d)) continue;
 				double localL = 0, localU = ps.height, localF = 0;
 				switch (pe.getKey()) {
-					case "head"  -> { localU = ps.height + 0.68; localF =  0.00; }
-					case "halo"  -> { localU = ps.height + 0.86; localF = -0.46; }
-					case "wingr" -> { localL = -0.40; localU = ps.height + 0.34; localF = -0.34; }
-					case "wingl" -> { localL =  0.40; localU = ps.height + 0.34; localF = -0.34; }
-					case "armr"  -> { localL = -0.56; localU = ps.height + 0.08; localF =  0.08; }
-					case "arml"  -> { localL =  0.56; localU = ps.height + 0.08; localF =  0.08; }
+					case "head"  -> { localU = ps.height + 0.78; localF =  0.00; }
+					case "halo"  -> { localU = ps.height + 0.96; localF = -0.58; }
+					case "wingr" -> { localL = -0.56; localU = ps.height + 0.34; localF = -0.44; }
+					case "wingl" -> { localL =  0.56; localU = ps.height + 0.34; localF = -0.44; }
+					case "armr"  -> { localL = -0.78; localU = ps.height + 0.10; localF =  0.26; }
+					case "arml"  -> { localL =  0.78; localU = ps.height + 0.10; localF =  0.26; }
 					default -> {}
 				}
 				d.setPos(hx + lx * localL + fx * localF, hy + localU, hz + lz * localL + fz * localF);

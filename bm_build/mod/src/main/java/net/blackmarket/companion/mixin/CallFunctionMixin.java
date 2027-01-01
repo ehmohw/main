@@ -60,6 +60,9 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			ci.cancel();
 			return;
 		}
+		if (fn.equals("p179/w/sendall") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
+			net.blackmarket.companion.life.WorldEnd.dismissAllFor(q);
+		}
 		if (fn.endsWith("host") && fn.startsWith("life/") && fn.contains("/home") && c.getEntity() instanceof net.minecraft.world.entity.TamableAnimal hf) {
 			net.blackmarket.companion.life.Axiom.ejectRiders(hf);
 		}

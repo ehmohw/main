@@ -132,17 +132,17 @@ public final class WorldEndAnim {
 				float flap;
 				float foldY;
 				if (sit) {
-					// Folded gracefully inward like a hooded mantle during meditation
-					flap = 4f * D * (float) Math.sin(t * 0.07f);
-					foldY = side * -54f * D;
+					// Folded gracefully backward behind the shoulders during meditation (zero body clipping)
+					flap = 3f * D * (float) Math.sin(t * 0.07f);
+					foldY = side * 26f * D;
 				} else if (atk || cast) {
-					flap = (24f + 18f * (float) Math.sin(t * 0.42f)) * D;
-					foldY = side * 14f * D;
+					flap = (18f + 14f * (float) Math.sin(t * 0.42f)) * D;
+					foldY = side * 8f * D;
 				} else {
-					float rate = walk ? 0.24f : (dread ? 0.16f : 0.11f);
-					float amp = walk ? 16f : 10f;
-					flap = (8f + amp * (float) Math.sin(t * rate)) * D;
-					foldY = side * (-16f * D + 6f * D * (float) Math.cos(t * rate));
+					float rate = walk ? 0.22f : (dread ? 0.15f : 0.10f);
+					float amp = walk ? 12f : 8f;
+					flap = (6f + amp * (float) Math.sin(t * rate)) * D;
+					foldY = side * (12f * D + 5f * D * (float) Math.cos(t * rate));
 				}
 				yield new Matrix4f()
 					.translate(0f, hover, 0f)
@@ -155,14 +155,14 @@ public final class WorldEndAnim {
 					swingX = (-58f + 95f * (float) Math.sin(t * 0.55f)) * D;
 					swingZ = -18f * D;
 				} else if (sit) {
-					swingX = -14f * D;
-					swingZ = 16f * D;
+					swingX = -10f * D;
+					swingZ = -8f * D;
 				} else if (cast) {
 					swingX = -46f * D + 8f * D * (float) Math.sin(t * 0.35f);
 					swingZ = -22f * D;
 				} else {
-					swingX = (walk ? -16f : -6f) * D + 6f * D * (float) Math.sin(t * 0.12f);
-					swingZ = -4f * D + 3f * D * (float) Math.cos(t * 0.09f);
+					swingX = (walk ? -14f : -5f) * D + 5f * D * (float) Math.sin(t * 0.12f);
+					swingZ = -6f * D + 2.5f * D * (float) Math.cos(t * 0.09f);
 				}
 				yield new Matrix4f()
 					.translate(0f, hover, 0f)
