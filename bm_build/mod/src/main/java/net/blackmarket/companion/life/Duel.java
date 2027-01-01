@@ -36,7 +36,7 @@ public final class Duel {
 		return false;
 	}
 	static void init() {
-		Present.watch("bm.salboss"); net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> { if (e instanceof ServerPlayer p) { snap(p, "You died: the winning streak's over."); if (Shadows.on(p)) clearOnLoss(p, "duel"); if (Elites.on(p)) clearOnLoss(p, "vorn"); } });
+		Present.watch("bm.salboss"); net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> { if (e instanceof ServerPlayer p) { snap(p, "You died: the winning streak's over."); markDied(p); if (Shadows.on(p)) clearOnLoss(p, "duel"); if (Elites.on(p)) clearOnLoss(p, "vorn"); } });
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> { if (!e.entityTags().contains(IDLE)) return true; if (src.getEntity() instanceof ServerPlayer) { Shadows.poke(e); Elites.poke(e); } return src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL); });
 		// (the owner: "Life-leeching weapons and passives won't work on Elite Vorn or Dread Shadows": whatever a blow at one of them gives you back, you haven't got it. However it's given: an enchantment, the pack's own, a set)
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, base, took, blocked) -> { if ((e.entityTags().contains(Shadows.HOST) || e.entityTags().contains(Elites.HOST)) && src.getEntity() instanceof ServerPlayer p && DRY != null) DRY.computeIfAbsent(p.getUUID(), k -> new float[] { 0, p.getHealth(), p.getAbsorptionAmount() })[0] = Life.now + 3; if (src.getEntity() instanceof ServerPlayer p) Snare.felt(e, p); });
@@ -224,7 +224,50 @@ public final class Duel {
 	private static final Map<UUID, float[]> ARM = new HashMap<>();
 	private static final class Said { int at, told; }
 	private static final Map<UUID, Said> NUL = new HashMap<>();
-	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); }
+	/** 8.2s: battle host UUIDs a player died in (immediately lifts sit lock even if they respawn nearby before boss despawns) */
+	private static final Map<UUID, java.util.Set<UUID>> DIED_IN = new HashMap<>();
+	private static final Map<UUID, Integer> SIT_WARN = new HashMap<>();
+	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); DIED_IN.clear(); SIT_WARN.clear(); }
+
+	static void markDied(ServerPlayer p) {
+		java.util.Set<UUID> active = new java.util.HashSet<>();
+		Shadows.collectActive(p, active);
+		Elites.collectActive(p, active);
+		if (!active.isEmpty()) DIED_IN.computeIfAbsent(p.getUUID(), k -> new java.util.HashSet<>()).addAll(active);
+	}
+	static void battleOver(UUID hostId) {
+		if (hostId == null || DIED_IN.isEmpty()) return;
+		DIED_IN.values().removeIf(set -> { set.remove(hostId); return set.isEmpty(); });
+	}
+	static boolean diedIn(ServerPlayer p, UUID hostId) {
+		var set = DIED_IN.get(p.getUUID());
+		return set != null && set.contains(hostId);
+	}
+	/** 8.2s: True from the moment a Dread Shadow or Elite Vorn battle begins until the player dies, flees, or wins. */
+	public static boolean sitLocked(ServerPlayer p) {
+		return p != null && !p.isSpectator() && p.isAlive() && !p.isRemoved() && (Shadows.fighting(p) || Elites.fighting(p));
+	}
+	public static void warnNoSit(ServerPlayer p) {
+		if (p == null || p.isRemoved()) return;
+		if (Life.now - SIT_WARN.getOrDefault(p.getUUID(), -1000) < 20) return;
+		SIT_WARN.put(p.getUUID(), Life.now);
+		p.sendOverlayMessage(Component.literal("You can't sit followers down during an active battle!").withColor(0xFF7A6A));
+	}
+	private static boolean isFollower(net.minecraft.world.entity.TamableAnimal f) {
+		if (f.entityTags().contains(Rooms.PET) || f.entityTags().contains("bm.ffpet")) return false;
+		return net.blackmarket.companion.Followers.isPackFollower(f)
+			|| f.entityTags().contains("bm.donado")
+			|| f.entityTags().contains("bm.wilfrey")
+			|| f.entityTags().contains("bm.zqown")
+			|| f.entityTags().contains("bm.velown");
+	}
+	/** 8.2s: Blocks ordering a follower to sit while its owner is in an active Dread Shadow or Elite Vorn battle. */
+	public static boolean blockSit(net.minecraft.world.entity.TamableAnimal f) {
+		if (f == null || f.level().isClientSide() || f.isPassenger() || !isFollower(f)) return false;
+		if (!(f.getOwner() instanceof ServerPlayer owner) || !sitLocked(owner)) return false;
+		warnNoSit(owner);
+		return true;
+	}
 	/** (Life, every tick, before the fights) */
 	static void tick(MinecraftServer s) {
 		Nulls.tick(s); Riders.tick(); DreadAtmosphere.tick(s); DreadChains.tick(s); ArachnoLantern.tick(s);

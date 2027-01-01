@@ -129,6 +129,22 @@ public final class Elites {
 	/** (Duel) somebody's shot at it, where it knelt */
 	static void poke(LivingEntity e) { for (El x : ALL) if (x.host == e && x.wait) x.poked = true; }
 	static boolean on(ServerPlayer p) { for (El x : ALL) if (x.p == p) return true; return false; }
+	/** 8.2s: True once the Elite Vorn battle has actively begun (not waiting/countdown, not dying) and player hasn't died/fled. */
+	static boolean fighting(ServerPlayer p) {
+		for (El x : ALL) {
+			if (x.wait || x.dying > 0 || x.host.isRemoved() || !x.host.isAlive() || x.host.level() != p.level()) continue;
+			if (Duel.diedIn(p, x.host.getUUID())) continue;
+			if (x.p == p && x.host.distanceTo(p) <= 64) return true;
+			if (x.host.distanceTo(p) <= Duel.RING) return true;
+		}
+		return false;
+	}
+	static void collectActive(ServerPlayer p, java.util.Set<UUID> out) {
+		for (El x : ALL) {
+			if (x.wait || x.dying > 0 || x.host.isRemoved() || !x.host.isAlive() || x.host.level() != p.level()) continue;
+			if (x.p == p || x.host.distanceTo(p) <= Duel.RING) out.add(x.host.getUUID());
+		}
+	}
 	static void init() {
 		Present.watch("bm.crash_seed", "bm.dread_core", "bm.bmire", "bm.mire"); Snare.init(); Thrones.init(); AxiomPlus.init(); CakeWear.init(); Riders.init();
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((e, src, n) -> { if (!e.entityTags().contains(HOST)) return true; if (src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) { e.addTag("bm.zqkill"); return true; } for (El x : ALL) if (x.host == e) { spared(x); return false; } return true; });
@@ -434,7 +450,7 @@ public final class Elites {
 	}
 	private static int tier(El x) { int t = 0; if (!x.p.isRemoved()) for (Life.S st : Life.crew(x.p)) t = Math.max(t, Shadows.tier(x.p, st.r.key)); return t; }
 	private static void leaves(ServerLevel lv, El x) { snd(lv, x.host.position(), "laugh", 2, .7); Display.ItemDisplay b = Shadows.show(lv, x.host.position(), x.m("beam"), .01f, 0); column(b, 1.9f, 3.2f, 4); Duo.later(14, () -> column(b, .02f, 3.2f, 6)); Duo.later(24, b::discard); end(x, false); }
-	private static void end(El x, boolean seen) { if (x.dying == 0) Duel.away(x.crew); ALL.remove(x); if (x.host.level() instanceof ServerLevel lv && x.seen) { Duel.music(lv, x.host.position(), x.p, ""); DuelAmbience.clear(lv, x.host.position(), x.p, false); } if (x.sign != null) x.sign.discard(); if (x.rig != null) { stop(x); x.rig.gone(); } if (x.snare != null) x.snare.let(false); if (x.limbs != null) x.limbs.gone(); if (x.beam != null) x.beam.discard(); if (x.pilot != null) x.pilot.discard(); if (x.bar != null) x.bar.removeAllPlayers(); if (!x.host.isRemoved() && x.host.isAlive()) x.host.discard(); }
+	private static void end(El x, boolean seen) { if (x.dying == 0) Duel.away(x.crew); ALL.remove(x); Duel.battleOver(x.host.getUUID()); if (x.host.level() instanceof ServerLevel lv && x.seen) { Duel.music(lv, x.host.position(), x.p, ""); DuelAmbience.clear(lv, x.host.position(), x.p, false); } if (x.sign != null) x.sign.discard(); if (x.rig != null) { stop(x); x.rig.gone(); } if (x.snare != null) x.snare.let(false); if (x.limbs != null) x.limbs.gone(); if (x.beam != null) x.beam.discard(); if (x.pilot != null) x.pilot.discard(); if (x.bar != null) x.bar.removeAllPlayers(); if (!x.host.isRemoved() && x.host.isAlive()) x.host.discard(); }
 
 	// ================================================================ what it does
 	private static final int COMBO = 0, DASH = 1, LEAP = 2, BOLTS = 3, ORB = 4, OWN = 5, TOY = 6, LAUGH = 7, SWARM = 8, LASH = 9, LIMPET = 10;

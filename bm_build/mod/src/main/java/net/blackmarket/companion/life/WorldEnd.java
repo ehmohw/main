@@ -1623,6 +1623,7 @@ public final class WorldEnd {
 	// ================================================================ INTERACTIONS
 	private static void toggleSit(ServerPlayer p, Wolf w, PetState ps) {
 		boolean sit = !w.isOrderedToSit();
+		if (sit && Duel.sitLocked(p)) { Duel.warnNoSit(p); return; }
 		w.setOrderedToSit(sit); w.setInSittingPose(sit); w.getNavigation().stop();
 		if (ps != null) ps.lastSyncedState = -1;
 		w.level().playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7f, sit ? 0.8f : 1.25f);

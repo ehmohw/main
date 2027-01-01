@@ -931,6 +931,7 @@ public final class Life {
 			}, Chatter.Kind.ANSWER);
 			return;
 		}
+		if ("sit".equals(e) && Duel.sitLocked(p)) { Duel.warnNoSit(p); return; }
 		S talker = pick(crew);
 		for (S st : crew) {
 			if (st.scene != null || !st.act.isEmpty()) end(st);

@@ -834,6 +834,7 @@ public final class ChaosGem {
 
 	private static void toggleSit(ServerPlayer p, Wolf w) {
 		boolean sit = !w.isOrderedToSit();
+		if (sit && !w.entityTags().contains("bm.ffpet") && Duel.sitLocked(p)) { Duel.warnNoSit(p); return; }
 		w.setOrderedToSit(sit); w.setInSittingPose(sit); w.getNavigation().stop();
 		PetState ps = PETS.get(w.getUUID());
 		if (ps != null) {

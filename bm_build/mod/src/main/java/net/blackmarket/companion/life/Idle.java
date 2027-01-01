@@ -118,7 +118,7 @@ final class Idle {
 				if (r < 0.05) turnIn(level, p, st, crew);               // (one after another, not all at once)
 				continue;                                               // (winding down: nothing else is started)
 			}
-			if ((r < 0.018 || onCushion && r < 0.14) && Cushions.sits(st) && (onCushion || Habits.may(st, "sit"))) {                 // a cushion, first
+			if ((r < 0.018 || onCushion && r < 0.14) && Cushions.sits(st) && !Duel.sitLocked(p) && (onCushion || Habits.may(st, "sit"))) {                 // a cushion, first
 				var cu = Cushions.free(level, p.position(), onCushion ? 8 : 6, crew);
 				if (cu != null) { Habits.did(st, "sit"); Life.begin(st, "seat", onCushion ? 0 : 1200); st.cushion = cu; st.seatKind = "cushion"; Life.go(st, cu, 1.5, 0.7); continue; }   // (a cushion isn't walked into: it's mounted from beside it)
 			}
@@ -126,7 +126,7 @@ final class Idle {
 			if (r < 0.012) {                                                         // a wander
 				Vec3 to = near(level, p.position(), 2.5, 5);
 				if (to != null && Habits.may(st, "wander")) { Habits.did(st, "wander"); Life.begin(st, "wander", 200); Life.go(st, to, 0.8, 0.6); }
-			} else if (r < 0.018 && !st.r.kind.equals("float") && !st.r.kind.equals("fish") && !st.r.kind.equals("serpent")) {   // a seat
+			} else if (r < 0.018 && !Duel.sitLocked(p) && !st.r.kind.equals("float") && !st.r.kind.equals("fish") && !st.r.kind.equals("serpent")) {   // a seat
 				SeatSpot spot = seat(level, p.blockPosition(), 6);
 				if (spot != null && !taken(crew, spot.pos()) && Cushions.sitter(level, spot.pos(), st.f) == null && Habits.may(st, "sit")) {
 					Habits.did(st, "sit"); Life.begin(st, "seat", 1200);
