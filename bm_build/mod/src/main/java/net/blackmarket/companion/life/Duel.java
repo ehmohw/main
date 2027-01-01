@@ -36,7 +36,7 @@ public final class Duel {
 		return false;
 	}
 	static void init() {
-		Present.watch("bm.salboss"); net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> { if (e instanceof ServerPlayer p) snap(p, "You died: the winning streak's over."); });
+		Present.watch("bm.salboss"); net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> { if (e instanceof ServerPlayer p) { snap(p, "You died: the winning streak's over."); if (Shadows.on(p)) clearOnLoss(p, "duel"); if (Elites.on(p)) clearOnLoss(p, "vorn"); } });
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> { if (!e.entityTags().contains(IDLE)) return true; if (src.getEntity() instanceof ServerPlayer) { Shadows.poke(e); Elites.poke(e); } return src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL); });
 		// (the owner: "Life-leeching weapons and passives won't work on Elite Vorn or Dread Shadows": whatever a blow at one of them gives you back, you haven't got it. However it's given: an enchantment, the pack's own, a set)
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, base, took, blocked) -> { if ((e.entityTags().contains(Shadows.HOST) || e.entityTags().contains(Elites.HOST)) && src.getEntity() instanceof ServerPlayer p && DRY != null) DRY.computeIfAbsent(p.getUUID(), k -> new float[] { 0, p.getHealth(), p.getAbsorptionAmount() })[0] = Life.now + 3; if (src.getEntity() instanceof ServerPlayer p) Snare.felt(e, p); });
@@ -54,12 +54,55 @@ public final class Duel {
 	 * The owner: "add some guards and protections. No more than 1 can spawn in a 5-10 min interval. If one is defeated, another can't spawn until the next night. 2-3 max on invasion or blood moon nights. And they can't spawn during another active boss or simultaneously." Both kinds go through here, and it's kept with the world (Town.House.did).
 	 */
 	/** (7.0, the owner: "The Elite Vorn cooldown should be separate from the Dread Shadow cooldown": who's asking, "duel" or "vorn", and each has its own wait, its own count for the night and its own win. Still never the two at once) */
-	static boolean may(ServerPlayer p, String who) { if (p.level() instanceof ServerLevel dl && Watchers.dread(dl)) return false;          /* (7.8: on a Dread Night they only watch: Watchers) */
-		if (!(p.level() instanceof ServerLevel lv) || Shadows.on(p) || Elites.on(p) || still(lv, p.blockPosition())) return false; for (ServerPlayer q : lv.players()) if (q != p && q.distanceTo(p) < 128 && (Shadows.on(q) || Elites.on(q))) return false;
-		if (Hunters.on(p) || boss(lv, p)) return false; MinecraftServer s = lv.getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s); if (now < h.did.getOrDefault(who + ".next", 0L)) return false;
-		String w = Nightfall.which(s); if (w.equals("blood") || w.equals("invasion")) { long night = now / 24000L; return h.did.getOrDefault(who + ".night", -1L) != night || h.did.getOrDefault(who + ".count", 0L) < 2 + night * 7 % 2; }
-		return now >= h.did.getOrDefault(who + ".won", 0L);
+	/** 8.2c: Heal stale future duel timestamps (e.g. after /time set rolled world clock backward) and diagnose exact blocker. */
+	private static void healClock(Town.House h, String who, long now) {
+		long next = h.did.getOrDefault(who + ".next", 0L);
+		long won = h.did.getOrDefault(who + ".won", 0L);
+		boolean changed = false;
+		if (next > now + 15000L) { h.did.put(who + ".next", 0L); changed = true; }
+		if (won > now + 30000L) { h.did.put(who + ".won", 0L); changed = true; }
+		if (changed) Town.touch();
 	}
+	static void clearCooldown(ServerPlayer p, String who) {
+		Town.House h = Town.of(p.getUUID());
+		h.did.put(who + ".next", 0L);
+		h.did.put(who + ".won", 0L);
+		h.did.put(who + ".count", 0L);
+		Town.touch();
+	}
+	static void clearOnLoss(ServerPlayer p, String who) {
+		if (p.isRemoved()) return;
+		Town.House h = Town.of(p.getUUID());
+		h.did.put(who + ".next", 0L);
+		h.did.put(who + ".won", 0L);
+		h.did.put(who + ".count", Math.max(0L, h.did.getOrDefault(who + ".count", 0L) - 1));
+		Town.touch();
+	}
+	static String whyBlocked(ServerPlayer p, String who) {
+		if (!(p.level() instanceof ServerLevel lv)) return "not in level";
+		if (Watchers.dread(lv)) return "Dread Night (Watchers only)";
+		if (Shadows.on(p)) return "active Dread Shadow";
+		if (Elites.on(p)) return "active Elite Vorn";
+		if (still(lv, p.blockPosition())) return "within 48 blocks of active duel/boss";
+		for (ServerPlayer q : lv.players()) if (q != p && q.distanceTo(p) < 128 && (Shadows.on(q) || Elites.on(q))) return "another player's duel nearby";
+		if (Hunters.on(p)) return "Hunters active";
+		var nb = lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(96), m -> m.isAlive() && (m.entityTags().contains("bm.boss") || m.entityTags().contains("bm.vboss") || m.entityTags().contains("bm.salboss") || m instanceof net.minecraft.world.entity.boss.wither.WitherBoss || m instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon || m instanceof net.minecraft.world.entity.monster.warden.Warden || m instanceof net.minecraft.world.entity.monster.ElderGuardian) && !(m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame()));
+		if (!nb.isEmpty()) return "boss nearby: " + nb.get(0).getName().getString();
+		MinecraftServer s = lv.getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s);
+		healClock(h, who, now);
+		long next = h.did.getOrDefault(who + ".next", 0L);
+		if (now < next) return who + ".next cooldown (" + ((next - now + 19) / 20) + "s left)";
+		String w = Nightfall.which(s);
+		if (w.equals("blood") || w.equals("invasion")) {
+			long night = now / 24000L;
+			if (h.did.getOrDefault(who + ".night", -1L) == night && h.did.getOrDefault(who + ".count", 0L) >= 2 + night * 7 % 2) return w + " night cap reached";
+			return "";
+		}
+		long won = h.did.getOrDefault(who + ".won", 0L);
+		if (now < won) return who + ".won cooldown (next dusk in " + ((won - now + 19) / 20) + "s)";
+		return "";
+	}
+	static boolean may(ServerPlayer p, String who) { return whyBlocked(p, who).isEmpty(); }
 	/** by the world's own clock, that sleeping moves on and nothing sets back */
 	private static long clock(MinecraftServer s) { return s.overworld().getDefaultClockTime(); }
 	/** (body/UfoWar) an Elite's out now; or there's been one tonight, for anybody */
@@ -67,10 +110,12 @@ public final class Duel {
 	public static boolean eliteNight(MinecraftServer s) { long night = clock(s) / 24000L; for (ServerPlayer p : s.getPlayerList().getPlayers()) if (Elites.on(p) || Town.of(p.getUUID()).did.getOrDefault("vorn.night", -1L) == night) return true; return false; }
 	/** somebody else's fight: the pack's bosses, the great vanilla ones, and anything with a name over it and that much health */
 	private static boolean boss(ServerLevel lv, ServerPlayer p) { return !lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(96), m -> m.isAlive() && (m.entityTags().contains("bm.boss") || m.entityTags().contains("bm.vboss") || m.entityTags().contains("bm.salboss") || m instanceof net.minecraft.world.entity.boss.wither.WitherBoss || m instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon || m instanceof net.minecraft.world.entity.monster.warden.Warden || m instanceof net.minecraft.world.entity.monster.ElderGuardian) && !(m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame())).isEmpty(); }
-	/** one's come */
-	static void came(ServerPlayer p, String who) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), night = now / 24000L; h.did.put(who + ".next", now + 6000 + Rooms.rnd(6000)); h.did.put(who + ".count", h.did.getOrDefault(who + ".night", -1L) == night ? h.did.getOrDefault(who + ".count", 0L) + 1 : 1L); h.did.put(who + ".night", night); Town.touch(); }
-	/** the owner: "Fleeing from a dread shadow/elite vorn fight you chose to start should not activate the 5-10 minute cooldown. It only activates if you receive the warning and choose not to engage": you went to it, and you got away: that one doesn't count, for the wait or for the night */
-	static void fled(ServerPlayer p, String who) { if (p.isRemoved()) return; snap(p, "You ran: the winning streak's over."); Town.House h = Town.of(p.getUUID()); h.did.put(who + ".next", 0L); h.did.put(who + ".count", Math.max(0L, h.did.getOrDefault(who + ".count", 0L) - 1)); Town.touch(); }
+	/** 8.2c: One's come — only records night/count; cooldown is ONLY applied if you ignore it without fighting (ignored) or win (won)! */
+	static void came(ServerPlayer p, String who) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), night = now / 24000L; h.did.put(who + ".count", h.did.getOrDefault(who + ".night", -1L) == night ? h.did.getOrDefault(who + ".count", 0L) + 1 : 1L); h.did.put(who + ".night", night); Town.touch(); }
+	/** Player ignored an idle warning until it left on its own: apply the 5-10 min breather */
+	static void ignored(ServerPlayer p, String who) { if (p.isRemoved()) return; MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s); h.did.put(who + ".next", now + 6000 + Rooms.rnd(6000)); Town.touch(); }
+	/** Fleeing an initiated fight or dying NEVER activates duel cooldown — only winning activates it! */
+	static void fled(ServerPlayer p, String who) { if (p.isRemoved()) return; snap(p, "You ran: the winning streak's over."); clearOnLoss(p, who); }
 	/** and been beaten: that's the last, till it's dark again tomorrow. (And five to ten minutes from now, whatever sort of night it is) */
 	static void won(ServerPlayer p, String who) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), t = now % 24000L, dusk = now - t + 13000 + (t >= 13000 ? 24000 : 0); h.did.put(who + ".won", dusk); h.did.put(who + ".next", Math.max(h.did.getOrDefault(who + ".next", 0L), now + 6000 + Rooms.rnd(6000))); Town.touch(); }
 
@@ -124,16 +169,34 @@ public final class Duel {
 		void skip(LivingEntity h) { last = h.getHealth(); }
 		void each(LivingEntity h, boolean open) { float now = h.getHealth(); if (last < 0) last = now; at = (at + 1) % 20; was[at] = Math.max(0, last - now); float sum = 0; for (float f : was) sum += f; float cap = h.getMaxHealth() * (open ? .034f : .013f); if (sum > cap && was[at] > 0) { float over = Math.min(was[at], sum - cap), back = over * (open ? .76f : .84f); h.setHealth(Math.min(h.getMaxHealth(), now + back)); was[at] -= back; } last = h.getHealth(); }
 	}
-	/** 6.9, the owner: "dread shadows and elite vorn should scare off or insta-faint any follower that isn't tier 3": they look at it, and look at you, and they're gone home. (Whoever isn't afraid of anything stays; and falls to the first good blow: hit) */
+	/** 6.9 / 8.2c: ONLY Tier 3 followers are brave enough to stand against a Dread Shadow (or Elite Vorn); any non-Tier-3 follower goes home as soon as the countdown activates! */
 	private static final Map<UUID, Integer> COWED = new HashMap<>();
 	static void cow(ServerPlayer p, net.minecraft.world.entity.Mob host, Life.S but, String line) {
-		if (Life.now % 10 != 0) return; int n = 0; for (Life.S st : List.copyOf(Life.crew(p))) {
-			if (st == but || but != null && st.f == but.f || !st.f.isAlive() || st.f.distanceTo(host) > 34 || Shadows.pawn(st.f) || st.f.isPassenger() || Axiom.ridden(st.f) || Shadows.tier(p, st.r.key) >= 3 || Elites.kin(st.f) && line.equals("fl.vorn")) continue; boolean stays = Shadows.BRAVE.contains(st.r.key); if (Life.now - COWED.getOrDefault(st.f.getUUID(), -9000) < (stays ? 6000 : 200)) continue; COWED.put(st.f.getUUID(), Life.now);
-			if (!(net.blackmarket.companion.body.Crew.info(st.f) instanceof net.blackmarket.companion.body.Crew.Info i)) continue; int w = 6 + n++ * (stays ? 60 : 14); Life.S s = st;
+		if (Life.now % 10 != 0) return;
+		boolean dreadDuel = "fl.dread".equals(line);
+		int n = 0;
+		for (Life.S st : List.copyOf(Life.crew(p))) {
+			if ((!dreadDuel && (st == but || but != null && st.f == but.f)) || !st.f.isAlive() || st.f.distanceTo(host) > 40 || Shadows.pawn(st.f) || Axiom.ridden(st.f) || Shadows.tier(p, st.r.key) >= 3 || Elites.kin(st.f) && line.equals("fl.vorn")) continue;
+			boolean stays = !dreadDuel && Shadows.BRAVE.contains(st.r.key);
+			if (Life.now - COWED.getOrDefault(st.f.getUUID(), -9000) < (stays ? 6000 : 200)) continue;
+			COWED.put(st.f.getUUID(), Life.now);
+			if (!(net.blackmarket.companion.body.Crew.info(st.f) instanceof net.blackmarket.companion.body.Crew.Info i)) continue;
+			int w = 6 + n++ * (stays ? 60 : 12); Life.S s = st;
 			if (stays) { Duo.later(w + 30, () -> { if (s.f.isAlive() && Dangers.has(s.r.key, line)) Words.say(p, s.f, Dangers.word(s.r.key, line), Chatter.Kind.URGENT, "serious", "point"); }); continue; }
-			Duo.later(w, () -> { if (!s.f.isAlive()) return; if (!s.act.isEmpty()) Life.end(s); s.f.setTarget(null); Life.face(s.f, s.r, "panic", 80); Life.gesture(s.f, "flinch", 24, host.getId()); if (Dangers.has(s.r.key, line)) Words.say(p, s.f, Dangers.word(s.r.key, line), Chatter.Kind.URGENT, "panic", ""); });
-			for (int k = 0; k < 26; k++) Duo.later(w + 26 + k, () -> { if (!s.f.isAlive()) return; Vec3 v = s.f.position().subtract(host.position()).multiply(1, 0, 1); v = v.length() < .1 ? new Vec3(1, 0, 0) : v.normalize(); s.f.setTarget(null); Life.go(s, s.f.position().add(v.scale(7)), 1, 1.5); });
-			Duo.later(w + 62, () -> { if (!s.f.isAlive() || p.isRemoved()) return; p.sendSystemMessage(Component.literal(s.r.name + " was too frightened to stay, and ran home. ").withColor(0xFF9A5A).append(Component.literal("Only a follower with Queen Ava's third honor will stand up to this.").withColor(0xC8C8C8))); var src = p.level().getServer().createCommandSourceStack().withSuppressedOutput(); String as = "execute as " + p.getStringUUID() + " at @s run "; p.level().getServer().getCommands().performPrefixedCommand(src, as + "scoreboard players operation #me bm.pid = @s bm.pid"); p.level().getServer().getCommands().performPrefixedCommand(src, as + "function bm:" + i.home()); });
+			Duo.later(w, () -> { if (!s.f.isAlive()) return; if (s.f.isPassenger()) s.f.stopRiding(); if (!s.act.isEmpty()) Life.end(s); s.f.setTarget(null); Life.face(s.f, s.r, "panic", 80); Life.gesture(s.f, "flinch", 24, host.getId()); if (Dangers.has(s.r.key, line)) Words.say(p, s.f, Dangers.word(s.r.key, line), Chatter.Kind.URGENT, "panic", ""); });
+			for (int k = 0; k < 22; k++) Duo.later(w + 22 + k, () -> { if (!s.f.isAlive()) return; Vec3 v = s.f.position().subtract(host.position()).multiply(1, 0, 1); v = v.length() < .1 ? new Vec3(1, 0, 0) : v.normalize(); s.f.setTarget(null); Life.go(s, s.f.position().add(v.scale(7)), 1, 1.5); });
+			Duo.later(w + 52, () -> { if (!s.f.isAlive() || p.isRemoved()) return; p.sendSystemMessage(Component.literal(s.r.name + " was too frightened to stay, and ran home. ").withColor(0xFF9A5A).append(Component.literal("Only Tier III followers are brave enough to fight a Dread Shadow.").withColor(0xC8C8C8))); var src = p.level().getServer().createCommandSourceStack().withSuppressedOutput(); String as = "execute as " + p.getStringUUID() + " at @s run "; p.level().getServer().getCommands().performPrefixedCommand(src, as + "scoreboard players operation #me bm.pid = @s bm.pid"); p.level().getServer().getCommands().performPrefixedCommand(src, as + "function bm:" + i.home()); });
+		}
+		// Non-Life.STATES followers (ChaosGem & OwnShadow) also go home on Dread Shadow countdown if below Tier III!
+		if (dreadDuel) {
+			if (ChaosGem.findActivePet(p) instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.distanceTo(host) <= 40 && Shadows.tier(p, "chaos") < 3 && Life.now - COWED.getOrDefault(cw.getUUID(), -9000) >= 200) {
+				COWED.put(cw.getUUID(), Life.now);
+				Duo.later(30, () -> { if (!p.isRemoved() && ChaosGem.isOut(p)) { ChaosGem.dismissAllFor(p); p.sendSystemMessage(Component.literal("The Gem of Chaos recoiled from the Dread Shadow and returned home. ").withColor(0xFF9A5A).append(Component.literal("Only Tier III followers are brave enough to fight a Dread Shadow.").withColor(0xC8C8C8))); } });
+			}
+			if (OwnShadow.body(p) instanceof net.minecraft.world.entity.TamableAnimal sw && sw.distanceTo(host) <= 40 && Shadows.tier(p, "shadow") < 3 && Life.now - COWED.getOrDefault(sw.getUUID(), -9000) >= 200) {
+				COWED.put(sw.getUUID(), Life.now);
+				Duo.later(30, () -> { if (!p.isRemoved() && OwnShadow.out(p)) { OwnShadow.dismiss(p); p.sendSystemMessage(Component.literal("The Shadow shrank away and returned home. ").withColor(0xFF9A5A).append(Component.literal("Only Tier III followers are brave enough to fight a Dread Shadow.").withColor(0xC8C8C8))); } });
+			}
 		}
 	}
 	/** a blow of theirs: to one of yours, even harder than to you (and dramatically boosted while holy-provoked); to you, partly armor-piercing (bm:sunder) */
@@ -188,7 +251,7 @@ public final class Duel {
 	 * "Only the followers u went into a dread shadow/elite vorn fight with at the beginning get the XP. No swapping mid-fight to get easy levels for multiple followers": who's there is taken down once, as it begins (and that's whoever fell in it, too). Anybody who came in later gets the usual, and no more.
 	 */
 	private static final Map<UUID, java.util.Set<String>> WITH = new HashMap<>();
-	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64 && (Shadows.tier(p, st.r.key) >= 3 || Shadows.BRAVE.contains(st.r.key))) s.add(st.r.key); if (ChaosGem.isOut(p)) s.add("chaos");
+	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64 && Shadows.tier(p, st.r.key) >= 3) s.add(st.r.key); if (ChaosGem.isOut(p) && Shadows.tier(p, "chaos") >= 3) s.add("chaos"); if (WorldEnd.isOut(p)) s.add(WorldEnd.KEY);
 		Town.House h = Town.of(p.getUUID()); if (h.chain > 0 && !h.chained.containsAll(s)) snap(p, "Somebody new's with you: the winning streak starts over."); }
 	/** 8.0, the owner: "shadow dread/elite vorn victories in succession can chain (assuming u use the same followers). 1 win = 1 level, 2 wins = 2 levels, up to 5 wins in a row = 5 levels for the followers u kept using. Dying breaks the chain. So does fleeing a fight u started. using any 1 different follower ... also breaks the chain. The chain is shared between vorn elite and shadows" */
 	static void snap(ServerPlayer p, String why) { Town.House h = Town.of(p.getUUID()); if (h.chain == 0) return; h.chain = 0; h.chained.clear(); Town.touch(); p.sendSystemMessage(Component.literal(why).withColor(0xC08080)); }

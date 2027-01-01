@@ -186,7 +186,7 @@ public final class Elites {
 		if (k % 40 == 0) { snd(lv, c, "hum", 2, 1.1); mark(lv, x, c, 4.2, 34); } if (k % 4 == 0) dust(lv, x.col, 1.8f, c.add(0, .4, 0), 5, 1.2); x.rig.sag = x.k.equals("vo") ? .9 : .55; if (k % 60 == 30) { x.rig.light(5); Duo.later(3, () -> { if (x.wait) x.rig.light(3); }); }
 		int go = Duel.stir(lv, h, x.poked, x.stir, k, "The suit is powering up...", x.col); x.stir = Math.max(0, go); if (go > 0) Duel.cow(x.p, h, null, "fl.vorn"); if (go > 0 && go % 20 == 1) { snd(lv, c, "charge", .8, .6 + go * .004); x.rig.light(3 + go / 40); } if (go == 0 && k % 20 == 0) x.rig.light(3);
 		if (go < 0) { ServerPlayer near = Duel.nearest(lv, h, 200); if (near != null && near != x.p && !on(near)) x.p = near; begin(lv, x); return; }
-		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 84) { if (!x.p.isRemoved()) x.p.sendOverlayMessage(Component.literal("The light goes out. The Vorn have lost interest.").withColor(x.col)); end(x, false); }
+		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 84) { if (!x.p.isRemoved()) { if (k > 1200 && go == 0) Duel.ignored(x.p, "vorn"); x.p.sendOverlayMessage(Component.literal("The light goes out. The Vorn have lost interest.").withColor(x.col)); } end(x, false); }
 	}
 	static void snd(ServerLevel lv, Vec3 at, String s, double v, double pi) { Shadows.run(lv, at, String.format(java.util.Locale.ROOT, "playsound bmcompanion:vorn.%s hostile @a[distance=..56] ~ ~ ~ %.2f %.2f", s, v, pi)); }
 	private static void face(Mob h, Vec3 to) { float y = (float) Math.toDegrees(Math.atan2(-(to.x - h.getX()), to.z - h.getZ())); h.setYRot(y); h.yBodyRot = y; h.setYHeadRot(y); }

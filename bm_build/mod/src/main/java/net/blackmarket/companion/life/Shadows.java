@@ -120,9 +120,9 @@ public final class Shadows {
 		if (!LIVE || p.isSpectator() || p.isCreative() || !hard(s) && !moon || score(s, "#sw_shadow", "bm.cfg") == 1 || !(p.level() instanceof ServerLevel lv) || lv.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
 		// (8.0e: Overworld Dread Shadow battles are foreshadowed by silent Watchers on Dread Nights and unlock once the player survives a Dread Night)
 		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !DreadAtmosphere.hasSurvivedDreadNight(p)) return;
-		// (8.0 / 8.1m: 1-2 minute login grace normally, or ~20-60s when The Shadow is out at night)
+		// (8.2c: 30s login grace normally, ~20s when The Shadow is out at night)
 		boolean drawn = OwnShadow.out(p);
-		if (p.tickCount < (drawn ? 400 : 1200)) return;
+		if (p.tickCount < (drawn ? 400 : 600)) return;
 		boolean dimNight = lv.dimension() == net.minecraft.world.level.Level.NETHER || lv.isDarkOutside();
 		if (!moon) {
 			long d = Ties.today();
@@ -138,13 +138,13 @@ public final class Shadows {
 			|| (drawn ? dimNight : dark(lv, p.blockPosition()));
 		boolean ridingBlocked = p.isPassenger() && !(p.getVehicle() instanceof TamableAnimal ax && Axiom.is(ax));
 		if (!canHere || nearCross(lv, p.position(), 64.0) || Tethers.hasPackedCross(p) || Tethers.holdsCross(p) || !Duel.may(p, "duel") || Chatter.hushed(p) || ridingBlocked) { NEXT.put(p.getUUID(), Life.now + (drawn ? 100 : 200)); return; }
+		// (8.2c: Dread Shadows can spawn regardless of whether any follower is out; non-Tier-3 followers flee once the countdown activates!)
 		Life.S st = best(p);
-		if (st == null && (drawn || WorldEnd.findActivePet(p) != null)) {
+		if (st == null) {
 			for (Life.S cand : Life.crew(p)) {
 				if (!cand.r.key.equals("sovereign") && cand.f.isAlive() && !cand.f.isInvulnerable() && cand.f.level() == lv && cand.f.distanceTo(p) <= 32 && Bodies.of(cand.f) instanceof Bodies.Body) { st = cand; break; }
 			}
 		}
-		if (st == null && !drawn && WorldEnd.findActivePet(p) == null) { NEXT.put(p.getUUID(), Life.now + 1200); return; }
 		boolean up = rise(p, st, true, false); if (up) Duel.came(p, "duel");
 		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
 	}
@@ -289,7 +289,7 @@ public final class Shadows {
 		int go = Duel.stir(lv, h, x.poked, x.stir, k, "The shadow is taking form...", 0xE04060); x.stir = Math.max(0, go);
 		if (go > 0) Duel.cow(x.p, h, null, "fl.dread");
 		if (go > 0 && go % 20 == 1) snd(lv, c, "heart", 2.4, .8 + go * .003); if (go < 0) { near = Duel.nearest(lv, h, 200); if (near != null && near != x.p && !on(near)) x.p = near; begin(lv, x); return; }
-		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 80) { if (!x.p.isRemoved()) x.p.sendOverlayMessage(Component.literal("The Dread Shadow sinks back into the dark.").withColor(0xB01838)); end(x, true); }
+		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 80) { if (!x.p.isRemoved()) { x.p.sendOverlayMessage(Component.literal("The Dread Shadow sinks back into the dark.").withColor(0xB01838)); Duel.ignored(x.p, "duel"); } end(x, true); }
 	}
 	/** and now it's a fight: the whole of its entrance, every time */
 	private static boolean begin(ServerLevel lv, Sh x) {
@@ -387,10 +387,10 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		// (the owner: "there seemed to be no spawn animation that gave me time to prep", "They move way too fast and don't seem choreographed": a server that's fallen behind runs its ticks all in a heap to catch up, and a whole entrance could go by in one breath. It doesn't hurry for that)
 		if (Duel.rushed(lv, x.clock)) { x.born++; x.blow++; x.lunge++; x.busy++; x.rest++; x.stun++; x.maw++; x.hold++; x.gone0++; if (x.holyWrath > Life.now) x.holyWrath++; if (x.rageAt > 0) x.rageAt++; if (x.dying > 0) x.dying++; h.getNavigation().stop(); h.setDeltaMovement(0, h.getDeltaMovement().y, 0); return; } x.clock = System.nanoTime();
 		if (x.wait) { lurk(lv, x); return; }
-		boolean with = x.of.isAlive() && !x.of.isRemoved() && x.of.level() == lv && x.of.distanceTo(h) < 56, me = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 56, there = !x.p.isRemoved() && x.p.level() == lv && (with || me || x.dying > 0);      // (6.7: whoever it copied has fainted, or gone home: then it's you)
+		boolean with = x.of != null && x.of.isAlive() && !x.of.isRemoved() && x.of.level() == lv && x.of.distanceTo(h) < 56, me = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 56, there = !x.p.isRemoved() && x.p.level() == lv && (with || me || x.dying > 0);      // (6.7: whoever it copied has fainted, or gone home: then it's you)
 		 x.lost = there ? 0 : x.lost + 1;
 		// (the owner: "they don't vanish or flee during the day, either. If you start a fight with one and the sun comes up... They'll keep fighting you.")
-		if (x.lost > 100 || Life.now - x.born > 36000) { if (x.lost > 100 && x.dying == 0 && !x.p.isCreative()) { Duel.fled(x.p, "duel"); Duel.jingle(x.p, "shadow.fled"); NEXT.put(x.p.getUUID(), Life.now + 1200); } end(x, true); return; }
+		if (x.lost > 100 || Life.now - x.born > 36000) { if (x.lost > 100 && x.dying == 0 && !x.p.isCreative()) { Duel.fled(x.p, "duel"); Duel.jingle(x.p, "shadow.fled"); NEXT.put(x.p.getUUID(), Life.now + 600); } end(x, true); return; }
 		if (Life.now % 20 == 0) { h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setRemainingFireTicks(0); for (Mob m : x.crew) m.setNoActionTime(0); }                       // (the owner: "Ensure their own followers do not get despawned")
 		int age = Life.now - x.born; if (age > COMES && x.dying == 0 && (x.rageAt == 0 || x.raging)) x.hide.each(h, Life.now < x.rest && x.verse.isEmpty() || Life.now < x.stun || x.snare != null && x.snare.busy()); x.bar.setProgress(age < COMES ? Math.clamp((age - 20) / (float) (COMES - 26), 0, 1) : Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) { for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 48) x.bar.addPlayer(q); else x.bar.removePlayer(q); } /* (6.6: it's there from when it's seen you, as the music is) */
 		if (x.dying > 0) { goes(lv, x, Life.now - x.dying); return; }
@@ -413,7 +413,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 			lv.sendParticles(ParticleTypes.ELECTRIC_SPARK, h.getX(), h.getY() + x.tall * .55, h.getZ(), 3, .35, .45, .35, .14);
 		}
 		if (lit && Life.now % 20 == 0) { h.setInvulnerableTime(0); h.hurtServer(lv, lv.damageSources().magic(), 2 + (light - 7) * .8f); h.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1, false, false)); if (!x.going) { x.going = true; x.p.sendOverlayMessage(Component.literal("It can't stand the light!").withColor(0xFFE08A)); } }
-		if (!there) return; Duel.cow(x.p, h, Life.STATES.get(x.of) instanceof Life.S own ? own : null, "fl.dread"); LivingEntity t = with ? x.of : x.p; if (with && x.of.getTarget() == null && !x.of.isOrderedToSit() && Life.now % 20 == 0) x.of.setTarget(h); if (Life.now % 24 == 0) snd(lv, h.position(), "heart", .9, 1 + .3 * (1 - h.getHealth() / h.getMaxHealth()));
+		if (!there) return; Duel.cow(x.p, h, null, "fl.dread"); LivingEntity t = with ? x.of : x.p; if (with && x.of.getTarget() == null && !x.of.isOrderedToSit() && Life.now % 20 == 0) x.of.setTarget(h); if (Life.now % 24 == 0) snd(lv, h.position(), "heart", .9, 1 + .3 * (1 - h.getHealth() / h.getMaxHealth()));
 		// (8.0j: once battle has initiated, Golden Crosses — placed, held, or on the Rat Pack — do not stop, repel, or burn the Dread Shadow; the player must win, die, or flee)
 		x.crossed = false;
 		boolean you = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 24; int turn = (Life.now - x.born) / 90 % 5; LivingEntity prey = you && (turn % 2 == 0 || x.raging && turn == 1 || x.eager && turn == 3) ? x.p : t;
@@ -421,7 +421,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		if (you && prey != x.p && Life.now >= x.jab && x.stun < Life.now && Life.now >= x.rest) { x.jab = Life.now + (x.raging ? 46 : 74) + Rooms.rnd(24); spike(lv, x, x.p); } x.prey = prey; if (h.getTarget() != prey) h.setTarget(prey);
 		// (the Lightbringer: she lifts a hand, and it flinches)
 		if (Life.now % 160 == 0 && !x.crossed) for (Life.S o : Life.crew(x.p)) if (o.r.key.equals("lightbringer") && o.f.isAlive() && o.f.distanceTo(h) < 12) { stop(x); x.belly().gone(); x.busy = Life.now + 40; h.setInvulnerableTime(0); h.hurtServer(lv, lv.damageSources().magic(), 6 + h.getMaxHealth() * .03f); snd(lv, h.position(), "scream", 1.3, 1.2); Vec3 a = o.f.position().add(0, 1.6, 0), b = h.position().add(0, x.tall * .6, 0); for (int i = 0; i <= 14; i++) { Vec3 q = a.lerp(b, i / 14.0); lv.sendParticles(ParticleTypes.END_ROD, q.x, q.y, q.z, 1, .03, .03, .03, 0); } lv.sendParticles(ParticleTypes.END_ROD, b.x, b.y, b.z, 24, .3, .6, .3, .12); Life.gesture(o.f, "point", 30, h.getId()); }
-		if (x.belly().on()) { x.belly().pull(h, prey, n -> harm(lv, x, prey, n), 18 + 7 * Math.max(1, tier(x.p, Roster.of(x.of) == null ? "" : Roster.of(x.of).key))); }
+		if (x.belly().on()) { x.belly().pull(h, prey, n -> harm(lv, x, prey, n), 18 + 7 * Math.max(1, x.of != null && Roster.of(x.of) != null ? tier(x.p, Roster.of(x.of).key) : x.tier)); }
 		TamableAnimal wh = wheel(x); if (wh != null) { Vec3 w = h.position().subtract(wh.position()).multiply(1, 0, 1); if (w.length() < 11) { w = w.lengthSqr() < .01 ? new Vec3(1, 0, 0) : w.normalize(); double k = w.length() < 6 ? .5 : .24; h.setDeltaMovement(w.x * k, h.onGround() ? .08 : h.getDeltaMovement().y, w.z * k); h.needsSync = true; h.getNavigation().stop(); if (Life.now % 4 == 0) lv.sendParticles(ParticleTypes.END_ROD, h.getX() - w.x * .7, h.getY() + x.tall * .5, h.getZ() - w.z * .7, 2, .2, .5, .2, .02); if (!x.kept) { x.kept = true; snd(lv, h.position(), "scream", 1.3, 1.1); x.p.sendOverlayMessage(Component.literal("It can't come near the wheel. It's drawing a bow.").withColor(0xFFE08A)); } } if (Life.now >= x.busy && prey.isAlive()) { face(h, prey.position()); if (Life.now >= x.lunge && h.distanceTo(prey) < 30) { x.seq++; if (Life.chance(.65)) arrows(lv, x, prey); else lances(lv, x, prey); x.lunge = x.busy + 26 + Rooms.rnd(24); } return; } }
 		if (dry(lv, x, prey)) return;
 		if (Life.now % 20 == 0) for (Mob m : x.crew) if (m.isAlive() && m.entityTags().contains("bm.mire")) awake(m);
@@ -437,7 +437,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		double d = h.distanceTo(prey), reach = 1.9 + (h.getBbWidth() + prey.getBbWidth()) * .5, hp = h.getHealth() / h.getMaxHealth();
 		// ---- 6.7, the owner: "Make these enemies fight very choreographed": it walks round you, a little way off; it does a whole phrase, one move into the next; and it stops for breath, and that's yours
 		if (x.raging && x.limbs != null && Life.now >= x.gone0 && d < 9 + x.tall) { x.gone0 = Life.now + 44 + Rooms.rnd(26); Vec3 g = floor(lv, prey.position()); stab(lv, x, g, 18, 9); }
-		if (!x.verse.isEmpty()) { int k = x.verse.poll(); x.last = k; x.seq++; h.getNavigation().stop(); face(h, prey.position()); play(lv, x, prey, k); x.busy += x.raging ? 8 : 13; if (x.verse.isEmpty()) { boolean one = prey == x.p && (!x.of.isAlive() || x.of.distanceTo(h) > 40); boolean wrath = Life.now < x.holyWrath; x.rest = x.busy + (int) (((x.raging ? 34 : 48) - (one ? 12 : 0)) * (wrath ? .72 : 1)); x.lunge = x.rest + (int) (((x.raging ? 26 + Rooms.rnd(20) : 46 + Rooms.rnd(36)) / (one ? 2 : 1)) * (wrath ? .72 : 1)); } return; }
+		if (!x.verse.isEmpty()) { int k = x.verse.poll(); x.last = k; x.seq++; h.getNavigation().stop(); face(h, prey.position()); play(lv, x, prey, k); x.busy += x.raging ? 8 : 13; if (x.verse.isEmpty()) { boolean one = prey == x.p && (x.of == null || !x.of.isAlive() || x.of.distanceTo(h) > 40); boolean wrath = Life.now < x.holyWrath; x.rest = x.busy + (int) (((x.raging ? 34 : 48) - (one ? 12 : 0)) * (wrath ? .72 : 1)); x.lunge = x.rest + (int) (((x.raging ? 26 + Rooms.rnd(20) : 46 + Rooms.rnd(36)) / (one ? 2 : 1)) * (wrath ? .72 : 1)); } return; }
 		if (Life.now < x.rest) { h.getNavigation().stop(); if (Life.now % 5 == 0) lv.sendParticles(ParticleTypes.LARGE_SMOKE, h.getX(), h.getY() + x.tall * .8, h.getZ(), 2, .12, .08, .12, .01); return; }
 		if (Life.now >= x.lunge && d < 22 && h.hasLineOfSight(prey)) {
 			if (d < 6 && Life.now > x.maw && Life.chance(.18) && (x.pup != null ? x.pup.toothy() : x.trunk != null)) { x.maw = Life.now + 900; x.last = -1; h.getNavigation().stop(); x.belly().open(lv, h.position()); x.busy = Life.now + OwnShadow.Belly.LONG; x.lunge = x.busy + 50; ring(lv, h.position(), 6, 0x8A1024, 1.4f); return; }                    // (rare: its belly)
@@ -925,9 +925,10 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		if (Tethers.holdsCross(p)) reasons.add("holding Golden Cross");
 		if (nearCross(lv, p.position(), 64.0)) reasons.add("placed Golden Cross within 64 blocks");
 		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !lv.isDarkOutside() && !dark(lv, p.blockPosition())) reasons.add("daytime / too bright");
-		if (!Duel.may(p, "duel")) reasons.add("Duel cooldown/boss/active duel");
+		String duelWhy = Duel.whyBlocked(p, "duel");
+		if (!duelWhy.isEmpty()) reasons.add(duelWhy);
 		if (Chatter.hushed(p)) reasons.add("hushed/low-HP/vault");
-		if (best(p) == null && !OwnShadow.out(p) && WorldEnd.findActivePet(p) == null) reasons.add("no Tier 1+ follower out");
+		if (p.tickCount < (OwnShadow.out(p) ? 400 : 600)) reasons.add("login grace (" + (((OwnShadow.out(p) ? 400 : 600) - p.tickCount + 19) / 20) + "s left)");
 		int wait = Math.max(0, (NEXT.getOrDefault(p.getUUID(), 0) - Life.now) / 20);
 		return reasons.isEmpty() ? "eligible (next check in ~" + wait + "s, shadowOut=" + OwnShadow.out(p) + ")" : "blocked by: " + String.join(", ", reasons);
 	}

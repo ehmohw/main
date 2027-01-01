@@ -727,12 +727,17 @@ def gen_mobs():
             mhp = hp * 3
         if t == 'creeper':
             lines.append('data merge entity @s {ExplosionRadius:4b}')
+        # 8.2c: /summon with NBT skips finalizeSpawn(), so arm weapon-bearing minions explicitly (skeletons/strays/bogged/parched get bows, etc.)
+        _mwpn = {'skeleton': 'minecraft:bow', 'stray': 'minecraft:bow', 'bogged': 'minecraft:bow', 'parched': 'minecraft:bow',
+                 'wither_skeleton': 'minecraft:stone_sword', 'pillager': 'minecraft:crossbow', 'vindicator': 'minecraft:iron_axe',
+                 'piglin': 'minecraft:golden_sword', 'piglin_brute': 'minecraft:golden_axe'}.get(t)
+        _mnbt = f'{{Tags:["bm.seen","bm.minion"],equipment:{{mainhand:{{id:"{_mwpn}",count:1}}}}}}' if _mwpn else '{Tags:["bm.seen","bm.minion"]}'
         lines += [f'attribute @s minecraft:max_health base set {mhp}', f'data modify entity @s Health set value {mhp}.0f',
                   'attribute @s minecraft:movement_speed modifier add bm:champion 0.15 add_multiplied_base',
                   'attribute @s minecraft:knockback_resistance base set 0.6',
                   *(['attribute @s minecraft:follow_range modifier add bm:tier 0.4 add_multiplied_base'] if t not in FAR_SIGHTED else []),   # (3.0e: was 48 for all)
-                  f'execute positioned ~1 ~ ~ run summon minecraft:{t} ~ ~ ~ {{Tags:["bm.seen","bm.minion"]}}',
-                  f'execute positioned ~-1 ~ ~1 run summon minecraft:{t} ~ ~ ~ {{Tags:["bm.seen","bm.minion"]}}',
+                  f'execute positioned ~1 ~ ~ run summon minecraft:{t} ~ ~ ~ {_mnbt}',
+                  f'execute positioned ~-1 ~ ~1 run summon minecraft:{t} ~ ~ ~ {_mnbt}',
                   'execute as @a[distance=..24] unless score @s bm.csnd matches 1 run playsound minecraft:entity.wither.ambient hostile @s ~ ~ ~ 0.4 1.6',
                   'scoreboard players set @a[distance=..24] bm.csnd 1']
         fn(f'mobs/champion/{t}', lines)
