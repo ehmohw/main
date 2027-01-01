@@ -267,7 +267,7 @@ public final class Axiom {
 		int d = Math.floorMod(i.value(), 1000), lo = Math.min(d / 100, Math.min(d / 10 % 10, d % 10)); return lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0;
 	}
 	/** (mixin/RideHandsMixin) @return it was his to answer */
-	public static boolean hand(ServerPlayer p, boolean swap) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) return false; if (swap) AxiomFight.hands(p, f); else AxiomFight.click(p, f); return true; }
+	public static boolean hand(ServerPlayer p, boolean swap) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) return false; if (!swap && BuildMode.axiomBuilding(p)) return true; if (swap) AxiomFight.hands(p, f); else AxiomFight.click(p, f); return true; }
 	// ================================================================ the great form
 	/** (the owner: "large enough to carry even big followers like Apophiss") */
 	static final Set<String> GREAT = Set.of("apo", "omega", "kw", "bloo", "sovereign", "lightbringer", "bones", "rex", "talus", "ferro", "trivyrn");
@@ -466,7 +466,7 @@ public final class Axiom {
 		if (of(p).tool == 2 && tier >= 3 && Life.now - a.picked > 20) level(p, f, lv, a, in.forward()); else a.flat = Integer.MIN_VALUE;
 	}
 	/** (the right button: down, and up) a tap's a volley; held, the turrets */
-	public static void trigger(ServerPlayer p, boolean on) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) return; At a = at(f); if (on) { a.trig = true; a.trigAt = Life.now; } else if (a.trig) { a.trig = false; if (of(p).tool == 3) { if (Life.now - a.trigAt < 10) p.sendOverlayMessage(Component.literal("Pump: hold right-click to drink.").withColor(0x6AC8F8)); } else if (Life.now - a.trigAt < 7) AxiomFight.volley(p, f, a); else { Life.gesture(f, "stop", 0, -1); Life.at(f, "playsound minecraft:block.piston.contract neutral @a[distance=..20] ~ ~ ~ 0.7 0.8"); } } }
+	public static void trigger(ServerPlayer p, boolean on) { if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) return; if (on && BuildMode.axiomBuilding(p) && of(p).tool != 3) return; At a = at(f); if (on) { a.trig = true; a.trigAt = Life.now; } else if (a.trig) { a.trig = false; if (of(p).tool == 3) { if (Life.now - a.trigAt < 10) p.sendOverlayMessage(Component.literal("Pump: hold right-click to drink.").withColor(0x6AC8F8)); } else if (Life.now - a.trigAt < 7) AxiomFight.volley(p, f, a); else { Life.gesture(f, "stop", 0, -1); Life.at(f, "playsound minecraft:block.piston.contract neutral @a[distance=..20] ~ ~ ~ 0.7 0.8"); } } }
 	/** 6.4, the owner: "I need a keybind for the drill system. I don't like turning it on thru a menu" */
 	public static void drillKey(ServerPlayer p) {
 		if (!(p.getVehicle() instanceof TamableAnimal f) || !mine(f) || f.getOwner() != p) { p.sendOverlayMessage(Component.literal("Ride Axiom to use his tools.").withColor(0x8AD4F8)); return; }

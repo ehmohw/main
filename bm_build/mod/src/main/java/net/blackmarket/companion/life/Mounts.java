@@ -39,7 +39,7 @@ public final class Mounts {
 		var a = f.getAttribute(Attributes.SCALE); if (a == null || a.hasModifier(id) == on) return;
 		if (on) a.addTransientModifier(new AttributeModifier(id, 0.0001, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)); else a.removeModifier(id);
 	}
-	static void stopping() { WAIT.clear(); EMMA_FLIGHT.clear(); }
+	static void stopping() { WAIT.clear(); EMMA_FLIGHT.clear(); BuildMode.stopping(); }
 
 	/** 6.5, the owner: "Allow my frens (actual other players) to mount my war machine.. As long as I'm the only one that can control him": while you're about, sneak and punch him: a seat each, and no say in where he goes */
 	private static boolean friend(ServerPlayer p, TamableAnimal f) {

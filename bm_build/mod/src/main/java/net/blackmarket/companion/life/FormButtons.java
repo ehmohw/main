@@ -48,12 +48,30 @@ public final class FormButtons {
 	public static Holder<Dialog> tidy(ServerPlayer p, Holder<Dialog> d) {
 		if (!(d.value() instanceof MultiActionDialog m)) return d;
 		List<ActionButton> out = new ArrayList<>(); boolean any = false;
+		String title = m.common().title().getString();
+		ActionButton buildBtn = null;
+		if (title.equals("Axiom  \u00b7  settings")) {
+			buildBtn = BuildMode.axiomButton(p);
+		} else if (title.equals("Emma  \u00b7  settings") && score(p, "bm.emwf") == 1) {
+			buildBtn = BuildMode.emmaButton(p);
+		}
+		boolean insertedBuild = false;
 		for (ActionButton b : m.actions()) {
+			String lbl = b.button().label().getString();
+			if (buildBtn != null && !insertedBuild && (lbl.startsWith("Wardrobe") || lbl.contains("Back"))) {
+				out.add(buildBtn);
+				insertedBuild = true;
+				any = true;
+			}
 			if (b.button().tooltip().map(Component::getString).orElse("").startsWith("A rare particle aura")) { any = true; continue; }      // (Wardrobe, Accessories, Particles)
-			String[] s = say(p, b.button().label().getString());
+			String[] s = say(p, lbl);
 			if (s == null) { out.add(b); continue; }
 			any = true; if (s[0].isEmpty()) continue;
 			out.add(new ActionButton(new CommonButtonData(Component.literal(s[0]).withStyle(st -> st.withBold(true)).withColor(s[0].endsWith("Off") ? 0xB0B0B0 : s[0].contains("Wraithfire") || s[0].contains("Soul") ? 0x5AE0FF : 0xE8D8FF), Optional.of(Component.literal(s[1]).withColor(0xAAAAAA)), b.button().width()), b.action()));
+		}
+		if (buildBtn != null && !insertedBuild) {
+			out.add(buildBtn);
+			any = true;
 		}
 		return any && !out.isEmpty() ? Holder.direct(new MultiActionDialog(m.common(), out, m.exitAction(), m.columns())) : d;
 	}
