@@ -5,6 +5,6 @@
 	"client": ["GunsMixin", "HeadInRockMixin", "DialogScreensMixin", "DialogKeepMixin", "SilentMenuMixin",
 		"SilentChatClickMixin", "MerchantScreenMixin", "ActionBarMixin", "PickBodyMixin", "PickKeyMixin", "DisplayWearMixin", "WingsMixin", "TextLabelMixin", "HideHostMixin", "CarriedPoseMixin",
 		"RiderTurnMixin", "FrameMixin",
-		"UnseenHostMixin", "CarriedModelMixin", "CarriedHudMixin", "DisplayLifeMixin", "DisplayStateAccess", "ToesMixin", "GuiStateAccess", "TradeOfferAccess", "ScrollableLayoutAccess"],
+		"UnseenHostMixin", "CarriedModelMixin", "CarriedHudMixin", "DisplayLifeMixin", "DisplayStateAccess", "ToesMixin", "GuiStateAccess", "TradeOfferAccess", "ScrollableLayoutAccess", "DuelFogMixin"],
 	"injectors": { "defaultRequire": 1 }
 }

@@ -98,6 +98,9 @@ public class BMCompanionClient implements ClientModInitializer {
 		hudMove = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.bmcompanion.crewhud_move", InputConstants.UNKNOWN.getValue(), CAT));
 		net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry.register(ctx -> new net.blackmarket.companion.menu.FollowerPreview.Renderer(ctx.minecraft().getEntityRenderDispatcher()));
 		net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(
+			net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("bmcompanion", "duel_fx"),
+			net.blackmarket.companion.life.DuelAmbienceClient::draw);
+		net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(
 			net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("bmcompanion", "crew"),
 			net.blackmarket.companion.menu.CrewHud::draw);
 		net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(
@@ -155,6 +158,7 @@ public class BMCompanionClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(net.blackmarket.companion.life.DoorPieces::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(net.blackmarket.companion.life.Decks::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			net.blackmarket.companion.life.DuelAmbienceClient.tick(mc);
 			net.blackmarket.companion.menu.PartnerWheel.watch(mc);
 			if (!mc.isPaused()) net.blackmarket.companion.life.Flops.tick(mc);   // [feet]
 			if (!keysChecked && mc.options != null) {      // (3.3a: the wheel off vanilla's Quick Actions key, once)
