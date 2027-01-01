@@ -316,6 +316,26 @@ public final class WorldEnd {
 
 	private static final Map<UUID, PetState> PETS = new HashMap<>();
 	private static final Map<UUID, Long> FAINT_RETURN = new HashMap<>();
+	private static final Map<UUID, Long> FAINT_UNTIL = new HashMap<>();
+
+	/** 8.2d: Dynamic faint cooldown matching Tide's Haste unlock (bm.fret): 45s at rank II / gutter, 80s at rank I, 2 minutes default. */
+	private static int faintSeconds(ServerPlayer p) {
+		if (p == null) return 120;
+		MinecraftServer srv = p.level().getServer();
+		int haste = srv == null ? 0 : ChaosGem.score(srv, p, "bm.fret");
+		if (haste >= 2 || p.level().dimension().identifier().getPath().equals("gutter")) return 45;
+		if (haste == 1) return 80;
+		return 120;
+	}
+	private static String faintLabel(int secs) {
+		return secs == 120 ? "2 minutes" : (secs + " seconds");
+	}
+	public static boolean clearFaintCooldown(ServerPlayer p) {
+		if (p == null) return false;
+		boolean had = FAINT_RETURN.remove(p.getUUID()) != null;
+		Long u = FAINT_UNTIL.remove(p.getUUID());
+		return had || (u != null && Life.now < u);
+	}
 	private static final List<ForgeRitual> RITUALS = new ArrayList<>();
 	private static int globalTick = 0;
 
@@ -491,6 +511,13 @@ public final class WorldEnd {
 			p.sendOverlayMessage(Component.literal("You need the Chronometer of World's End.").withColor(COLOR));
 			return;
 		}
+		Long until = FAINT_UNTIL.get(p.getUUID());
+		if (until != null && Life.now < until) {
+			long rem = (until - Life.now + 19) / 20;
+			p.sendOverlayMessage(Component.literal("World's End is still reforming — " + rem + "s left.").withColor(COLOR));
+			return;
+		}
+		FAINT_UNTIL.remove(p.getUUID());
 		// Check standard 3-follower cap
 		if (!hasSlot(p)) return;
 
@@ -520,12 +547,15 @@ public final class WorldEnd {
 		w.setCustomNameVisible(false);
 		for (String tag : new String[] { HOST_TAG, "bm.ally", "bm.named", "bm.seen" }) w.addTag(tag);
 
-		// Pre-unlocked Tier 3 stats — strong enough for Dread Shadows & Elite Vorn, balanced fairly
-		if (w.getAttribute(Attributes.MAX_HEALTH) != null) w.getAttribute(Attributes.MAX_HEALTH).setBaseValue(210.0);
-		if (w.getAttribute(Attributes.ARMOR) != null) w.getAttribute(Attributes.ARMOR).setBaseValue(14.0);
-		if (w.getAttribute(Attributes.ATTACK_DAMAGE) != null) w.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(14.0);
+		// Pre-unlocked Tier 3 stats — 8.2d: full Tier III Champion-grade armor, toughness, Fire Res, and Resistance I so Dread mobs can't melt it
+		if (w.getAttribute(Attributes.MAX_HEALTH) != null) w.getAttribute(Attributes.MAX_HEALTH).setBaseValue(240.0);
+		if (w.getAttribute(Attributes.ARMOR) != null) w.getAttribute(Attributes.ARMOR).setBaseValue(20.0);
+		if (w.getAttribute(Attributes.ARMOR_TOUGHNESS) != null) w.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(10.0);
+		if (w.getAttribute(Attributes.ATTACK_DAMAGE) != null) w.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(16.0);
 		if (w.getAttribute(Attributes.MOVEMENT_SPEED) != null) w.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.36);
-		if (w.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null) w.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.65);
+		if (w.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null) w.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.75);
+		w.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0, false, false, false));
+		w.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 1200, 0, false, false, false));
 		w.setHealth(w.getMaxHealth());
 
 		if (!sl.addFreshEntity(w)) return;
@@ -851,7 +881,7 @@ public final class WorldEnd {
 					case "halo"  -> { localU = ps.height + 0.96; localF = -0.58; }
 					case "wingr" -> { localL = -0.56; localU = ps.height + 0.34; localF = -0.44; }
 					case "wingl" -> { localL =  0.56; localU = ps.height + 0.34; localF = -0.44; }
-					case "armr"  -> { localL = -0.78; localU = ps.height + 0.10; localF =  0.26; }
+					case "armr"  -> { localL = -0.96; localU = ps.height + 0.08; localF =  0.22; }
 					case "arml"  -> { localL =  0.78; localU = ps.height + 0.10; localF =  0.26; }
 					default -> {}
 				}
@@ -974,10 +1004,18 @@ public final class WorldEnd {
 					if (left != null && left.isAlive()) {
 						Profile pr = of(left);
 						boolean died = ent instanceof Wolf w0 && !w0.isAlive();
-						if (died && pr.backAfterFaint) {
-							FAINT_RETURN.put(left.getUUID(), Life.now + 2400L);
-							left.sendOverlayMessage(Component.literal("World's End shatters into silver dust — reforming in 2 minutes.").withColor(COLOR));
-						} else if (!died && pr.keepUp && (left.onGround() || left.isInWater())) {
+						if (died) {
+							int secs = faintSeconds(left);
+							long readyAt = Life.now + secs * 20L;
+							FAINT_UNTIL.put(left.getUUID(), readyAt);
+							if (pr.backAfterFaint) FAINT_RETURN.put(left.getUUID(), readyAt);
+							String label = faintLabel(secs);
+							left.sendSystemMessage(Component.literal("[").withColor(0x555555)
+								.append(Component.literal("Black Market").withColor(0xAA00AA).withStyle(st -> st.withBold(true)))
+								.append(Component.literal("] ").withColor(0x555555))
+								.append(Component.literal("World's End faints! ").withColor(COLOR).withStyle(st -> st.withBold(true)))
+								.append(Component.literal("Its chronometer needs " + label + " before it can reform.").withColor(0xAAAAAA)));
+						} else if (pr.keepUp && (left.onGround() || left.isInWater())) {
 							across.add(left);
 						}
 					}
@@ -1049,9 +1087,11 @@ public final class WorldEnd {
 
 			if (ps.tick % 20 == 0) {
 				w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
+				w.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0, false, false, false));
+				w.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 1200, 0, false, false, false));
 				ensureHitbox(sl, w);
-				// Gentle passive regeneration out of combat
-				if (w.getTarget() == null && w.getHealth() < w.getMaxHealth()) w.heal(2.0f);
+				// Steady Tier III sustain (stronger out of combat, gentle in combat so Dread mobs don't chip it down)
+				if (w.getHealth() < w.getMaxHealth()) w.heal(w.getTarget() == null ? 3.5f : 1.5f);
 				// Bond XP growth over time
 				if (ps.tick % 1200 == 0) {
 					int before = Roster.bondLevel(Bonds.of(owner.getUUID(), KEY).pts);
@@ -1593,6 +1633,13 @@ public final class WorldEnd {
 			p.sendOverlayMessage(Component.literal("You need the Chronometer of World's End.").withColor(COLOR));
 			return;
 		}
+		Long until = FAINT_UNTIL.get(p.getUUID());
+		if (until != null && Life.now < until) {
+			long rem = (until - Life.now + 19) / 20;
+			p.sendOverlayMessage(Component.literal("World's End is still reforming — " + rem + "s left.").withColor(COLOR));
+			return;
+		}
+		FAINT_UNTIL.remove(p.getUUID());
 		boolean out = isOut(p);
 		Wolf active = findActivePet(p);
 		int bond = Roster.bondLevel(Bonds.of(p.getUUID(), KEY).pts);

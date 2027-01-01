@@ -299,6 +299,7 @@ public final class Essences {
 		}
 		if (ChaosGem.clearFaintCooldown(p)) revived++;
 		if (OwnShadow.clearFaintCooldown(p)) revived++;
+		if (WorldEnd.clearFaintCooldown(p)) revived++;
 
 		// 2. Clear Nullified (bm.nul) on player
 		Objective nulObj = sb.getObjective("bm.nul");

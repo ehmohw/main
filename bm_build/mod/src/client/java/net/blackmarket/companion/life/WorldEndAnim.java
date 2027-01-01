@@ -148,25 +148,28 @@ public final class WorldEndAnim {
 					.translate(0f, hover, 0f)
 					.rotate(new Quaternionf().rotateY(foldY).rotateZ(side * flap));
 			}
-			case 6 -> { // Right arm + Pendulum Chrono-Scythe
+			case 6 -> { // Right arm + Pendulum Chrono-Scythe (8.2d: angled outward away from face/body with wide exterior combat cleave)
 				float swingX;
+				float swingY = 0f;
 				float swingZ;
 				if (atk) {
-					swingX = (-58f + 95f * (float) Math.sin(t * 0.55f)) * D;
-					swingZ = -18f * D;
+					float wave = (float) Math.sin(t * 0.55f);
+					swingX = (-42f + 78f * wave) * D;
+					swingY = (-14f - 22f * wave) * D;
+					swingZ = 18f * D;
 				} else if (sit) {
-					swingX = -10f * D;
-					swingZ = -8f * D;
+					swingX = -8f * D;
+					swingZ = 8f * D;
 				} else if (cast) {
-					swingX = -46f * D + 8f * D * (float) Math.sin(t * 0.35f);
-					swingZ = -22f * D;
+					swingX = -38f * D + 8f * D * (float) Math.sin(t * 0.35f);
+					swingZ = 20f * D;
 				} else {
-					swingX = (walk ? -14f : -5f) * D + 5f * D * (float) Math.sin(t * 0.12f);
-					swingZ = -6f * D + 2.5f * D * (float) Math.cos(t * 0.09f);
+					swingX = (walk ? -12f : -4f) * D + 4.5f * D * (float) Math.sin(t * 0.12f);
+					swingZ = 10f * D + 2.5f * D * (float) Math.cos(t * 0.09f);
 				}
 				yield new Matrix4f()
 					.translate(0f, hover, 0f)
-					.rotate(new Quaternionf().rotateX(swingX).rotateZ(swingZ));
+					.rotate(new Quaternionf().rotateY(swingY).rotateX(swingX).rotateZ(swingZ));
 			}
 			case 7 -> { // Left arm + Astral Hourglass
 				float liftX = cast

@@ -654,37 +654,38 @@ def build_wing(side: int, variant: str) -> list[dict]:
 
 
 def build_arm_scythe(variant: str) -> list[dict]:
-    """Right floating gauntlet + sleek diagonal Pendulum Chrono-Scythe with curved 4-segment crescent blade!
-    Held cleanly OUT to the right (-X) and slightly forward (-Z) so it NEVER clips body or head!
+    """8.2d: Right floating gauntlet + sleek diagonal Pendulum Chrono-Scythe with curved 4-segment crescent blade.
+    In FIXED display space for armr, +X points OUTWARD away from World's End's right side (away from his face/body).
+    Shaft & curved crescent blade sweep cleanly OUTWARD (+X) and forward (-Z) so it frames him dramatically
+    without EVER blocking his face or clipping into his torso in idle or combat!
     """
     els: list[dict] = []
     t_arm = 'plat' if variant != 'drd' else 'dread'
     trim = 'gold' if variant != 'drd' else 'crim'
     blade_t = 'diam' if variant != 'drd' else 'crim'
 
-    # Slender floating armored gauntlet (pivoted at 8, 8, 8)
-    els.append(el((6.6, 5.2, 6.8), (9.0, 9.6, 9.2), t_arm, rot=((7.8, 7.4, 8.0), 12, 0, -10)))
-    els.append(el((6.4, 4.8, 6.6), (9.2, 5.8, 9.4), trim, rot=((7.8, 7.4, 8.0), 12, 0, -10), light=8))
+    # Slender floating armored gauntlet (pivoted at 8, 8, 8), angled gently outward (+X)
+    els.append(el((7.0, 5.2, 6.8), (9.4, 9.6, 9.2), t_arm, rot=((8.2, 7.4, 8.0), 10, 0, 12)))
+    els.append(el((6.8, 4.8, 6.6), (9.6, 5.8, 9.4), trim, rot=((8.2, 7.4, 8.0), 10, 0, 12), light=8))
 
-    # Sleek slender scythe shaft angled gracefully outward away from body (NEVER clips torso!)
-    # Runs from lower pommel (y=-5.5) up to scythe crown (y=18.5), offset slightly out to x=6.8
-    els.append(el((6.3, -5.5, 6.8), (7.3, 18.0, 7.8), 'dread' if variant != 'div' else trim,
-                  rot=((6.8, 6.5, 7.3), 10, 0, -10), light=4))
-    # Glowing pendulum finial at the bottom heel
-    els.append(el((5.2, -7.2, 6.6), (6.8, -5.6, 8.2), 'vorn' if variant != 'drd' else 'crim',
-                  rot=((6.0, -6.4, 7.4), 0, 0, 45), light=15))
+    # Sleek slender scythe shaft held clearly OUT to the right (+X) and angled slightly outward (+10 deg Z)
+    # Runs from lower pommel (y=-5.5) up to scythe crown (y=18.2), offset cleanly outside the shoulder at x=9.8
+    els.append(el((9.3, -5.5, 6.8), (10.3, 18.0, 7.8), 'dread' if variant != 'div' else trim,
+                  rot=((9.8, 6.5, 7.3), 8, 0, 10), light=4))
+    # Glowing pendulum finial at the bottom heel (follows outward shaft tilt)
+    els.append(el((8.0, -7.2, 6.6), (9.6, -5.6, 8.2), 'vorn' if variant != 'drd' else 'crim',
+                  rot=((8.8, -6.4, 7.4), 0, 0, 45), light=15))
 
-    # Ornate scythe collar jewel at top of shaft
-    els.append(el((4.3, 16.4, 7.8), (6.3, 18.4, 9.8), trim, rot=((5.3, 17.4, 8.8), 0, 0, 45), light=12))
+    # Ornate scythe collar jewel at top crown of shaft (sits cleanly outside right shoulder at x~11.6)
+    els.append(el((10.6, 16.4, 7.6), (12.6, 18.4, 9.6), trim, rot=((11.6, 17.4, 8.6), 0, 0, 45), light=12))
 
-    # Sweeping 4-segment CURVED crescent scythe blade arching forward (-Z) & outward (-X)!
-    # Built along a real curve using multi-axis Euler rotations!
+    # Sweeping 4-segment CURVED crescent scythe blade arching OUTWARD (+X) and forward (-Z) — NEVER across his face!
     blade_segs = (
         # (cx, cy, cz, len, w, rx, ry, rz)
-        (4.8, 17.8, 7.6, 5.6, 2.5, -72, 18, -16),
-        (3.8, 18.2, 3.0, 5.8, 2.2, -98, 22, -12),
-        (2.7, 16.6, -1.6, 5.4, 1.7, -126, 24, -8),
-        (1.9, 13.4, -5.0, 4.4, 1.1, -152, 24, -4),
+        (12.2, 17.8, 7.4, 5.4, 2.4, -72, -18, 16),
+        (13.5, 18.0, 3.0, 5.6, 2.1, -98, -22, 12),
+        (14.7, 16.4, -1.4, 5.2, 1.6, -126, -24, 8),
+        (15.5, 13.4, -4.6, 4.2, 1.0, -152, -24, 4),
     )
     for cx, cy, cz, ln, wd, rx, ry, rz in blade_segs:
         els.extend(tapered_blade(cx, cy, cz, ln, wd, 0.55, rx=rx, ry=ry, rz=rz, tex=blade_t, light=15))
