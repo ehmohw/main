@@ -156,12 +156,37 @@ public final class Temper {
 		return ((cx & 0xFFFFFL) << 40) | ((cz & 0xFFFFFL) << 20) | (cy & 0xFFFFFL);
 	}
 
+	/** 8.2j: Classify custom special mobs for larger combat bond XP boosts (2 = heavy custom threats, 1 = standard elites/lucky/tough, 0 = vanilla). */
+	private static int specialMobTier(LivingEntity e) {
+		var tags = e.entityTags();
+		if (tags.contains("bm.dread") || tags.contains("bm.champion") || tags.contains("bm.blood")
+				|| tags.contains("bm.mire") || tags.contains("bm.bmire") || tags.contains("bm.bio")
+				|| tags.contains("bm.vorn") || tags.contains("bm.vsauc") || tags.contains("bm.vtroop")
+				|| tags.contains("bm.stalker")) {
+			return 2;
+		}
+		if (tags.contains("bm.elite") || tags.contains("bm.lucky") || tags.contains("bm.surge_mob")
+				|| tags.contains("bm.tiered") || e.getMaxHealth() >= 40) {
+			return 1;
+		}
+		return 0;
+	}
+
+	private static boolean isSpecialNight(ServerLevel sl) {
+		return sl.dimension() == net.minecraft.world.level.Level.OVERWORLD && !Nightfall.which(sl.getServer()).isEmpty();
+	}
+
 	private static void slain(ServerPlayer p, ServerLevel sl, LivingEntity e, net.minecraft.world.damagesource.DamageSource src) {
 		Me m = me(p);
-		// Anti-grinder 1: Reject crammed mob-farm boxes (6+ same-type enemies packed within 3 blocks)
+		int tier = specialMobTier(e);
+		boolean specialMob = tier > 0;
+		boolean specialNight = isSpecialNight(sl);
+
+		// Anti-grinder 1: Reject crammed mob-farm boxes (relaxed on special nights & special mobs so Blood Moon hordes aren't blocked)
+		int cramLimit = (specialNight || specialMob) ? 12 : 5;
 		int crammed = sl.getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(1.5),
 			x -> x != e && x.isAlive() && x.getType() == e.getType()).size();
-		if (crammed >= 5) return;
+		if (crammed >= cramLimit) return;
 
 		// Anti-grinder 2: Reset daily counters on new in-game day OR after 24,000 ticks (handles paused daylight cycles)
 		long day = sl.getDefaultClockTime() / 24000L;
@@ -171,20 +196,26 @@ public final class Temper {
 			m.combatXpToday.clear();
 		}
 
-		// Anti-grinder 3: Spatial chunk-camping diminishing returns (last 5 minutes)
-		boolean tough = e.getMaxHealth() >= 40;
+		// Anti-grinder 3: Spatial chunk-camping diminishing returns (removed on special nights & bypassed for special mobs)
 		long sk = spotKey(e.blockPosition());
 		m.spots.entrySet().removeIf(en -> Life.now >= en.getValue().resetAt);
 		SpotRecord sr = m.spots.computeIfAbsent(sk, k -> { SpotRecord r = new SpotRecord(); r.resetAt = Life.now + CHUNK_WINDOW_TICKS; return r; });
-		sr.kills++;
-		if (!tough && sr.kills > 10) return;                                         // 11+ kills in the same chunk in 5 min -> 0 XP
+		if (!specialNight) {
+			sr.kills++;
+			if (!specialMob && sr.kills > 10) return;                                // 11+ regular kills in same chunk in 5 min -> 0 XP
+		}
 
-		int minCd = tough ? 100 : (sr.kills > 5 ? COMBAT_COOLDOWN * 2 : COMBAT_COOLDOWN);
+		int minCd;
+		if (specialMob) minCd = specialNight ? 20 : 40;
+		else if (specialNight) minCd = 40;
+		else minCd = sr.kills > 5 ? COMBAT_COOLDOWN * 2 : COMBAT_COOLDOWN;
 		if (Life.now - m.killed < minCd) return;
 
-		// Collect ALL active nearby followers (including Gem of Chaos & non-roster pack followers)
+		// Collect ALL active nearby followers (including Gem of Chaos, World's End & non-roster pack followers)
 		List<TamableAnimal> mine = Crew.mine(p, 32);
-		if (mine.isEmpty()) return;
+		boolean shadowOut = OwnShadow.out(p);
+		if (mine.isEmpty() && !shadowOut) return;
+		boolean uncapped = specialNight || specialMob;
 		boolean awardedAny = false;
 		for (TamableAnimal f : mine) {
 			if (f.isOrderedToSit() || (Life.STATES.get(f) instanceof Life.S st && st.lying != 0)) continue;
@@ -194,17 +225,36 @@ public final class Temper {
 			boolean villain = villainCombat(key);
 			int cap = villain ? CAP_VILLAIN_DAY : CAP_NORMAL_DAY;
 			int used = m.combatXpToday.getOrDefault(key, 0);
-			if (!tough && used >= cap) continue;
-			int base = tough ? (villain ? 4 : 3) : (villain ? 2 : 1);
-			int amt = tough ? base : Math.min(base, cap - used);
+			if (!uncapped && used >= cap) continue;
+			int base = switch (tier) {
+				case 2 -> villain ? 9 : 6;   // Heavy special mobs (Blood Moon, Dread, Champion, Mire, Vorn/Bio)
+				case 1 -> villain ? 6 : 4;   // Standard special mobs (Elite, Lucky, Surge, high-HP)
+				default -> villain ? 2 : 1;  // Regular hostiles
+			};
+			int amt = uncapped ? base : Math.min(base, cap - used);
 			if (amt <= 0) continue;
-			m.combatXpToday.put(key, used + amt);
+			// Only count daytime/normal-night regular kills toward the daily grinder cap
+			if (!specialNight) m.combatXpToday.put(key, used + amt);
 			String up = Bonds.gain(p.getUUID(), key, amt);
 			Bonds.touch();
-			if (up != null || tough || (used + amt) % 4 == 0) {
-				Speech.note(p, f, Component.literal(up != null ? "bond up: " + up : "+" + amt + " bond").withColor(villain ? 0xFFB070 : 0x90E890));
+			if (up != null || specialMob || specialNight || (used + amt) % 4 == 0) {
+				int col = up != null ? 0xFFE066 : (specialMob ? 0xFFD070 : (villain ? 0xFFB070 : 0x90E890));
+				Speech.note(p, f, Component.literal(up != null ? "bond up: " + up : "+" + amt + " bond").withColor(col));
 			}
 			awardedAny = true;
+		}
+		if (shadowOut) {
+			int amt = switch (tier) { case 2 -> 9; case 1 -> 6; default -> 2; };
+			int used = m.combatXpToday.getOrDefault("shadow", 0);
+			if (uncapped || used < CAP_VILLAIN_DAY) {
+				int give = uncapped ? amt : Math.min(amt, CAP_VILLAIN_DAY - used);
+				if (give > 0) {
+					if (!specialNight) m.combatXpToday.put("shadow", used + give);
+					Bonds.gain(p.getUUID(), "shadow", give);
+					Bonds.touch();
+					awardedAny = true;
+				}
+			}
 		}
 		if (awardedAny) m.killed = Life.now;
 	}

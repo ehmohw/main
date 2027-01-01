@@ -141,6 +141,14 @@ public final class Store {
 					patched.add(l);
 				}
 				ls = patched;
+			} else if (path.equals("p152/tick") || path.equals("p152/near")) {
+				// 8.2j: Scorching Arachno-Lantern battle music (bm:music.boss_blood) is now driven smoothly by life/ArachnoLantern + BattleMusic.
+				List<String> patched = new ArrayList<>(ls.size());
+				for (String l : ls) {
+					if (l.contains("tag=bm.salboss")) continue;
+					patched.add(l);
+				}
+				ls = patched;
 			} else if (path.equals("p19/surge_at")) {
 				// 8.2i: Overworld Blood Moon surge rift mobs (zombie/skeleton/spider) convert into Blood Moon mobs instead of staying plain vanilla.
 				List<String> patched = new ArrayList<>(ls.size() + 9);
