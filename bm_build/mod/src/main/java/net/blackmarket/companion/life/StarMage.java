@@ -143,12 +143,12 @@ public final class StarMage {
 	private static final DustParticleOptions DUST_DAWN = new DustParticleOptions(0x9EF6FF, 1.25f);
 
 	private static final String[] IDLE_QUIPS = {
-		"Oops—my hood slid over my eyes again! Don't look!",
-		"I mapped three new constellations in my grimoire while we were walking!",
-		"Please tell me nobody thinks I'm related to the Watchful Witch... my starlight is MUCH friendlier!",
-		"Hold still! Your aura is a tiny bit crooked—let me dust some starlight on it.",
-		"(her floating grimoire flips its own pages with a soft, papery flutter)",
-		"If the sky ever feels too dark, just look at my wand! I keep a spare star inside."
+		"Hehehe~ Oops, my hood slid down again! Good thing my eyes glow in the dark!",
+		"Teehee! I mapped three new constellations in my grimoire while we were walking!",
+		"Pfft—hehe! Please tell me nobody mistakes me for the Watchful Witch... my starlight is MUCH cuter!",
+		"Hehe, hold still! Your aura is a tiny bit crooked—let me dust some sparkles on it~",
+		"(she hides a tiny giggle behind her hood while her ponytail bounces happily)",
+		"Teehee~ If the night ever feels too dark, just look at my wand! I keep a spare star inside!"
 	};
 	private static final String[] CECIL_BANTER = {
 		"Lyra: \"Ooh, Cecil! Your hood stays up SO neatly—do you sew wire into the brim or is it pure arcane posture?!\"",
@@ -243,6 +243,8 @@ public final class StarMage {
 		UUID hitboxId;
 		float yaw;
 		int tick;
+		int stage; // 0 = waiting for Hexbound Token + starlight offering, 1 = Hex-Breaker ambush active, 2 = cleared!
+		final List<UUID> ambush = new ArrayList<>();
 		WildEncounter(ServerLevel lv, UUID player, Vec3 anchor, float yaw) {
 			this.level = lv; this.player = player; this.anchor = anchor; this.yaw = yaw;
 		}
@@ -871,25 +873,87 @@ public final class StarMage {
 			p.sendOverlayMessage(Component.literal("The starry mage peeks nervously from under her hood.").withColor(COLOR));
 			return;
 		}
-		// Requires the Hexbound Token (in inventory OR on Rat Pack) — NEVER CONSUMED!
-		if (!Tethers.hasToken(p, Tethers.TOK_HEX)) {
-			we.level.playSound(null, BlockPos.containing(we.anchor), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 0.85f);
-			we.level.sendParticles(DUST_STAR, we.anchor.x, we.anchor.y + 1.2, we.anchor.z, 20, 0.6, 0.5, 0.6, 0.02);
+		// 8.3i: Multi-step Kaiju-caliber Starlight Trial!
+		// Stage 0 -> 1: Show Hexbound Token (never consumed) + offer 8 Amethyst Shards + 1 Lantern/Sea Lantern/Glowstone
+		if (we.stage == 0) {
+			if (!Tethers.hasToken(p, Tethers.TOK_HEX)) {
+				we.level.playSound(null, BlockPos.containing(we.anchor), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 0.85f);
+				we.level.sendParticles(DUST_STAR, we.anchor.x, we.anchor.y + 1.2, we.anchor.z, 20, 0.6, 0.5, 0.6, 0.02);
+				p.sendSystemMessage(Component.literal("Lyra: ").withStyle(s -> s.withBold(true)).withColor(COLOR)
+					.append(Component.literal("\"Hehe—eep! Wait! You'll need the Watchful Witch's ").withColor(0xF0E6FF))
+					.append(Component.literal("Hexbound Token").withStyle(s -> s.withBold(true)).withColor(0x7AFF5A))
+					.append(Component.literal(" (I won't take it!) before we can break the last hex on my circle!\"").withColor(0xF0E6FF)));
+				return;
+			}
+			int shards = countItem(p, Items.AMETHYST_SHARD);
+			boolean hasLight = countItem(p, Items.LANTERN) + countItem(p, Items.SEA_LANTERN) + countItem(p, Items.GLOWSTONE) + countItem(p, Items.SOUL_LANTERN) >= 1;
+			if (shards < 8 || !hasLight) {
+				we.level.playSound(null, BlockPos.containing(we.anchor), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.35f);
+				p.sendSystemMessage(Component.literal("Lyra: ").withStyle(s -> s.withBold(true)).withColor(COLOR)
+					.append(Component.literal("\"Ooh, you HAVE the Hexbound Token! Hehehe~ To shatter the Watchful Witch's lingering snare, bring me ").withColor(0xF0E6FF))
+					.append(Component.literal("8 Amethyst Shards + 1 Lantern (or Sea Lantern / Glowstone)").withStyle(s -> s.withBold(true)).withColor(0xFFE680))
+					.append(Component.literal(" and click me again — and get ready for a fight!\"").withColor(0xF0E6FF)));
+				return;
+			}
+			if (!p.getAbilities().instabuild) {
+				consumeItem(p, Items.AMETHYST_SHARD, 8);
+				if (!consumeItem(p, Items.LANTERN, 1)) if (!consumeItem(p, Items.SEA_LANTERN, 1)) if (!consumeItem(p, Items.SOUL_LANTERN, 1)) consumeItem(p, Items.GLOWSTONE, 1);
+			}
+			we.stage = 1;
+			we.level.playSound(null, BlockPos.containing(we.anchor), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.9f, 1.35f);
+			we.level.sendParticles(ParticleTypes.END_ROD, we.anchor.x, we.anchor.y + 1.4, we.anchor.z, 40, 1.2, 1.0, 1.2, 0.08);
+			// Spawn Hex-Breaker Ambush: 2 Witches + 2 Vexes!
+			for (int i = 0; i < 4; i++) {
+				double a = i * (Math.PI * 0.5);
+				Mob foe = (i < 2 ? EntityTypes.WITCH : EntityTypes.VEX).create(we.level, EntitySpawnReason.EVENT);
+				if (foe != null) {
+					foe.setPos(we.anchor.x + Math.cos(a) * 5.0, we.anchor.y + 1.0, we.anchor.z + Math.sin(a) * 5.0);
+					foe.setCustomName(Component.literal(i < 2 ? "Hexbound Coven-Keeper" : "Starlight-Snare Wisp").withColor(0xB86BFF));
+					foe.addTag("bm.seen");
+					foe.setTarget(p);
+					we.level.addFreshEntity(foe);
+					we.ambush.add(foe.getUUID());
+				}
+			}
 			p.sendSystemMessage(Component.literal("Lyra: ").withStyle(s -> s.withBold(true)).withColor(COLOR)
-				.append(Component.literal("\"Eep—wait! Do you have the Watchful Witch's ").withColor(0xF0E6FF))
-				.append(Component.literal("Hexbound Token").withStyle(s -> s.withBold(true)).withColor(0x7AFF5A))
-				.append(Component.literal("? Until her hex is broken, it isn't safe for me to step out of my starlight circle! (You don't have to give it up—just show me you've beaten her!)\"").withColor(0xF0E6FF)));
+				.append(Component.literal("\"Eek—the Witch's residual hex noticed us! Clear out those 4 Hexbound guardians and I'll be free! Hehe, I believe in you~\"").withColor(0xF6ECFF)));
 			return;
 		}
-		// Token verified (NOT consumed!) -> joyful recruitment!
+		if (we.stage == 1) {
+			long alive = we.ambush.stream().filter(id -> { Entity e = we.level.getEntity(id); return e != null && e.isAlive(); }).count();
+			if (alive > 0) {
+				p.sendOverlayMessage(Component.literal("Defeat the " + alive + " remaining Hexbound guardian(s) to free Lyra!").withColor(0xFFE680));
+				return;
+			}
+			we.stage = 2;
+		}
+		// Stage 2: Trial complete! (Hexbound Token NOT consumed!)
 		we.level.sendParticles(ParticleTypes.END_ROD, we.anchor.x, we.anchor.y + 1.4, we.anchor.z, 65, 1.4, 1.4, 1.4, 0.09);
 		we.level.sendParticles(ParticleTypes.HEART, we.anchor.x, we.anchor.y + 1.8, we.anchor.z, 12, 0.7, 0.6, 0.7, 0.03);
 		we.level.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0f, 1.2f);
 		p.sendSystemMessage(Component.literal("Lyra: ").withStyle(s -> s.withBold(true)).withColor(COLOR)
-			.append(Component.literal("\"Wait—is that the Hexbound Token?! You actually beat the Watchful Witch?! Oh, thank the stars! Keep your token—here, take my Starlight Grimoire! I'd LOVE to travel with you!\"").withColor(0xF6ECFF)));
+			.append(Component.literal("\"Hehehe~! You broke the last hex! Keep your token—here, take my Starlight Grimoire! I'm SO excited to travel with you!\"").withColor(0xF6ECFF)));
 		cleanupWild(p.level().getServer(), we);
 		WILD.remove(p.getUUID());
 		grantTo(p, true);
+	}
+
+	private static int countItem(ServerPlayer p, net.minecraft.world.item.Item item) {
+		int c = 0;
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) { ItemStack s = p.getInventory().getItem(i); if (s.is(item)) c += s.getCount(); }
+		return c;
+	}
+
+	private static boolean consumeItem(ServerPlayer p, net.minecraft.world.item.Item item, int n) {
+		if (countItem(p, item) < n) return false;
+		int rem = n;
+		for (int i = 0; i < p.getInventory().getContainerSize() && rem > 0; i++) {
+			ItemStack s = p.getInventory().getItem(i);
+			if (!s.is(item)) continue;
+			int t = Math.min(rem, s.getCount());
+			s.shrink(t); rem -= t;
+		}
+		return true;
 	}
 
 	private static void cleanupWild(MinecraftServer s, WildEncounter we) {
@@ -926,11 +990,13 @@ public final class StarMage {
 				if (!sl.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) continue;
 				long now = sl.getGameTime();
 				if (now < WILD_COOLDOWN.getOrDefault(p.getUUID(), 0L)) continue;
-				// Night skies & player carries the Hexbound Token (in inventory OR Rat Pack)!
+				// Deep midnight skies + carrying Hexbound Token + holding Amethyst Shard / Spyglass / Lantern / Book!
 				long tod = sl.getDefaultClockTime() % 24000L;
-				if (tod < 12800L || tod > 23200L) continue;
+				if (tod < 14000L || tod > 22000L) continue;
 				if (!Tethers.hasToken(p, Tethers.TOK_HEX)) continue;
-				if (ThreadLocalRandom.current().nextInt(6) == 0) {
+				ItemStack mh = p.getMainHandItem();
+				boolean starFocus = mh.is(Items.AMETHYST_SHARD) || mh.is(Items.SPYGLASS) || mh.is(Items.LANTERN) || mh.is(Items.SEA_LANTERN) || mh.is(Items.ENCHANTED_BOOK);
+				if (starFocus && ThreadLocalRandom.current().nextInt(10) == 0) {
 					startWildEncounter(p, false);
 				}
 			}

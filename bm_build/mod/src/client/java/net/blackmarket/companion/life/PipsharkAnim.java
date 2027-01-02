@@ -14,14 +14,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 8.3e: Smooth 60 FPS client-side procedural animator for Chomping Pipshark (Mythical #82).
- * Reads synced CustomData {ps: role (1..6), st: stateBits}:
- *   1 = body   (fluid aquatic swim-bob, slight roll on turn, dramatic breach tilt on ultimate!)
- *   2 = head   (cute nose bob in Solo; ferocious snapping jaw chomp in School Leviathan form!)
- *   3 = tail   (brisk figure-eight shark tail wag — fast propulsion when swimming or attacking!)
- *   4 = fins   (graceful pectoral fin paddle in Solo; mighty gliding sweep in School form!)
- *   5 = flankl (left orbiting minnow buddy in Solo / swirling vortex of glowing school fish in School!)
- *   6 = flankr (right orbiting minnow buddy in Solo / counter-swirling school vortex in School!)
+ * 8.3i: Joint-locked 60 FPS procedural animator for Chomping Pipshark (Mythical #82).
+ * Uses shared root * tr * localJoint so head, body, tail, and fins stay 100% connected!
+ * In School Leviathan mode (ST_SCHOOL), coils aggressively with predatory forward pitch,
+ * snapping abyssal jaws, rapid tail-whip propulsion, and a tight swirling vortex of school fish!
  */
 public final class PipsharkAnim {
 	private PipsharkAnim() {}
@@ -65,21 +61,19 @@ public final class PipsharkAnim {
 		Ease e = EASE.get(id);
 		if (e == null) { e = new Ease(); e.now = e.from = state; EASE.put(id, e); }
 		if (e.now != state) { e.from = e.now; e.now = state; e.at = t; }
-		float over = ((e.from ^ e.now) & ST_SCHOOL) != 0 ? 10f : ((e.now & (ST_ATK | ST_ULT)) != 0 ? 4f : 8f);
+		float over = ((e.from ^ e.now) & ST_SCHOOL) != 0 ? 8f : ((e.now & (ST_ATK | ST_ULT)) != 0 ? 3.5f : 8f);
 		float k = (t - e.at) / over;
-		Matrix4f to = pose(role, state, t);
-		if (to == null) return tr;
+
+		Matrix4f m = compose(tr.getMatrix(), role, state, t);
 		if (k >= 0f && k < 1f) {
 			k = k * k * (3f - 2f * k);
-			Matrix4f from = pose(role, e.from, t);
-			if (from != null) {
-				to = new Matrix4f(new Transformation(from).slerp(new Transformation(to), k).getMatrix());
-			}
+			Matrix4f fromM = compose(tr.getMatrix(), role, e.from, t);
+			m = new Matrix4f(new Transformation(fromM).slerp(new Transformation(m), k).getMatrix());
 		}
-		return new Transformation(to.mul(tr.getMatrix()));
+		return new Transformation(m);
 	}
 
-	private static Matrix4f pose(int role, int state, float t) {
+	private static Matrix4f compose(org.joml.Matrix4fc base, int role, int state, float t) {
 		boolean sit    = (state & ST_SIT) != 0;
 		boolean walk   = (state & ST_WALK) != 0;
 		boolean atk    = (state & ST_ATK) != 0;
@@ -87,60 +81,64 @@ public final class PipsharkAnim {
 		boolean school = (state & ST_SCHOOL) != 0;
 		boolean ult    = (state & ST_ULT) != 0;
 
-		float swimSpd = ult ? 0.55f : (atk ? 0.48f : (walk ? 0.34f : 0.16f));
+		float swimSpd = ult ? 0.58f : (atk ? 0.52f : (school ? 0.36f : (walk ? 0.32f : 0.14f)));
 		float bob = sit
-			? -0.05f + 0.03f * (float) Math.sin(t * 0.09f)
-			: (happy ? 0.16f * (float) Math.abs(Math.sin(t * 0.46f)) : 0f)
-				+ (ult ? 0.28f * (float) Math.sin(t * 0.28f) : (school ? 0.11f : 0.07f) * (float) Math.sin(t * 0.14f));
-		float swayYaw = (school ? 6f : 9f) * D * (float) Math.sin(t * swimSpd);
-		float pitch = ult ? -16f * D * (float) Math.sin(t * 0.26f) : (walk ? 6f * D : 0f);
+			? -0.04f + 0.025f * (float) Math.sin(t * 0.09f)
+			: (happy ? 0.13f * (float) Math.abs(Math.sin(t * 0.44f)) : 0f)
+				+ (ult ? 0.24f * (float) Math.sin(t * 0.28f) : (school ? 0.09f : 0.055f) * (float) Math.sin(t * 0.14f));
+		float swayYaw = (school ? 5.5f : 6.5f) * D * (float) Math.sin(t * swimSpd);
+		float pitch = ult ? -16f * D * (float) Math.sin(t * 0.26f)
+			: atk ? 10f * D
+			: school ? 7f * D + 2.5f * D * (float) Math.cos(t * 0.24f)
+			: (walk ? 4.5f * D : 0f);
+		float roll = (school ? 5f : 3f) * D * (float) Math.sin(t * swimSpd * 0.65f);
 
-		return switch (role) {
-			case 1 -> new Matrix4f() // Body
-				.translate(0f, bob, 0f)
-				.rotate(new Quaternionf().rotateY(swayYaw).rotateX(pitch).rotateZ(4f * D * (float) Math.sin(t * swimSpd * 0.6f)));
-			case 2 -> { // Head (cute curious tilt in Solo; fierce chomping snap in School!)
-				float chomp = atk ? -14f * D + 22f * D * (float) Math.abs(Math.sin(t * 0.68f))
-					: (ult ? -18f * D + 14f * D * (float) Math.sin(t * 0.50f) : 0f);
-				float tilt = happy ? 14f * D * (float) Math.sin(t * 0.44f) : 3f * D * (float) Math.cos(t * 0.12f);
-				yield new Matrix4f()
-					.translate(0f, bob, 0f)
-					.rotate(new Quaternionf().rotateY(-swayYaw * 0.4f).rotateX(pitch + chomp).rotateZ(tilt));
+		// Shared aquatic root transform — keeps body, head, tail & fins 100% unified!
+		Matrix4f root = new Matrix4f()
+			.translate(0f, bob, 0f)
+			.rotate(new Quaternionf().rotateY(swayYaw).rotateX(pitch).rotateZ(roll));
+
+		if (role == 5 || role == 6) {
+			// Orbiting minnow buddies (Solo) / swirling menacing abyssal fish vortex (School)
+			float dir = role == 5 ? 1f : -1f;
+			float ang = dir * t * (ult ? 0.28f : (school ? 0.19f : 0.09f)) + (role == 6 ? 2.4f : 0f);
+			float rad = school ? 0.18f : 0.09f;
+			float ox = (float) Math.cos(ang) * rad;
+			float oy = (float) Math.sin(ang * 1.7f) * (school ? 0.14f : 0.06f);
+			float oz = (float) Math.sin(ang) * rad;
+			return new Matrix4f()
+				.translate(ox, bob + oy, oz)
+				.mul(base)
+				.rotate(new Quaternionf().rotateY(-ang + 14f * D * (float) Math.sin(t * 0.3f)));
+		}
+
+		// Local joint rotation around each part's OWN pivot!
+		Matrix4f local = new Matrix4f();
+		switch (role) {
+			case 1 -> {
+				if (school) {
+					float swell = 1.04f + 0.03f * (float) Math.sin(t * 0.32f);
+					local.scale(swell, swell, 1.0f);
+				}
 			}
-			case 3 -> { // Tail (snappy propulsion wag!)
-				float wagAmp = ult ? 34f : (atk ? 30f : (walk ? 24f : (happy ? 28f : 14f)));
+			case 2 -> { // Head — cute curious tilt in Solo, ferocious snapping jaw lunge in School!
+				float chomp = atk ? -14f * D + 26f * D * (float) Math.abs(Math.sin(t * 0.72f))
+					: (ult ? -18f * D + 18f * D * (float) Math.sin(t * 0.52f)
+					: (school ? -6f * D + 7f * D * (float) Math.sin(t * 0.34f) : 0f));
+				float tilt = happy ? 11f * D * (float) Math.sin(t * 0.42f) : (school ? 0f : 2.5f * D * (float) Math.cos(t * 0.12f));
+				local.rotate(new Quaternionf().rotateX(chomp).rotateZ(tilt));
+			}
+			case 3 -> { // Tail — brisk local propulsion wag!
+				float wagAmp = ult ? 32f : (atk ? 28f : (school ? 22f : (walk ? 18f : (happy ? 22f : 11f))));
 				float wag = wagAmp * D * (float) Math.sin(t * swimSpd * 1.45f - 0.8f);
-				yield new Matrix4f()
-					.translate(0f, bob, 0f)
-					.rotate(new Quaternionf().rotateY(wag).rotateX(pitch * 0.5f));
+				local.rotate(new Quaternionf().rotateY(wag));
 			}
-			case 4 -> { // Pectoral & dorsal fins
-				float flap = (happy ? 18f : (walk ? 12f : 7f)) * D * (float) Math.sin(t * swimSpd * 0.9f + 0.5f);
-				yield new Matrix4f()
-					.translate(0f, bob, 0f)
-					.rotate(new Quaternionf().rotateY(swayYaw * 0.6f).rotateX(pitch + flap));
+			case 4 -> { // Pectoral & dorsal fins — graceful paddle / fierce predator sweep!
+				float flap = (school ? 14f : (happy ? 15f : (walk ? 10f : 6f))) * D * (float) Math.sin(t * swimSpd * 0.95f + 0.5f);
+				local.rotate(new Quaternionf().rotateX(flap));
 			}
-			case 5 -> { // Left orbiting minnow / swirling school fish vortex
-				float ang = t * (ult ? 0.24f : (school ? 0.14f : 0.09f));
-				float rad = school ? 0.22f : 0.10f;
-				float ox = (float) Math.cos(ang) * rad;
-				float oy = bob + (float) Math.sin(ang * 1.7f) * (school ? 0.18f : 0.08f);
-				float oz = (float) Math.sin(ang) * rad;
-				yield new Matrix4f()
-					.translate(ox, oy, oz)
-					.rotate(new Quaternionf().rotateY(-ang + 15f * D * (float) Math.sin(t * 0.3f)));
-			}
-			case 6 -> { // Right counter-orbiting minnow / swirling school fish vortex
-				float ang = -t * (ult ? 0.24f : (school ? 0.14f : 0.09f)) + 2.4f;
-				float rad = school ? 0.22f : 0.10f;
-				float ox = (float) Math.cos(ang) * rad;
-				float oy = bob + (float) Math.cos(ang * 1.5f) * (school ? 0.18f : 0.08f);
-				float oz = (float) Math.sin(ang) * rad;
-				yield new Matrix4f()
-					.translate(ox, oy, oz)
-					.rotate(new Quaternionf().rotateY(-ang - 15f * D * (float) Math.cos(t * 0.3f)));
-			}
-			default -> null;
-		};
+			default -> {}
+		}
+		return root.mul(base).mul(local);
 	}
 }

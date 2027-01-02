@@ -24,16 +24,19 @@ public final class Rarity {
 	public static final int MYTHICAL  = 2;
 
 	public static final Set<String> LEGENDARIES = Set.of(
-		"rex", "talus", "trivyrn", "fract", "galax", "maw", "gem", "lightbringer"
+		"axiom", "kw", "fract", "galax", "maw", "gem", "lightbringer", "brasswork"
 	);
 
 	public static final Set<String> MYTHICALS = Set.of(
+		"rex", "talus", "trivyrn",
 		"chaos", "vornsuit", "shadow", "gdoodle", "worldsend", "keeper", "ratking",
-		"apo", "omega", "sovereign", "vexis", "starmage", "pipshark", "chubby", "creeper"
+		"apo", "omega", "sovereign", "vexis", "starmage", "pipshark", "chubby", "creeper",
+		"weevil", "bloop", "kitsy"
 	);
 
 	/** Tide Conch (p201/far/list_dlg) action codes for Legendary/Mythical followers — stripped from Ava's Honours. */
 	public static final Set<Integer> HONOUR_SKIP_CODES = Set.of(
+		4125, // kw (KillerWatt)
 		4128, // apo
 		4136, // omega
 		4156, // gem
@@ -46,13 +49,14 @@ public final class Rarity {
 		4181, // talus
 		4182, // trivyrn
 		4183, // gdoodle
+		4188, // axiom
 		4193, // fract
 		4194  // galax
 	);
 
 	/** Display names stripped from Tide Font / Tide Conch Queen Ava's Honours dialogs. */
 	public static final Set<String> HONOUR_SKIP_NAMES = Set.of(
-		"rex", "talus", "trivyrn", "fractured light", "galax-wee", "the cerulean maw", "cerulean maw",
+		"axiom", "killerwatt", "killer watt", "rex", "the atomic rex", "talus", "trivyrn", "fractured light", "galax-wee", "the cerulean maw", "cerulean maw",
 		"the gem of creativity", "gem of creativity", "lightbringer", "the lightbringer",
 		"the gem of chaos", "gem of chaos", "the vorn suit", "vorn suit", "elite vorn",
 		"the shadow", "shadow", "golden doodle", "the golden goose", "golden goose",
@@ -60,7 +64,9 @@ public final class Rarity {
 		"apophiss", "omega", "dread sovereign", "the dread sovereign", "vexis",
 		"lyra", "starlight mage", "lyra, the starlight mage",
 		"chomping pipshark", "pipshark", "chubby", "chubby, the snowman", "chubby the snowman",
-		"sir sizzle", "sir sizzle, the gentleman creeper", "gentleman creeper"
+		"sir sizzle", "sir sizzle, the gentleman creeper", "gentleman creeper",
+		"senor weevil", "señor weevil", "the bloop", "bloop", "kitsie", "kitsy",
+		"aurelius", "brasswork", "aurelius-ix", "gilded automaton"
 	);
 
 	public static int of(String key) {

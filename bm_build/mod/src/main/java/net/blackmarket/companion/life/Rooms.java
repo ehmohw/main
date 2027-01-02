@@ -391,6 +391,10 @@ public final class Rooms {
 		if (t.equals("pipshark") || t.equals("chomping pipshark") || t.equals("pip")) return Pipshark.KEY;
 		if (t.equals("chubby") || t.equals("snowman") || t.equals("chubby the snowman") || t.equals("chubby, the snowman")) return Chubby.KEY;
 		if (t.equals("creeper") || t.equals("sir sizzle") || t.equals("sizzle") || t.equals("gentleman creeper")) return GentleCreeper.KEY;
+		if (t.equals("weevil") || t.equals("senor weevil") || t.equals("se\u00f1or weevil")) return MythicPack.KEY_WEEVIL;
+		if (t.equals("bloop") || t.equals("the bloop")) return MythicPack.KEY_BLOOP;
+		if (t.equals("kitsy") || t.equals("kitsune")) return MythicPack.KEY_KITSY;
+		if (t.equals("brasswork") || t.equals("aurelius") || t.equals("aurelius-ix")) return MythicPack.KEY_BRASS;
 		for (Crew.Info i : Crew.everyone()) if (i.key().equals(t) || i.name().toLowerCase(Locale.ROOT).replaceAll("^(the|mr\\.?) ", "").equals(t)) return i.key();
 		for (Crew.Info i : Crew.everyone()) for (String w : i.name().toLowerCase(Locale.ROOT).split("[ ,.]+")) if (w.length() > 2 && w.equals(t) && !Set.of("the", "king", "queen", "dread").contains(w)) return i.key();
 		return null;
@@ -436,7 +440,7 @@ public final class Rooms {
 			for (ServerPlayer q : lv.players()) if (!q.isSpectator() && q.distanceToSqr(f) < near.distanceToSqr(f)) near = q;
 			if (near.distanceTo(f) > 8) continue;
 			String no = null, name = info(key).name();
-			if (!key.equals("chaos") && !key.equals("shadow") && !key.equals("worldsend") && !key.equals(CeruleanMaw.KEY) && !key.equals(StarMage.KEY) && !key.equals(Pipshark.KEY) && !key.equals(Chubby.KEY) && !key.equals(GentleCreeper.KEY) && s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
+			if (!key.equals("chaos") && !key.equals("shadow") && !key.equals("worldsend") && !key.equals(CeruleanMaw.KEY) && !key.equals(StarMage.KEY) && !key.equals(Pipshark.KEY) && !key.equals(Chubby.KEY) && !key.equals(GentleCreeper.KEY) && !MythicPack.BY_KEY.containsKey(key) && s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
 			else if (!Dex.met(near, key)) no = "You haven't met " + name + " yet.";
 			else for (var e : data.rooms.entrySet()) if (!e.getKey().equals(id) && e.getValue().key.equals(key) && no(e.getValue()) == no1 && e.getValue().owner.equals(near.getUUID().toString()))
 				no = (no1 == 1 ? name + " has a room already" : name + " has a Room " + no1 + " already") + ", at " + e.getValue().x + " " + e.getValue().y + " " + e.getValue().z + ". Another one's \"" + name + "'s Room " + (no(all(near.getUUID() + "|" + key).getLast().getValue()) + 1) + "\".";
@@ -626,6 +630,11 @@ public final class Rooms {
 				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
 				l.host = GentleCreeper.spawnRoomHost(lv, l.r.owner, v, fyaw);
 			} finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
+		} else if (MythicPack.BY_KEY.containsKey(l.r.key)) {
+			try {
+				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
+				l.host = MythicPack.spawnRoomHost(lv, l.r.owner, l.r.key, v, fyaw);
+			} finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
 		} else {
 			try { Life.at(a, "execute at @s run function bm:p68/spawn_" + body(l.r.key)); }
 			finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
@@ -709,6 +718,7 @@ public final class Rooms {
 		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf psw && psw.entityTags().contains(Pipshark.HOST_TAG)) Pipshark.discardRoomHost(psw);
 		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf cbw && cbw.entityTags().contains(Chubby.HOST_TAG)) Chubby.discardRoomHost(cbw);
 		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf crw && crw.entityTags().contains(GentleCreeper.HOST_TAG)) GentleCreeper.discardRoomHost(crw);
+		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf mpw && MythicPack.ALL.stream().anyMatch(sp -> mpw.entityTags().contains(sp.hostTag()))) MythicPack.discardRoomHost(mpw);
 		else if (!host.isRemoved() && host.level() instanceof ServerLevel lv) net.blackmarket.companion.body.OneOfEach.remove(lv, host);
 	}
 
@@ -733,6 +743,7 @@ public final class Rooms {
 			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf psw && psw.entityTags().contains(Pipshark.HOST_TAG)) Pipshark.discardRoomHost(psw);
 			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf cbw && cbw.entityTags().contains(Chubby.HOST_TAG)) Chubby.discardRoomHost(cbw);
 			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf crw && crw.entityTags().contains(GentleCreeper.HOST_TAG)) GentleCreeper.discardRoomHost(crw);
+			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf mpw && MythicPack.ALL.stream().anyMatch(sp -> mpw.entityTags().contains(sp.hostTag()))) MythicPack.discardRoomHost(mpw);
 			else { hushUntil = Life.now + 5; Life.at(l.host, "execute at @s run function bm:p68/drop"); }
 		}
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
@@ -755,6 +766,7 @@ public final class Rooms {
 				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf psw && psw.entityTags().contains(Pipshark.HOST_TAG)) Pipshark.discardRoomHost(psw);
 				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf cbw && cbw.entityTags().contains(Chubby.HOST_TAG)) Chubby.discardRoomHost(cbw);
 				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf crw && crw.entityTags().contains(GentleCreeper.HOST_TAG)) GentleCreeper.discardRoomHost(crw);
+				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf mpw && MythicPack.ALL.stream().anyMatch(sp -> mpw.entityTags().contains(sp.hostTag()))) MythicPack.discardRoomHost(mpw);
 				else { hushUntil = Life.now + 5; Life.at(e, "execute at @s run function bm:p68/drop"); }
 			}
 			if (n > 14) { e.discard(); STRAY.remove(e.getUUID()); }

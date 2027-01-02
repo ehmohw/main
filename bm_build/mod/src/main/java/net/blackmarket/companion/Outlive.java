@@ -32,6 +32,7 @@ public final class Outlive {
 		try { net.blackmarket.companion.life.Pipshark.stopping(s); } catch (Exception e) { BMCompanion.LOG.warn("pipshark failed to stop", e); }
 		try { net.blackmarket.companion.life.Chubby.stopping(s); } catch (Exception e) { BMCompanion.LOG.warn("chubby failed to stop", e); }
 		try { net.blackmarket.companion.life.GentleCreeper.stopping(s); } catch (Exception e) { BMCompanion.LOG.warn("sir sizzle failed to stop", e); }
+		try { net.blackmarket.companion.life.MythicPack.stopping(s); } catch (Exception e) { BMCompanion.LOG.warn("mythic pack failed to stop", e); }
 		try { net.blackmarket.companion.life.KeepUp.stopping(); } catch (Exception e) { BMCompanion.LOG.warn("keepup failed to stop", e); }
 		try { net.blackmarket.companion.life.MireGround.stopping(); } catch (Exception e) { BMCompanion.LOG.warn("mire ground failed to stop", e); }
 		try {

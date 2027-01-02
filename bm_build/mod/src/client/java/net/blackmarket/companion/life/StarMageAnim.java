@@ -14,14 +14,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 8.3b: Smooth 60 FPS client-side procedural animator for Lyra, the Starlight Mage (Mythical #81).
- * Reads synced CustomData {sm: role (1..6), st: stateBits}:
- *   1 = body  (graceful floaty hover, leans slightly forward when gliding, gentle tuck when seated)
- *   2 = head  (cute head-bob, playful curious tilt, happy pet nod, upward gaze when casting Starfall)
- *   3 = armr  (Crescent Starlight Wand sways gently, flicks briskly on Starlight Bolt, raises high on Cast!)
- *   4 = arml  (graceful left hand conducting her floating Grimoire)
- *   5 = book  (floating open Starlight Grimoire orbiting & bobbing beside her, spins up during spells!)
- *   6 = halo  (constellation star ring smoothly spinning behind her oversized starry hood!)
+ * 8.3i: Joint-locked 60 FPS procedural animator for Lyra, the Starlight Mage (Mythical #81).
+ * Uses shared root * tr * localJoint so hood, ponytail, robes, arms & wand NEVER separate!
+ * Extra bubbly giggle bounce on ST_HAPPY!
  */
 public final class StarMageAnim {
 	private StarMageAnim() {}
@@ -66,19 +61,17 @@ public final class StarMageAnim {
 		if (e.now != state) { e.from = e.now; e.now = state; e.at = t; }
 		float over = ((e.from ^ e.now) & ST_SIT) != 0 ? 16f : ((e.now & (ST_ATK | ST_CAST)) != 0 ? 4f : 8f);
 		float k = (t - e.at) / over;
-		Matrix4f to = pose(role, state, t);
-		if (to == null) return tr;
+
+		Matrix4f m = compose(tr.getMatrix(), role, state, t);
 		if (k >= 0f && k < 1f) {
 			k = k * k * (3f - 2f * k);
-			Matrix4f from = pose(role, e.from, t);
-			if (from != null) {
-				to = new Matrix4f(new Transformation(from).slerp(new Transformation(to), k).getMatrix());
-			}
+			Matrix4f fromM = compose(tr.getMatrix(), role, e.from, t);
+			m = new Matrix4f(new Transformation(fromM).slerp(new Transformation(m), k).getMatrix());
 		}
-		return new Transformation(to.mul(tr.getMatrix()));
+		return new Transformation(m);
 	}
 
-	private static Matrix4f pose(int role, int state, float t) {
+	private static Matrix4f compose(org.joml.Matrix4fc base, int role, int state, float t) {
 		boolean sit   = (state & ST_SIT) != 0;
 		boolean walk  = (state & ST_WALK) != 0;
 		boolean atk   = (state & ST_ATK) != 0;
@@ -86,58 +79,50 @@ public final class StarMageAnim {
 		boolean cast  = (state & ST_CAST) != 0;
 
 		float bob = sit
-			? -0.06f + 0.025f * (float) Math.sin(t * 0.08f)
-			: (happy ? 0.14f * (float) Math.abs(Math.sin(t * 0.42f)) : 0f)
-				+ (cast ? 0.22f + 0.05f * (float) Math.sin(t * 0.24f) : 0.06f * (float) Math.sin(t * 0.13f));
-		float lean = walk ? 8f * D : (cast ? -6f * D : 2f * D * (float) Math.sin(t * 0.08f));
+			? -0.05f + 0.02f * (float) Math.sin(t * 0.08f)
+			: (happy ? 0.13f * (float) Math.abs(Math.sin(t * 0.52f)) : 0f)
+				+ (cast ? 0.20f + 0.045f * (float) Math.sin(t * 0.24f) : 0.055f * (float) Math.sin(t * 0.13f));
+		float lean = walk ? 7f * D : (cast ? -5f * D : 2f * D * (float) Math.sin(t * 0.08f));
+		float swayZ = happy ? 5.5f * D * (float) Math.sin(t * 0.52f) : 2.2f * D * (float) Math.sin(t * 0.09f);
 
-		return switch (role) {
-			case 1 -> new Matrix4f()
-				.translate(0f, bob, 0f)
-				.rotate(new Quaternionf().rotateX(lean).rotateZ(2.5f * D * (float) Math.sin(t * 0.09f)));
-			case 2 -> { // Cute hooded head with playful tilt!
-				float tilt = happy ? 11f * D * (float) Math.sin(t * 0.36f)
-					: (sit ? 7f * D * (float) Math.sin(t * 0.06f) : 4.5f * D * (float) Math.sin(t * 0.08f));
-				float nod = cast ? -10f * D : (happy ? -6f * D * (float) Math.abs(Math.sin(t * 0.42f)) : 2.5f * D * (float) Math.sin(t * 0.11f));
-				yield new Matrix4f()
-					.translate(0f, bob, 0f)
-					.rotate(new Quaternionf().rotateX(nod).rotateZ(tilt));
+		Matrix4f root = new Matrix4f()
+			.translate(0f, bob, 0f)
+			.rotate(new Quaternionf().rotateX(lean).rotateZ(swayZ));
+
+		Matrix4f local = new Matrix4f();
+		switch (role) {
+			case 2 -> { // Cute hooded head + ponytail with bubbly giggle bob!
+				float tilt = happy ? 10f * D * (float) Math.sin(t * 0.48f)
+					: (sit ? 6f * D * (float) Math.sin(t * 0.06f) : 4f * D * (float) Math.sin(t * 0.09f));
+				float nod = cast ? -9f * D : (happy ? -7f * D * (float) Math.abs(Math.sin(t * 0.52f)) : 2f * D * (float) Math.sin(t * 0.11f));
+				local.rotate(new Quaternionf().rotateX(nod).rotateZ(tilt));
 			}
-			case 3 -> { // Right arm + Crescent Starlight Wand!
-				float swingX = cast ? -72f * D + 14f * D * (float) Math.sin(t * 0.52f)
-					: atk ? -55f * D + 34f * D * (float) Math.sin(t * 0.72f)
-					: happy ? -38f * D + 22f * D * (float) Math.sin(t * 0.46f)
-					: walk ? 16f * D * (float) Math.sin(t * 0.35f)
-					: -14f * D + 6f * D * (float) Math.sin(t * 0.12f);
-				float swayZ = cast ? -18f * D : -10f * D + 4f * D * (float) Math.cos(t * 0.10f);
-				yield new Matrix4f()
-					.translate(0f, bob, 0f)
-					.rotate(new Quaternionf().rotateX(swingX).rotateZ(swayZ));
+			case 3 -> { // Right arm + Crescent Starlight Wand
+				float swingX = cast ? -68f * D + 14f * D * (float) Math.sin(t * 0.52f)
+					: atk ? -52f * D + 32f * D * (float) Math.sin(t * 0.72f)
+					: happy ? -34f * D + 22f * D * (float) Math.sin(t * 0.52f)
+					: walk ? 15f * D * (float) Math.sin(t * 0.35f)
+					: -12f * D + 5f * D * (float) Math.sin(t * 0.12f);
+				local.rotate(new Quaternionf().rotateX(swingX).rotateZ(cast ? -14f * D : -8f * D));
 			}
-			case 4 -> { // Left arm conducting her Grimoire
-				float swingX = cast ? -52f * D + 12f * D * (float) Math.cos(t * 0.44f)
-					: happy ? -32f * D + 18f * D * (float) Math.cos(t * 0.46f)
-					: walk ? -16f * D * (float) Math.sin(t * 0.35f)
-					: -20f * D + 5f * D * (float) Math.sin(t * 0.11f);
-				yield new Matrix4f()
-					.translate(0f, bob, 0f)
-					.rotate(new Quaternionf().rotateX(swingX).rotateZ(12f * D));
+			case 4 -> { // Left arm
+				float swingX = cast ? -48f * D + 12f * D * (float) Math.cos(t * 0.44f)
+					: happy ? -30f * D + 18f * D * (float) Math.cos(t * 0.52f)
+					: walk ? -15f * D * (float) Math.sin(t * 0.35f)
+					: -16f * D + 4f * D * (float) Math.sin(t * 0.11f);
+				local.rotate(new Quaternionf().rotateX(swingX).rotateZ(10f * D));
 			}
-			case 5 -> { // Floating open Starlight Grimoire!
-				float bookBob = bob + 0.08f * (float) Math.sin(t * 0.17f + 1.2f) + (cast ? 0.16f : 0f);
+			case 5 -> { // Floating Starlight Grimoire
+				float bookBob = 0.07f * (float) Math.sin(t * 0.17f + 1.2f) + (cast ? 0.14f : 0f);
 				float spin = cast ? t * 0.18f : 12f * D * (float) Math.sin(t * 0.09f);
-				float pitch = cast ? 18f * D : 14f * D + 5f * D * (float) Math.cos(t * 0.12f);
-				yield new Matrix4f()
-					.translate(0f, bookBob, 0f)
-					.rotate(new Quaternionf().rotateY(spin).rotateX(pitch));
+				local.translate(0f, bookBob, 0f).rotate(new Quaternionf().rotateY(spin).rotateX(14f * D));
 			}
-			case 6 -> { // Spinning constellation star halo behind her hood!
-				float spinZ = t * (cast ? 0.14f : happy ? 0.09f : 0.032f);
-				yield new Matrix4f()
-					.translate(0f, bob, 0f)
-					.rotate(new Quaternionf().rotateZ(spinZ));
+			case 6 -> { // Spinning constellation star halo
+				float spinZ = t * (cast ? 0.14f : happy ? 0.10f : 0.032f);
+				local.rotate(new Quaternionf().rotateZ(spinZ));
 			}
-			default -> null;
-		};
+			default -> {}
+		}
+		return root.mul(base).mul(local);
 	}
 }

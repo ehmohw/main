@@ -244,6 +244,7 @@ final class Modes {
 				if (i.key().equals(Pipshark.KEY)) { Pipshark.dismissAllFor(p); continue; }
 				if (i.key().equals(Chubby.KEY)) { Chubby.dismissAllFor(p); continue; }
 				if (i.key().equals(GentleCreeper.KEY)) { GentleCreeper.dismissAllFor(p); continue; }
+			if (MythicPack.BY_KEY.containsKey(i.key())) { MythicPack.dismissFor(p, i.key()); continue; }
 				if (i.home().isEmpty()) continue;
 				var src = s.createCommandSourceStack().withSuppressedOutput();
 				for (String c : new String[] { "scoreboard players operation #me bm.pid = @s bm.pid", "function bm:" + i.home() }) s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + c);

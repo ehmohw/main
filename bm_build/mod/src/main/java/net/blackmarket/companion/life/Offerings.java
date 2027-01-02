@@ -75,14 +75,20 @@ final class Offerings {
 	private static void ensureVesperTrades(net.minecraft.world.entity.npc.villager.AbstractVillager v) {
 		var offers = v.getOffers();
 		boolean hasDna = false, hasEssence = false, hasBell = false;
+		boolean hasDnaToShadow = false, hasShadowToDna = false;
+		boolean hasDnaToDread = false, hasDreadToDna = false;
 		for (var o : offers) {
 			String c = ChaosGem.bmId(o.getCostA());
 			String r = ChaosGem.bmId(o.getResult());
 			if ("vorn_dna".equals(c) && "dread_token".equals(r)) hasDna = true;
 			else if ("shadow_essence".equals(c) && "dread_token".equals(r)) hasEssence = true;
 			else if ("shadow_essence".equals(c) && "dread_bell".equals(r)) hasBell = true;
+			else if ("vorn_dna".equals(c) && "shadow_essence".equals(r)) hasDnaToShadow = true;
+			else if ("shadow_essence".equals(c) && "vorn_dna".equals(r)) hasShadowToDna = true;
+			else if ("vorn_dna".equals(c) && "dread_essence".equals(r)) hasDnaToDread = true;
+			else if ("dread_essence".equals(c) && "vorn_dna".equals(r)) hasDreadToDna = true;
 		}
-		if (hasDna && hasEssence && hasBell) return;
+		if (hasDna && hasEssence && hasBell && hasDnaToShadow && hasShadowToDna && hasDnaToDread && hasDreadToDna) return;
 		ItemStack token = ChaosGem.stock("dread_token");
 		if (!token.isEmpty()) {
 			if (!hasDna) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnElite.dna(1)), token.copy(), 999999, 0, 0f));
@@ -91,6 +97,14 @@ final class Offerings {
 		if (!hasBell) {
 			ItemStack bell = ChaosGem.stock("dread_bell");
 			if (!bell.isEmpty()) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnShadow.essence(3)), bell.copy(), 999999, 0, 0f));
+		}
+		// 8.3i: Vesper trades Vorn DNA <-> Dread Essence (and Shadow Essence) 1:1 both ways!
+		if (!hasDnaToShadow) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnElite.dna(1)), OwnShadow.essence(1), 999999, 0, 0f));
+		if (!hasShadowToDna) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnShadow.essence(1)), OwnElite.dna(1), 999999, 0, 0f));
+		ItemStack dreadEss = ChaosGem.stock("dread_essence");
+		if (!dreadEss.isEmpty()) {
+			if (!hasDnaToDread) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(OwnElite.dna(1)), dreadEss.copy(), 999999, 0, 0f));
+			if (!hasDreadToDna) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(dreadEss.copy()), OwnElite.dna(1), 999999, 0, 0f));
 		}
 	}
 

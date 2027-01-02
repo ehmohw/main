@@ -83,7 +83,7 @@ final class Newcomers {
 			case "axel" -> woods(Rooms.level(s, at.r), at.r);
 			case "gameboy" -> two(home, "gem", "glitch", true, 0);
 			case "aristo" -> two(home, "cecil", "demo", false, 28);
-			case "axiom" -> two(home, "axel", "dennis", true, 0);
+			case "axiom" -> two(home, "axel", "dennis", true, 0) && axiomTrial(s, p, home);
 			default -> two(home, "chaos", "gem", false, 28) && bits(s, p, home);
 		};
 		return ok ? at : null;
@@ -95,9 +95,145 @@ final class Newcomers {
 	}
 	private static void come(MinecraftServer s, ServerPlayer p, Rooms.Live l, Who w) {
 		if (w.key.equals("patch") && !use(s, l)) return;
+		if (w.key.equals("axiom")) { Town.of(p.getUUID()).did.put("axiom.stage", 3L); Town.touch(); }
 		BlockPos b = l.scan.stands.get(Rooms.rnd(l.scan.stands.size())); for (int i = 0; i < 12; i++) { BlockPos q = l.scan.stands.get(Rooms.rnd(l.scan.stands.size())); if (l.host == null || q.distSqr(l.host.blockPosition()) > 5) { b = q; break; } }
 		s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute in " + l.r.dim + " positioned " + (b.getX() + 0.5) + " " + b.getY() + " " + (b.getZ() + 0.5) + " run function bm:p" + w.n + "/enc/place");
 		p.sendSystemMessage(Component.literal(w.says).withColor(0xE8D8B0).withStyle(x -> x.withItalic(true))); Life.at(p, "playsound minecraft:block.wooden_door.open neutral @s ~ ~ ~ 0.6 0.8");
+	}
+
+	// ================================================================ 8.3i: Axiom Legendary 3-Step Engineering Trial
+	private static final Map<UUID, Integer> AXIOM_HINT = new HashMap<>();
+
+	/**
+	 * 8.3i: Axiom is now a Legendary (Tier IV) follower — bunking Axel & Dennis together is Step 1 of 3:
+	 *   Stage 0 -> 1: Axel & Dennis share a room; they draft the chassis blueprints and ask for reactor parts in their room's chest:
+	 *                 4 Diamond Blocks (or 36 Diamonds), 4 Redstone Blocks (or 36 Redstone Dust), 16 Iron/Copper Blocks (or 64 Iron Ingots), and 1 Netherite Ingot (or Nether Star).
+	 *   Stage 1 -> 2: Once the materials are placed in their shared chest, they forge the chassis overnight and tell you the dormant
+	 *                 Autumn Core needs a storm charge — stand outdoors during rain/thunderstorm (or place a Lightning Rod + 4 Copper Blocks in their chest!).
+	 *   Stage 2 -> 3: Core ignites with thunder & sparks, and Axiom marches to Axel's room!
+	 */
+	private static boolean axiomTrial(MinecraftServer s, ServerPlayer p, List<Rooms.Live> home) {
+		Town.House h = Town.of(p.getUUID());
+		long stage = h.did.getOrDefault("axiom.stage", 0L);
+		if (stage >= 2L) return true;
+
+		Rooms.Live shared = of(home, "axel");
+		if (shared == null) shared = of(home, "dennis");
+		if (shared == null) return false;
+		ServerLevel lv = Rooms.level(s, shared.r);
+		if (lv == null) return false;
+
+		if (stage == 0L) {
+			// Check if player ALREADY placed the reactor materials in their shared room's chests!
+			if (consumeAxiomParts(lv, shared)) {
+				h.did.put("axiom.stage", 1L);
+				Town.touch();
+				p.sendSystemMessage(Component.literal("[Axiom Blueprint] ").withColor(0xFFAA44).withStyle(st -> st.withBold(true))
+					.append(Component.literal("Axel and Dennis forged the four-legged chassis from your reactor supplies! Now its Autumn Core needs a sky-charge: step outdoors during rain or a thunderstorm while holding a Lightning Rod (or place a Lightning Rod + 4 Copper Blocks in their chest).").withColor(0xE8D8B0)));
+				Life.at(p, "playsound minecraft:block.anvil.use neutral @s ~ ~ ~ 0.9 1.15");
+				return false;
+			}
+			int last = AXIOM_HINT.getOrDefault(p.getUUID(), -999999);
+			if (Life.now - last > 3600) {
+				AXIOM_HINT.put(p.getUUID(), Life.now);
+				p.sendSystemMessage(Component.literal("[Axiom Blueprint] ").withColor(0xFFAA44).withStyle(st -> st.withBold(true))
+					.append(Component.literal("Axel and Dennis have been sketching a massive four-legged automaton in their shared room! Leave reactor parts in their room's chest: 4 Diamond Blocks (or 36 Diamonds), 4 Redstone Blocks (or 36 Redstone), 64 Iron Ingots (or 8 Iron/Copper Blocks), and 1 Netherite Ingot (or Nether Star).").withColor(0xE8D8B0)));
+			}
+			return false;
+		}
+
+		// Stage 1 -> 2: Charge the dormant Autumn Core via storm outdoors with Lightning Rod OR Lightning Rod + 4 Copper Blocks in chest
+		boolean holdsRod = p.getMainHandItem().getItem().toString().contains("lightning_rod")
+			|| p.getOffhandItem().getItem().toString().contains("lightning_rod")
+			|| p.getMainHandItem().is(net.minecraft.world.item.Items.TRIDENT);
+		boolean stormCharged = holdsRod && p.level() instanceof ServerLevel plv && (plv.isThundering() || plv.isRaining()) && plv.canSeeSky(p.blockPosition().above());
+		boolean chestCharged = consumeAxiomCharge(lv, shared);
+		if (stormCharged || chestCharged) {
+			h.did.put("axiom.stage", 2L);
+			Town.touch();
+			p.sendSystemMessage(Component.literal("[Axiom Awakening] ").withColor(0xFFCC55).withStyle(st -> st.withBold(true))
+				.append(Component.literal("A resonant bolt ignites the Autumn Core! Heavy metallic footsteps echo toward Axel and Dennis's room...").withColor(0xFFE8B0)));
+			Life.at(p, "playsound minecraft:entity.lightning_bolt.thunder neutral @s ~ ~ ~ 0.85 1.15");
+			return true;
+		}
+		int last = AXIOM_HINT.getOrDefault(p.getUUID(), -999999);
+		if (Life.now - last > 3600) {
+			AXIOM_HINT.put(p.getUUID(), Life.now);
+			p.sendSystemMessage(Component.literal("[Axiom Blueprint] ").withColor(0xFFAA44).withStyle(st -> st.withBold(true))
+				.append(Component.literal("Axiom's chassis is assembled, but its Autumn Core is dormant! Hold a Lightning Rod (or Trident) outdoors in rain/thunderstorm — or leave a Lightning Rod + 4 Copper Blocks in Axel & Dennis's chest — to wake it!").withColor(0xE8D8B0)));
+		}
+		return false;
+	}
+
+	private static boolean consumeAxiomParts(ServerLevel lv, Rooms.Live l) {
+		int diamonds = 0, redstone = 0, metal = 0, heart = 0;
+		List<Container> boxes = new ArrayList<>();
+		for (BlockPos b : l.scan.boxes) {
+			if (lv.getBlockEntity(b) instanceof Container c && !(lv.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.ShelfBlockEntity)) {
+				boxes.add(c);
+				for (int i = 0; i < c.getContainerSize(); i++) {
+					ItemStack it = c.getItem(i);
+					if (it.is(net.minecraft.world.item.Items.DIAMOND)) diamonds += it.getCount();
+					else if (it.is(net.minecraft.world.item.Items.DIAMOND_BLOCK)) diamonds += it.getCount() * 9;
+					else if (it.is(net.minecraft.world.item.Items.REDSTONE)) redstone += it.getCount();
+					else if (it.is(net.minecraft.world.item.Items.REDSTONE_BLOCK)) redstone += it.getCount() * 9;
+					else if (it.is(net.minecraft.world.item.Items.IRON_INGOT)) metal += it.getCount();
+					else if (it.is(net.minecraft.world.item.Items.IRON_BLOCK) || it.getItem().toString().contains("copper_block")) metal += it.getCount() * 9;
+					else if (it.is(net.minecraft.world.item.Items.NETHERITE_INGOT) || it.is(net.minecraft.world.item.Items.NETHER_STAR)) heart += it.getCount();
+				}
+			}
+		}
+		if (diamonds < 36 || redstone < 36 || metal < 64 || heart < 1) return false;
+		takeWeighted(boxes, 36, net.minecraft.world.item.Items.DIAMOND_BLOCK, 9, net.minecraft.world.item.Items.DIAMOND, 1);
+		takeWeighted(boxes, 36, net.minecraft.world.item.Items.REDSTONE_BLOCK, 9, net.minecraft.world.item.Items.REDSTONE, 1);
+		takeWeighted(boxes, 64, net.minecraft.world.item.Items.IRON_BLOCK, 9, net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("copper_block")), 9, net.minecraft.world.item.Items.IRON_INGOT, 1);
+		takeWeighted(boxes, 1, net.minecraft.world.item.Items.NETHERITE_INGOT, 1, net.minecraft.world.item.Items.NETHER_STAR, 1);
+		return true;
+	}
+
+	private static boolean consumeAxiomCharge(ServerLevel lv, Rooms.Live l) {
+		int rods = 0, copper = 0;
+		List<Container> boxes = new ArrayList<>();
+		for (BlockPos b : l.scan.boxes) {
+			if (lv.getBlockEntity(b) instanceof Container c && !(lv.getBlockEntity(b) instanceof net.minecraft.world.level.block.entity.ShelfBlockEntity)) {
+				boxes.add(c);
+				for (int i = 0; i < c.getContainerSize(); i++) {
+					ItemStack it = c.getItem(i);
+					if (it.getItem().toString().contains("lightning_rod")) rods += it.getCount();
+					else if (it.getItem().toString().contains("copper_block")) copper += it.getCount();
+				}
+			}
+		}
+		if (rods < 1 || copper < 4) return false;
+		int needRod = 1, needCopper = 4;
+		for (Container c : boxes) {
+			for (int i = 0; i < c.getContainerSize(); i++) {
+				ItemStack it = c.getItem(i);
+				if (needRod > 0 && it.getItem().toString().contains("lightning_rod")) {
+					int take = Math.min(needRod, it.getCount());
+					it.shrink(take); needRod -= take; c.setChanged();
+				} else if (needCopper > 0 && it.getItem().toString().contains("copper_block")) {
+					int take = Math.min(needCopper, it.getCount());
+					it.shrink(take); needCopper -= take; c.setChanged();
+				}
+			}
+		}
+		return true;
+	}
+
+	private static void takeWeighted(List<Container> boxes, int need, Object... pairs) {
+		for (int p = 0; p < pairs.length && need > 0; p += 2) {
+			net.minecraft.world.item.Item item = (net.minecraft.world.item.Item) pairs[p];
+			int val = (Integer) pairs[p + 1];
+			for (Container c : boxes) {
+				for (int i = 0; i < c.getContainerSize() && need > 0; i++) {
+					ItemStack it = c.getItem(i);
+					if (!it.is(item)) continue;
+					int maxTake = Math.min(it.getCount(), (need + val - 1) / val);
+					if (maxTake > 0) { it.shrink(maxTake); need -= maxTake * val; c.setChanged(); }
+				}
+			}
+		}
 	}
 
 	// ================================================================ what Patch is made of

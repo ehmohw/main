@@ -59,6 +59,8 @@ public final class Shadows {
 	private static final class Sh { Limbs grab; int jab = Life.now + 200, scorch; int grabAt, high, reach; boolean gripped; int wet; Vec3 land;
 		boolean wait, poked, idled; int stir; long clock; Life.S first; int tier; Display.ItemDisplay rift;
 		int pitTicks, pitCd, holyWrath, holyWarn;
+		int mimicTier, scaledPlayers = 1, multiCd, titanCd;
+		double baseMaxHp;
 		Mob host; TamableAnimal of; ServerPlayer p; final Map<Integer, Display.ItemDisplay> parts = new HashMap<>(); final Deque<Beat> film = new ArrayDeque<>(); ServerBossEvent bar; int born = Life.now, blow = Life.now + 40, lunge = Life.now + 120, n, lost; String name = ""; double tall = 1.8; boolean going, eager, crossed, kept, seen; int seq, busy, last = -1, second, maw = Life.now + 300; Display.ItemDisplay eyes; int head = -1; String eye = ""; LivingEntity prey; final List<Mob> crew = new ArrayList<>(); final List<Display> held = new ArrayList<>(); int stun; final OwnShadow.Drips drip = new OwnShadow.Drips(); final OwnShadow.Belly belly = new OwnShadow.Belly(); OwnShadow.Puppet pup; Display.ItemDisplay trunk; String trunkOf = ""; Vec3 stood = Vec3.ZERO; String as = ""; final Duel.Hide hide = new Duel.Hide(); float sink; int rageAt, dying, swing = -100, rest, gone; boolean raging; final Deque<Integer> verse = new ArrayDeque<>(); int way = 1, gone0, shut, fury, madAt = Life.now + 200, snuffAt = Life.now + 420; Limbs limbs; Snare snare; int hold = Life.now + 460; Duel.Volley ball; Display.ItemDisplay beam, halo, cross; OwnShadow.Belly belly() { return pup != null ? pup.belly : belly; }
 	}
 	private static final List<Sh> ALL = new ArrayList<>();
@@ -216,10 +218,54 @@ public final class Shadows {
 	}
 
 	/** whose shape it's come in: anybody's that you've ever had, by lot, and never the last one's again; and, if you've got them any other form, as often as not in that. (The owner: "both Dread Shadows I've fought have taken on Axiom's form by default. It's meant to be random every time. And they have access to Mega/Ethereal/Wraithfire forms too, *if* you have unlocked them.") "": the first's, just as it is */
+	/** 8.3i: Chooses a random unlocked follower (including all newly added followers!), giving unlocked Legendary/Mythical/Ethereal/Wraithfire/Mega forms an uncommon (~28%) chance to appear! */
 	private static final Map<UUID, String> LAST = new HashMap<>();
 	private static String as(ServerPlayer p, Life.S st) {
-		List<String> all = OwnShadow.could(p); java.util.LinkedHashSet<String> who = new java.util.LinkedHashSet<>(); for (String k : all) { String w = k.contains(":") ? k.substring(0, k.indexOf(':')) : k; if (!SMALL.contains(w)) who.add(w); } if (st != null) who.add(st.r.key); if (who.isEmpty()) who.add("emma"); if (who.size() > 1) who.remove(LAST.getOrDefault(p.getUUID(), ""));
-		String w = List.copyOf(who).get(Rooms.rnd(who.size())); LAST.put(p.getUUID(), w); List<String> f = new ArrayList<>(); for (String k : all) if (k.startsWith(w + ":")) f.add(k); if (!f.isEmpty() && Rooms.rnd(100) < 55) return f.get(Rooms.rnd(f.size())); return st != null && (w.equals(st.r.key) || !all.contains(w)) ? "" : w;
+		List<String> all = OwnShadow.could(p);
+		List<String> specials = OwnShadow.unlockedSpecialForms(p);
+		java.util.LinkedHashSet<String> regular = new java.util.LinkedHashSet<>();
+		java.util.LinkedHashSet<String> apex = new java.util.LinkedHashSet<>();
+		for (String k : all) {
+			String w = k.contains(":") ? k.substring(0, k.indexOf(':')) : k;
+			if (SMALL.contains(w)) continue;
+			if (k.contains(":") || net.blackmarket.companion.Rarity.isElevated(w)) apex.add(k);
+			else regular.add(w);
+		}
+		for (String s : specials) {
+			String w = s.contains(":") ? s.substring(0, s.indexOf(':')) : s;
+			if (!SMALL.contains(w)) apex.add(s);
+		}
+		if (st != null) {
+			if (net.blackmarket.companion.Rarity.isElevated(st.r.key)) apex.add(st.r.key);
+			else regular.add(st.r.key);
+		}
+		String prev = LAST.getOrDefault(p.getUUID(), "");
+		if (apex.size() > 1) apex.remove(prev);
+		if (regular.size() > 1) regular.remove(prev);
+		String pick;
+		if (!apex.isEmpty() && (regular.isEmpty() || Rooms.rnd(100) < 28)) {
+			pick = List.copyOf(apex).get(Rooms.rnd(apex.size()));
+		} else if (!regular.isEmpty()) {
+			pick = List.copyOf(regular).get(Rooms.rnd(regular.size()));
+		} else {
+			pick = "emma";
+		}
+		LAST.put(p.getUUID(), pick);
+		if (!pick.contains(":")) {
+			List<String> f = new ArrayList<>();
+			for (String s : specials) if (s.startsWith(pick + ":")) f.add(s);
+			if (!f.isEmpty() && Rooms.rnd(100) < 48) return f.get(Rooms.rnd(f.size()));
+		}
+		return st != null && !pick.contains(":") && (pick.equals(st.r.key) || !all.contains(pick)) ? "" : pick;
+	}
+	/** 0 = regular, 1 = Legendary or Ethereal, 2 = Mythical, Wraithfire, or Mega. */
+	private static int mimicTierOf(String key) {
+		if (key == null || key.isEmpty()) return 0;
+		if (key.endsWith(":wf") || key.endsWith(":mega")) return 2;
+		String base = key.contains(":") ? key.substring(0, key.indexOf(':')) : key;
+		if (net.blackmarket.companion.Rarity.isMythical(base)) return 2;
+		if (key.endsWith(":eth") || net.blackmarket.companion.Rarity.isLegendary(base)) return 1;
+		return 0;
 	}
 	private static final java.util.Set<String> SMALL = java.util.Set.of("cursor", "speech", "eraser", "inkblot", "sapling", "cake", "spawner", "frog", "batty", "don", "wil");
 	/** and who isn't frightened of it (the owner: "Lightbringer is one of the few followers not afraid.") */
@@ -282,12 +328,29 @@ public final class Shadows {
 		x.tall = body != null ? Math.clamp(body.bounds().maxY - st.f.getY(), .8, 6) : 1.9; lv.addFreshEntity(h); if (ref != null) h.setTarget(ref); else h.setTarget(p);
 		String as = as(p, st);
 		if (body == null && as.isEmpty()) as = "emma";
-		if (as.isEmpty()) { film(x); dress(lv, x); } else { x.as = as; x.pup = new OwnShadow.Puppet(lv, p, as, at); x.name = OwnShadow.label(as); h.setCustomName(Component.literal("Dread Shadow of " + (x.name.startsWith("The ") ? "the " + x.name.substring(4) : x.name)).withColor(0xB01838)); }
-		x.bar = new ServerBossEvent(UUID.randomUUID(), h.getCustomName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6); ALL.add(x);
-		x.first = st; x.tier = tier; x.eager = bait(p); x.sink = (float) x.tall + .4f; h.setPermanentlyInvulnerable(true);
+		String mimicKey = as.isEmpty() ? (st != null ? st.r.key : "emma") : as;
+		if (as.isEmpty() && st != null && st.r.key.equals("axiom")) {
+			if (Grip.mega(st.f)) mimicKey = "axiom:mega";
+			else if (Grip.fire(st.f)) mimicKey = "axiom:wf";
+		} else if (as.isEmpty() && st != null) {
+			String fm = Forms.of(p, st);
+			if (!fm.isEmpty()) mimicKey = st.r.key + ":" + fm;
+		}
+		x.mimicTier = mimicTierOf(mimicKey);
+		if (x.mimicTier >= 1) {
+			double hpBoost = x.mimicTier >= 2 ? 1.35 : 1.22;
+			double boostedHp = h.getMaxHealth() * hpBoost;
+			set(h, Attributes.MAX_HEALTH, boostedHp);
+			h.setHealth((float) boostedHp);
+			set(h, Attributes.ATTACK_DAMAGE, h.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) + (x.mimicTier >= 2 ? 4.5 : 2.5));
+			set(h, Attributes.ARMOR, h.getAttributeBaseValue(Attributes.ARMOR) + (x.mimicTier >= 2 ? 5.0 : 3.0));
+		}
+		if (as.isEmpty()) { film(x); dress(lv, x); } else { x.as = as; x.pup = new OwnShadow.Puppet(lv, p, as, at); x.name = OwnShadow.label(as); h.setCustomName(Component.literal((x.mimicTier >= 1 ? "Apex Dread Shadow of " : "Dread Shadow of ") + (x.name.startsWith("The ") ? "the " + x.name.substring(4) : x.name)).withColor(x.mimicTier >= 2 ? 0xD82068 : 0xB01838)); }
+		x.bar = new ServerBossEvent(UUID.randomUUID(), h.getCustomName(), x.mimicTier >= 2 ? BossEvent.BossBarColor.PURPLE : BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6); ALL.add(x);
+		x.first = st; x.tier = tier; x.eager = bait(p); x.sink = (float) x.tall + .4f; x.baseMaxHp = h.getMaxHealth(); h.setPermanentlyInvulnerable(true);
 		if (!far && !cmdIdle) return begin(lv, x);
-		x.wait = x.idled = true; x.sink = 0; h.setPermanentlyInvulnerable(false); h.addTag(Duel.IDLE); h.addTag("bm.named"); h.setTarget(null); x.rift = show(lv, at.add(0, .06, 0), "dsh_rift", 2.1f, 0); int d = (int) at.distanceTo(p.position()); snd(lv, p.position(), "whisper", .3, .8); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(40, 60, 30));          /* (7.9c, the owner: "a bit loud ... so I don't get jump scurt lol") */ p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("A Dread Shadow is near. Approach to fight, or walk away").withColor(0xB07080))); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(" ")));
-		p.sendSystemMessage(Component.literal("A Dread Shadow is waiting, " + d + " blocks to the " + wind(p, at) + ". It has " + x.name + "'s shape. ").withColor(0xB01838).append(Component.literal("It won't move till you do. Enter its outer ring and you've ten seconds to back away; step too close or attack it, and battle begins immediately. Keep away, and in a minute it'll be gone.").withColor(0xC8C8C8)));
+		x.wait = x.idled = true; x.sink = 0; h.setPermanentlyInvulnerable(false); h.addTag(Duel.IDLE); h.addTag("bm.named"); h.setTarget(null); x.rift = show(lv, at.add(0, .06, 0), "dsh_rift", 2.1f, 0); int d = (int) at.distanceTo(p.position()); snd(lv, p.position(), "whisper", .3, .8); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(40, 60, 30));          /* (7.9c, the owner: "a bit loud ... so I don't get jump scurt lol") */ p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal((x.mimicTier >= 1 ? "An Apex Dread Shadow is near. " : "A Dread Shadow is near. ") + "Approach to fight, or walk away").withColor(x.mimicTier >= 2 ? 0xE060A8 : 0xB07080))); p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(" ")));
+		p.sendSystemMessage(Component.literal((x.mimicTier >= 1 ? "An Apex Dread Shadow is waiting, " : "A Dread Shadow is waiting, ") + d + " blocks to the " + wind(p, at) + ". It has " + x.name + "'s shape" + (x.mimicTier >= 1 ? " — stronger than usual, carrying bonus essence!" : ".") + " ").withColor(x.mimicTier >= 2 ? 0xD82068 : 0xB01838).append(Component.literal("It won't move till you do. Enter its outer ring and you've ten seconds to back away; step too close or attack it, and battle begins immediately. Keep away, and in a minute it'll be gone.").withColor(0xC8C8C8)));
 		return true;
 	}
 	static String wind(ServerPlayer p, Vec3 at) { double a = Math.toDegrees(Math.atan2(at.x - p.getX(), -(at.z - p.getZ()))); return new String[] { "north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest" }[Math.floorMod((int) Math.round(a / 45), 8)]; }
@@ -383,7 +446,7 @@ public final class Shadows {
 	}
 	/** and now it's a fight: the whole of its entrance, every time */
 	private static boolean begin(ServerLevel lv, Sh x) {
-		Vec3 at = x.host.position(); Mob h = x.host; ServerPlayer p = x.p; Life.S st = x.first; int tier = x.tier; x.wait = false; Duel.with(x.p); h.addTag("bm.dread"); h.removeTag(Duel.IDLE); h.removeTag("bm.named"); h.setPermanentlyInvulnerable(true); x.born = Life.now; x.blow = Life.now + 40; x.lunge = Life.now + 120; x.maw = Life.now + 300; x.hold = Math.max(x.hold, Life.now + 300); x.busy = Life.now + COMES; if (x.rift != null) { x.rift.discard(); x.rift = null; } dim(lv, at);
+		Vec3 at = x.host.position(); Mob h = x.host; ServerPlayer p = x.p; Life.S st = x.first; int tier = x.tier; x.wait = false; Duel.with(x.p); h.addTag("bm.dread"); h.removeTag(Duel.IDLE); h.removeTag("bm.named"); h.setPermanentlyInvulnerable(true); x.born = Life.now; x.blow = Life.now + 40; x.lunge = Life.now + 120; x.maw = Life.now + 300; x.hold = Math.max(x.hold, Life.now + 300); x.busy = Life.now + COMES; x.baseMaxHp = h.getMaxHealth(); x.scaledPlayers = 1; x.multiCd = Life.now + 180; x.titanCd = Life.now + 220; syncGroupScale(lv, x); if (x.rift != null) { x.rift.discard(); x.rift = null; } dim(lv, at);
 		// its champions: a skeleton and a zombie; and a third by the third honor
 		String[] who = { "zombie", "skeleton" }; for (int i = 0; i < 2; i++) { int q = i; Vec3 c = at; Duo.later(COMES + 6 + i * 12, () -> { if (x.host.isAlive()) crew(lv, x, who[q], c.add(Math.cos(q * 2.1) * 2.4, 0, Math.sin(q * 2.1) * 2.4)); }); }
 		Vec3 at0 = at; Display.ItemDisplay rift = show(lv, at.add(0, .06, 0), "dsh_rift", .2f, 0); for (int i = 1; i <= 12; i++) { int q = i; Duo.later(i, () -> size(rift, .2f + q * .16f)); } for (int i = 0; i < 12; i++) { int q = i; Duo.later(50 + i, () -> size(rift, 2.1f - q * .17f)); } Duo.later(64, rift::discard);
@@ -484,7 +547,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		 x.lost = there ? 0 : x.lost + 1;
 		// (the owner: "they don't vanish or flee during the day, either. If you start a fight with one and the sun comes up... They'll keep fighting you.")
 		if (x.lost > 100 || Life.now - x.born > 36000) { if (x.lost > 100 && x.dying == 0 && !x.p.isCreative()) { Duel.fled(x.p, "duel"); Duel.jingle(x.p, "shadow.fled"); NEXT.put(x.p.getUUID(), Life.now + 600); } end(x, true); return; }
-		if (Life.now % 20 == 0) { h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setRemainingFireTicks(0); for (Mob m : x.crew) m.setNoActionTime(0); }                       // (the owner: "Ensure their own followers do not get despawned")
+		if (Life.now % 20 == 0) { h.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); h.setRemainingFireTicks(0); for (Mob m : x.crew) m.setNoActionTime(0); if (Life.now - x.born > COMES && x.dying == 0) syncGroupScale(lv, x); }                       // (the owner: "Ensure their own followers do not get despawned")
 		int age = Life.now - x.born; if (age > COMES && x.dying == 0 && (x.rageAt == 0 || x.raging)) x.hide.each(h, Life.now < x.rest && x.verse.isEmpty() || Life.now < x.stun || x.snare != null && x.snare.busy()); x.bar.setProgress(age < COMES ? Math.clamp((age - 20) / (float) (COMES - 26), 0, 1) : Math.clamp(h.getHealth() / h.getMaxHealth(), 0, 1)); if (Life.now % 10 == 0) { for (ServerPlayer q : lv.players()) if (x.seen && q.distanceTo(h) < 48) x.bar.addPlayer(q); else x.bar.removePlayer(q); } /* (6.6: it's there from when it's seen you, as the music is) */
 		if (x.dying > 0) { goes(lv, x, Life.now - x.dying); return; }
 		if (age <= COMES) { comes(lv, x, age); return; }
@@ -510,7 +573,27 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		if (!there) return; Duel.cow(x.p, h, null, "fl.dread"); LivingEntity t = with ? x.of : x.p; if (with && x.of.getTarget() == null && !x.of.isOrderedToSit() && Life.now % 20 == 0) x.of.setTarget(h); if (Life.now % 24 == 0) snd(lv, h.position(), "heart", .9, 1 + .3 * (1 - h.getHealth() / h.getMaxHealth()));
 		// (8.0j: once battle has initiated, Golden Crosses — placed, held, or on the Rat Pack — do not stop, repel, or burn the Dread Shadow; the player must win, die, or flee)
 		x.crossed = false;
-		boolean you = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 24; int turn = (Life.now - x.born) / 90 % 5; LivingEntity prey = you && (turn % 2 == 0 || x.raging && turn == 1 || x.eager && turn == 3) ? x.p : t;
+		boolean you = x.p.isAlive() && !x.p.isCreative() && !x.p.isSpectator() && x.p.distanceTo(h) < 24;
+		var party = Duel.partyScale(lv, h.position());
+		ServerPlayer chosenPlayer = x.p;
+		if (party.combatants().size() > 1) {
+			chosenPlayer = party.combatants().get(Math.floorMod((Life.now - x.born) / 90, party.combatants().size()));
+			you = chosenPlayer.isAlive() && chosenPlayer.distanceTo(h) < 36;
+		}
+		int turn = (Life.now - x.born) / 90 % 5; LivingEntity prey = you && (turn % 2 == 0 || x.raging && turn == 1 || x.eager && turn == 3) ? chosenPlayer : t;
+		// 8.3i: Multi-player / multi-follower simultaneous barrage when 2+ players or 4+ followers engage!
+		if ((party.players() >= 2 || party.followers() >= 4) && Life.now >= x.multiCd && x.stun < Life.now && Life.now >= x.busy && x.dying == 0) {
+			x.multiCd = Life.now + Math.max(95, (x.raging ? 130 : 175) - (party.players() - 1) * 18);
+			multiAssault(lv, x, party);
+		}
+		// 8.3i: Fair telegraphed Anti-Titan Counter against Mega/Wraithfire Axiom or Apophiss!
+		if (Life.now >= x.titanCd && x.stun < Life.now && Life.now >= x.busy && x.dying == 0) {
+			TamableAnimal titan = findTitan(lv, h);
+			if (titan != null) {
+				x.titanCd = Life.now + (x.raging ? 240 : 320);
+				titanCounter(lv, x, titan);
+			}
+		}
 		// (7.0, the owner: "don't seem to target players much ... they should be menacing enough to land hits on you while still taking out your followers (even if 3 are active)": three phrases in five are for you, four when it's enraged; and while it's busy with one of yours, something comes up out of your own shadow all the same)
 		if (you && prey != x.p && Life.now >= x.jab && x.stun < Life.now && Life.now >= x.rest) { x.jab = Life.now + (x.raging ? 46 : 74) + Rooms.rnd(24); spike(lv, x, x.p); } x.prey = prey; if (h.getTarget() != prey) h.setTarget(prey);
 		// (the Lightbringer: she lifts a hand, and it flinches)
@@ -531,7 +614,7 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		double d = h.distanceTo(prey), reach = 1.9 + (h.getBbWidth() + prey.getBbWidth()) * .5, hp = h.getHealth() / h.getMaxHealth();
 		// ---- 6.7, the owner: "Make these enemies fight very choreographed": it walks round you, a little way off; it does a whole phrase, one move into the next; and it stops for breath, and that's yours
 		if (x.raging && x.limbs != null && Life.now >= x.gone0 && d < 9 + x.tall) { x.gone0 = Life.now + 44 + Rooms.rnd(26); Vec3 g = floor(lv, prey.position()); stab(lv, x, g, 18, 9); }
-		if (!x.verse.isEmpty()) { int k = x.verse.poll(); x.last = k; x.seq++; h.getNavigation().stop(); face(h, prey.position()); play(lv, x, prey, k); x.busy += x.raging ? 8 : 13; if (x.verse.isEmpty()) { boolean one = prey == x.p && (x.of == null || !x.of.isAlive() || x.of.distanceTo(h) > 40); boolean wrath = Life.now < x.holyWrath; x.rest = x.busy + (int) (((x.raging ? 34 : 48) - (one ? 12 : 0)) * (wrath ? .72 : 1)); x.lunge = x.rest + (int) (((x.raging ? 26 + Rooms.rnd(20) : 46 + Rooms.rnd(36)) / (one ? 2 : 1)) * (wrath ? .72 : 1)); } return; }
+		if (!x.verse.isEmpty()) { int k = x.verse.poll(); x.last = k; x.seq++; h.getNavigation().stop(); face(h, prey.position()); play(lv, x, prey, k); x.busy += x.raging ? 8 : 13; if (x.verse.isEmpty()) { boolean one = prey == x.p && (x.of == null || !x.of.isAlive() || x.of.distanceTo(h) > 40); boolean wrath = Life.now < x.holyWrath; double cadence = (1.0 - 0.12 * Math.max(0, x.scaledPlayers - 1)) * (x.mimicTier >= 1 ? 0.90 : 1.0) * (wrath ? .72 : 1.0); x.rest = x.busy + Math.max(14, (int) (((x.raging ? 34 : 48) - (one ? 12 : 0)) * cadence)); x.lunge = x.rest + Math.max(12, (int) (((x.raging ? 26 + Rooms.rnd(20) : 46 + Rooms.rnd(36)) / (one ? 2 : 1)) * cadence)); } return; }
 		if (Life.now < x.rest) { h.getNavigation().stop(); if (Life.now % 5 == 0) lv.sendParticles(ParticleTypes.LARGE_SMOKE, h.getX(), h.getY() + x.tall * .8, h.getZ(), 2, .12, .08, .12, .01); return; }
 		if (Life.now >= x.lunge && d < 22 && h.hasLineOfSight(prey)) {
 			if (d < 6 && Life.now > x.maw && Life.chance(.18) && (x.pup != null ? x.pup.toothy() : x.trunk != null)) { x.maw = Life.now + 900; x.last = -1; h.getNavigation().stop(); x.belly().open(lv, h.position()); x.busy = Life.now + OwnShadow.Belly.LONG; x.lunge = x.busy + 50; ring(lv, h.position(), 6, 0x8A1024, 1.4f); return; }                    // (rare: its belly)
@@ -911,11 +994,102 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		snd(lv, c, "hit", 1.3, .9 + Rooms.rnd(25) / 100.0);
 	}
 
+	/** 8.3i: Dynamic 1-4 player & multi-follower HP/damage scaling (preserves damage progress when allies join mid-fight). */
+	private static void syncGroupScale(ServerLevel lv, Sh x) {
+		var cp = Duel.partyScale(lv, x.host.position());
+		int effP = cp.players();
+		int extraF = Math.max(0, cp.followers() - 3);
+		double targetHp = x.baseMaxHp * (1.0 + 0.40 * (effP - 1) + 0.05 * Math.min(9, extraF));
+		double curMax = x.host.getMaxHealth();
+		if (targetHp > curMax + 10.0) {
+			double delta = targetHp - curMax;
+			set(x.host, Attributes.MAX_HEALTH, targetHp);
+			x.host.setHealth((float) Math.min(targetHp, x.host.getHealth() + delta));
+		}
+		if (effP > x.scaledPlayers) {
+			int addP = effP - x.scaledPlayers;
+			x.scaledPlayers = effP;
+			set(x.host, Attributes.ATTACK_DAMAGE, x.host.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) + 1.5 * addP);
+			for (ServerPlayer q : cp.combatants()) {
+				q.sendOverlayMessage(Component.literal("The Dread Shadow swells against " + effP + " challengers!").withColor(0xFF3860));
+			}
+		}
+	}
+	/** 8.3i: Multi-target shadow spike & dark lance barrage for 2-4 players or 4+ followers. */
+	private static void multiAssault(ServerLevel lv, Sh x, Duel.CombatParty party) {
+		List<LivingEntity> targets = new ArrayList<>();
+		for (ServerPlayer q : party.combatants()) if (q.isAlive() && q.distanceTo(x.host) < 38) targets.add(q);
+		for (LivingEntity e : near(lv, x.host.position(), 26)) {
+			if (targets.size() >= 6) break;
+			if (!targets.contains(e) && !pawn(e)) targets.add(e);
+		}
+		if (targets.isEmpty()) return;
+		snd(lv, x.host.position(), "scream", 1.7, 0.92);
+		ring(lv, x.host.position(), 5.0, 0xFF1840, 1.8f);
+		for (int i = 0; i < Math.min(5, targets.size()); i++) {
+			LivingEntity tgt = targets.get(i);
+			Duo.later(i * 4, () -> { if (ALL.contains(x) && x.host.isAlive() && x.dying == 0 && tgt.isAlive()) spike(lv, x, tgt); });
+		}
+	}
+	private static TamableAnimal findTitan(ServerLevel lv, Mob h) {
+		for (var f : lv.getEntitiesOfClass(TamableAnimal.class, h.getBoundingBox().inflate(22),
+				e -> e.isAlive() && !e.isOrderedToSit() && Followers.isPackFollower(e))) {
+			String k = Crewed.key(f);
+			if ("apo".equals(k) || ("axiom".equals(k) && (Grip.mega(f) || Grip.fire(f)))) return f;
+		}
+		return null;
+	}
+	/** 8.3i: Fair telegraphed Anti-Titan Counter against Mega/Wraithfire Axiom or Apophiss (clear 18-tick warning, never instant/unfair). */
+	private static void titanCounter(ServerLevel lv, Sh x, TamableAnimal titan) {
+		String k = Crewed.key(titan);
+		boolean isApo = "apo".equals(k);
+		Vec3 g = floor(lv, titan.position());
+		snd(lv, x.host.position(), "bind", 1.6, 0.72);
+		for (ServerPlayer q : lv.players()) {
+			if (q.distanceTo(x.host) < 36) q.sendOverlayMessage(Component.literal(isApo ? "The Dread Shadow counters Apophiss — brace!" : "The Dread Shadow siphons Axiom's reactor — stay back!").withColor(0xFF4068));
+		}
+		for (int t = 0; t < 18; t += 3) {
+			int q = t;
+			then(x, t, () -> {
+				Vec3 c = floor(lv, titan.position());
+				ring(lv, c, 3.2 - q * 0.08, 0xFF1840, 1.7f);
+				Vec3 a = x.host.position().add(0, x.tall * 0.6, 0), b = titan.position().add(0, titan.getBbHeight() * 0.5, 0);
+				for (int i = 1; i < 10; i++) {
+					Vec3 m = a.lerp(b, i / 10.0);
+					lv.sendParticles(new DustParticleOptions(i % 2 == 0 ? 0xD01848 : 0x16040C, 1.4f), m.x, m.y, m.z, 1, 0.04, 0.04, 0.04, 0);
+				}
+			});
+		}
+		then(x, 18, () -> {
+			if (!titan.isAlive() || x.dying > 0) return;
+			Vec3 c = titan.position();
+			snd(lv, c, "burst", 1.7, 0.85);
+			ring(lv, c, 4.2, 0xFF1840, 2.0f);
+			lv.sendParticles(ParticleTypes.SCULK_SOUL, c.x, c.y + 1.0, c.z, 26, 0.5, 0.6, 0.5, 0.08);
+			titan.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1, false, false));
+			for (LivingEntity e : near(lv, c, 4.5)) {
+				harm(lv, x, e, e == titan ? 15 : 8);
+				Vec3 push = e.position().subtract(x.host.position()).multiply(1, 0, 1);
+				if (push.lengthSqr() > 0.01) {
+					push = push.normalize().scale(0.95);
+					e.setDeltaMovement(push.x, 0.38, push.z);
+					e.syncVelocity = true;
+				}
+			}
+		});
+	}
 	// ================================================================ and that's the end of it
 	private static void fell(ServerLevel lv, Sh x) {
 		if (!x.p.isRemoved()) Duel.honors(x.p); Duel.won(x.p, "duel"); Duel.jingle(x.p, "shadow.victory");
 		Vec3 at = x.host.position(); DuelAmbience.victoryShadow(lv, at, x.p); int tier = Math.max(1, x.of != null && Roster.of(x.of) != null ? tier(x.p, Roster.of(x.of).key) : x.tier); if (x.dying == 0) { lv.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y + x.tall * .5, at.z, 50, .5, x.tall * .3, .5, .06); snd(lv, at, "die", 2.4, 1); } stop(x);
-		run(lv, at, "summon minecraft:experience_orb ~ ~0.6 ~ {Value:" + (120 + 60 * tier) + "s}"); run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:entities/champion/zombie"); for (int i = 0; i < tier; i++) run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:items/dread_token"); net.minecraft.world.entity.item.ItemEntity es = new net.minecraft.world.entity.item.ItemEntity(lv, at.x, at.y + .6, at.z, OwnShadow.essence(1)); lv.addFreshEntity(es);
+		run(lv, at, "summon minecraft:experience_orb ~ ~0.6 ~ {Value:" + (120 + 60 * tier + x.mimicTier * 90) + "s}"); run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:entities/champion/zombie"); for (int i = 0; i < tier; i++) run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:items/dread_token");
+		int shCount = 1 + x.mimicTier;
+		net.minecraft.world.entity.item.ItemEntity es = new net.minecraft.world.entity.item.ItemEntity(lv, at.x, at.y + .6, at.z, OwnShadow.essence(shCount)); lv.addFreshEntity(es);
+		if (x.mimicTier >= 1) {
+			for (int i = 0; i < x.mimicTier; i++) run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:items/dread_essence");
+			if (!x.p.isRemoved()) x.p.sendSystemMessage(Component.literal("Apex Dread Shadow defeated! Bonus Shadow & Dread Essence dropped (+" + x.mimicTier + ")!").withColor(0xF068A8));
+		}
+		if (x.as != null && !x.as.isEmpty() && !x.p.isRemoved()) OwnShadow.beat(x.p, x.as.contains(":") ? x.as.substring(0, x.as.indexOf(':')) : x.as);
 		if (x.of != null && x.of.isAlive() && Life.STATES.get(x.of) instanceof Life.S st && x.p.level() == lv) { Bonds.of(x.p.getUUID(), st.r.key); Memory.gain(st, 6); OwnShadow.beat(x.p, st.r.key); st.f.heal(st.f.getMaxHealth() * .5f); st.f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 2400, 0, true, false)); Life.face(st.f, st.r, "happy", 60); x.p.sendSystemMessage(Component.literal("The light closes, and there's nothing where it stood. That one won't be back. " + st.r.name + " stands a little taller.").withColor(0xE8B0C0).withStyle(z -> z.withItalic(true))); Duo.later(26, () -> { if (st.f.isAlive()) Words.say(x.p, st.f, Dangers.word(st.r.key, "ds.won"), Chatter.Kind.SCENE, "happy", "cheer"); }); relief(x.p, st, "ds.slain", 140); }
 		end(x, false);
 	}

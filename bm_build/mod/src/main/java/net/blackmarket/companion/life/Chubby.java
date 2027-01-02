@@ -240,6 +240,10 @@ public final class Chubby {
 		UUID hitboxId;
 		float yaw;
 		int tick;
+		int stage;
+		int dances;
+		boolean lastSneak;
+		final List<UUID> ambush = new ArrayList<>();
 		WildEncounter(ServerLevel lv, UUID player, Vec3 anchor, float yaw) {
 			this.level = lv; this.player = player; this.anchor = anchor; this.yaw = yaw;
 		}
@@ -786,14 +790,84 @@ public final class Chubby {
 			if (inter.getUUID().equals(e.getValue().hitboxId)) { match = e.getValue(); ownerKey = e.getKey(); break; }
 		}
 		if (match == null) { inter.discard(); return InteractionResult.SUCCESS; }
-		if (!hasFrostbittenToken(p) && !owns(p)) {
-			p.sendOverlayMessage(txt("Chubby waves cheerfully — carry the Frostbitten Token (inventory or Rat Pack) to recruit him!", COLOR, false));
+		// 8.3i: Multi-step Kaiju-caliber Blizzard Brawl & Victory Dance-Off Trial!
+		if (match.stage == 0) {
+			if (!hasFrostbittenToken(p) && !owns(p)) {
+				p.sendOverlayMessage(txt("Chubby waves cheerfully — carry the Frostbitten Token (inventory or Rat Pack) to recruit him!", COLOR, false));
+				return InteractionResult.SUCCESS;
+			}
+			boolean hasSnow = countItem(p, Items.SNOW_BLOCK) >= 8;
+			boolean hasPump = countItem(p, Items.CARVED_PUMPKIN) + countItem(p, Items.JACK_O_LANTERN) >= 1;
+			boolean hasBerries = countItem(p, Items.SWEET_BERRIES) >= 8;
+			boolean hasStar = countItem(p, Items.GOLD_BLOCK) >= 2 || countItem(p, Items.NETHER_STAR) >= 1;
+			if (!hasSnow || !hasPump || !hasBerries || !hasStar) {
+				p.sendSystemMessage(txt("\u2726 Chubby tips his mistletoe tophat! ", COLOR, true)
+					.append(txt("\"Whoa there friend! Before we team up, help me power my Star-Wand: bring ", 0xD2F4FF, false))
+					.append(txt("8 Snow Blocks + 1 Carved Pumpkin + 8 Sweet Berries + 2 Gold Blocks (or 1 Nether Star)", 0xFFE680, true))
+					.append(txt(" and click me — fair warning, Snowbeasts HATE this beacon!\"", 0xD2F4FF, false)));
+				return InteractionResult.SUCCESS;
+			}
+			if (!p.getAbilities().instabuild) {
+				consumeItem(p, Items.SNOW_BLOCK, 8);
+				if (!consumeItem(p, Items.CARVED_PUMPKIN, 1)) consumeItem(p, Items.JACK_O_LANTERN, 1);
+				consumeItem(p, Items.SWEET_BERRIES, 8);
+				if (!consumeItem(p, Items.GOLD_BLOCK, 2)) consumeItem(p, Items.NETHER_STAR, 1);
+			}
+			match.stage = 1;
+			match.level.playSound(null, BlockPos.containing(match.anchor), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.9f, 1.25f);
+			match.level.sendParticles(ParticleTypes.SNOWFLAKE, match.anchor.x, match.anchor.y + 1.4, match.anchor.z, 60, 1.4, 1.0, 1.4, 0.14);
+			for (int i = 0; i < 5; i++) {
+				double a = i * (Math.PI * 2.0 / 5.0);
+				net.minecraft.world.entity.Mob foe = (i < 4 ? EntityTypes.STRAY : EntityTypes.POLAR_BEAR).create(match.level, EntitySpawnReason.EVENT);
+				if (foe != null) {
+					foe.setPos(match.anchor.x + Math.cos(a) * 5.5, match.anchor.y + 0.5, match.anchor.z + Math.sin(a) * 5.5);
+					foe.setCustomName(txt(i < 4 ? "Frostbitten Snowbeast Scout" : "Blizzard Ravager", 0x99E6FF, false));
+					foe.addTag("bm.seen");
+					foe.setTarget(p);
+					match.level.addFreshEntity(foe);
+					match.ambush.add(foe.getUUID());
+				}
+			}
+			p.sendSystemMessage(txt("\u2726 CHUBBY'S MUSCLES PUFF UP! ", COLOR, true)
+				.append(txt("\"SNOWBEASTS!! Crush those 5 winter crashers so we can celebrate properly!\"", 0xFFE680, false)));
+			return InteractionResult.SUCCESS;
+		}
+		if (match.stage == 1) {
+			final WildEncounter fm = match;
+			long alive = fm.ambush.stream().filter(id -> { Entity e = fm.level.getEntity(id); return e != null && e.isAlive(); }).count();
+			if (alive > 0) {
+				p.sendOverlayMessage(txt("Defeat the " + alive + " remaining Snowbeast ambusher(s) first!", 0xFFE680, false));
+				return InteractionResult.SUCCESS;
+			}
+			match.stage = 2;
+			p.sendSystemMessage(txt("\u2726 Chubby: ", COLOR, true)
+				.append(txt("\"YEAH!! Now crouch-dance 3 times beside me to seal the deal, then click me!\"", 0xD2F4FF, false)));
+			return InteractionResult.SUCCESS;
+		}
+		if (match.stage == 2 && match.dances < 3) {
+			p.sendOverlayMessage(txt("Crouch-dance beside Chubby! (" + match.dances + "/3 moves)", 0xFFE680, false));
 			return InteractionResult.SUCCESS;
 		}
 		WILD.remove(ownerKey);
 		cleanupWild(match);
 		grantTo(p, true);
 		return InteractionResult.SUCCESS;
+	}
+
+	private static int countItem(ServerPlayer p, net.minecraft.world.item.Item item) {
+		int c = 0;
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) { ItemStack s = p.getInventory().getItem(i); if (s.is(item)) c += s.getCount(); }
+		return c;
+	}
+	private static boolean consumeItem(ServerPlayer p, net.minecraft.world.item.Item item, int n) {
+		if (countItem(p, item) < n) return false;
+		int rem = n;
+		for (int i = 0; i < p.getInventory().getContainerSize() && rem > 0; i++) {
+			ItemStack s = p.getInventory().getItem(i);
+			if (!s.is(item)) continue;
+			int t = Math.min(rem, s.getCount()); s.shrink(t); rem -= t;
+		}
+		return true;
 	}
 
 	private static void cleanupWild(WildEncounter we) {
@@ -828,8 +902,10 @@ public final class Chubby {
 				if (now - LAST_WILD_ATTEMPT.getOrDefault(p.getUUID(), -9999L) > 2400L) {
 					LAST_WILD_ATTEMPT.put(p.getUUID(), now);
 					String bio = p.level().getBiome(p.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
-					boolean snowy = bio.contains("snow") || bio.contains("ice") || bio.contains("frozen") || bio.contains("grove") || bio.contains("peaks") || bio.contains("taiga");
-					if (snowy && ThreadLocalRandom.current().nextInt(100) < 28) {
+					long tod = p.level().getDefaultClockTime() % 24000L;
+					boolean snowy = bio.contains("snow") || bio.contains("ice") || bio.contains("frozen") || bio.contains("peaks");
+					boolean blizzardOrNight = p.level().isRaining() || tod >= 13000L;
+					if (snowy && blizzardOrNight && ThreadLocalRandom.current().nextInt(100) < 12) {
 						startWildEncounter(p, false);
 					}
 				}
@@ -840,7 +916,20 @@ public final class Chubby {
 		for (var e : List.copyOf(WILD.entrySet())) {
 			WildEncounter we = e.getValue();
 			we.tick++;
-			if (we.tick > 2400) { cleanupWild(WILD.remove(e.getKey())); continue; }
+			if (we.tick > 4800) { cleanupWild(WILD.remove(e.getKey())); continue; }
+			if (we.stage == 2) {
+				ServerPlayer wp = s.getPlayerList().getPlayer(we.player);
+				if (wp != null && wp.level() == we.level && wp.position().distanceTo(we.anchor) < 10) {
+					boolean snk = wp.isShiftKeyDown();
+					if (snk && !we.lastSneak && we.dances < 3) {
+						we.dances++;
+						we.level.playSound(null, wp.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.9f, 1.1f + we.dances * 0.2f);
+						we.level.sendParticles(ParticleTypes.NOTE, we.anchor.x, we.anchor.y + 2.2, we.anchor.z, 4, 0.4, 0.2, 0.4, 0.6);
+						wp.sendOverlayMessage(txt(we.dances >= 3 ? "Chubby: \"WOOHOO!! Click me to team up!\"" : "Dance-Off with Chubby! (" + we.dances + "/3 moves)", 0xFFE680, false));
+					}
+					we.lastSneak = snk;
+				}
+			}
 			we.yaw += 2.2f;
 			for (String role : PART_ROLES) {
 				Entity pe = we.level.getEntity(we.parts.get(role));
@@ -1003,9 +1092,13 @@ public final class Chubby {
 			ps.yaw = w.getYRot();
 		}
 
-		// Ambient snowflake & star sparkles
-		if (pr.particles && ps.tick % (ps.buffed ? 6 : 14) == 0) {
-			sl.sendParticles(ParticleTypes.SNOWFLAKE, w.getX(), w.getY() + 1.4, w.getZ(), ps.buffed ? 4 : 1, 0.55, 0.55, 0.55, 0.02);
+		// Ambient snowflake & menacing frost-aura in Buff combat mode!
+		if (pr.particles && ps.tick % (ps.buffed ? 4 : 14) == 0) {
+			sl.sendParticles(ParticleTypes.SNOWFLAKE, w.getX(), w.getY() + 1.4, w.getZ(), ps.buffed ? 7 : 1, 0.65, 0.55, 0.65, ps.buffed ? 0.06 : 0.02);
+			if (ps.buffed) {
+				sl.sendParticles(DUST_FROST, w.getX(), w.getY() + 0.35, w.getZ(), 6, 0.75, 0.2, 0.75, 0.02);
+				sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, w.getX(), w.getY() + 1.75, w.getZ(), 2, 0.35, 0.15, 0.35, 0.01);
+			}
 			if (pr.auraOwned && pr.auraOn) {
 				sl.sendParticles(DUST_STAR, w.getX(), w.getY() + 1.6, w.getZ(), 2, 0.5, 0.5, 0.5, 0.02);
 			}

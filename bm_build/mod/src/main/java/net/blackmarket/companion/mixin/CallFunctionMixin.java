@@ -108,8 +108,18 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			net.blackmarket.companion.life.Pipshark.dismissAllFor(q);
 			net.blackmarket.companion.life.Chubby.dismissAllFor(q);
 			net.blackmarket.companion.life.GentleCreeper.dismissAllFor(q);
+			net.blackmarket.companion.life.MythicPack.dismissAllFor(q);
 			net.blackmarket.companion.life.OwnElite.dismiss(q);
 			net.blackmarket.companion.life.OwnShadow.dismiss(q);
+		}
+		if (fn.equals("p179/w/fetch") && c.getEntity() != null && net.blackmarket.companion.life.Snare.isHeld(c.getEntity())) {
+			// 8.3i: Never teleport an ensnared follower on recall — prevents rapid rubber-banding between player and trap!
+			if (c.getEntity() instanceof net.minecraft.world.entity.TamableAnimal tf && tf.getOwner() instanceof net.minecraft.server.level.ServerPlayer op) {
+				op.sendOverlayMessage(net.minecraft.network.chat.Component.literal(tf.getName().getString() + " is ensnared — break the snare first!").withColor(0xFF7A5A));
+			}
+			if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }
+			ci.cancel();
+			return;
 		}
 		if (fn.equals("p179/w/recall") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
 			net.blackmarket.companion.life.KeepUp.recallAll(q);

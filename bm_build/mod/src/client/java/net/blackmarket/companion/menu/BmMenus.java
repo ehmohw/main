@@ -136,6 +136,14 @@ public final class BmMenus {
 		followers.putIfAbsent("Chubby, the Snowman", new Who("chubby", 0xBCEEFF));
 		followers.putIfAbsent("Sir Sizzle", new Who("creeper", 0x62E87A));
 		followers.putIfAbsent("Sir Sizzle, the Gentleman Creeper", new Who("creeper", 0x62E87A));
+		followers.putIfAbsent("Señor Weevil", new Who("weevil", 0xC89048));
+		followers.putIfAbsent("Senor Weevil", new Who("weevil", 0xC89048));
+		followers.putIfAbsent("The Bloop", new Who("bloop", 0x4890F0));
+		followers.putIfAbsent("Bloop", new Who("bloop", 0x4890F0));
+		followers.putIfAbsent("Kitsie", new Who("kitsy", 0xFF98C4));
+		followers.putIfAbsent("Kitsy", new Who("kitsy", 0xFF98C4));
+		followers.putIfAbsent("Aurelius-IX", new Who("brasswork", 0xE8B848));
+		followers.putIfAbsent("Aurelius", new Who("brasswork", 0xE8B848));
 		names.addAll(followers.keySet());
 		names.sort((a, b) -> b.length() - a.length());
 	}

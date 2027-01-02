@@ -224,10 +224,35 @@ public final class Duel {
 		return n;
 	}
 
+	/** 8.3i: Counts alive non-creative players (up to 4 for boss scaling) and active non-sitting followers within 48 blocks of a Dread Shadow or Elite Vorn. */
+	record CombatParty(int players, int followers, List<ServerPlayer> combatants) {}
+	static CombatParty partyScale(ServerLevel lv, Vec3 center) {
+		List<ServerPlayer> list = new java.util.ArrayList<>();
+		for (ServerPlayer q : lv.players()) {
+			if (q.isAlive() && !q.isSpectator() && !q.isCreative() && q.position().distanceToSqr(center) <= 48.0 * 48.0) list.add(q);
+		}
+		int fols = 0;
+		for (var e : lv.getEntitiesOfClass(net.minecraft.world.entity.TamableAnimal.class, new net.minecraft.world.phys.AABB(center, center).inflate(48, 24, 48),
+				f -> f.isAlive() && !f.isOrderedToSit() && net.blackmarket.companion.Followers.isPackFollower(f) && !f.entityTags().contains(Rooms.PET))) {
+			fols++;
+		}
+		return new CombatParty(Math.min(4, Math.max(1, list.size())), fols, list);
+	}
+	/** 8.3i: True if Axiom (Mega/Wraithfire/Legendary) or Apophiss (Mythical) is actively engaged near this boss. */
+	static boolean hasTitanThreat(ServerLevel lv, LivingEntity boss) {
+		for (var f : lv.getEntitiesOfClass(net.minecraft.world.entity.TamableAnimal.class, boss.getBoundingBox().inflate(24),
+				e -> e.isAlive() && !e.isOrderedToSit() && net.blackmarket.companion.Followers.isPackFollower(e))) {
+			String k = Crewed.key(f);
+			if ("apo".equals(k) || ("axiom".equals(k) && (Grip.mega(f) || Grip.fire(f)))) return true;
+		}
+		return false;
+	}
+
 	/**
 	 * Filters follower damage dealt to Dread Shadows & Elite Vorn:
 	 *  - Scales down burst stacking when 1/2/3 Legendaries or Mythicals are out at once (0.90x / 0.72x / 0.56x).
-	 *  - Triggers a 1.2s Adaptive Void/EMP Aegis + counter shockwave if followers dump >30 damage within 1.5s!
+	 *  - Applies additional Anti-Titan dampener when Mega/Wraithfire Axiom or Apophiss is bursting them.
+	 *  - Triggers a 1.2s Adaptive Void/EMP Aegis + counter shockwave if followers dump too much damage within 1.5s!
 	 */
 	static float filterFollowerBossDmg(ServerLevel lv, ServerPlayer owner, LivingEntity foe, float dmg) {
 		if (foe == null || !foe.isAlive() || dmg <= 0f) return dmg;
@@ -235,7 +260,9 @@ public final class Duel {
 		boolean isElite  = foe.entityTags().contains(Elites.HOST);
 		if (!isShadow && !isElite) return dmg;
 		int elev = elevatedCount(owner);
+		boolean titan = hasTitanThreat(lv, foe);
 		float mult = elev >= 3 ? 0.56f : elev == 2 ? 0.72f : elev == 1 ? 0.90f : 1.0f;
+		if (titan) mult *= 0.82f;
 		float out = dmg * mult;
 		if (BURST.size() > 64) BURST.clear();
 		BurstTrack bt = BURST.computeIfAbsent(foe.getUUID(), k -> new BurstTrack());
@@ -247,10 +274,10 @@ public final class Duel {
 		}
 		if (Life.now - bt.winStart > 30) { bt.winStart = Life.now; bt.sum = 0f; }
 		bt.sum += out;
-		float threshold = elev >= 3 ? 26.0f : elev == 2 ? 32.0f : 42.0f;
+		float threshold = titan ? 22.0f : elev >= 3 ? 26.0f : elev == 2 ? 32.0f : 42.0f;
 		if (bt.sum >= threshold && Life.now >= bt.counterCd) {
-			bt.aegisUntil = Life.now + 24; // 1.2s Adaptive Void/EMP Aegis
-			bt.counterCd  = Life.now + 110; // 5.5s cooldown before next counter pulse
+			bt.aegisUntil = Life.now + (titan ? 28 : 24);
+			bt.counterCd  = Life.now + (titan ? 95 : 110);
 			bt.sum = 0f;
 			// Sweeping Apex Counter-Pulse against nearby stacked followers!
 			Vec3 c = foe.position().add(0, foe.getBbHeight() * 0.5, 0);
@@ -264,7 +291,7 @@ public final class Duel {
 				for (var ally : net.blackmarket.companion.body.Crew.mine(owner, 48)) {
 					if (!ally.isAlive() || ally.level() != lv || ally.distanceTo(foe) > 9.5) continue;
 					ally.setInvulnerableTime(0);
-					float cdmg = (float) Math.min(34.0, 10.0 + ally.getMaxHealth() * (elev >= 3 ? 0.11 : 0.08));
+					float cdmg = (float) Math.min(38.0, 10.0 + ally.getMaxHealth() * (titan ? 0.12 : elev >= 3 ? 0.11 : 0.08));
 					ally.hurtServer(lv, lv.damageSources().indirectMagic(foe, foe), cdmg);
 					Vec3 push = ally.position().subtract(foe.position()).multiply(1, 0, 1);
 					if (push.lengthSqr() > 0.01) {
@@ -282,7 +309,7 @@ public final class Duel {
 		t.setInvulnerableTime(0);
 		if (t instanceof net.minecraft.world.entity.TamableAnimal && net.blackmarket.companion.Followers.isPackFollower(t)) {
 			ServerPlayer owner = ((net.minecraft.world.entity.TamableAnimal) t).getOwner() instanceof ServerPlayer o ? o : null;
-			boolean green = !t.entityTags().contains(WorldEnd.HOST_TAG) && !t.entityTags().contains(CeruleanMaw.HOST_TAG) && !t.entityTags().contains(StarMage.HOST_TAG) && !t.entityTags().contains(Pipshark.HOST_TAG) && !t.entityTags().contains(Chubby.HOST_TAG) && !t.entityTags().contains(GentleCreeper.HOST_TAG) && owner != null && Life.STATES.get(t) instanceof Life.S st && Shadows.tier(owner, st.r.key) < 3;
+			boolean green = !t.entityTags().contains(WorldEnd.HOST_TAG) && !t.entityTags().contains(CeruleanMaw.HOST_TAG) && !t.entityTags().contains(StarMage.HOST_TAG) && !t.entityTags().contains(Pipshark.HOST_TAG) && !t.entityTags().contains(Chubby.HOST_TAG) && !t.entityTags().contains(GentleCreeper.HOST_TAG) && !MythicPack.isHost(t) && owner != null && Life.STATES.get(t) instanceof Life.S st && Shadows.tier(owner, st.r.key) < 3;
 			int elev = owner != null ? elevatedCount(owner) : 0;
 			double apexBoost = elev >= 3 ? 1.30 : elev == 2 ? 1.16 : 1.0;
 			double folMult = (holyWrath ? 2.15 : 1.55) * apexBoost;
@@ -372,7 +399,7 @@ public final class Duel {
 	 * "Only the followers u went into a dread shadow/elite vorn fight with at the beginning get the XP. No swapping mid-fight to get easy levels for multiple followers": who's there is taken down once, as it begins (and that's whoever fell in it, too). Anybody who came in later gets the usual, and no more.
 	 */
 	private static final Map<UUID, java.util.Set<String>> WITH = new HashMap<>();
-	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64 && Shadows.tier(p, st.r.key) >= 3) s.add(st.r.key); if (ChaosGem.isOut(p)) s.add("chaos"); if (OwnShadow.out(p)) s.add("shadow"); if (OwnElite.out(p)) s.add("vornsuit"); if (WorldEnd.isOut(p)) s.add(WorldEnd.KEY); if (CeruleanMaw.isOut(p)) s.add(CeruleanMaw.KEY); if (StarMage.isOut(p)) s.add(StarMage.KEY); if (Pipshark.isOut(p)) s.add(Pipshark.KEY); if (Chubby.isOut(p)) s.add(Chubby.KEY); if (GentleCreeper.isOut(p)) s.add(GentleCreeper.KEY);
+	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64 && Shadows.tier(p, st.r.key) >= 3) s.add(st.r.key); if (ChaosGem.isOut(p)) s.add("chaos"); if (OwnShadow.out(p)) s.add("shadow"); if (OwnElite.out(p)) s.add("vornsuit"); if (WorldEnd.isOut(p)) s.add(WorldEnd.KEY); if (CeruleanMaw.isOut(p)) s.add(CeruleanMaw.KEY); if (StarMage.isOut(p)) s.add(StarMage.KEY); if (Pipshark.isOut(p)) s.add(Pipshark.KEY); if (Chubby.isOut(p)) s.add(Chubby.KEY); if (GentleCreeper.isOut(p)) s.add(GentleCreeper.KEY); for (var sp : MythicPack.ALL) if (MythicPack.isOut(p, sp.key())) s.add(sp.key());
 		Town.House h = Town.of(p.getUUID()); if (h.chain > 0 && !h.chained.containsAll(s)) snap(p, "Somebody new's with you: the winning streak starts over."); }
 	/** 8.0, the owner: "shadow dread/elite vorn victories in succession can chain (assuming u use the same followers). 1 win = 1 level, 2 wins = 2 levels, up to 5 wins in a row = 5 levels for the followers u kept using. Dying breaks the chain. So does fleeing a fight u started. using any 1 different follower ... also breaks the chain. The chain is shared between vorn elite and shadows" */
 	static void snap(ServerPlayer p, String why) { Town.House h = Town.of(p.getUUID()); if (h.chain == 0) return; h.chain = 0; h.chained.clear(); Town.touch(); p.sendSystemMessage(Component.literal(why).withColor(0xC08080)); }
@@ -380,7 +407,11 @@ public final class Duel {
 		java.util.Set<String> s = WITH.remove(p.getUUID()); if (s == null || s.isEmpty() || p.isRemoved()) return; net.minecraft.network.chat.MutableComponent out = Component.literal("Bond level up! ").withColor(0xFFE066); int n = 0; Town.House h = Town.of(p.getUUID()); int win = h.chain = Math.min(5, h.chain + 1); h.chained = new java.util.HashSet<>(s); Town.touch();
 		for (String k : s) {
 			Bonds.Memo m = Bonds.of(p.getUUID(), k); int l = Roster.bondLevel(m.pts); if (l + 1 >= Roster.bondAt.length) continue; int to = Math.min(Roster.bondAt.length - 1, l + win), more = Math.max(1, Roster.bondAt[to] - Roster.bondAt[l]); if (Roster.bondLevel(m.pts + more) < to) more = Roster.bondAt[to] - m.pts; Life.S st = null; for (Life.S q : Life.crew(p)) if (q.r.key.equals(k)) st = q;
-			if (st != null) Memory.gain(st, more); else Bonds.gain(p.getUUID(), k, more); String who = k.equals("chaos") ? "The Gem of Chaos" : k.equals("shadow") ? "The Shadow" : k.equals("vornsuit") ? "The Vorn Suit" : k.equals(WorldEnd.KEY) ? "World's End" : k.equals(CeruleanMaw.KEY) ? "The Cerulean Maw" : k.equals(StarMage.KEY) ? "Lyra" : k.equals(Pipshark.KEY) ? "Chomping Pipshark" : k.equals(Chubby.KEY) ? "Chubby" : k.equals(GentleCreeper.KEY) ? "Sir Sizzle" : Roster.get(k) == null ? k : Roster.get(k).name; int col = k.equals("chaos") ? 0xC084FC : k.equals("shadow") ? 0xE04060 : k.equals("vornsuit") ? 0x5CFF70 : k.equals(WorldEnd.KEY) ? 0xE8D48A : k.equals(CeruleanMaw.KEY) ? CeruleanMaw.COLOR : k.equals(StarMage.KEY) ? StarMage.COLOR : k.equals(Pipshark.KEY) ? Pipshark.COLOR : k.equals(Chubby.KEY) ? Chubby.COLOR : k.equals(GentleCreeper.KEY) ? GentleCreeper.COLOR : Roster.get(k) == null ? 0xFFFFFF : Roster.get(k).col; out.append(Component.literal((n++ == 0 ? "" : ", ") + who + " ").withColor(col)).append(Component.literal("" + Roster.bondLevel(m.pts)).withColor(0xFFFFFF));
+			if (st != null) Memory.gain(st, more); else Bonds.gain(p.getUUID(), k, more);
+			var mp = MythicPack.byKey(k);
+			String who = k.equals("chaos") ? "The Gem of Chaos" : k.equals("shadow") ? "The Shadow" : k.equals("vornsuit") ? "The Vorn Suit" : k.equals(WorldEnd.KEY) ? "World's End" : k.equals(CeruleanMaw.KEY) ? "The Cerulean Maw" : k.equals(StarMage.KEY) ? "Lyra" : k.equals(Pipshark.KEY) ? "Chomping Pipshark" : k.equals(Chubby.KEY) ? "Chubby" : k.equals(GentleCreeper.KEY) ? "Sir Sizzle" : mp != null ? mp.name() : Roster.get(k) == null ? k : Roster.get(k).name;
+			int col = k.equals("chaos") ? 0xC084FC : k.equals("shadow") ? 0xE04060 : k.equals("vornsuit") ? 0x5CFF70 : k.equals(WorldEnd.KEY) ? 0xE8D48A : k.equals(CeruleanMaw.KEY) ? CeruleanMaw.COLOR : k.equals(StarMage.KEY) ? StarMage.COLOR : k.equals(Pipshark.KEY) ? Pipshark.COLOR : k.equals(Chubby.KEY) ? Chubby.COLOR : k.equals(GentleCreeper.KEY) ? GentleCreeper.COLOR : mp != null ? mp.color() : Roster.get(k) == null ? 0xFFFFFF : Roster.get(k).col;
+			out.append(Component.literal((n++ == 0 ? "" : ", ") + who + " ").withColor(col)).append(Component.literal("" + Roster.bondLevel(m.pts)).withColor(0xFFFFFF));
 		}
 		for (Life.S q : Life.crew(p)) if (!s.contains(q.r.key) && q.f.isAlive() && q.f.distanceTo(p) < 48) Memory.gain(q, 6);
 		if (n > 0) { p.sendSystemMessage(out); p.sendSystemMessage(Component.literal(win >= 5 ? "Winning streak: 5. That's the most there is: 5 levels each win, for as long as you keep it." : "Winning streak: " + win + ". Win the next one with the same followers for " + (win + 1) + " levels each. Dying, running, or bringing somebody new ends it.").withColor(0xFFB04A)); Life.at(p, "playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.8 0.9"); }

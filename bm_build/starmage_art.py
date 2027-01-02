@@ -172,70 +172,63 @@ def make_atlas(pal: dict, expr: str = "calm"):
     page = rgba(pal["page"])
     white = (255, 255, 255, 255)
 
-    # 1. [0..15, 0..15] Cute Expressive Face!
-    rect(0, 0, 16, 16, skin)
-    # Soft chin/edge shading
+    # 1. [0..15, 0..15] 8.3i: CECIL-STYLE DARK HOOD FACE CAVITY!
+    # Face concealed in velvety midnight shadow under her hood, with big cutesy bright
+    # golden-yellow eyes + tiny white sparkles, rosy pink blush cheeks, and a cute little smile!
+    void_bg   = (14, 10, 24, 255)
+    void_edge = (24, 16, 40, 255)
+    eye_yel   = (255, 224, 64, 255)
+    eye_gold  = (244, 178, 28, 255)
+    eye_hi    = (255, 248, 178, 255)
+    blush_dk  = (216, 98, 134, 255)
+    blush_lt  = (248, 136, 168, 255)
+    smile_c   = (255, 212, 192, 255)
+
+    rect(0, 0, 16, 16, void_bg)
     for x in range(16):
-        put(x, 15, skin_sh)
-        put(x, 0, hair_sh)
+        put(x, 0, void_edge); put(x, 15, void_edge)
     for y in range(16):
-        put(0, y, skin_sh)
-        put(15, y, skin_sh)
-    # Cute sweeping bangs across forehead (y=0..4)
-    for x in range(16):
-        bang_h = 3 if x in (6, 7, 8, 9) else (4 if x in (3, 4, 5, 10, 11, 12) else 5)
-        for y in range(bang_h):
-            c = hair_hi if y == 1 and x % 3 == 0 else (hair_sh if y == bang_h - 1 else hair)
-            put(x, y, c)
-    # Side locks framing cheeks
-    for y in range(4, 13):
-        put(0, y, hair_sh); put(1, y, hair)
-        put(15, y, hair_sh); put(14, y, hair)
+        put(0, y, void_edge); put(15, y, void_edge)
 
-    # Eyes (left x=3..6, right x=9..12, y=6..10)
+    # Eyes (left x=3..6, right x=9..12, y=6..10) — glowing cute yellow eyes with tiny white sparkles!
     if expr == "blink":
-        for x in (3, 4, 5, 6, 9, 10, 11, 12):
-            put(x, 8, ed)
-        put(3, 9, ed); put(12, 9, ed)
+        for x0 in (3, 9):
+            put(x0, 8, eye_gold); put(x0 + 1, 9, eye_yel); put(x0 + 2, 9, eye_yel); put(x0 + 3, 8, eye_gold)
     elif expr == "happy":
-        # Joyful curved ^_^ eyes!
+        # Joyful curved ^_^ bright yellow giggle eyes!
         for x0 in (3, 9):
-            put(x0, 9, ed); put(x0 + 1, 8, ed); put(x0 + 2, 8, ed); put(x0 + 3, 9, ed)
-            put(x0 + 1, 7, hair_sh); put(x0 + 2, 7, hair_sh)
+            put(x0, 9, eye_gold); put(x0 + 1, 7, eye_yel); put(x0 + 2, 7, eye_yel); put(x0 + 3, 9, eye_gold)
+            put(x0 + 1, 8, eye_hi); put(x0 + 2, 8, eye_hi)
+            put(x0 + 1, 6, white)  # tiny happy sparkle
     else:
-        # Big sparkling starlight eyes (calm / cast)
         for x0 in (3, 9):
-            # Upper lash line
+            # Rounded cute yellow glowing eyes
+            put(x0 + 1, 6, eye_gold); put(x0 + 2, 6, eye_gold)
             for dx in range(4):
-                put(x0 + dx, 6, ed)
-            # Iris fill
-            for dy in (7, 8, 9):
-                for dx in range(4):
-                    c = ed if dy == 7 else (eg if (expr == "cast" and dy == 8 and dx in (1, 2)) else em)
-                    put(x0 + dx, dy, c)
-            # Bottom golden star-gleam + crisp white upper highlight
-            put(x0 + 1, 9, eg); put(x0 + 2, 9, eg)
+                put(x0 + dx, 7, eye_yel)
+                put(x0 + dx, 8, eye_yel)
+                put(x0 + dx, 9, eye_hi if dx in (1, 2) else eye_gold)
+            put(x0 + 1, 10, eye_gold); put(x0 + 2, 10, eye_gold)
+            # Crisp white starlight sparkles inside each yellow eye!
             put(x0 + 1, 7, white)
+            put(x0 + 2, 9, white)
             if expr == "cast":
-                put(x0 + 2, 8, white)
-            else:
                 put(x0 + 2, 7, white)
-            # Tiny sclera edge
-            put(x0, 9, white if x0 == 3 else em)
-            put(x0 + 3, 9, white if x0 == 9 else em)
 
-    # Rosy blush cheeks
-    put(2, 10, blush); put(3, 10, lerp(skin, blush, 0.6))
-    put(12, 10, lerp(skin, blush, 0.6)); put(13, 10, blush)
-    # Cute little smile (or excited open "o" when casting/happy)
+    # Soft rosy blush glowing gently in the hood shadow
+    put(2, 10, blush_dk); put(3, 10, blush_lt); put(4, 10, blush_dk)
+    put(11, 10, blush_dk); put(12, 10, blush_lt); put(13, 10, blush_dk)
+
+    # Cute little smile peeking out in the shadow!
     if expr == "happy":
-        put(7, 12, (215, 110, 125, 255)); put(8, 12, (215, 110, 125, 255))
-        put(6, 11, skin_sh); put(9, 11, skin_sh)
+        # Open giggling 'D' / 'w' smile!
+        put(6, 11, smile_c); put(7, 12, smile_c); put(8, 12, smile_c); put(9, 11, smile_c)
+        put(7, 11, blush_lt); put(8, 11, blush_lt)
     elif expr == "cast":
-        put(7, 12, (210, 100, 120, 255)); put(8, 12, (210, 100, 120, 255))
-        put(7, 13, (175, 75, 95, 255)); put(8, 13, (175, 75, 95, 255))
+        put(7, 11, smile_c); put(8, 11, smile_c)
+        put(7, 12, blush_lt); put(8, 12, blush_lt)
     else:
-        put(7, 12, (195, 118, 118, 255)); put(8, 12, (195, 118, 118, 255))
+        put(6, 11, blush_dk); put(7, 12, smile_c); put(8, 12, smile_c); put(9, 11, blush_dk)
 
     # 2. [16..31, 0..15] Skin + side hair texture
     rect(16, 0, 32, 16, skin)
@@ -426,33 +419,36 @@ def build_body_elements():
     return els
 
 def build_head_elements():
-    # Centered around [8, 8, 8] (pivot at bottom of head, y=2..14)
+    # 8.3i: CECIL-STYLE DEEP HOOD + BOUNCY PONYTAIL STICKING OUT BACK!
+    # Centered around [8, 8, 8], face recessed inside deep dark hood shadow (with glowing yellow sparkling eyes!)
     els = []
-    # Cute rounded anime-MC head cube (face on NORTH = -Z, matching MC Display yaw)
-    els.append(box(4.2, 3.0, 4.2, 11.8, 10.6, 11.8, "hair",
-                   faces={"north": "face", "east": "skin", "west": "skin"}))
-    # Cute twin braids framing her face & shoulders!
-    els.append(box(2.8, 0.2, 5.4, 4.4, 8.4, 7.2, "hair"))
-    els.append(box(11.6, 0.2, 5.4, 13.2, 8.4, 7.2, "hair"))
-    els.append(box(2.7, 1.4, 5.3, 4.5, 2.5, 7.3, "ribbon"))
-    els.append(box(11.5, 1.4, 5.3, 13.3, 2.5, 7.3, "ribbon"))
-    # Oversized Cecil-style starry hooded cowl wrapping around head (open at front so cute face shines!)
-    els.append(box(3.2, 2.6, 3.6, 12.8, 4.2, 12.6, "hood"))   # cozy lower hood rim
-    els.append(box(2.6, 3.8, 4.6, 4.4, 11.6, 12.8, "hood"))   # left hood side
-    els.append(box(11.6, 3.8, 4.6, 13.4, 11.6, 12.8, "hood")) # right hood side
-    els.append(box(3.2, 3.6, 11.4, 12.8, 11.8, 13.2, "hood")) # hood back
-    els.append(box(2.8, 10.4, 3.0, 13.2, 12.6, 13.0, "hood")) # hood crown overhang
-    # Gold trimmed front brim around face opening!
-    els.append(box(2.9, 10.2, 2.6, 13.1, 11.4, 3.5, "gold"))
-    els.append(box(2.5, 4.0, 3.8, 3.5, 11.2, 4.8, "gold"))
-    els.append(box(12.5, 4.0, 3.8, 13.5, 11.2, 4.8, "gold"))
+    # Recessed dark hood face interior (face on NORTH = -Z, slightly emissive so sparkling yellow eyes glow in the dark!)
+    els.append(box(4.2, 3.4, 4.4, 11.8, 10.8, 11.6, "hood",
+                   faces={"north": "face"}, emit=7))
+    # Deep Cecil-style enclosing hood shell (projects forward to shadow her face!)
+    els.append(box(3.0, 2.6, 3.0, 13.0, 4.2, 12.8, "hood"))   # cozy lower hood collar rim
+    els.append(box(2.4, 3.6, 2.8, 4.4, 12.0, 13.0, "hood"))   # deep left hood cheek wall
+    els.append(box(11.6, 3.6, 2.8, 13.6, 12.0, 13.0, "hood")) # deep right hood cheek wall
+    els.append(box(3.0, 3.4, 11.4, 13.0, 12.2, 13.4, "hood")) # hood back
+    els.append(box(2.6, 10.6, 2.2, 13.4, 13.0, 13.2, "hood")) # deep overhanging Cecil brow!
+    els.append(box(3.4, 11.2, 1.8, 12.6, 12.6, 3.2, "hood", rot=rot_spec([8, 12.0, 3.2], "x", -15)))  # angled brow lip
+    # Gold trimmed front hood arch
+    els.append(box(2.7, 10.4, 2.0, 13.3, 11.3, 2.7, "gold"))
+    els.append(box(2.3, 3.8, 2.5, 3.2, 11.2, 3.3, "gold"))
+    els.append(box(12.8, 3.8, 2.5, 13.7, 11.2, 3.3, "gold"))
     # Jaunty pointed mage hood cone tilting playfully back (3 stepped tiers!)
-    els.append(box(4.2, 12.0, 5.0, 11.8, 15.6, 13.0, "hood", rot=rot_spec([8, 12.0, 9.0], "x", 15)))
-    els.append(box(5.4, 15.0, 7.2, 10.6, 18.4, 13.4, "hood", rot=rot_spec([8, 15.0, 10.5], "x", 22.5)))
-    els.append(box(6.6, 17.6, 9.8, 9.4, 20.6, 13.6, "hood", rot=rot_spec([8, 17.6, 11.8], "x", 30)))
+    els.append(box(4.2, 12.4, 5.2, 11.8, 15.8, 13.2, "hood", rot=rot_spec([8, 12.4, 9.2], "x", 15)))
+    els.append(box(5.4, 15.2, 7.4, 10.6, 18.6, 13.6, "hood", rot=rot_spec([8, 15.2, 10.6], "x", 22.5)))
+    els.append(box(6.6, 17.8, 9.8, 9.4, 20.6, 13.8, "hood", rot=rot_spec([8, 17.8, 11.8], "x", 30)))
     # Dangling golden star charm at tip of pointed hood!
-    els.append(box(7.3, 18.8, 12.8, 8.7, 20.4, 14.2, "gold"))
-    els.append(box(7.6, 17.4, 13.0, 8.4, 18.8, 13.8, "star", emit=10))
+    els.append(box(7.3, 18.8, 13.0, 8.7, 20.4, 14.4, "gold"))
+    els.append(box(7.6, 17.4, 13.2, 8.4, 18.8, 14.0, "star", emit=10))
+    # CUTE BOUNCY PONYTAIL STICKING OUT FROM UNDER THE BACK OF THE HOOD!
+    els.append(box(6.6, 6.2, 12.8, 9.4, 8.4, 14.6, "ribbon"))  # cute pink/gold star hair-tie scrunchy!
+    els.append(box(7.4, 6.8, 14.4, 8.6, 8.0, 15.0, "star", emit=8))  # tiny star pin on hair-tie
+    els.append(box(6.2, 4.4, 13.8, 9.8, 8.6, 17.2, "hair", rot=rot_spec([8, 7.2, 13.8], "x", -22.5)))  # puffy upper ponytail
+    els.append(box(6.5, 1.0, 15.4, 9.5, 5.6, 18.4, "hair", rot=rot_spec([8, 5.2, 16.0], "x", -15)))    # cascading mid ponytail
+    els.append(box(7.0, -1.2, 16.4, 9.0, 2.0, 18.6, "hair", rot=rot_spec([8, 1.8, 17.0], "x", -8)))    # bouncy tapered tail tip!
     return els
 
 def build_armr_elements():
@@ -634,37 +630,38 @@ def make_portrait_32():
                 p(x, y, gold)
     p(15, 11, gold_h); p(16, 11, gold_h)
 
-    # Face interior (x=8..23, y=12..26)
+    # 8.3i: Dark Cecil-style hooded face interior (x=8..23, y=12..26) with bright sparkling yellow eyes, rosy blush & cute smile!
+    void_bg = (14, 10, 24, 255)
+    void_e  = (26, 18, 44, 255)
+    yel     = (255, 226, 68, 255)
+    yel_d   = (240, 174, 26, 255)
+    yel_h   = (255, 250, 184, 255)
     for y in range(12, 27):
         for x in range(8, 24):
-            p(x, y, skin_s if (y == 26 or x in (8, 23)) else skin)
+            p(x, y, void_e if (y in (12, 26) or x in (8, 23)) else void_bg)
 
-    # Cute lavender bangs & side locks
-    for x in range(8, 24):
-        bh = 15 if 13 <= x <= 18 else (16 if 10 <= x <= 21 else 17)
-        for y in range(12, bh):
-            p(x, y, hair_h if (y == 13 and x % 3 == 0) else (hair_s if y == bh - 1 else hair))
-    for y in range(15, 28):
-        p(8, y, hair_s); p(9, y, hair)
-        p(22, y, hair); p(23, y, hair_s)
-    # Tiny pink braid ribbons at bottom
-    p(8, 27, rib); p(9, 27, rib); p(22, 27, rib); p(23, 27, rib)
+    # Cute bouncing ponytail peeking out the side-back of the hood!
+    for y in range(17, 28):
+        for x in range(25, 30):
+            if (y == 17 and x > 27) or (y == 27 and x < 27):
+                continue
+            p(x, y, hair_h if (x == 26 and y % 3 == 0) else (hair_s if x == 29 else hair))
+    p(25, 18, rib); p(26, 18, rib); p(26, 19, gold_h)
 
-    # Big sparkling starlight eyes (left x=10..13, right x=18..21, y=17..21)
+    # Big cutesy glowing yellow eyes with tiny white sparkles! (left x=10..13, right x=18..21, y=17..21)
     for x0 in (10, 18):
+        p(x0 + 1, 17, yel_d); p(x0 + 2, 17, yel_d)
         for dx in range(4):
-            p(x0 + dx, 17, eye_d)
-            p(x0 + dx, 18, eye_d if dx in (0, 3) else eye_m)
-            p(x0 + dx, 19, eye_m)
-            p(x0 + dx, 20, eye_m)
-            p(x0 + dx, 21, eye_g if dx in (1, 2) else eye_m)
-        p(x0 + 1, 18, white); p(x0 + 2, 18, white)
-        p(x0 + 1, 19, white)
+            p(x0 + dx, 18, yel)
+            p(x0 + dx, 19, yel)
+            p(x0 + dx, 20, yel_h if dx in (1, 2) else yel_d)
+        p(x0 + 1, 21, yel_d); p(x0 + 2, 21, yel_d)
+        p(x0 + 1, 18, white); p(x0 + 2, 20, white)  # twin cute sparkles!
 
-    # Rosy cheeks & cute smile
+    # Rosy cheeks & cute little smile glowing in the hood shadow
     p(9, 22, blush); p(10, 22, blush)
     p(21, 22, blush); p(22, 22, blush)
-    p(15, 24, (205, 118, 126, 255)); p(16, 24, (205, 118, 126, 255))
+    p(14, 23, blush); p(15, 24, (255, 212, 192, 255)); p(16, 24, (255, 212, 192, 255)); p(17, 23, blush)
 
     # Cute gold collar star brooch at bottom center
     p(15, 28, gold); p(16, 28, gold); p(15, 27, gold_h); p(16, 27, gold_h)

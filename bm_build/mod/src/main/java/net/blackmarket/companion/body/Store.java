@@ -175,6 +175,21 @@ public final class Store {
 					patched.add(l);
 				}
 				ls = patched;
+			} else if (path.startsWith("p274/pose/") || path.startsWith("cs/p274/pose/")) {
+				// 8.3i: Fix Trivyrn wing quaternion sign-flips (negative w causing backwards 360° wing spins between idle & flight/attacks)
+				List<String> patched = new ArrayList<>(ls.size());
+				for (String l : ls) patched.add(normalizeQuatW(l));
+				ls = patched;
+			} else if (path.equals("p274/anim/0")) {
+				// 8.3i: Make Trivyrn's idle cycle fluid & alive instead of freezing for 5 seconds between poses
+				List<String> patched = new ArrayList<>(ls.size());
+				for (String l : ls) {
+					l = l.replace("#300 bm.rng", "#180 bm.rng")
+						.replace("matches 100 run", "matches 60 run")
+						.replace("matches 200 run", "matches 120 run");
+					patched.add(l);
+				}
+				ls = patched;
 			} else if (path.equals("p19/surge_at")) {
 				// 8.2i: Overworld Blood Moon surge rift mobs (zombie/skeleton/spider) convert into Blood Moon mobs instead of staying plain vanilla.
 				List<String> patched = new ArrayList<>(ls.size() + 9);
@@ -217,6 +232,28 @@ public final class Store {
 		return new net.minecraft.commands.functions.PlainTextFunction<>(id, List.copyOf(es));
 	}
 	private static final boolean NORIG = Boolean.getBoolean("bmcompanion.norig");      // (an A/B: every line the game's)
+
+	private static final java.util.regex.Pattern QUAT_PAT = java.util.regex.Pattern.compile(
+		"left_rotation:\\[\\s*(-?[0-9.eE+-]+)f?\\s*,\\s*(-?[0-9.eE+-]+)f?\\s*,\\s*(-?[0-9.eE+-]+)f?\\s*,\\s*(-?[0-9.eE+-]+)f?\\s*\\]"
+	);
+
+	/** 8.3i: Ensure quaternion w >= 0 so ItemDisplay slerp always takes the shortest arc (fixes Trivyrn's 360° wing flip). */
+	private static String normalizeQuatW(String line) {
+		if (!line.contains("left_rotation:")) return line;
+		var m = QUAT_PAT.matcher(line);
+		if (!m.find()) return line;
+		try {
+			float x = Float.parseFloat(m.group(1));
+			float y = Float.parseFloat(m.group(2));
+			float z = Float.parseFloat(m.group(3));
+			float w = Float.parseFloat(m.group(4));
+			if (w >= 0f) return line;
+			String rep = String.format(java.util.Locale.ROOT, "left_rotation:[%.5ff,%.5ff,%.5ff,%.5ff]", -x, -y, -z, -w);
+			return m.replaceFirst(java.util.regex.Matcher.quoteReplacement(rep));
+		} catch (Exception ignored) {
+			return line;
+		}
+	}
 
 	public static int size() { return count(); }
 

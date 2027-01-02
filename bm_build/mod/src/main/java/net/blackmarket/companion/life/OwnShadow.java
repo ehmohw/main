@@ -60,15 +60,15 @@ public final class OwnShadow {
 	private static final Map<String, String> STEM = new HashMap<>();
 	static String stem(String pre, String m) { String q = STEM.computeIfAbsent(pre + m, k -> { for (String t : new String[] { m, m.replaceFirst("^(fit|fitl)_[a-z0-9]+_", "").replaceFirst("^(relax|suit|casual|waist|pj)_", "") }) for (String w = t; w.length() > 2; w = w.substring(0, w.lastIndexOf('_'))) { if (Seat.has(pre + w)) return w; if (w.lastIndexOf('_') < 2) break; } return ""; }); return q.isEmpty() ? null : q; }
 	/** how big it stands: the wicked ones and the great ones loom (the owner: "make some shadow followers really scary/menacing (like the villain ones and large ones - apophiss, omega, vexis..)") */
-	private static final Map<String, Float> LOOM = Map.ofEntries(Map.entry("apo", 1.9f), Map.entry("omega", 1.8f), Map.entry("vexis", 1.6f), Map.entry("kw", 1.65f), Map.entry("sovereign", 1.7f), Map.entry("bloo", 1.6f), Map.entry("rex", 1.7f), Map.entry("talus", 1.7f), Map.entry("trivyrn", 1.6f), Map.entry("axiom", 1.4f), Map.entry("lightbringer", 1.45f), Map.entry("demo", 1.35f), Map.entry("ratking", 1.35f), Map.entry("count", 1.25f), Map.entry("stalker", 1.25f), Map.entry("tul", 1.2f), Map.entry("bones", 1.4f));
-	/** a form, as it was seen: "emma:eth", "axiom:mega" (the owner: "shadow followers can copy ethereal/wraithfire forms. they can also copy mega axiom... they don't play!") */
+	private static final Map<String, Float> LOOM = Map.ofEntries(Map.entry("apo", 1.9f), Map.entry("omega", 1.8f), Map.entry("vexis", 1.6f), Map.entry("kw", 1.65f), Map.entry("sovereign", 1.7f), Map.entry("bloo", 1.6f), Map.entry("rex", 1.7f), Map.entry("talus", 1.7f), Map.entry("trivyrn", 1.6f), Map.entry("axiom", 1.4f), Map.entry("lightbringer", 1.45f), Map.entry("demo", 1.35f), Map.entry("ratking", 1.35f), Map.entry("count", 1.25f), Map.entry("stalker", 1.25f), Map.entry("tul", 1.2f), Map.entry("bones", 1.4f), Map.entry("worldsend", 1.35f), Map.entry("maw", 1.35f), Map.entry("brasswork", 1.3f), Map.entry("bloop", 1.2f), Map.entry("chubby", 1.15f), Map.entry("kitsy", 1.15f));
+	/** a form, as it was seen: "emma:eth", "axiom:mega", "axiom:wf" (the owner: "shadow followers can copy ethereal/wraithfire forms. they can also copy mega axiom... they don't play!") */
 	private static final class Cut { String m, d; float[] t, l, r, s; }
-	private static String form(ServerPlayer p, Life.S st) { return st.r.key.equals("axiom") ? Grip.mega(st.f) ? "mega" : "" : Forms.of(p, st); }
+	private static String form(ServerPlayer p, Life.S st) { return st.r.key.equals("axiom") ? Grip.mega(st.f) ? "mega" : Grip.fire(st.f) ? "wf" : "" : Forms.of(p, st); }
 	/** (every five seconds) whatever form one of yours is in, stood still: your shadow's looking */
 	private static void study(ServerPlayer p) {
 		for (Life.S st : Life.crew(p)) {
 			String f = form(p, st), k = st.r.key + ":" + f; if (f.isEmpty() || of(p).forms.containsKey(k) || st.moveTo != null || !st.sat.isEmpty() || st.lying != 0 || Life.now < st.gestureEnds || st.f.isInSittingPose() || st.f.getDeltaMovement().horizontalDistanceSqr() > .001 || !(net.blackmarket.companion.body.Bodies.of(st.f) instanceof net.blackmarket.companion.body.Bodies.Body b)) continue;
-			List<Cut> l = new java.util.ArrayList<>(); Quaternionf back = new Quaternionf().rotationY(st.f.yBodyRot * (float) Math.PI / 180); for (Display d : b.parts) if (d instanceof Display.ItemDisplay i && !d.isRemoved() && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier id && !Shadows.twin(id.getPath()).isEmpty()) {
+			List<Cut> l = new java.util.ArrayList<>(); Quaternionf back = new Quaternionf().rotationY(st.f.yBodyRot * (float) Math.PI / 180); for (Display d : b.parts) if (d instanceof Display.ItemDisplay i && !d.isRemoved() && i.getItemStack().get(DataComponents.ITEM_MODEL) instanceof Identifier id) {
 				Transformation x = DisplayAccess.bm$transformation(d.getEntityData()); if (x.scale().x() < .05f) continue; Quaternionf own = new Quaternionf().rotationY(-d.getYRot() * (float) Math.PI / 180); Vec3 q = d.position().subtract(st.f.position()); Vector3f t = own.transform(new Vector3f(x.translation())).add((float) q.x, (float) q.y, (float) q.z); back.transform(t); Quaternionf a = new Quaternionf(back).mul(own).mul(new Quaternionf(x.leftRotation())); Quaternionf z = new Quaternionf(x.rightRotation());
 				Cut c = new Cut(); c.m = id.getPath(); c.d = i.getItemTransform().name(); c.t = new float[] { t.x, t.y, t.z }; c.l = new float[] { a.x, a.y, a.z, a.w }; c.r = new float[] { z.x, z.y, z.z, z.w }; c.s = new float[] { x.scale().x(), x.scale().y(), x.scale().z() }; l.add(c); }
 			if (l.size() < 4 || l.size() > 45) continue; of(p).forms.put(k, l); save(); if (has(p)) p.sendSystemMessage(Component.literal("The Shadow has seen " + label(k) + ". It could stand like that.").withColor(0xE04060).withStyle(q -> q.withItalic(true)));
@@ -82,8 +82,40 @@ public final class OwnShadow {
 			h.bits.add(k); top = Math.max(top, k.t.y); if (k.role.startsWith("armr")) h.shR = new Vector3f(k.t); if (k.role.startsWith("arml")) h.shL = new Vector3f(k.t); if (k.role.startsWith("leg")) h.hip.put(k.role.substring(3).replaceAll("_.*", ""), new Vector3f(k.t)); if (h.eyes == null && eyesOf(k.model) instanceof String e) { h.eyes = e; h.head = h.bits.size() - 1; } }
 		h.tall = top + .35f; h.real = true; return h;
 	}
-	/** who it could be: anybody you've ever had with you ("They can choose from any follower you've recruited"), and any form it's seen */
-	static List<String> could(ServerPlayer p) { if (shape("emma") == null) return List.of(); var l = new java.util.LinkedHashSet<String>(); for (var i : net.blackmarket.companion.body.Crew.everyone()) if (!i.key().equals(KEY) && SHAPES.containsKey(i.key()) && (of(p).shapes.contains(i.key()) || Bonds.peek(p.getUUID(), i.key()) instanceof Bonds.Memo m && (m.pts > 0 || m.met >= 0))) l.add(i.key()); l.addAll(of(p).shapes); l.addAll(of(p).forms.keySet()); return List.copyOf(l); }
+	/** who it could be: anybody you've ever had with you ("They can choose from any follower you've recruited"), including all Java-native Legendaries/Mythicals once unlocked, and any form it's seen */
+	static List<String> could(ServerPlayer p) {
+		if (shape("emma") == null) return List.of();
+		var l = new java.util.LinkedHashSet<String>();
+		for (var i : net.blackmarket.companion.body.Crew.everyone()) {
+			if (!i.key().equals(KEY) && SHAPES.containsKey(i.key()) && (of(p).shapes.contains(i.key()) || Bonds.peek(p.getUUID(), i.key()) instanceof Bonds.Memo m && (m.pts > 0 || m.met >= 0))) l.add(i.key());
+		}
+		// 8.3i: Guarantee all Java-native followers are mimickable the moment the player has unlocked them!
+		if (WorldEnd.owns(p) && SHAPES.containsKey(WorldEnd.KEY)) l.add(WorldEnd.KEY);
+		if (CeruleanMaw.owns(p) && SHAPES.containsKey(CeruleanMaw.KEY)) l.add(CeruleanMaw.KEY);
+		if (StarMage.owns(p) && SHAPES.containsKey(StarMage.KEY)) l.add(StarMage.KEY);
+		if (Pipshark.owns(p) && SHAPES.containsKey(Pipshark.KEY)) l.add(Pipshark.KEY);
+		if (Chubby.owns(p) && SHAPES.containsKey(Chubby.KEY)) l.add(Chubby.KEY);
+		if (GentleCreeper.owns(p) && SHAPES.containsKey(GentleCreeper.KEY)) l.add(GentleCreeper.KEY);
+		for (var sp : MythicPack.ALL) if (MythicPack.owns(p, sp.key()) && SHAPES.containsKey(sp.key())) l.add(sp.key());
+		if (ChaosGem.onWheel(p) && SHAPES.containsKey("chaos")) l.add("chaos");
+		if (OwnElite.owns(p) && SHAPES.containsKey(OwnElite.KEY)) l.add(OwnElite.KEY);
+		l.addAll(of(p).shapes);
+		l.addAll(of(p).forms.keySet());
+		return List.copyOf(l);
+	}
+	/** 8.3i: Returns unlocked Ethereal/Wraithfire/Mega forms (both captured snapshots and unlocked progression forms) for wild Dread Shadow selection. */
+	static List<String> unlockedSpecialForms(ServerPlayer p) {
+		var out = new java.util.LinkedHashSet<String>(of(p).forms.keySet());
+		if (p.entityTags().contains("bm.wfh")) {
+			if (Bonds.peek(p.getUUID(), "emma") instanceof Bonds.Memo m && (m.pts > 0 || m.met >= 0)) out.add("emma:wf");
+			if (Bonds.peek(p.getUUID(), "axiom") instanceof Bonds.Memo m && (m.pts > 0 || m.met >= 0)) out.add("axiom:wf");
+		}
+		for (Life.S st : Life.crew(p)) {
+			String f = form(p, st);
+			if (!f.isEmpty()) out.add(st.r.key + ":" + f);
+		}
+		return List.copyOf(out);
+	}
 	private static Vector3f v3(com.google.gson.JsonArray a) { return new Vector3f(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()); }
 	private static Quaternionf q4(com.google.gson.JsonArray a) { return new Quaternionf(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat(), a.get(3).getAsFloat()); }
 
@@ -113,7 +145,17 @@ public final class OwnShadow {
 		Puppet(ServerLevel lv, ServerPlayer p, String key, Vec3 at, boolean pure) {
 			this.pure = pure; drip.pure = pure; if (key.equals("capshun") || key.equals("kettle")) drip.girth = .16f;
 			this.key = key; h = shape(p, key); was = at; int c = key.indexOf(':'); loom = h.real ? 1.05f : LOOM.getOrDefault(c < 0 ? key : key.substring(0, c), 1f); big = .3f; d = new Display.ItemDisplay[h.bits.size()];
-			for (int i = 0; i < d.length; i++) { Bit b = h.bits.get(i); String tw = Shadows.twin(b.model); if (pure) tw = tw.replaceFirst("^dsk_", "dsp_"); d[i] = Shadows.show(lv, at, tw.isEmpty() ? "dsh_drip" : tw, 1, 0); if (tw.isEmpty()) d[i].setItemStack(ItemStack.EMPTY); d[i].setItemTransform(b.d); ((DisplayAccess) d[i]).bm$setBrightness(pure ? new net.minecraft.util.Brightness(13, 15) : new net.minecraft.util.Brightness(0, 0)); if (body < 0 && Belly.of(b.model) != null) body = i; }
+			for (int i = 0; i < d.length; i++) {
+				Bit b = h.bits.get(i);
+				String tw = Shadows.twin(b.model);
+				if (pure && !tw.isEmpty()) tw = tw.replaceFirst("^dsk_", "dsp_");
+				// 8.3i: If a newly added follower has no prebaked dsk_* dark twin, fall back to its own model at pitch-black Brightness(0,0) (or luminous when purified)!
+				String useModel = tw.isEmpty() ? b.model : tw;
+				d[i] = Shadows.show(lv, at, useModel, 1, 0);
+				d[i].setItemTransform(b.d);
+				((DisplayAccess) d[i]).bm$setBrightness(pure ? new net.minecraft.util.Brightness(13, 15) : new net.minecraft.util.Brightness(0, 0));
+				if (body < 0 && Belly.of(b.model) != null) body = i;
+			}
 			if (pure) { halo = Shadows.show(lv, at, "dsp__halo", .01f, 0); ((DisplayAccess) halo).bm$setBrightness(new net.minecraft.util.Brightness(15, 15)); }
 			if (h.eyes != null) { eyes = Shadows.show(lv, at, (pure ? "dsp_eyes_" : "dsh_eyes_") + h.eyes, 1, 0); eyes.setItemTransform(h.bits.get(h.head).d); }
 		}

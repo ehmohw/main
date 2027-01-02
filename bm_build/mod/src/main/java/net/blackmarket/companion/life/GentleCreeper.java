@@ -254,21 +254,67 @@ public final class GentleCreeper {
 
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
 			if (level.isClientSide() || hand != InteractionHand.MAIN_HAND || !(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
-			// RECRUITMENT: Any Charged Creeper (including one created with a Channeling Trident!)
+			// 8.3i: Multi-step Gentleman's Tea & Lightning Nerve Trial on ANY Charged Creeper (including Channeling Trident!)
 			if (entity instanceof Creeper cr && cr.isPowered() && cr.isAlive() && !owns(sp)) {
 				ItemStack held = sp.getMainHandItem();
-				boolean treat = held.is(Items.SUGAR) || held.is(Items.COOKIE) || held.is(Items.SWEET_BERRIES) || held.is(Items.GLOW_BERRIES) || held.is(Items.GUNPOWDER);
-				if (treat || (held.isEmpty() && sp.isShiftKeyDown())) {
-					if (treat && !sp.getAbilities().instabuild) held.shrink(1);
+				if (!cr.entityTags().contains("bm.cr_courted")) {
+					boolean tea = held.is(Items.COOKIE) || held.is(Items.CAKE) || held.is(Items.PUMPKIN_PIE) || held.is(Items.GOLDEN_APPLE);
+					if (tea) {
+						if (!sp.getAbilities().instabuild) held.shrink(1);
+						cr.setSwellDir(-1);
+						cr.addTag("bm.cr_courted");
+						cr.setCustomName(txt("Distinguished Charged Creeper", COLOR, true));
+						if (level instanceof ServerLevel sl) {
+							sl.playSound(null, cr.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 1.35f);
+							sl.sendParticles(DUST_GOLD, cr.getX(), cr.getY() + 1.1, cr.getZ(), 24, 0.5, 0.6, 0.5, 0.03);
+							sp.sendSystemMessage(txt("\u2726 Sir Sizzle lowers his fuse politely! ", COLOR, true)
+								.append(txt("\"Splendid pastry! Now stand your ground through 3 polite static salutes without striking me, then present a Gold Ingot or Diamond while bowing (Sneak + Right-Click)!\"", 0xD8F8E0, false)));
+							for (int pulse = 1; pulse <= 3; pulse++) {
+								final int fp = pulse;
+								Duo.later(pulse * 24, () -> {
+									if (!cr.isAlive() || cr.isRemoved() || !sp.isAlive() || sp.level() != sl) return;
+									cr.setSwellDir(-1);
+									sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, cr.getX(), cr.getY() + 1.0, cr.getZ(), 28, 1.2, 0.6, 1.2, 0.16);
+									sl.playSound(null, cr.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 0.85f, 1.1f + fp * 0.12f);
+									if (sp.distanceTo(cr) <= 9.0) {
+										sp.hurtServer(sl, sl.damageSources().magic(), 2.0f);
+										if (fp == 3) {
+											cr.addTag("bm.cr_proved");
+											sl.sendParticles(DUST_GOLD, cr.getX(), cr.getY() + 1.4, cr.getZ(), 32, 0.6, 0.6, 0.6, 0.04);
+											sp.sendSystemMessage(txt("\u2726 Splendid nerve! ", COLOR, true)
+												.append(txt("Now Sneak + Right-Click him with a Gold Ingot or Diamond to present his monocle!", 0xFFE680, false)));
+										}
+									} else {
+										sp.sendOverlayMessage(txt("Too far! Stay within 9 blocks for Sir Sizzle's static salute (" + fp + "/3)!", 0xFFAA66, false));
+									}
+								});
+							}
+						}
+						return InteractionResult.SUCCESS;
+					}
+					if (sp.isShiftKeyDown()) {
+						sp.sendOverlayMessage(txt("Offer this Charged Creeper a Cookie, Cake, Pumpkin Pie, or Golden Apple to begin Sir Sizzle's trial!", COLOR, false));
+						return InteractionResult.SUCCESS;
+					}
+				} else if (!cr.entityTags().contains("bm.cr_proved")) {
+					cr.setSwellDir(-1);
+					sp.sendOverlayMessage(txt("Stand your ground within 9 blocks while Sir Sizzle completes his 3 polite static salutes!", 0xFFE680, false));
+					return InteractionResult.SUCCESS;
+				} else if (sp.isShiftKeyDown() && (held.is(Items.GOLD_INGOT) || held.is(Items.DIAMOND))) {
+					if (!sp.getAbilities().instabuild) held.shrink(1);
 					cr.setSwellDir(-1);
 					Vec3 at = cr.position();
 					cr.discard();
 					if (level instanceof ServerLevel sl) {
 						sl.sendParticles(DUST_SPARK, at.x, at.y + 1.0, at.z, 36, 0.6, 0.7, 0.6, 0.04);
 						sl.sendParticles(DUST_GOLD, at.x, at.y + 1.3, at.z, 22, 0.5, 0.5, 0.5, 0.03);
-						sl.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 1.4f);
+						sl.playSound(null, BlockPos.containing(at), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0f, 1.25f);
 					}
 					grantTo(sp, true);
+					return InteractionResult.SUCCESS;
+				} else {
+					cr.setSwellDir(-1);
+					sp.sendOverlayMessage(txt("Sneak + Right-Click with a Gold Ingot or Diamond to present Sir Sizzle's golden monocle!", 0xFFE680, false));
 					return InteractionResult.SUCCESS;
 				}
 			}

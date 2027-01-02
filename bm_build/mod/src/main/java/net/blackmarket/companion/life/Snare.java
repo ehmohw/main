@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
  * to do heavy damage to that follower. This immobilizer attack has a decent cool down so it cannot be spammed."
  * A mire near a Dread Shadow or an Elite of the Vorn: a second's warning, a tentacle, and one of yours is off the ground. Two good hits on the tentacle, by you, and it lets go. Leave it, and its master comes over (ripe) and takes its time (blow): near enough half of all it has. Whoever's leader it is keeps the cooldown.
  */
-final class Snare {
+public final class Snare {
 	private static final int WARN = 24, SHAKE = 34, RIPE = 70, LATE = 200;
 	private static final Set<String> HUGE = Set.of("apo", "kw", "axiom", "omega", "rex", "bones", "talus", "dragon", "sovereign", "vexis", "ferro", "lantern", "tul");
 	private static final List<Snare> ALL = new ArrayList<>();
@@ -54,6 +54,12 @@ final class Snare {
 	private boolean own; private float share = .45f; private String hex; private final net.minecraft.world.entity.Display.ItemDisplay[] plate = new net.minecraft.world.entity.Display.ItemDisplay[2]; private int blows, blowAt;
 	/** it's holding somebody up by itself: it's slow, and it's open */
 	boolean busy() { return own && held && !done; }
+	/** 8.3i: True if this follower is currently ensnared by a Mire, Dread Shadow, or Elite Vorn (blocks Rat Pack recall rubber-banding). */
+	public static boolean isHeld(Entity e) {
+		if (e == null) return false;
+		for (Snare s : ALL) if (!s.done && s.held && s.st != null && s.st.f == e) return true;
+		return false;
+	}
 	/** (Duel) a blow on whoever's doing the holding */
 	static void felt(LivingEntity e, ServerPlayer q) { for (Snare s : List.copyOf(ALL)) if (s.own && s.held && !s.done && s.boss == e && Life.now - s.blowAt > 8) { s.blowAt = Life.now; if (++s.blows >= 3) { q.sendOverlayMessage(Component.literal(s.name + " is free!").withColor(0xFFE08A)); s.let(true); s.thanks(); } else q.sendOverlayMessage(Component.literal(s.blows == 1 ? "Its grip's slipping! Keep hitting it!" : "Once more!").withColor(0xFFE08A)); } }
 	private void thanks() { Duo.later(16, () -> { if (st.f.isAlive() && Dangers.has(st.r.key, "sn.free")) Words.say(p, st.f, Dangers.word(st.r.key, "sn.free"), Chatter.Kind.URGENT, "happy", "cheer"); }); }

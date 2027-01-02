@@ -14,14 +14,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 8.3e: Smooth 60 FPS client-side procedural animator for Chubby, the Snowman (Mythical #83).
- * Reads synced CustomData {cb: role (1..6), st: stateBits}:
- *   1 = body  (goofy bouncy waddle, joyful hip-wiggle dance jig, powerful forward lunge in Buff combat!)
- *   2 = head  (jolly head-bob, ecstatic dance nod, fierce battle glare when buffed up!)
- *   3 = hat   (tall black mistletoe tophat that tips & bounces playfully during dances!)
- *   4 = armr  (cheerful wave / dance swing in Kind form; HUGE muscular biceps flex & heavy mace smash in Buff form!)
- *   5 = arml  (happy jazz-hand dance swing in Kind form; muscular snow-arm power-flex & guard in Buff form!)
- *   6 = staff (large glowing Star Staff twirling joyfully when dancing; swung aggressively like a heavy Star-Mace in combat!)
+ * 8.3i: Joint-locked 60 FPS procedural animator for Chubby, the Snowman (Mythical #83).
+ * Uses shared root * tr * localJoint so parts NEVER separate during idle, dancing, or combat!
+ * In Buff combat mode (ST_BUFF), Chubby hunches into a menacing frost-brawler stance with
+ * heavy breathing heaves, fierce forward glare, flexed muscular snow-arms, and huge overhead mace slams!
  */
 public final class ChubbyAnim {
 	private ChubbyAnim() {}
@@ -66,21 +62,19 @@ public final class ChubbyAnim {
 		Ease e = EASE.get(id);
 		if (e == null) { e = new Ease(); e.now = e.from = state; EASE.put(id, e); }
 		if (e.now != state) { e.from = e.now; e.now = state; e.at = t; }
-		float over = ((e.from ^ e.now) & ST_BUFF) != 0 ? 7f : ((e.now & (ST_ATK | ST_ULT)) != 0 ? 3.5f : 8f);
+		float over = ((e.from ^ e.now) & ST_BUFF) != 0 ? 6f : ((e.now & (ST_ATK | ST_ULT)) != 0 ? 3.5f : 8f);
 		float k = (t - e.at) / over;
-		Matrix4f to = pose(role, state, t);
-		if (to == null) return tr;
+
+		Matrix4f m = compose(tr.getMatrix(), role, state, t);
 		if (k >= 0f && k < 1f) {
 			k = k * k * (3f - 2f * k);
-			Matrix4f from = pose(role, e.from, t);
-			if (from != null) {
-				to = new Matrix4f(new Transformation(from).slerp(new Transformation(to), k).getMatrix());
-			}
+			Matrix4f fromM = compose(tr.getMatrix(), role, e.from, t);
+			m = new Matrix4f(new Transformation(fromM).slerp(new Transformation(m), k).getMatrix());
 		}
-		return new Transformation(to.mul(tr.getMatrix()));
+		return new Transformation(m);
 	}
 
-	private static Matrix4f pose(int role, int state, float t) {
+	private static Matrix4f compose(org.joml.Matrix4fc base, int role, int state, float t) {
 		boolean sit   = (state & ST_SIT) != 0;
 		boolean walk  = (state & ST_WALK) != 0;
 		boolean atk   = (state & ST_ATK) != 0;
@@ -89,73 +83,81 @@ public final class ChubbyAnim {
 		boolean buff  = (state & ST_BUFF) != 0;
 		boolean ult   = (state & ST_ULT) != 0;
 
-		float hop = sit ? -0.10f
-			: ult ? 0.36f * (float) Math.abs(Math.sin(t * 0.25f))
-			: dance ? 0.16f * (float) Math.abs(Math.sin(t * 0.42f))
-			: happy ? 0.13f * (float) Math.abs(Math.sin(t * 0.40f))
-			: walk ? 0.08f * (float) Math.abs(Math.sin(t * 0.38f))
-			: 0.025f * (float) Math.sin(t * 0.11f);
-		float waddle = dance ? 12f * D * (float) Math.sin(t * 0.42f)
-			: walk ? 8f * D * (float) Math.sin(t * 0.38f)
-			: 2f * D * (float) Math.sin(t * 0.09f);
-		float lean = ult ? 14f * D : (atk ? 16f * D : (buff ? 6f * D : 0f));
+		// 1. Shared whole-body root motion (applied identically to EVERY part so zero parts ever separate!)
+		float hop = sit ? -0.08f
+			: ult ? 0.30f * (float) Math.abs(Math.sin(t * 0.28f))
+			: dance ? 0.14f * (float) Math.abs(Math.sin(t * 0.42f))
+			: happy ? 0.11f * (float) Math.abs(Math.sin(t * 0.40f))
+			: walk ? (buff ? 0.06f : 0.07f) * (float) Math.abs(Math.sin(t * (buff ? 0.44f : 0.38f)))
+			: buff ? 0.025f * (float) Math.sin(t * 0.22f)
+			: 0.018f * (float) Math.sin(t * 0.10f);
+		float waddle = dance ? 9f * D * (float) Math.sin(t * 0.42f)
+			: walk ? (buff ? 5f : 7f) * D * (float) Math.sin(t * 0.38f)
+			: buff ? 2.5f * D * (float) Math.sin(t * 0.20f)
+			: 1.5f * D * (float) Math.sin(t * 0.09f);
+		float lean = ult ? 16f * D : (atk ? 18f * D : (buff ? 11f * D : 0f));
+		float buffScale = (buff && role == 1) ? (1.04f + 0.025f * (float) Math.sin(t * 0.26f)) : 1.0f;
 
-		return switch (role) {
-			case 1 -> new Matrix4f() // Plump snowman body
-				.translate(0f, hop, 0f)
-				.rotate(new Quaternionf().rotateX(lean).rotateZ(waddle));
-			case 2 -> { // Head
-				float tilt = dance ? -14f * D * (float) Math.sin(t * 0.42f) : (happy ? 10f * D * (float) Math.sin(t * 0.36f) : 3f * D * (float) Math.sin(t * 0.08f));
-				float nod = ult ? -12f * D : (buff ? 5f * D : 2f * D * (float) Math.cos(t * 0.12f));
-				yield new Matrix4f()
-					.translate(0f, hop, 0f)
-					.rotate(new Quaternionf().rotateX(nod).rotateZ(tilt));
+		Matrix4f root = new Matrix4f()
+			.translate(0f, hop, 0f)
+			.rotate(new Quaternionf().rotateX(lean).rotateZ(waddle));
+
+		// 2. Local joint transform around the part's OWN center/pivot (NEVER detaches from body!)
+		Matrix4f local = new Matrix4f();
+		switch (role) {
+			case 1 -> {
+				if (buffScale != 1f) local.scale(buffScale, 1.0f, buffScale);
 			}
-			case 3 -> { // Tall black mistletoe tophat (extra playful bounce during dances!)
-				float hatPop = dance ? hop + 0.08f * (float) Math.abs(Math.sin(t * 0.42f - 0.5f)) : hop;
-				float hatTip = dance ? -18f * D * (float) Math.sin(t * 0.42f - 0.3f) : (happy ? -10f * D : 0f);
-				yield new Matrix4f()
-					.translate(0f, hatPop, 0f)
-					.rotate(new Quaternionf().rotateX(hatTip).rotateZ(waddle * 1.2f));
+			case 2 -> { // Head — jolly tilt in kind mode, fierce menacing low glare in buff mode!
+				float tilt = buff ? 3f * D * (float) Math.sin(t * 0.25f)
+					: dance ? -10f * D * (float) Math.sin(t * 0.42f)
+					: happy ? 8f * D * (float) Math.sin(t * 0.36f)
+					: 2.5f * D * (float) Math.sin(t * 0.08f);
+				float nod = ult ? -10f * D : (buff ? 8f * D : 1.5f * D * (float) Math.cos(t * 0.11f));
+				local.rotate(new Quaternionf().rotateX(nod).rotateZ(tilt));
 			}
-			case 4 -> { // Right arm (waves happily / swings HUGE muscular arm for Star-Mace smash!)
-				float swingX = ult ? -115f * D + 145f * D * (float) Math.abs(Math.sin(t * 0.32f))
-					: atk ? -85f * D + 115f * D * (float) Math.abs(Math.sin(t * 0.62f))
-					: dance ? -48f * D + 36f * D * (float) Math.sin(t * 0.42f)
-					: happy ? -55f * D + 24f * D * (float) Math.sin(t * 0.45f)
-					: buff ? -28f * D + 12f * D * (float) Math.sin(t * 0.22f)
-					: walk ? 22f * D * (float) Math.sin(t * 0.38f)
-					: -10f * D + 5f * D * (float) Math.sin(t * 0.12f);
-				float flexZ = buff ? -18f * D : -8f * D;
-				yield new Matrix4f()
-					.translate(0f, hop, 0f)
-					.rotate(new Quaternionf().rotateX(swingX).rotateZ(flexZ));
+			case 3 -> { // Tophat — stays planted on head, cute bounce only during dance/happy!
+				float pop = dance ? 0.045f * (float) Math.abs(Math.sin(t * 0.42f - 0.4f)) : 0f;
+				float tip = dance ? -12f * D * (float) Math.sin(t * 0.42f - 0.3f) : (buff ? 7f * D : 0f);
+				local.translate(0f, pop, 0f).rotate(new Quaternionf().rotateX(tip));
 			}
-			case 5 -> { // Left arm (jazz-hands dance / muscular snow-bicep power flex!)
-				float swingX = ult ? -75f * D + 30f * D * (float) Math.sin(t * 0.35f)
-					: atk ? -48f * D + 28f * D * (float) Math.cos(t * 0.58f)
-					: dance ? -48f * D - 36f * D * (float) Math.sin(t * 0.42f)
-					: happy ? -50f * D + 22f * D * (float) Math.cos(t * 0.45f)
-					: buff ? -36f * D + 10f * D * (float) Math.cos(t * 0.22f)
-					: walk ? -22f * D * (float) Math.sin(t * 0.38f)
-					: -8f * D + 5f * D * (float) Math.cos(t * 0.12f);
-				float flexZ = buff ? 22f * D : 8f * D;
-				yield new Matrix4f()
-					.translate(0f, hop, 0f)
-					.rotate(new Quaternionf().rotateX(swingX).rotateZ(flexZ));
+			case 4 -> { // Right arm — waves joyfully, or flexes & slams Star-Mace menacingly in Buff mode!
+				float swingX = ult ? -120f * D + 150f * D * (float) Math.abs(Math.sin(t * 0.34f))
+					: atk ? -95f * D + 130f * D * (float) Math.abs(Math.sin(t * 0.65f))
+					: dance ? -42f * D + 32f * D * (float) Math.sin(t * 0.42f)
+					: happy ? -48f * D + 22f * D * (float) Math.sin(t * 0.45f)
+					: buff ? -38f * D + 14f * D * (float) Math.sin(t * 0.24f)
+					: walk ? 18f * D * (float) Math.sin(t * 0.38f)
+					: -6f * D + 4f * D * (float) Math.sin(t * 0.11f);
+				float flexZ = buff ? -16f * D : -5f * D;
+				float armBulk = buff ? 1.12f : 1.0f;
+				local.rotate(new Quaternionf().rotateX(swingX).rotateZ(flexZ)).scale(armBulk, armBulk, armBulk);
 			}
-			case 6 -> { // Large Glowing Star Staff / Heavy Star-Mace!
-				float swingX = ult ? -125f * D + 155f * D * (float) Math.abs(Math.sin(t * 0.32f))
-					: atk ? -95f * D + 135f * D * (float) Math.abs(Math.sin(t * 0.62f))
-					: dance ? -25f * D + 26f * D * (float) Math.sin(t * 0.42f)
-					: buff ? -35f * D + 12f * D * (float) Math.sin(t * 0.22f)
-					: -6f * D + 4f * D * (float) Math.sin(t * 0.12f);
+			case 5 -> { // Left arm — jazz hands in dance, massive clenched brawler guard in Buff mode!
+				float swingX = ult ? -70f * D + 28f * D * (float) Math.sin(t * 0.35f)
+					: atk ? -55f * D + 26f * D * (float) Math.cos(t * 0.60f)
+					: dance ? -42f * D - 32f * D * (float) Math.sin(t * 0.42f)
+					: happy ? -44f * D + 20f * D * (float) Math.cos(t * 0.45f)
+					: buff ? -48f * D + 12f * D * (float) Math.cos(t * 0.24f)
+					: walk ? -18f * D * (float) Math.sin(t * 0.38f)
+					: -6f * D + 4f * D * (float) Math.cos(t * 0.11f);
+				float flexZ = buff ? 20f * D : 5f * D;
+				float armBulk = buff ? 1.12f : 1.0f;
+				local.rotate(new Quaternionf().rotateX(swingX).rotateZ(flexZ)).scale(armBulk, armBulk, armBulk);
+			}
+			case 6 -> { // Star Staff / Heavy Star-Mace!
+				float swingX = ult ? -125f * D + 155f * D * (float) Math.abs(Math.sin(t * 0.34f))
+					: atk ? -100f * D + 140f * D * (float) Math.abs(Math.sin(t * 0.65f))
+					: dance ? -22f * D + 24f * D * (float) Math.sin(t * 0.42f)
+					: buff ? -42f * D + 14f * D * (float) Math.sin(t * 0.24f)
+					: -5f * D + 3f * D * (float) Math.sin(t * 0.11f);
 				float spinY = dance ? t * 0.22f : 0f;
-				yield new Matrix4f()
-					.translate(0f, hop, 0f)
-					.rotate(new Quaternionf().rotateX(swingX).rotateY(spinY).rotateZ(buff ? -14f * D : -6f * D));
+				float maceBulk = buff ? 1.18f : 1.0f;
+				local.rotate(new Quaternionf().rotateX(swingX).rotateY(spinY).rotateZ(buff ? -14f * D : -4f * D))
+					.scale(maceBulk, maceBulk, maceBulk);
 			}
-			default -> null;
-		};
+			default -> {}
+		}
+		return root.mul(base).mul(local);
 	}
 }

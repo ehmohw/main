@@ -271,6 +271,7 @@ public final class Crew {
 				net.blackmarket.companion.life.Pipshark.dismissAllFor(p);
 				net.blackmarket.companion.life.Chubby.dismissAllFor(p);
 				net.blackmarket.companion.life.GentleCreeper.dismissAllFor(p);
+		net.blackmarket.companion.life.MythicPack.dismissAllFor(p);
 				run(s, p, "function bm:p179/w/sendall", "tag @s remove bm.pwreo");
 				hud(s);
 			}

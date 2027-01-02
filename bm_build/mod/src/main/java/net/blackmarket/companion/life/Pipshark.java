@@ -232,6 +232,8 @@ public final class Pipshark {
 		UUID hitboxId;
 		float yaw;
 		int tick;
+		int stage;
+		final List<UUID> ambush = new ArrayList<>();
 		WildEncounter(ServerLevel lv, UUID player, Vec3 anchor, float yaw) {
 			this.level = lv; this.player = player; this.anchor = anchor; this.yaw = yaw;
 		}
@@ -787,14 +789,85 @@ public final class Pipshark {
 			if (inter.getUUID().equals(e.getValue().hitboxId)) { match = e.getValue(); ownerKey = e.getKey(); break; }
 		}
 		if (match == null) { inter.discard(); return InteractionResult.SUCCESS; }
-		if (!hasSawtoothToken(p) && !owns(p)) {
-			p.sendOverlayMessage(txt("Pipshark peeks shyly — carry the Sawtooth Token (inventory or Rat Pack) to earn its trust!", COLOR, false));
+		// 8.3i: Multi-step Kaiju-caliber Abyssal Schooling Trial!
+		if (match.stage == 0) {
+			if (!hasSawtoothToken(p) && !owns(p)) {
+				p.sendOverlayMessage(txt("Pipshark peeks shyly — carry the Sawtooth Token (inventory or Rat Pack) to earn its trust!", COLOR, false));
+				return InteractionResult.SUCCESS;
+			}
+			int fish = countFish(p);
+			int pris = countPrism(p);
+			if (fish < 8 || pris < 4) {
+				p.sendSystemMessage(txt("\u2726 Pipshark circles warily! ", COLOR, true)
+					.append(txt("Prove you can feed the whole school: bring ", 0xA8E8F4, false))
+					.append(txt("8 Raw Fish (Cod/Salmon/Tropical) + 4 Prismarine Shards/Crystals (or 1 Heart of the Sea)", 0xFFE680, true))
+					.append(txt(" and right-click it — then prepare for an Abyssal Ambush!", 0xA8E8F4, false)));
+				return InteractionResult.SUCCESS;
+			}
+			if (!p.getAbilities().instabuild) { consumeFish(p, 8); consumePrism(p, 4); }
+			match.stage = 1;
+			match.level.playSound(null, BlockPos.containing(match.anchor), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.PLAYERS, 0.7f, 1.35f);
+			match.level.sendParticles(ParticleTypes.SPLASH, match.anchor.x, match.anchor.y + 0.6, match.anchor.z, 55, 1.5, 0.8, 1.5, 0.25);
+			for (int i = 0; i < 4; i++) {
+				double a = i * (Math.PI * 0.5);
+				Mob foe = (i < 2 ? EntityTypes.GUARDIAN : EntityTypes.DROWNED).create(match.level, EntitySpawnReason.EVENT);
+				if (foe != null) {
+					foe.setPos(match.anchor.x + Math.cos(a) * 5.0, match.anchor.y + 0.5, match.anchor.z + Math.sin(a) * 5.0);
+					foe.setCustomName(txt(i < 2 ? "Abyssal School-Guard" : "Trench Raider", 0x4CE4F2, false));
+					foe.addTag("bm.seen");
+					foe.setTarget(p);
+					match.level.addFreshEntity(foe);
+					match.ambush.add(foe.getUUID());
+				}
+			}
+			p.sendSystemMessage(txt("\u2726 THE ABYSSAL SCHOOL SURGES! ", COLOR, true)
+				.append(txt("Defeat the 4 deep-sea guardians to prove you can swim with the Leviathan, then click Pipshark!", 0xC8F6FF, false)));
 			return InteractionResult.SUCCESS;
+		}
+		if (match.stage == 1) {
+			final WildEncounter fm = match;
+			long alive = fm.ambush.stream().filter(id -> { Entity e = fm.level.getEntity(id); return e != null && e.isAlive(); }).count();
+			if (alive > 0) {
+				p.sendOverlayMessage(txt("Defeat the " + alive + " remaining Abyssal guardian(s) to earn Pipshark's trust!", 0xFFE680, false));
+				return InteractionResult.SUCCESS;
+			}
+			match.stage = 2;
 		}
 		WILD.remove(ownerKey);
 		cleanupWild(match);
 		grantTo(p, true);
 		return InteractionResult.SUCCESS;
+	}
+
+	private static int countFish(ServerPlayer p) {
+		int c = 0;
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+			ItemStack s = p.getInventory().getItem(i);
+			if (s.is(Items.COD) || s.is(Items.SALMON) || s.is(Items.TROPICAL_FISH)) c += s.getCount();
+		}
+		return c;
+	}
+	private static int countPrism(ServerPlayer p) {
+		int c = 0;
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+			ItemStack s = p.getInventory().getItem(i);
+			if (s.is(Items.PRISMARINE_SHARD) || s.is(Items.PRISMARINE_CRYSTALS)) c += s.getCount();
+			else if (s.is(Items.HEART_OF_THE_SEA)) c += s.getCount() * 8;
+		}
+		return c;
+	}
+	private static void consumeFish(ServerPlayer p, int rem) {
+		for (int i = 0; i < p.getInventory().getContainerSize() && rem > 0; i++) {
+			ItemStack s = p.getInventory().getItem(i);
+			if (s.is(Items.COD) || s.is(Items.SALMON) || s.is(Items.TROPICAL_FISH)) { int t = Math.min(rem, s.getCount()); s.shrink(t); rem -= t; }
+		}
+	}
+	private static void consumePrism(ServerPlayer p, int rem) {
+		for (int i = 0; i < p.getInventory().getContainerSize() && rem > 0; i++) {
+			ItemStack s = p.getInventory().getItem(i);
+			if (s.is(Items.PRISMARINE_SHARD) || s.is(Items.PRISMARINE_CRYSTALS)) { int t = Math.min(rem, s.getCount()); s.shrink(t); rem -= t; }
+			else if (s.is(Items.HEART_OF_THE_SEA)) { s.shrink(1); rem = 0; }
+		}
 	}
 
 	private static void cleanupWild(WildEncounter we) {
@@ -830,8 +903,10 @@ public final class Pipshark {
 				if (now - LAST_WILD_ATTEMPT.getOrDefault(p.getUUID(), -9999L) > 2400L) {
 					LAST_WILD_ATTEMPT.put(p.getUUID(), now);
 					String bio = p.level().getBiome(p.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
-					boolean watery = bio.contains("ocean") || bio.contains("river") || bio.contains("beach") || p.level().isRaining() || p.isInWater();
-					if (watery && ThreadLocalRandom.current().nextInt(100) < 28) {
+					long tod = p.level().getDefaultClockTime() % 24000L;
+					boolean deepOcean = bio.contains("deep") && bio.contains("ocean");
+					boolean nightOrStorm = p.level().isRaining() || tod >= 13000L;
+					if (deepOcean && nightOrStorm && ThreadLocalRandom.current().nextInt(100) < 12) {
 						startWildEncounter(p, false);
 					}
 				}
@@ -980,10 +1055,14 @@ public final class Pipshark {
 			ps.yaw = w.getYRot();
 		}
 
-		// Ambient bubbles / aura
-		if (pr.particles && ps.tick % (ps.school ? 5 : 14) == 0) {
-			double rad = ps.school ? 1.2 : 0.45;
-			sl.sendParticles(ParticleTypes.BUBBLE_POP, w.getX(), w.getY() + (ps.school ? 1.1 : 0.7), w.getZ(), ps.school ? 4 : 1, rad, 0.4, rad, 0.02);
+		// Ambient bubbles & menacing abyssal leviathan pressure aura in School mode!
+		if (pr.particles && ps.tick % (ps.school ? 4 : 14) == 0) {
+			double rad = ps.school ? 1.35 : 0.45;
+			sl.sendParticles(ParticleTypes.BUBBLE_POP, w.getX(), w.getY() + (ps.school ? 1.1 : 0.7), w.getZ(), ps.school ? 6 : 1, rad, 0.45, rad, 0.04);
+			if (ps.school) {
+				sl.sendParticles(DUST_DEEP, w.getX(), w.getY() + 0.65, w.getZ(), 8, 1.1, 0.4, 1.1, 0.03);
+				sl.sendParticles(ParticleTypes.SQUID_INK, w.getX(), w.getY() + 0.75, w.getZ(), 3, 0.85, 0.35, 0.85, 0.02);
+			}
 			if (pr.auraOwned && pr.auraOn) {
 				sl.sendParticles(DUST_AQUA, w.getX(), w.getY() + 1.0, w.getZ(), 3, rad, 0.5, rad, 0.02);
 			}

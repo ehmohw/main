@@ -121,6 +121,22 @@ public final class EntranceVfx {
 				sl.playSound(null, bp, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.55f, 1.45f);
 				sl.playSound(null, bp, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85f, 1.55f);
 			}
+			case "weevil" -> {
+				sl.playSound(null, bp, SoundEvents.NOTE_BLOCK_BANJO.value(), SoundSource.PLAYERS, 0.9f, 1.35f);
+				sl.playSound(null, bp, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.8f, 1.2f);
+			}
+			case "bloop" -> {
+				sl.playSound(null, bp, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 1.0f, 0.55f);
+				sl.playSound(null, bp, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.PLAYERS, 0.9f, 0.8f);
+			}
+			case "kitsy" -> {
+				sl.playSound(null, bp, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.95f, 1.5f);
+				sl.playSound(null, bp, SoundEvents.FOX_AMBIENT, SoundSource.PLAYERS, 0.8f, 1.15f);
+			}
+			case "brasswork" -> {
+				sl.playSound(null, bp, SoundEvents.PISTON_EXTEND, SoundSource.PLAYERS, 0.85f, 1.25f);
+				sl.playSound(null, bp, SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.65f, 1.45f);
+			}
 		}
 	}
 
@@ -139,6 +155,10 @@ public final class EntranceVfx {
 			case "pipshark"  -> sl.playSound(null, bp, SoundEvents.DOLPHIN_SPLASH, SoundSource.PLAYERS, 0.85f, 1.45f);
 			case "chubby"    -> sl.playSound(null, bp, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.85f, 1.5f);
 			case "creeper"   -> sl.playSound(null, bp, SoundEvents.CREEPER_PRIMED, SoundSource.PLAYERS, 0.45f, 1.75f);
+			case "weevil"    -> sl.playSound(null, bp, SoundEvents.NOTE_BLOCK_BANJO.value(), SoundSource.PLAYERS, 0.85f, 0.95f);
+			case "bloop"     -> sl.playSound(null, bp, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.95f, 0.65f);
+			case "kitsy"     -> sl.playSound(null, bp, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85f, 1.7f);
+			case "brasswork" -> sl.playSound(null, bp, SoundEvents.PISTON_CONTRACT, SoundSource.PLAYERS, 0.85f, 1.1f);
 		}
 		return true;
 	}
@@ -258,6 +278,29 @@ public final class EntranceVfx {
 					lv.sendParticles(SPARK, p.x + Math.cos(ang) * r, p.y + 0.9, p.z + Math.sin(ang) * r, 3, 0.1, 0.2, 0.1, 0.02);
 					lv.sendParticles(EMER, p.x, p.y + 1.0, p.z, 2, 0.35, 0.45, 0.35, 0.02);
 				}
+			}
+			case "weevil" -> {
+				double r = 1.1 * (1.0 - u * 0.4);
+				lv.sendParticles(GOLD, p.x + Math.cos(ang) * r, p.y + 0.4 + u * 1.1, p.z + Math.sin(ang) * r, 2, 0.08, 0.08, 0.08, 0.01);
+				lv.sendParticles(ParticleTypes.CHERRY_LEAVES, p.x, p.y + 1.2, p.z, 3, 0.45, 0.35, 0.45, 0.02);
+			}
+			case "bloop" -> {
+				double r = 0.6 + u * 2.2;
+				for (int i = 0; i < 6; i++) {
+					double th = ang + i * (Math.PI / 3.0);
+					lv.sendParticles(AQUA, p.x + Math.cos(th) * r, p.y + 0.55, p.z + Math.sin(th) * r, 1, 0.05, 0.05, 0.05, 0.01);
+				}
+				lv.sendParticles(ParticleTypes.BUBBLE_POP, p.x, p.y + 0.8, p.z, 4, 0.45, 0.4, 0.45, 0.04);
+			}
+			case "kitsy" -> {
+				double r = 1.4 * (1.0 - u * 0.35);
+				lv.sendParticles(ParticleTypes.CHERRY_LEAVES, p.x + Math.cos(ang) * r, p.y + 0.5 + u * 1.4, p.z + Math.sin(ang) * r, 3, 0.12, 0.12, 0.12, 0.01);
+				lv.sendParticles(ParticleTypes.END_ROD, p.x + Math.cos(ang + Math.PI) * r, p.y + 0.5 + u * 1.4, p.z + Math.sin(ang + Math.PI) * r, 2, 0.08, 0.08, 0.08, 0.02);
+			}
+			case "brasswork" -> {
+				lv.sendParticles(ParticleTypes.CLOUD, p.x, p.y + 0.4 + u * 1.2, p.z, 4, 0.35, 0.25, 0.35, 0.03);
+				lv.sendParticles(GOLD, p.x + Math.cos(ang) * 1.1, p.y + 0.9, p.z + Math.sin(ang) * 1.1, 3, 0.08, 0.12, 0.08, 0.01);
+				lv.sendParticles(ParticleTypes.FLAME, p.x, p.y + 0.8, p.z, 2, 0.25, 0.2, 0.25, 0.02);
 			}
 		}
 	}

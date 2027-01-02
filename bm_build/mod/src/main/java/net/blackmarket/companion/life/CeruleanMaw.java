@@ -224,7 +224,8 @@ public final class CeruleanMaw {
 		float yaw;
 		String pal = "std";
 		int tick;
-		int chompCd, volleyCd, wakeCd, chatterCd = 460;
+		int chompCd, volleyCd, wakeCd, anchorCd, swallowCd, swallowTick, chatterCd = 460;
+		UUID swallowedId;
 		int atkAnim, castAnim, happyAnim;
 		int lastSyncedState = -1;
 		String lastSyncedPal = "";
@@ -1147,6 +1148,9 @@ public final class CeruleanMaw {
 			if (ps.chompCd > 0) ps.chompCd--;
 			if (ps.volleyCd > 0) ps.volleyCd--;
 			if (ps.wakeCd > 0) ps.wakeCd--;
+			if (ps.anchorCd > 0) ps.anchorCd--;
+			if (ps.swallowCd > 0) ps.swallowCd--;
+			if (ps.swallowTick > 0) tickSwallow(sl, owner, w, ps);
 
 			if (ps.tick % 20 == 0 && owner.level() != w.level() && !w.isOrderedToSit()) { across.add(owner); continue; }
 			if (ps.tick % 20 == 0 && !ps.sailing && !w.isOrderedToSit() && !w.isPassenger() && owner.level() == sl) {
@@ -1247,6 +1251,41 @@ public final class CeruleanMaw {
 		}
 	}
 
+	private static void tickSwallow(ServerLevel sl, ServerPlayer owner, Wolf w, PetState ps) {
+		ps.swallowTick--;
+		Entity ent = ps.swallowedId != null ? sl.getEntity(ps.swallowedId) : null;
+		if (!(ent instanceof LivingEntity prey) || !prey.isAlive() || prey.isRemoved()) {
+			ps.swallowedId = null;
+			ps.swallowTick = 0;
+			return;
+		}
+		double rad = Math.toRadians(ps.yaw);
+		Vec3 mouth = w.position().add(-Math.sin(rad) * 0.9, 0.55, Math.cos(rad) * 0.9);
+		if (ps.swallowTick > 0) {
+			// Hold prey inside the ship's prow jaws while chomping!
+			prey.teleportTo(mouth.x, mouth.y, mouth.z);
+			prey.setDeltaMovement(Vec3.ZERO);
+			prey.resetFallDistance();
+			if (ps.swallowTick % 7 == 0) {
+				sl.playSound(null, w.blockPosition(), SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.95f, 0.62f);
+				sl.sendParticles(ParticleTypes.SPLASH, mouth.x, mouth.y + 0.35, mouth.z, 12, 0.45, 0.35, 0.45, 0.14);
+				sl.sendParticles(ParticleTypes.SNOWFLAKE, mouth.x, mouth.y + 0.35, mouth.z, 8, 0.4, 0.3, 0.4, 0.06);
+				HeroArts.dealFairDamage(sl, owner, prey, 9.0f, 9.0f);
+			}
+		} else {
+			// Spit out battered remains with a frothy sea-foam burp!
+			Vec3 spit = new Vec3(-Math.sin(rad), 0, Math.cos(rad)).scale(1.15).add(0, 0.48, 0);
+			prey.setDeltaMovement(spit);
+			HeroArts.dealFairDamage(sl, owner, prey, 12.0f, 10.0f);
+			sl.playSound(null, w.blockPosition(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.95f, 0.60f);
+			sl.playSound(null, w.blockPosition(), SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS, 0.9f, 0.85f);
+			sl.sendParticles(ParticleTypes.SPLASH, mouth.x, mouth.y + 0.5, mouth.z, 34, 0.7, 0.5, 0.7, 0.25);
+			sl.sendParticles(DUST_FROST, mouth.x, mouth.y + 0.5, mouth.z, 22, 0.6, 0.4, 0.6, 0.04);
+			if (!prey.isAlive()) { Bonds.gain(owner.getUUID(), KEY, 5); Bonds.touch(); }
+			ps.swallowedId = null;
+		}
+	}
+
 	// ================================================================ TIER III LEGENDARY COMBAT
 	private static void tickCombat(ServerLevel sl, ServerPlayer owner, Wolf w, PetState ps, int fmode) {
 		LivingEntity tgt = w.getTarget();
@@ -1274,7 +1313,88 @@ public final class CeruleanMaw {
 		double dist = w.distanceTo(tgt);
 		boolean boss = HeroArts.isBoss(tgt);
 
-		// 1. Ice-Jaw Chomp (close/mid-range bite!)
+		// 0. 8.3i: MAW DASH & SWALLOW WHOLE! Lunges onto a mob with prow jaws wide open, swallowing non-bosses whole inside the hull!
+		if (ps.swallowTick <= 0 && ps.swallowCd <= 0 && dist >= 2.5 && dist <= 13.0) {
+			ps.swallowCd = 200; // 10s
+			ps.atkAnim = 34;
+			ps.castAnim = 34;
+			Vec3 dashDir = tgt.position().subtract(w.position()).multiply(1, 0, 1);
+			if (dashDir.lengthSqr() > 0.01) {
+				Vec3 snap = tgt.position().subtract(dashDir.normalize().scale(1.2));
+				w.getNavigation().stop();
+				w.teleportTo(snap.x, Math.max(w.getY(), tgt.getY()), snap.z);
+				ps.yaw = (float) Math.toDegrees(Math.atan2(-dashDir.x, dashDir.z));
+			}
+			sl.playSound(null, w.blockPosition(), SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.PLAYERS, 1.0f, 0.58f);
+			sl.playSound(null, w.blockPosition(), SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS, 0.95f, 0.72f);
+			sl.sendParticles(ParticleTypes.SPLASH, tgt.getX(), tgt.getY() + 0.9, tgt.getZ(), 36, 0.9, 0.6, 0.9, 0.22);
+			sl.sendParticles(DUST_FROST, tgt.getX(), tgt.getY() + 0.9, tgt.getZ(), 24, 0.8, 0.5, 0.8, 0.04);
+			if (!boss) {
+				ps.swallowedId = tgt.getUUID();
+				ps.swallowTick = 30;
+				tgt.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 4, false, true, true));
+				HeroArts.dealFairDamage(sl, owner, tgt, 14.0f, 12.0f);
+			} else {
+				HeroArts.dealFairDamage(sl, owner, tgt, 20.0f, 14.5f);
+			}
+			return;
+		}
+
+		// 1. 8.3i: SWINGING CHAINED ANCHOR LAUNCH! Swings and hurls a spectral anchor on a glowing ice chain!
+		if (ps.anchorCd <= 0 && dist >= 4.5 && dist <= 16.0) {
+			ps.anchorCd = 135; // ~6.75s
+			ps.atkAnim = 24;
+			final LivingEntity aimTgt = tgt;
+			sl.playSound(null, w.blockPosition(), SoundEvents.IRON_GOLEM_ATTACK, SoundSource.PLAYERS, 0.9f, 0.68f);
+			sl.playSound(null, w.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 0.95f, 0.65f);
+			Vec3 start = w.position().add(0, 1.35, 0);
+			Vec3 end = aimTgt.position().add(0, aimTgt.getBbHeight() * 0.5, 0);
+			Display.ItemDisplay anc = EntityTypes.ITEM_DISPLAY.create(sl, EntitySpawnReason.EVENT);
+			if (anc != null) {
+				anc.setPos(start.x, start.y, start.z);
+				anc.setItemTransform(ItemDisplayContext.FIXED);
+				anc.setPosRotInterpolationDuration(2);
+				anc.addTag("bm.cm_proj");
+				ItemStack st = new ItemStack(Items.PAPER);
+				st.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "cm_cannonball"));
+				anc.setItemStack(st);
+				((DisplayAccess) anc).bm$setTransformation(new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(1.35f, 1.35f, 1.35f), new Quaternionf()));
+				((DisplayAccess) anc).bm$setBrightness(new net.minecraft.util.Brightness(15, 15));
+				sl.addFreshEntity(anc);
+				for (int step = 1; step <= 8; step++) {
+					final int fStep = step;
+					Duo.later(step, () -> {
+						if (anc.isRemoved() || !w.isAlive() || w.level() != sl) return;
+						Vec3 curEnd = aimTgt.isAlive() ? aimTgt.position().add(0, aimTgt.getBbHeight() * 0.5, 0) : end;
+						Vec3 shipOrigin = w.position().add(0, 1.35, 0);
+						double u = fStep / 8.0;
+						Vec3 pos = shipOrigin.lerp(curEnd, u).add(0, Math.sin(u * Math.PI) * 1.1, 0);
+						anc.setPos(pos.x, pos.y, pos.z);
+						anc.setYRot(fStep * 48f);
+						for (int c = 1; c <= 5; c++) {
+							Vec3 cp = shipOrigin.lerp(pos, c / 6.0);
+							sl.sendParticles(DUST_FROST, cp.x, cp.y, cp.z, 1, 0.04, 0.04, 0.04, 0);
+						}
+						if (fStep == 8) {
+							sl.playSound(null, BlockPos.containing(pos), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.75f, 0.78f);
+							sl.sendParticles(ParticleTypes.SNOWFLAKE, pos.x, pos.y, pos.z, 26, 0.7, 0.5, 0.7, 0.12);
+							sl.sendParticles(ParticleTypes.SPLASH, pos.x, pos.y, pos.z, 24, 0.7, 0.5, 0.7, 0.16);
+							for (LivingEntity f : HeroArts.eligibleFoes(owner, w, sl, pos, 3.6)) {
+								HeroArts.dealFairDamage(sl, owner, f, 18.0f, 13.0f);
+								if (!HeroArts.isBoss(f)) {
+									f.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 70, 2));
+									Vec3 pull = w.position().subtract(f.position()).multiply(1, 0, 1);
+									if (pull.lengthSqr() > 0.25) f.setDeltaMovement(pull.normalize().scale(0.72).add(0, 0.28, 0));
+								}
+							}
+							anc.discard();
+						}
+					});
+				}
+			}
+		}
+
+		// 2. Ice-Jaw Chomp (close/mid-range bite!)
 		if (dist <= 4.6 && ps.chompCd <= 0) {
 			ps.chompCd = 42;
 			ps.atkAnim = 18;

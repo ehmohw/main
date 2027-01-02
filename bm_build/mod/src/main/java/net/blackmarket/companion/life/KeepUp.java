@@ -121,6 +121,7 @@ public final class KeepUp {
 			case Pipshark.KEY -> { if (!Pipshark.isOut(p)) Pipshark.summonPet(p); }
 			case Chubby.KEY -> { if (!Chubby.isOut(p)) Chubby.summonPet(p); }
 			case GentleCreeper.KEY -> { if (!GentleCreeper.isOut(p)) GentleCreeper.summonPet(p); }
+			case MythicPack.KEY_WEEVIL, MythicPack.KEY_BLOOP, MythicPack.KEY_KITSY, MythicPack.KEY_BRASS -> { if (!MythicPack.isOut(p, key)) MythicPack.summonPet(p, key); }
 			default -> {}
 		}
 	}
@@ -144,10 +145,15 @@ public final class KeepUp {
 		teleportIfOut(p, lv, Pipshark.findActivePet(p));
 		teleportIfOut(p, lv, Chubby.findActivePet(p));
 		teleportIfOut(p, lv, GentleCreeper.findActivePet(p));
+		for (var sp : MythicPack.ALL) teleportIfOut(p, lv, MythicPack.findActivePet(p, sp.key()));
 	}
 
 	private static void teleportIfOut(ServerPlayer p, ServerLevel lv, net.minecraft.world.entity.TamableAnimal f) {
 		if (f == null || !f.isAlive() || f.isRemoved() || f.isOrderedToSit() || f.isPassenger()) return;
+		if (Snare.isHeld(f)) {
+			p.sendOverlayMessage(Component.literal(f.getName().getString() + " is ensnared — break the snare first!").withColor(0xFF7A5A));
+			return;
+		}
 		if (f.level() != lv) return;
 		double rad = Math.toRadians(p.getYRot());
 		Vec3 spot = p.position().add(-Math.sin(rad) * 1.8, 0.1, Math.cos(rad) * 1.8);

@@ -120,6 +120,10 @@ public final class Ui {
 						if (p.entityTags().contains("bm.pwc")) partners(s, p);
 					}
 					return;
+				} else if (net.blackmarket.companion.life.MythicPack.handleAction(p, code)) {
+					int off = (code - net.blackmarket.companion.life.MythicPack.CODE_BASE) % 15;
+					if (off == 0 || off == 2) { if (p.entityTags().contains("bm.pwc")) partners(s, p); }
+					return;
 				} else if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) {
 					if (code == net.blackmarket.companion.life.OwnShadow.TOGGLE || code == net.blackmarket.companion.life.OwnShadow.BACKT || code == net.blackmarket.companion.life.OwnElite.TOGGLE || code == net.blackmarket.companion.life.OwnElite.BACKT || code == net.blackmarket.companion.life.ChaosGem.CODE_TOGGLE || code == net.blackmarket.companion.life.ChaosGem.CODE_TAKEBACK) {
 						if (p.entityTags().contains("bm.pwc")) partners(s, p);
@@ -175,6 +179,7 @@ public final class Ui {
 			if (net.blackmarket.companion.life.Pipshark.handleAction(p, code)) return;
 			if (net.blackmarket.companion.life.Chubby.handleAction(p, code)) return;
 			if (net.blackmarket.companion.life.GentleCreeper.handleAction(p, code)) return;
+			if (net.blackmarket.companion.life.MythicPack.handleAction(p, code)) return;
 			if (net.blackmarket.companion.life.ChaosGem.handleAction(s, p, code)) return;
 		} catch (NumberFormatException ignored) {}
 		if (!p.entityTags().contains("bm.pwc")) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("You need your Partner Wheel with you (or on your Rat Pack).")); return; }
