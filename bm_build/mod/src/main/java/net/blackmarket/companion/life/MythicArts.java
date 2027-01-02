@@ -150,7 +150,7 @@ final class MythicArts {
 	}
 
 	private static boolean tryStart(ServerPlayer p, TamableAnimal f, Life.S st, String key, ServerLevel lv) {
-		if (key.equals("worldsend") || key.equals("maw") || key.equals("starmage") || key.equals("pipshark") || key.equals("chubby")) return false; // have bespoke ultimates
+		if (key.equals("worldsend") || key.equals("maw") || key.equals("starmage") || key.equals("pipshark") || key.equals("chubby") || key.equals("creeper")) return false; // have bespoke ultimates
 		UUID id = f.getUUID();
 		if (ACTIVE.containsKey(id) || Life.now < COOLDOWN.getOrDefault(id, 0)) return false;
 		if (HeroArts.battleMode(lv.getServer(), p, f) == 2) return false;

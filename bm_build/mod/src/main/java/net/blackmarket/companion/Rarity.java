@@ -29,7 +29,7 @@ public final class Rarity {
 
 	public static final Set<String> MYTHICALS = Set.of(
 		"chaos", "vornsuit", "shadow", "gdoodle", "worldsend", "keeper", "ratking",
-		"apo", "omega", "sovereign", "vexis", "starmage", "pipshark", "chubby"
+		"apo", "omega", "sovereign", "vexis", "starmage", "pipshark", "chubby", "creeper"
 	);
 
 	/** Tide Conch (p201/far/list_dlg) action codes for Legendary/Mythical followers — stripped from Ava's Honours. */
@@ -59,7 +59,8 @@ public final class Rarity {
 		"world's end", "keeper of bonds", "the keeper of bonds", "the rat king", "rat king",
 		"apophiss", "omega", "dread sovereign", "the dread sovereign", "vexis",
 		"lyra", "starlight mage", "lyra, the starlight mage",
-		"chomping pipshark", "pipshark", "chubby", "chubby, the snowman", "chubby the snowman"
+		"chomping pipshark", "pipshark", "chubby", "chubby, the snowman", "chubby the snowman",
+		"sir sizzle", "sir sizzle, the gentleman creeper", "gentleman creeper"
 	);
 
 	public static int of(String key) {

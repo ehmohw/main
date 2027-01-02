@@ -111,8 +111,8 @@ final class HomeLife {
 			return;
 		}
 
-		// Warm welcome-home wave when you walk within 5 blocks (3-min CD)
-		if (nearPlayer.distanceToSqr(f) <= 25 && Life.now - hs.lastGreet > 3600) {
+		// Warm welcome-home wave when you walk within 5 blocks (3-min CD) — The Shadow stays silent!
+		if (!"shadow".equals(r.key) && nearPlayer.distanceToSqr(f) <= 25 && Life.now - hs.lastGreet > 3600) {
 			hs.lastGreet = Life.now;
 			f.getLookControl().setLookAt(nearPlayer, 35, 35);
 			Life.gesture(f, "wave", 28, nearPlayer.getId());

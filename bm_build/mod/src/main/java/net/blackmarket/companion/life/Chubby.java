@@ -408,7 +408,7 @@ public final class Chubby {
 		);
 		st.set(DataComponents.LORE, new ItemLore(lore));
 		CompoundTag tag = new CompoundTag();
-		tag.putString("bm_id", ITEM_ID);
+		tag.putString("bm", ITEM_ID);
 		st.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 		return st;
 	}
@@ -539,10 +539,7 @@ public final class Chubby {
 		Bonds.Memo m = Bonds.of(p.getUUID(), KEY);
 		Bonds.noteMet(sl.getServer(), m);
 
-		sl.sendParticles(ParticleTypes.SNOWFLAKE, spawn.x, spawn.y + 0.9, spawn.z, 32, 0.55, 0.6, 0.55, 0.04);
-		sl.sendParticles(DUST_STAR, spawn.x, spawn.y + 1.3, spawn.z, 16, 0.45, 0.45, 0.45, 0.02);
-		sl.playSound(null, w.blockPosition(), SoundEvents.SNOW_GOLEM_SHOOT, SoundSource.PLAYERS, 1.0f, 1.15f);
-		sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 1.4f);
+		EntranceVfx.playArrive(sl, KEY, spawn);
 		say(p, w, "Ta-da!! Chubby's here! Ready to dance—or smash a Snowbeast!", "happy");
 		return true;
 	}
@@ -555,6 +552,7 @@ public final class Chubby {
 		if (CeruleanMaw.isOut(p) && Crew.mine(p, 128).stream().noneMatch(e -> e.entityTags().contains(CeruleanMaw.HOST_TAG))) n++;
 		if (StarMage.isOut(p) && Crew.mine(p, 128).stream().noneMatch(e -> e.entityTags().contains(StarMage.HOST_TAG))) n++;
 		if (Pipshark.isOut(p) && Crew.mine(p, 128).stream().noneMatch(e -> e.entityTags().contains(Pipshark.HOST_TAG))) n++;
+		if (GentleCreeper.isOut(p) && Crew.mine(p, 128).stream().noneMatch(e -> e.entityTags().contains(GentleCreeper.HOST_TAG))) n++;
 		return n >= 3;
 	}
 
@@ -571,11 +569,12 @@ public final class Chubby {
 			for (ServerLevel sl : p.level().getServer().getAllLevels()) {
 				Entity ent = sl.getEntity(id);
 				if (ent != null) {
-					sl.sendParticles(ParticleTypes.SNOWFLAKE, ent.getX(), ent.getY() + 0.8, ent.getZ(), 24, 0.5, 0.5, 0.5, 0.04);
-					sl.playSound(null, ent.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 0.8f, 1.25f);
+					Vec3 at = ent.position();
 					ent.discard();
+					if (!EntranceVfx.playLeave(sl, KEY, at, ps.parts.values())) removeParts(sl, ps.parts);
+					ps.parts.clear();
+					break;
 				}
-				removeParts(sl, ps.parts);
 			}
 		}
 	}

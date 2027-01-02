@@ -498,7 +498,9 @@ public final class ChaosGem {
 		if (st == null || st.isEmpty()) return null;
 		CustomData cd = st.get(DataComponents.CUSTOM_DATA);
 		if (cd == null) return null;
-		String v = cd.copyTag().getStringOr("bm", "");
+		var t = cd.copyTag();
+		String v = t.getStringOr("bm", "");
+		if (v.isEmpty()) v = t.getStringOr("bm_id", "");
 		return v.isEmpty() ? null : v;
 	}
 
@@ -2182,7 +2184,7 @@ public final class ChaosGem {
 	}
 
 	public static void appendPartnerRow(ServerPlayer p, net.minecraft.nbt.ListTag acts) {
-		OwnShadow.row(p, acts); OwnElite.row(p, acts); WorldEnd.row(p, acts); CeruleanMaw.row(p, acts); StarMage.row(p, acts); Pipshark.row(p, acts); Chubby.row(p, acts);
+		OwnShadow.row(p, acts); OwnElite.row(p, acts); WorldEnd.row(p, acts); CeruleanMaw.row(p, acts); StarMage.row(p, acts); Pipshark.row(p, acts); Chubby.row(p, acts); GentleCreeper.row(p, acts);
 		if (!onWheel(p)) return;
 		boolean out = isOut(p);
 		CompoundTag lead = new CompoundTag();

@@ -378,7 +378,10 @@ public class RatPackScreen extends MultiButtonDialogScreen {
 
 	static String bmId(ItemStack st) {
 		CustomData cd = st.get(DataComponents.CUSTOM_DATA);
-		return cd == null ? "" : cd.copyTag().getStringOr("bm", "");
+		if (cd == null) return "";
+		var t = cd.copyTag();
+		String id = t.getStringOr("bm", "");
+		return !id.isEmpty() ? id : t.getStringOr("bm_id", "");
 	}
 
 	private final Map<Identifier, ItemStack> stacks = new HashMap<>();

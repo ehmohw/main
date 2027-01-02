@@ -58,7 +58,7 @@ public final class Pack {
 				ENTRIES.add(en); BY.put(en.iid, en);
 				if (!en.iid.equals("bm_handbook") && en.real != null && !en.real.isEmpty()) PACKABLE.add(en.real);
 			}
-			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler", net.blackmarket.companion.life.Week.ID, "shadow_tether", "vorn_key", "worlds_end_clock", "maw_helm", "starmage_grimoire", "pipshark_tooth", "chubby_tophat", "golden_cross", "vorn_jammer", "tok_frost", "tok_hex", "tok_saw", "usummons", "wraithfire_heart", "shadow_essence", "vorn_dna")) PACKABLE.add(b);
+			for (String b : List.of("backpack", "vacuum_satchel", "prime_cooler", net.blackmarket.companion.life.Week.ID, "shadow_tether", "vorn_key", "worlds_end_clock", "maw_helm", "starmage_grimoire", "pipshark_tooth", "chubby_tophat", "creeper_monocle", "golden_cross", "vorn_jammer", "tok_frost", "tok_hex", "tok_saw", "usummons", "wraithfire_heart", "shadow_essence", "vorn_dna")) PACKABLE.add(b);
 		} catch (Exception e) {
 			org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("Black Market: no Rat Pack data in the jar - the Pack's own menus stay", e);
 		}
@@ -78,7 +78,10 @@ public final class Pack {
 
 	static String bmId(ItemStack st) {
 		CustomData cd = st.get(DataComponents.CUSTOM_DATA);
-		return cd == null ? "" : cd.copyTag().getStringOr("bm", "");
+		if (cd == null) return "";
+		var t = cd.copyTag();
+		String id = t.getStringOr("bm", "");
+		return !id.isEmpty() ? id : t.getStringOr("bm_id", "");
 	}
 
 	/** the player carries a Rat Pack (anywhere in their inventory) - the screen does what using one does */

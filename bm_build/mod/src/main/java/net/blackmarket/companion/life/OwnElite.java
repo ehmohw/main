@@ -216,6 +216,7 @@ public final class OwnElite {
 		if (StarMage.isOut(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(StarMage.HOST_TAG))) javaCount++;
 		if (Pipshark.isOut(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(Pipshark.HOST_TAG))) javaCount++;
 		if (Chubby.isOut(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(Chubby.HOST_TAG))) javaCount++;
+		if (GentleCreeper.isOut(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(GentleCreeper.HOST_TAG))) javaCount++;
 		if (OwnShadow.out(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(OwnShadow.PET))) javaCount++;
 		if (ChaosGem.isOut(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(ChaosGem.HOST_TAG))) javaCount++;
 		int active = Math.max(n, javaCount);

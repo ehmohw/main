@@ -73,6 +73,7 @@ final class Modes {
 				StarMage.onGamemodeChange(p, g);
 				Pipshark.onGamemodeChange(p, g);
 				Chubby.onGamemodeChange(p, g);
+				GentleCreeper.onGamemodeChange(p, g);
 				if (g == GameType.SPECTATOR) vanish(p, a);
 				else if (was == GameType.SPECTATOR && a.gone >= 0) back(p, a);
 			}
@@ -242,6 +243,7 @@ final class Modes {
 				if (i.key().equals(StarMage.KEY)) { StarMage.dismissAllFor(p); continue; }
 				if (i.key().equals(Pipshark.KEY)) { Pipshark.dismissAllFor(p); continue; }
 				if (i.key().equals(Chubby.KEY)) { Chubby.dismissAllFor(p); continue; }
+				if (i.key().equals(GentleCreeper.KEY)) { GentleCreeper.dismissAllFor(p); continue; }
 				if (i.home().isEmpty()) continue;
 				var src = s.createCommandSourceStack().withSuppressedOutput();
 				for (String c : new String[] { "scoreboard players operation #me bm.pid = @s bm.pid", "function bm:" + i.home() }) s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + c);

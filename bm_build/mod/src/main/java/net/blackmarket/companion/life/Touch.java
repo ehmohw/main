@@ -99,7 +99,7 @@ final class Touch {
 			if (!p.isShiftKeyDown() && !(e instanceof TamableAnimal t && Crew.info(t) instanceof Crew.Info who && FEMALE_FOLLOWERS.contains(who.key()) && ChaosGem.bmId(p.getMainHandItem()) == null && isFlower(p.getMainHandItem(), BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).toString()))) return InteractionResult.PASS;      // (flowers are only ever for giving: no need to sneak)
 			if (!(e instanceof TamableAnimal f) || f.getOwner() != p && !Rooms.yours(p, f)) return InteractionResult.PASS;      // (at home it's its stand's, and yours all the same)
 			// ChaosGem, WorldEnd, CeruleanMaw, StarMage, Pipshark & Chubby handle their own right-clicks (pet / feed / sit / menu)
-			if (f.entityTags().contains(ChaosGem.HOST_TAG) || f.entityTags().contains(WorldEnd.HOST_TAG) || f.entityTags().contains(CeruleanMaw.HOST_TAG) || f.entityTags().contains(StarMage.HOST_TAG) || f.entityTags().contains(Pipshark.HOST_TAG) || f.entityTags().contains(Chubby.HOST_TAG)) return InteractionResult.PASS;
+			if (f.entityTags().contains(ChaosGem.HOST_TAG) || f.entityTags().contains(WorldEnd.HOST_TAG) || f.entityTags().contains(CeruleanMaw.HOST_TAG) || f.entityTags().contains(StarMage.HOST_TAG) || f.entityTags().contains(Pipshark.HOST_TAG) || f.entityTags().contains(Chubby.HOST_TAG) || f.entityTags().contains(GentleCreeper.HOST_TAG)) return InteractionResult.PASS;
 			Life.S st = Life.state(f);
 			Life.stopHum(f);
 			ItemStack held = p.getMainHandItem();

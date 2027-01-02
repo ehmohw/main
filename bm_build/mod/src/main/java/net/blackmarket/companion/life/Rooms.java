@@ -390,6 +390,7 @@ public final class Rooms {
 		if (t.equals("lyra") || t.equals("starmage") || t.equals("starlight mage") || t.equals("mage")) return StarMage.KEY;
 		if (t.equals("pipshark") || t.equals("chomping pipshark") || t.equals("pip")) return Pipshark.KEY;
 		if (t.equals("chubby") || t.equals("snowman") || t.equals("chubby the snowman") || t.equals("chubby, the snowman")) return Chubby.KEY;
+		if (t.equals("creeper") || t.equals("sir sizzle") || t.equals("sizzle") || t.equals("gentleman creeper")) return GentleCreeper.KEY;
 		for (Crew.Info i : Crew.everyone()) if (i.key().equals(t) || i.name().toLowerCase(Locale.ROOT).replaceAll("^(the|mr\\.?) ", "").equals(t)) return i.key();
 		for (Crew.Info i : Crew.everyone()) for (String w : i.name().toLowerCase(Locale.ROOT).split("[ ,.]+")) if (w.length() > 2 && w.equals(t) && !Set.of("the", "king", "queen", "dread").contains(w)) return i.key();
 		return null;
@@ -435,7 +436,7 @@ public final class Rooms {
 			for (ServerPlayer q : lv.players()) if (!q.isSpectator() && q.distanceToSqr(f) < near.distanceToSqr(f)) near = q;
 			if (near.distanceTo(f) > 8) continue;
 			String no = null, name = info(key).name();
-			if (!key.equals("chaos") && !key.equals("shadow") && !key.equals("worldsend") && s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
+			if (!key.equals("chaos") && !key.equals("shadow") && !key.equals("worldsend") && !key.equals(CeruleanMaw.KEY) && !key.equals(StarMage.KEY) && !key.equals(Pipshark.KEY) && !key.equals(Chubby.KEY) && !key.equals(GentleCreeper.KEY) && s.getFunctions().get(Identifier.fromNamespaceAndPath("bm", "p68/spawn_" + body(key))).isEmpty()) no = name + " won't settle down in a room.";
 			else if (!Dex.met(near, key)) no = "You haven't met " + name + " yet.";
 			else for (var e : data.rooms.entrySet()) if (!e.getKey().equals(id) && e.getValue().key.equals(key) && no(e.getValue()) == no1 && e.getValue().owner.equals(near.getUUID().toString()))
 				no = (no1 == 1 ? name + " has a room already" : name + " has a Room " + no1 + " already") + ", at " + e.getValue().x + " " + e.getValue().y + " " + e.getValue().z + ". Another one's \"" + name + "'s Room " + (no(all(near.getUUID() + "|" + key).getLast().getValue()) + 1) + "\".";
@@ -620,6 +621,11 @@ public final class Rooms {
 				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
 				l.host = Chubby.spawnRoomHost(lv, l.r.owner, v, fyaw);
 			} finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
+		} else if (l.r.key.equals(GentleCreeper.KEY)) {
+			try {
+				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
+				l.host = GentleCreeper.spawnRoomHost(lv, l.r.owner, v, fyaw);
+			} finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
 		} else {
 			try { Life.at(a, "execute at @s run function bm:p68/spawn_" + body(l.r.key)); }
 			finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
@@ -702,6 +708,7 @@ public final class Rooms {
 		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf smw && smw.entityTags().contains(StarMage.HOST_TAG)) StarMage.discardRoomHost(smw);
 		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf psw && psw.entityTags().contains(Pipshark.HOST_TAG)) Pipshark.discardRoomHost(psw);
 		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf cbw && cbw.entityTags().contains(Chubby.HOST_TAG)) Chubby.discardRoomHost(cbw);
+		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf crw && crw.entityTags().contains(GentleCreeper.HOST_TAG)) GentleCreeper.discardRoomHost(crw);
 		else if (!host.isRemoved() && host.level() instanceof ServerLevel lv) net.blackmarket.companion.body.OneOfEach.remove(lv, host);
 	}
 
@@ -725,6 +732,7 @@ public final class Rooms {
 			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf smw && smw.entityTags().contains(StarMage.HOST_TAG)) StarMage.discardRoomHost(smw);
 			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf psw && psw.entityTags().contains(Pipshark.HOST_TAG)) Pipshark.discardRoomHost(psw);
 			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf cbw && cbw.entityTags().contains(Chubby.HOST_TAG)) Chubby.discardRoomHost(cbw);
+			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf crw && crw.entityTags().contains(GentleCreeper.HOST_TAG)) GentleCreeper.discardRoomHost(crw);
 			else { hushUntil = Life.now + 5; Life.at(l.host, "execute at @s run function bm:p68/drop"); }
 		}
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
@@ -746,6 +754,7 @@ public final class Rooms {
 				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf smw && smw.entityTags().contains(StarMage.HOST_TAG)) StarMage.discardRoomHost(smw);
 				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf psw && psw.entityTags().contains(Pipshark.HOST_TAG)) Pipshark.discardRoomHost(psw);
 				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf cbw && cbw.entityTags().contains(Chubby.HOST_TAG)) Chubby.discardRoomHost(cbw);
+				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf crw && crw.entityTags().contains(GentleCreeper.HOST_TAG)) GentleCreeper.discardRoomHost(crw);
 				else { hushUntil = Life.now + 5; Life.at(e, "execute at @s run function bm:p68/drop"); }
 			}
 			if (n > 14) { e.discard(); STRAY.remove(e.getUUID()); }
@@ -2028,8 +2037,10 @@ public final class Rooms {
 			} else if (close && !Chatter.hushed(near)) {
 				boolean farTrip = l.scan != null && !l.scan.stands.isEmpty() && o.scan != null && !o.scan.stands.isEmpty()
 					&& Math.hypot(l.scan.stands.get(0).getX() - o.scan.stands.get(0).getX(), l.scan.stands.get(0).getZ() - o.scan.stands.get(0).getZ()) > 64.0;
-				String line = bring != null ? bring : farTrip ? "Wow, I had to travel a ways to get here — nice place!" : with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.visit"), ""), "{other}", info(o.r.key).name());
-				Words.say(near, f, line, Chatter.Kind.PACK, "happy", "");
+				if (!"shadow".equals(l.r.key)) {
+					String line = bring != null ? bring : farTrip ? "Wow, I had to travel a ways to get here — nice place!" : with(Objects.requireNonNullElse(Dangers.word(l.r.key, "r.visit"), ""), "{other}", info(o.r.key).name());
+					Words.say(near, f, line, Chatter.Kind.PACK, "happy", "");
+				}
 			}
 			return;
 		}
@@ -2044,14 +2055,14 @@ public final class Rooms {
 				o.host.getLookControl().setLookAt(f, 40, 40);
 				Life.gesture(o.host, "nod", 28, f.getId());
 				String ta = Welcome.thanks(o, l);
-				if (near.distanceTo(o.host) < 14 && !Chatter.hushed(near)) Words.say(near, o.host, ta != null ? ta : with(Objects.requireNonNullElse(Dangers.word(o.r.key, "r.host"), ""), "{other}", info(l.r.key).name()), Chatter.Kind.PACK, "happy", "");
+				if (!"shadow".equals(o.r.key) && near.distanceTo(o.host) < 14 && !Chatter.hushed(near)) Words.say(near, o.host, ta != null ? ta : with(Objects.requireNonNullElse(Dangers.word(o.r.key, "r.host"), ""), "{other}", info(l.r.key).name()), Chatter.Kind.PACK, "happy", "");
 			}
 			return;
 		}
 		if (l.remark == 0 && t > 560) { l.remark = remark(l, o, near, close) ? 1 : 3; return; }
 		if (l.remark == 1 && t > 700) {
 			l.remark = 3;
-			if (h != null && h.lying == 0 && near.distanceTo(o.host) < 14 && !Chatter.hushed(near) && l.about != null) Words.say(near, o.host, with(with(Objects.requireNonNullElse(Dangers.word(o.r.key, "v.reply"), ""), "{thing}", the(l.about)), "{other}", info(l.r.key).name()), Chatter.Kind.PACK, "", "tilt");
+			if (!"shadow".equals(o.r.key) && h != null && h.lying == 0 && near.distanceTo(o.host) < 14 && !Chatter.hushed(near) && l.about != null) Words.say(near, o.host, with(with(Objects.requireNonNullElse(Dangers.word(o.r.key, "v.reply"), ""), "{thing}", the(l.about)), "{other}", info(l.r.key).name()), Chatter.Kind.PACK, "", "tilt");
 			return;
 		}
 		if (t % 200 < 20) { f.getLookControl().setLookAt(o.host, 40, 40); Life.gesture(f, new String[] { "nod", "laugh", "tilt" }[rnd(3)], 30, o.host.getId()); }

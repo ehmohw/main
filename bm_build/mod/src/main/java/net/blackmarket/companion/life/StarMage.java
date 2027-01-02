@@ -575,9 +575,7 @@ public final class StarMage {
 		ensureHitbox(sl, w);
 		PETS.put(w.getUUID(), ps);
 
-		sl.sendParticles(ParticleTypes.END_ROD, spot.x, spot.y + 1.2, spot.z, 34, 0.5, 0.7, 0.5, 0.06);
-		sl.sendParticles(DUST_STAR, spot.x, spot.y + 1.1, spot.z, 24, 0.5, 0.5, 0.5, 0.02);
-		sl.playSound(null, BlockPos.containing(spot), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 1.4f);
+		EntranceVfx.playArrive(sl, KEY, spot);
 
 		Duo.later(10, () -> {
 			if (w.isAlive() && !p.isRemoved()) {
@@ -615,20 +613,22 @@ public final class StarMage {
 			var e = it.next();
 			PetState ps = e.getValue();
 			if (ps.roomHome || !p.getUUID().equals(ps.owner)) continue;
-			discardParts(s, ps.parts);
+			boolean animated = false;
 			if (s != null) {
 				for (ServerLevel sl : s.getAllLevels()) {
 					Entity ent = sl.getEntity(e.getKey());
 					if (ent instanceof Wolf w) {
-						sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 1.0, w.getZ(), 18, 0.35, 0.45, 0.35, 0.04);
-						sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7f, 1.15f);
+						Vec3 at = w.position();
 						Crew.release(w);
 						for (Entity pass : List.copyOf(w.getPassengers())) pass.discard();
 						w.discard();
+						animated = EntranceVfx.playLeave(sl, KEY, at, ps.parts.values());
+						if (animated) ps.parts.clear();
 						break;
 					}
 				}
 			}
+			if (!animated) discardParts(s, ps.parts);
 			it.remove();
 		}
 	}

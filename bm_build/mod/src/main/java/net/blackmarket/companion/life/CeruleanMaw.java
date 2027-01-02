@@ -121,6 +121,8 @@ public final class CeruleanMaw {
 	public static final int CODE_MODE_NEU    = 100960;
 	public static final int CODE_MODE_PAS    = 100961;
 	public static final int CODE_REROLL_BACK = 100962;
+	public static final int CODE_SIZE        = 100963; // 8.3g: Toggle Galleon (Full Size) vs Companion Size
+	public static final int CODE_SAIL        = 100964; // 8.3g: Board the Galleon helm with up to 3 followers!
 
 	public static final int ST_SIT   = 1 << 0;
 	public static final int ST_WALK  = 1 << 1;
@@ -171,6 +173,7 @@ public final class CeruleanMaw {
 		boolean quiet;
 		boolean keepUp = true;
 		boolean particles = true;
+		boolean galleon = true; // 8.3g: Full-size Galleon (3.15x, sailable w/ 3 followers) vs Companion size (1.45x)
 		long faintUntilTick;
 		long lastFedDay = -1;
 	}
@@ -213,6 +216,9 @@ public final class CeruleanMaw {
 	static final class PetState {
 		final UUID owner;
 		final boolean roomHome;
+		final List<UUID> deckCrew = new ArrayList<>();
+		boolean sailing;
+		float curScale = 1.45f;
 		final Map<String, UUID> parts = new HashMap<>();
 		double height = 1.28;
 		float yaw;
@@ -315,6 +321,11 @@ public final class CeruleanMaw {
 			}
 			if (!held.isEmpty() && isColdTreat(held)) {
 				feedShip(sp, w, ps, held);
+				return InteractionResult.SUCCESS;
+			}
+			// 8.3g: In Galleon (Full Size) mode near/over water, right-click boards the helm to sail with up to 3 followers!
+			if (of(sp).galleon && isNearWater(sp.level(), w.blockPosition()) && !sp.isPassenger()) {
+				boardHelm(sp, w, ps);
 				return InteractionResult.SUCCESS;
 			}
 			toggleSit(sp, w);
@@ -475,15 +486,25 @@ public final class CeruleanMaw {
 		MinecraftServer s = p.level().getServer();
 		for (var it = PETS.entrySet().iterator(); it.hasNext(); ) {
 			var e = it.next();
-			if (e.getValue().roomHome || !e.getValue().owner.equals(p.getUUID())) continue;
-			discardParts(s, e.getValue().parts);
+			PetState ps = e.getValue();
+			if (ps.roomHome || !ps.owner.equals(p.getUUID())) continue;
+			boolean animated = false;
 			for (ServerLevel lv : s.getAllLevels()) {
 				if (lv.getEntity(e.getKey()) instanceof Wolf w) {
-					for (Entity pass : List.copyOf(w.getPassengers())) pass.discard();
+					releaseDeckCrew(lv, ps);
+					Vec3 at = w.position();
+					for (Entity pass : List.copyOf(w.getPassengers())) {
+						if (pass instanceof ServerPlayer) pass.stopRiding();
+						else pass.discard();
+					}
 					Crew.release(w);
 					w.discard();
+					animated = EntranceVfx.playLeave(lv, KEY, at, ps.parts.values());
+					if (animated) ps.parts.clear();
+					break;
 				}
 			}
+			if (!animated) discardParts(s, ps.parts);
 			it.remove();
 		}
 	}
@@ -547,15 +568,13 @@ public final class CeruleanMaw {
 
 		PetState ps = new PetState(p.getUUID(), p.getYRot(), false);
 		ps.pal = paletteFor(pr);
-		spawnRigParts(sl, w, ps.parts, 1.45f, ps.pal, 0);
+		ps.curScale = pr.galleon ? 3.15f : 1.45f;
+		spawnRigParts(sl, w, ps.parts, ps.curScale, ps.pal, 0);
 		ensureHitbox(sl, w, false);
 		PETS.put(w.getUUID(), ps);
 
 		Bonds.noteMet(s, Bonds.of(p.getUUID(), KEY));
-		sl.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y + 1.2, at.z, 34, 0.9, 0.6, 0.9, 0.05);
-		sl.sendParticles(DUST_FROST, at.x, at.y + 1.2, at.z, 26, 0.9, 0.6, 0.9, 0.02);
-		sl.playSound(null, BlockPos.containing(at), SoundEvents.ELDER_GUARDIAN_AMBIENT, SoundSource.PLAYERS, 0.7f, 0.65f);
-		sl.playSound(null, BlockPos.containing(at), SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS, 0.8f, 0.85f);
+		EntranceVfx.playArrive(sl, KEY, at);
 		p.sendOverlayMessage(Component.literal("\u2605 The Cerulean Maw rises from the freezing mist!").withColor(COLOR));
 		return true;
 	}
@@ -573,6 +592,7 @@ public final class CeruleanMaw {
 		if (StarMage.isOut(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(StarMage.HOST_TAG))) count++;
 		if (Pipshark.isOut(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(Pipshark.HOST_TAG))) count++;
 		if (Chubby.isOut(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(Chubby.HOST_TAG))) count++;
+		if (GentleCreeper.isOut(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(GentleCreeper.HOST_TAG))) count++;
 		return count >= cap;
 	}
 
@@ -706,17 +726,29 @@ public final class CeruleanMaw {
 			Entity e = level.getEntity(entry.getKey());
 			if (!(e instanceof Wolf w) || !w.isAlive()) continue;
 			PetState ps = entry.getValue();
-			double targetH = w.isOrderedToSit() ? 0.88 : 1.28;
-			ps.height += Math.clamp(targetH - ps.height, -0.02, 0.02);
+			float wantScale = ps.roomHome ? 1.30f : (of(ps.owner).galleon ? 3.15f : 1.45f);
+			if (Math.abs(wantScale - ps.curScale) > 0.01f) {
+				ps.curScale = wantScale;
+				for (UUID pid : ps.parts.values()) {
+					if (level.getEntity(pid) instanceof Display.ItemDisplay d) {
+						((DisplayAccess) d).bm$setInterpolation(8);
+						((DisplayAccess) d).bm$setTransformation(new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(wantScale, wantScale, wantScale), new Quaternionf()));
+					}
+				}
+			}
+			double targetH = ps.sailing ? 1.45 : (w.isOrderedToSit() ? (wantScale > 2f ? 1.65 : 0.88) : (wantScale > 2f ? 2.25 : 1.28));
+			ps.height += Math.clamp(targetH - ps.height, -0.04, 0.04);
 
 			float targetYaw = w.getYRot();
-			LivingEntity tgt = w.getTarget();
-			if (tgt != null && tgt.isAlive()) targetYaw = yawToward(w.position(), tgt.position());
-			else if (w.getOwner() != null && w.distanceTo(w.getOwner()) <= 16 && w.getDeltaMovement().horizontalDistanceSqr() < 0.002) {
-				targetYaw = yawToward(w.position(), w.getOwner().position());
+			if (!ps.sailing) {
+				LivingEntity tgt = w.getTarget();
+				if (tgt != null && tgt.isAlive()) targetYaw = yawToward(w.position(), tgt.position());
+				else if (w.getOwner() != null && w.distanceTo(w.getOwner()) <= 16 && w.getDeltaMovement().horizontalDistanceSqr() < 0.002) {
+					targetYaw = yawToward(w.position(), w.getOwner().position());
+				}
 			}
-			ps.yaw = Mth.approachDegrees(ps.yaw, targetYaw, 12f);
-			placePartsAt(level, ps.parts, w.getX(), w.getY(), w.getZ(), ps.height, ps.yaw, 1.45f);
+			ps.yaw = ps.sailing ? w.getYRot() : Mth.approachDegrees(ps.yaw, targetYaw, 12f);
+			placePartsAt(level, ps.parts, w.getX(), w.getY(), w.getZ(), ps.height, ps.yaw, ps.curScale);
 		}
 		// 2. Wild encounters
 		for (WildEncounter we : WILD.values()) {
@@ -741,6 +773,125 @@ public final class CeruleanMaw {
 			d.setPos(hx + fx * localF, hy + localU, hz + fz * localF);
 			d.setYRot(yaw);
 			d.setXRot(0f);
+		}
+	}
+
+	private static boolean isNearWater(ServerLevel sl, BlockPos pos) {
+		for (int dx = -2; dx <= 2; dx++) {
+			for (int dz = -2; dz <= 2; dz++) {
+				for (int dy = -2; dy <= 1; dy++) {
+					if (sl.getFluidState(pos.offset(dx, dy, dz)).is(net.minecraft.tags.FluidTags.WATER)) return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static void boardHelm(ServerPlayer p, Wolf w, PetState ps) {
+		if (!(w.level() instanceof ServerLevel sl)) return;
+		// Temporarily remove the Interaction passenger so the captain can ride cleanly
+		for (Entity pass : List.copyOf(w.getPassengers())) {
+			if (pass instanceof Interaction) pass.discard();
+		}
+		w.setOrderedToSit(false);
+		w.setInSittingPose(false);
+		w.getNavigation().stop();
+		ps.sailing = true;
+		ps.deckCrew.clear();
+		// Gather up to 3 other active followers to sail aboard the Galleon's deck!
+		for (TamableAnimal ally : Crew.mine(p, 48)) {
+			if (ally == w || !ally.isAlive() || ally.isOrderedToSit() || ally.isPassenger()) continue;
+			ps.deckCrew.add(ally.getUUID());
+			if (ps.deckCrew.size() >= 3) break;
+		}
+		p.startRiding(w, true, true);
+		sl.playSound(null, w.blockPosition(), SoundEvents.BOAT_PADDLE_WATER, SoundSource.PLAYERS, 1.0f, 0.75f);
+		String crewMsg = ps.deckCrew.isEmpty() ? "" : " (" + ps.deckCrew.size() + " crew aboard deck!)";
+		p.sendOverlayMessage(Component.literal("At the helm of The Cerulean Maw!" + crewMsg + "  WASD to sail · Shift to dismount.").withColor(COLOR));
+	}
+
+	private static void releaseDeckCrew(ServerLevel sl, PetState ps) {
+		if (ps == null || ps.deckCrew.isEmpty()) return;
+		for (UUID id : ps.deckCrew) {
+			Entity e = sl.getEntity(id);
+			if (e instanceof TamableAnimal f) {
+				f.setNoGravity(false);
+				f.resetFallDistance();
+			}
+		}
+		ps.deckCrew.clear();
+	}
+
+	private static void tickSailing(ServerLevel sl, ServerPlayer p, Wolf w, PetState ps, Profile pr) {
+		var in = p.getLastClientInput();
+		w.getNavigation().stop();
+		w.setOrderedToSit(false);
+		w.setInSittingPose(false);
+		w.resetFallDistance();
+		p.resetFallDistance();
+		w.setNoGravity(true);
+
+		float yaw = p.getYRot();
+		w.setYRot(yaw); w.yBodyRot = yaw; w.setYHeadRot(yaw); w.yRotO = yaw;
+
+		double z = (in.forward() ? 1.0 : 0.0) - (in.backward() ? 0.55 : 0.0);
+		double x = (in.left() ? 0.55 : 0.0) - (in.right() ? 0.55 : 0.0);
+		double rad = Math.toRadians(yaw);
+		Vec3 horiz = new Vec3(-Math.sin(rad) * z + Math.cos(rad) * x, 0, Math.cos(rad) * z + Math.sin(rad) * x);
+		boolean overWater = isNearWater(sl, w.blockPosition());
+		double spd = overWater ? (in.sprint() ? 0.62 : 0.44) : 0.28;
+		if (horiz.lengthSqr() > 1e-4) horiz = horiz.normalize().scale(spd);
+
+		// Buoyancy lock smoothly at water surface (or hover lightly just above ground when beaching!)
+		BlockPos bp = w.blockPosition();
+		double targetY = w.getY();
+		boolean foundWater = false;
+		for (int dy = 2; dy >= -2; dy--) {
+			BlockPos check = bp.above(dy);
+			if (sl.getFluidState(check).is(net.minecraft.tags.FluidTags.WATER) && !sl.getFluidState(check.above()).is(net.minecraft.tags.FluidTags.WATER)) {
+				targetY = check.getY() + 0.85;
+				foundWater = true;
+				break;
+			}
+		}
+		double vy = foundWater ? Math.clamp((targetY - w.getY()) * 0.22, -0.18, 0.22)
+			: (in.jump() ? 0.14 : (sl.getBlockState(bp.below()).isAir() ? -0.10 : 0.0));
+
+		Vec3 cur = w.getDeltaMovement();
+		w.setDeltaMovement(cur.x * 0.45 + horiz.x * 0.55, vy, cur.z * 0.45 + horiz.z * 0.55);
+		w.syncVelocity = true;
+		w.needsSync = true;
+
+		// Keep up to 3 active followers standing proudly on the Galleon's deck seats!
+		// Deck positions in ship-local frame (port rail, starboard rail, foredeck):
+		double[][] seats = { { -1.55, 1.35, -0.35 }, { 1.55, 1.35, -0.35 }, { 0.0, 1.45, 2.05 } };
+		double fx = -Math.sin(rad), fz = Math.cos(rad);
+		double rx = Math.cos(rad),  rz = Math.sin(rad);
+		int slot = 0;
+		for (var it = ps.deckCrew.iterator(); it.hasNext(); ) {
+			Entity ce = sl.getEntity(it.next());
+			if (!(ce instanceof TamableAnimal ally) || !ally.isAlive() || ally.isRemoved() || ally.isOrderedToSit()) {
+				it.remove();
+				continue;
+			}
+			double[] off = seats[Math.min(slot++, seats.length - 1)];
+			double sx = w.getX() + rx * off[0] + fx * off[2];
+			double sy = w.getY() + off[1];
+			double sz = w.getZ() + rz * off[0] + fz * off[2];
+			ally.setNoGravity(true);
+			ally.resetFallDistance();
+			ally.getNavigation().stop();
+			ally.setPos(sx, sy, sz);
+			ally.setDeltaMovement(w.getDeltaMovement());
+			ally.setYRot(yaw); ally.yBodyRot = yaw; ally.setYHeadRot(yaw);
+			ally.syncVelocity = true;
+		}
+
+		// Foaming ocean spray & glacial wake while cruising!
+		if (pr.particles && horiz.lengthSqr() > 0.01 && ps.tick % 2 == 0) {
+			double bx = w.getX() - fx * 3.1, bz = w.getZ() - fz * 3.1;
+			sl.sendParticles(ParticleTypes.SPLASH, bx, w.getY() + 0.3, bz, 8, 1.1, 0.25, 1.1, 0.12);
+			sl.sendParticles(DUST_FROST, bx, w.getY() + 0.45, bz, 4, 1.0, 0.2, 1.0, 0.02);
 		}
 	}
 
@@ -977,16 +1128,28 @@ public final class CeruleanMaw {
 			if (ps.wakeCd > 0) ps.wakeCd--;
 
 			if (ps.tick % 20 == 0 && owner.level() != w.level() && !w.isOrderedToSit()) { across.add(owner); continue; }
-			if (ps.tick % 20 == 0 && pr.keepUp && !w.isOrderedToSit() && owner.level() == sl && owner.distanceToSqr(w) > 30 * 30 && (owner.onGround() || owner.isInWater())) {
+			if (ps.tick % 20 == 0 && pr.keepUp && !ps.sailing && !w.isOrderedToSit() && owner.level() == sl && owner.distanceToSqr(w) > 30 * 30 && (owner.onGround() || owner.isInWater())) {
 				Vec3 sp = spawnSpot(owner);
 				w.teleportTo(sp.x, sp.y, sp.z);
+			}
+
+			// 8.3g: Open-sea Galleon sailing with Captain + up to 3 active followers on deck!
+			if (ps.sailing) {
+				if (owner.getVehicle() != w) {
+					ps.sailing = false;
+					w.setNoGravity(false);
+					releaseDeckCrew(sl, ps);
+					ensureHitbox(sl, w, false);
+				} else {
+					tickSailing(sl, owner, w, ps, pr);
+				}
 			}
 
 			if (ps.tick % 20 == 0) {
 				w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false, false));
 				w.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 1200, 0, false, false, false));
 				w.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 1200, 0, false, false, false));
-				ensureHitbox(sl, w, false);
+				if (!ps.sailing) ensureHitbox(sl, w, false);
 				if (w.getHealth() < w.getMaxHealth()) w.heal(w.getTarget() == null ? 4.0f : 1.5f);
 
 				// High Seas Aura — Dolphin's Grace + Water Breathing when sailing/swimming near the Maw!
@@ -1277,6 +1440,8 @@ public final class CeruleanMaw {
 		List<ActionButton> acts = new ArrayList<>();
 		acts.add(btn(txt(out ? "Send Home" : "Raise Ship", out ? 0xFF987A : 0x7AFF9A, true), out ? "Return The Cerulean Maw to the depths" : "Summon The Cerulean Maw beside you", CODE_TOGGLE, 160));
 		if (out) acts.add(btn(txt(w != null && w.isOrderedToSit() ? "Weigh Anchor" : "Drop Anchor (Sit)", 0x9AE4F8, true), "Toggle stay / follow", CODE_SIT, 160));
+		acts.add(btn(txt("Size: " + (pr.galleon ? "Galleon (Full)" : "Companion"), pr.galleon ? 0x7AF0FF : 0xD8E8F4, true), "Toggle Full-Size Sailable Galleon vs Compact Companion Size", CODE_SIZE, 160));
+		if (out && pr.galleon) acts.add(btn(txt("Board Helm (Sail)", 0xFFE07A, true), "Take the wheel & sail the open sea with up to 3 followers on deck!", CODE_SAIL, 160));
 		acts.add(btn(txt("Wardrobe & Hulls", 0xFFE07A, true), "Shiny hull, heist liveries & frost aura", CODE_WARDROBE, 160));
 		acts.add(btn(txt("Settings & Mode", 0xD8C8F4, true), "Combat mode, keep up, quiet & particles", CODE_SETTINGS, 160));
 		p.openDialog(Holder.direct(new MultiActionDialog(
@@ -1319,6 +1484,7 @@ public final class CeruleanMaw {
 			btn(txt((fmode == 0 ? "\u2713 " : "") + "Aggressive", 0xFF7A6A, fmode == 0), "Engage nearby hostiles automatically", CODE_MODE_AGG, 150),
 			btn(txt((fmode == 1 ? "\u2713 " : "") + "Neutral", 0xFFE07A, fmode == 1), "Only fight targets you engage or that attack you", CODE_MODE_NEU, 150),
 			btn(txt((fmode == 2 ? "\u2713 " : "") + "Passive", 0x8AE09A, fmode == 2), "Never attack", CODE_MODE_PAS, 150),
+			btn(txt("Size: " + (pr.galleon ? "Galleon (Full)" : "Companion"), pr.galleon ? 0x7AF0FF : 0xD8E8F4, true), "Toggle Full-Size Sailable Galleon vs Companion size", CODE_SIZE, 150),
 			btn(txt("Keep Up: " + (pr.keepUp ? "ON" : "OFF"), pr.keepUp ? 0x7AFF9A : 0xAAAAAA, true), "Teleport closer when far behind", CODE_KEEPUP, 150),
 			btn(txt("Quiet Mode: " + (pr.quiet ? "ON" : "OFF"), pr.quiet ? 0xFFE07A : 0xAAAAAA, true), "Mute ambient chatter", CODE_QUIET, 150),
 			btn(txt("Particles: " + (pr.particles ? "ON" : "OFF"), pr.particles ? 0x7AE8FF : 0xAAAAAA, true), "Toggle frost wake particles", CODE_PARTICLES, 150),
@@ -1360,12 +1526,25 @@ public final class CeruleanMaw {
 	}
 
 	public static boolean handleAction(MinecraftServer s, ServerPlayer p, int code) {
-		if (code < CODE_TOGGLE || code > CODE_REROLL_BACK) return false;
+		if (code < CODE_TOGGLE || code > CODE_SAIL) return false;
 		Profile pr = of(p);
 		switch (code) {
 			case CODE_TOGGLE -> togglePet(p);
 			case CODE_MENU -> openMenu(p);
 			case CODE_SIT -> { Wolf w = findActivePet(p); if (w != null) toggleSit(p, w); }
+			case CODE_SIZE -> {
+				pr.galleon = !pr.galleon; touch();
+				p.sendOverlayMessage(Component.literal("The Cerulean Maw size: " + (pr.galleon ? "Galleon (Full Size — sailable!)" : "Companion Size")).withColor(COLOR));
+				openMenu(p);
+			}
+			case CODE_SAIL -> {
+				Wolf w = findActivePet(p);
+				PetState ps = w == null ? null : PETS.get(w.getUUID());
+				if (w != null && ps != null) {
+					pr.galleon = true; touch();
+					boardHelm(p, w, ps);
+				}
+			}
 			case CODE_HOME -> dismissAllFor(p);
 			case CODE_BACK_PACK -> {
 				if (pr.packed) { pr.packed = false; touch(); Life.give(p, makeSummonItem()); }
@@ -1434,6 +1613,12 @@ public final class CeruleanMaw {
 				ServerPlayer p = ctx.getSource().getPlayerOrException();
 				of(p).owned = true; touch();
 				summonPet(p);
+				return 1;
+			}))
+			.then(Commands.literal("size").executes(ctx -> {
+				ServerPlayer p = ctx.getSource().getPlayerOrException();
+				Profile pr = of(p); pr.galleon = !pr.galleon; touch();
+				ctx.getSource().sendSuccess(() -> Component.literal("Cerulean Maw Size: " + (pr.galleon ? "Galleon (Full Size)" : "Companion")), false);
 				return 1;
 			}))
 			.then(Commands.literal("shiny").executes(ctx -> {

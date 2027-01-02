@@ -124,6 +124,18 @@ public final class BmMenus {
 				}
 			}
 		} catch (Exception ignored) {}
+		// 8.3g: Guarantee Companion-native Legendary & Mythical followers always resolve their 32x32 portrait icons!
+		followers.putIfAbsent("World's End", new Who("worldsend", 0xE8D48A));
+		followers.putIfAbsent("The Cerulean Maw", new Who("maw", 0x5EE8FF));
+		followers.putIfAbsent("Cerulean Maw", new Who("maw", 0x5EE8FF));
+		followers.putIfAbsent("Lyra", new Who("starmage", 0xC898FF));
+		followers.putIfAbsent("Lyra, the Starlight Mage", new Who("starmage", 0xC898FF));
+		followers.putIfAbsent("Chomping Pipshark", new Who("pipshark", 0x4CE4F2));
+		followers.putIfAbsent("Pipshark", new Who("pipshark", 0x4CE4F2));
+		followers.putIfAbsent("Chubby", new Who("chubby", 0xBCEEFF));
+		followers.putIfAbsent("Chubby, the Snowman", new Who("chubby", 0xBCEEFF));
+		followers.putIfAbsent("Sir Sizzle", new Who("creeper", 0x62E87A));
+		followers.putIfAbsent("Sir Sizzle, the Gentleman Creeper", new Who("creeper", 0x62E87A));
 		names.addAll(followers.keySet());
 		names.sort((a, b) -> b.length() - a.length());
 	}

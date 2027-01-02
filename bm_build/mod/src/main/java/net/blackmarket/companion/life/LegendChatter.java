@@ -8,14 +8,12 @@ import net.minecraft.world.entity.TamableAnimal;
 import java.util.*;
 
 /**
- * 8.3e: CUSTOM CROSS-FOLLOWER CHATTER FOR ★ LEGENDARY & ✦ MYTHICAL FOLLOWERS.
+ * 8.3g: LORE-TRUE CROSS-FOLLOWER CHATTER FOR RARE, LEGENDARY & MYTHICAL COMPANIONS.
  *
- * Whenever a player travels with a Legendary or Mythical follower (whether datapack-backed like
- * Apophiss, Omega, Rex, Talus, Trivyrn, Fractured Light, Galax-Wee, Gem of Creativity, Lightbringer,
- * Golden Doodle, Keeper of Bonds, Rat King, Dread Sovereign, Vexis — OR Companion-native like
- * World's End, Cerulean Maw, Lyra, Chomping Pipshark, Chubby the Snowman, The Shadow, Elite Vorn,
- * and Gem of Chaos), regular followers around them naturally chime in with bespoke character banter
- * AND personality-matched reactions!
+ * Strictly in-world and true to each follower's history & voice — zero 4th-wall or meta tier words!
+ * Respects existing Black Market lore (Emma & Ava's forgiveness of Apophiss, Tullius's frozen ghost
+ * ship, Aurel/Dread Sovereign's fall and return, the Watchful Witch's opposite, etc.).
+ * The Shadow is NEVER chosen as a speaker here.
  */
 final class LegendChatter {
 	private LegendChatter() {}
@@ -28,196 +26,220 @@ final class LegendChatter {
 		LAST_PAIR.clear();
 	}
 
-	/** Pair-specific bespoke lines: "speaker->legendKey" -> lines */
 	private static final Map<String, String[]> PAIR_LINES = new HashMap<>();
-	/** Per-legend general follower reactions (when any non-legendary follower is out with them) */
 	private static final Map<String, String[]> ABOUT_LEGEND = new HashMap<>();
 
 	static {
 		// ---- World's End ----
 		pair("emma", "worldsend",
-			"World's End is... weirdly polite for an ancient chrono-deity. Wait—is its clock hand waving at me?!",
-			"Don't tell Leo, but I think Mr. End gets softer whenever we're all getting along.");
+			"World's End is... strangely gentle when we're all getting along. Did its clock hand just dip in a bow?",
+			"Whenever Mr. End stands near us, it feels like the whole afternoon slows down just a little.");
 		pair("cecil", "worldsend",
-			"A living hourglass-scythe deity walks beside us and you didn't even ask for an autograph?!",
-			"Mr. End, if you ever need someone to wind that brass clockwork halo—actually, never mind, I like my fingers.");
+			"Every clockmaker in the realm would faint if they saw that halo ticking without a single spring.",
+			"Mr. End, if you ever know tomorrow's weather ahead of time, a subtle nod would save my robes.");
 		pair("leo", "worldsend",
-			"I don't care if it's called World's End. As long as it guards your flank, it has my respect.",
-			"Quiet, steady, carries a scythe taller than a watchtower... honestly, solid squadmate.");
+			"I don't understand what forged World's End, and I don't need to. It guards your flank without wavering.",
+			"Quiet, steady, carries a scythe taller than a watchtower... I'll gladly share a watch with it.");
 		pair("celi", "worldsend",
-			"Hey, Mr. End! Race you to that ridge—no stopping time, that's cheating!");
+			"Hey, Mr. End! Race you to the next ridge—and no slowing down time, that's cheating!");
 		pair("axiom", "worldsend",
-			"TEMPORAL ANOMALY DETECTED. DESIGNATION: MR. END. THREAT TO PARTNER: ZERO. ...RESPECTABLE SCYTHE.");
+			"TEMPORAL SIGNATURE DETECTED. DESIGNATION: MR. END. HOSTILITY TOWARD PARTNER: ZERO. ...IMPRESSIVE SCYTHE.");
 		pair("allie", "worldsend",
-			"Hi Mr. End!! Look, I made your clock hands sparkle! Doesn't it look way less scary in pink?!");
+			"Hi Mr. End!! See, when we all smile around you, your gold clock hands shine SO much warmer!");
 
 		// ---- The Cerulean Maw ----
 		pair("tul", "maw",
-			"Hah! Hear them frozen timbers creak? The Cerulean Maw still remembers who built her rudder!",
+			"Hah! Hear them frozen timbers creak? The Cerulean Maw still remembers who carved her rudder!",
 			"Easy, old girl! Keep yer frost-cannons pointed AWAY from the crew's boots!");
 		pair("emma", "maw",
-			"A whole haunted ghost ship is just... floating behind us like a puppy?! Tullius, what did you FEED it?!",
-			"Mom is NEVER going to believe we recruited a ship that sails through mid-air.");
+			"Tullius's ghost ship is actually sailing right behind us... Mom is NEVER going to believe this.",
+			"I can feel the sea-spray from here! Mind the icicles on the bowsprit!");
 		pair("pearlq", "maw",
 			"By the tides, Tullius... you kept her hull in better shape than your own hat!",
-			"Now THAT'S a proper flagship. Mind the icicles on the bowsprit, everyone!");
+			"Now THAT'S a proper vessel. Feels strange seeing her sail right over dry land.");
 		pair("ava", "maw",
-			"I thought the Cerulean Maw sank beyond the frozen shelf... seeing her sail beside you warms my heart.");
+			"I thought the Cerulean Maw was lost beyond the frozen shelf... seeing her sail beside you warms my heart.");
 		pair("leo", "maw",
-			"Nothing says 'subtle patrol' like a floating ghost galleon trailing frost-mist.");
+			"Nothing says 'quiet patrol' like a frozen ghost galleon drifting overhead.");
 
 		// ---- Lyra, the Starlight Mage ----
 		pair("cecil", "starmage",
-			"Lyra! Stop taking notes on my stance—wait, actually, write down that my hood angle is immaculate.",
-			"Finally, a mage with proper arcane manners! ...Just keep those constellations out of my soup.");
+			"Lyra! Stop sketching my stance—wait, actually, make sure you get the angle of the hood right.",
+			"Finally, another spellcaster who respects a proper brim! ...Just keep the star-dust out of my tea.");
 		pair("emma", "starmage",
-			"Lyra is the SWEETEST! A hooded mage who throws sparkles instead of hexes?! Ten out of ten!",
-			"Hey Lyra! Can you show me that floating grimoire trick again later?!");
+			"Lyra is the sweetest! After the Watchful Witch, it's such a relief meeting a hooded mage who throws starlight instead of hexes.",
+			"Hey Lyra! Will you show me how your grimoire turns its own pages later?");
 		pair("allie", "starmage",
-			"Starlight AND rainbows on the same team?! Bad guys don't stand a CHANCE today!");
+			"Starlight and rainbows together?! Nobody's gloom is surviving this afternoon!");
 		pair("demo", "starmage",
-			"A Witch's opposite who actually apologizes when her sparkles land on your cloak. Refreshing.");
+			"A hooded mage who actually apologizes when her sparkles land on your cloak. Refreshing.");
 
 		// ---- Chomping Pipshark ----
 		pair("bones", "pipshark",
-			"(Bones swims an approving circle around little Pipshark—and visibly gulps when the whole School Leviathan assembles!)");
+			"(Bones circles little Pipshark approvingly—and visibly stiffens when the full school of glowing fish rallies around him.)");
 		pair("emma", "pipshark",
-			"AWWW look at the tiny baby shark!! Wait—why are there FIFTY glowing fish swirling around him—OH MY GOODNESS!",
-			"Okay, note to self: NEVER underestimate a tiny fish with backup.");
+			"Aww, look at the tiny baby shark! ...Wait, where did FIFTY glowing fish just come from?!",
+			"Note to self: never underestimate the smallest fish in the ocean when it brings its friends.");
 		pair("celi", "pipshark",
-			"Hah! Starts out bite-sized, turns into a sea monster the second somebody swings at us! I LOVE this little guy!");
+			"Starts out pocket-sized, turns into a sea-beast the second trouble shows up! I like this little guy!");
 		pair("chef", "pipshark",
-			"Non, non, non! Pipshark is a FRIEND, NOT tonight's sashimi! ...Although his school DOES look remarkably fresh...");
+			"Non, non, non! Pipshark is a companion, NOT tonight's broth! ...Though his school IS remarkably brisk.");
 		pair("tul", "pipshark",
-			"Sawtooth's own opposite, eh? Little pip's got ten times the heart and a hundred times the friends!");
+			"Sawtooth's own opposite, eh? Little pip's got ten times the heart and a hundred times the crew!");
 		pair("pearlq", "pipshark",
-			"A schooling Pipshark! Sailors tell stories about these—one minute a minnow, next minute a tidal wave with teeth!");
+			"Sailors whisper about schooling sharks like that—one minute a minnow, next minute a wave with teeth.");
 
 		// ---- Chubby, the Snowman ----
 		pair("pistachio", "chubby",
-			"Oh! Chubby! That mistletoe tophat is SPLENDID! ...Wait—why did his snow arms just triple in size?!",
-			"Please don't mention Snowbeasts around Chubby, he's already flexing his biceps again!");
+			"Oh, Chubby, that mistletoe tophat is splendid! ...Good heavens, why did his arms just double in width?!",
+			"Whatever you do, don't mention Snowbeasts near Chubby—he's already packing snow onto his shoulders.");
 		pair("kettle", "chubby",
-			"Chubby taught me a dance! Look—wiggle, hop, twirl! ...Just don't get in front of his star-mace!",
-			"He's so nice! Until a Snowbeast shows up, then he turns into a snow-muscle hurricane!");
+			"Chubby taught me a dance! Wiggle, hop, tip the hat! ...Just stay clear when he swings that star staff!",
+			"He's so nice until a Snowbeast shows up, then he turns into a blizzard with biceps!");
 		pair("emma", "chubby",
-			"Chubby is literally the jolliest snowman ever—WAIT, DID HE JUST PACK SNOW ONTO HIS ARMS LIKE DUMBBELLS?!",
-			"I love his bowtie!! And his glowing star wand!! ...Which he just used to launch a zombie twenty feet.");
+			"Chubby is the jolliest snowman I've ever met—WAIT, did he just sculpt snow-muscles onto his own arms?!",
+			"I love his little crimson bowtie! ...Right up until he launches a monster twenty feet with his star wand.");
 		pair("celi", "chubby",
-			"Now THAT'S a snowman after my own heart! Dances one second, benches a glacier the next!");
+			"Now THAT'S a snowman after my own heart! Dances one minute, swings a star-mace the next!");
 		pair("leo", "chubby",
-			"A snowman with a tophat, a bowtie, and arms thicker than my shield. Honestly? I wouldn't mess with him either.");
+			"A snowman in a tophat and bowtie with arms thicker than my shield. Honestly, I wouldn't cross him either.");
 		pair("dennis", "chubby",
-			"Oi! Look at them snow-guns on Chubby! Bloke doesn't even need a wrench, he's got a glowing star-mace!");
+			"Oi! Look at the snow-arms on Chubby! Doesn't even need a wrench when that star-staff hits like an anvil!");
 
-		// ---- Other Mythicals & Legendaries ----
+		// ---- Sir Sizzle, the Gentleman Creeper ----
+		pair("emma", "creeper",
+			"A Creeper with a monocle and a red bowtie just bowed to me. I think I've officially seen everything.",
+			"Sir Sizzle promised he won't singe a single flowerbed—and honestly, I trust a gentleman in a tophat!");
+		pair("cecil", "creeper",
+			"A monocle, a tophat, and zero property damage? Finally, a Creeper with some civilized restraint!",
+			"Careful around the static, Sir Sizzle—my hair is already standing straight up under my hood.");
+		pair("leo", "creeper",
+			"Every instinct tells me to raise my shield when I hear a hiss... then he tips his hat and apologizes.",
+			"Polite as a royal envoy, and hits like a lightning strike. Good to have him with us.");
+		pair("pistachio", "creeper",
+			"Good day, Sir Sizzle! Your bowtie is impeccably tied—and thank you for keeping the sparks off the rugs.");
+		pair("dennis", "creeper",
+			"A polite charged Creeper! Mate, you're a walkin' lightning generator in formalwear!");
+
+		// ---- Lore-Accurate Legacy Heavyweights ----
+		pair("emma", "apo",
+			"I still remember what Apophiss did to the Underwater Kingdom... but Mom chose to stand beside him, so I'm trying too.",
+			"Don't get me wrong—Apophiss still makes my heart race. Just... glad his coils are facing away from us now.");
+		pair("ava", "apo",
+			"You kept your word, Apophiss. Standing here together again still feels heavier than the tide, yet lighter too.");
+		pair("leo", "apo",
+			"I'll never forget the old wars, serpent. Still—you've fought honestly at their side. That counts for something.");
 		pair("emma", "shadow",
-			"I used to be terrified of Dread Shadows... now ours just quietly follows you like a big shadowy cat.");
+			"Dread Shadows used to make my knees shake... strange seeing one walk quietly behind you instead.");
 		pair("cecil", "shadow",
-			"It's mimicking my silhouette again, isn't it? ...Wait, it actually gets the hood right. Carry on.");
+			"It's borrowing my silhouette again, isn't it? ...Wait, it actually got the hood drape right.");
 		pair("axiom", "vornsuit",
-			"VORN CHASSIS ALLY CONFIRMED. TINY PILOT INSIDE SHOWS HIGH MORALE. JOINT OPERATIONS APPROVED.");
+			"CAPTURED VORN CHASSIS ALLY CONFIRMED. SMALL PILOT INSIDE EXHIBITS HIGH MORALE. JOINT PATROL APPROVED.");
 		pair("dennis", "vornsuit",
-			"There's a tiny Vorn in a giant mech suit workin' for US now?! Brilliant! Let me check its bolts later!");
+			"There's a tiny Vorn in a full mech suit fightin' on OUR side now?! Let me tighten its bolts later!");
 		pair("emma", "chaos",
 			"The Gem of Chaos is behaving itself today... mostly. Keep an eye on anything shiny.");
 		pair("glitch", "chaos",
-			"CH40S G3M D3T3CT3D. R34L1TY ST4B1L1TY: 14%. ...C00L.");
+			"CH40S G3M N34RBY. R34L1TY ST4B1L1TY: 14%. ...INTERESTING.");
 		pair("emma", "gem",
-			"Everything feels brighter when the Gem of Creativity is floating nearby!");
+			"Everything feels warmer and brighter when the Gem of Creativity is floating nearby.");
 		pair("cecil", "ratking",
-			"All hail the Rat King! ...Purely out of professional courtesy, of course. Please don't raise my rent.");
+			"Good day, Your Majesty! ...Purely out of deep respect for the Market, of course. Please don't raise my stall rent.");
 		pair("demo", "ratking",
-			"The sovereign of the Black Market himself, walking the dirt roads with us. Times truly have changed.");
+			"The Rat King himself walking the dirt roads with us. Word of this would empty half the Market.");
 		pair("emma", "keeper",
-			"The Keeper of Bonds always looks at us like she's proud of every single memory we've made.");
+			"The Keeper of Bonds always looks at us like she remembers every single kindness we've ever shared.");
 		pair("leo", "lightbringer",
-			"Standing beside the Lightbringer feels like carrying sunrise in your pocket.");
-		pair("cecil", "apo",
-			"Apophiss is on OUR side now. I am going to brag about this at every tavern for the next fifty years.");
+			"Standing beside the Lightbringer feels like carrying dawn into the darkest cavern.");
 		pair("leo", "sovereign",
-			"The Dread Sovereign walks beside us as an ally... I never thought I'd live to see the day.");
+			"Aurel... the Dread Sovereign himself walking under open sky beside us. I never thought I'd see the day.");
+		pair("lightbringer", "sovereign",
+			"Steady, Aurel. The road back is long, and we're walking it together.");
 		pair("axiom", "vexis",
-			"FORMER ARMADA COMMANDER VEXIS ON FLANK. TACTICAL ADVANTAGE: OVERWHELMING.");
+			"FORMER ARMADA COMMANDER VEXIS ON FLANK. TACTICAL ADVANTAGE: SIGNIFICANT.");
 		pair("emma", "gdoodle",
-			"Wait... is that goose REALLY a Mythical?! ...Never mind, I just heard the Golden Honk. Definitely Mythical.");
+			"I still don't know how a golden goose carries that much sheer chaos in one honk.");
 		pair("capshun", "rex",
-			"\"And then the heroes brought a literal Kaiju to a skeleton fight. The skeletons did not appreciate this.\"");
+			"\"And then they brought a literal kaiju to a skeleton ambush. The skeletons reconsidered their life choices.\"");
 		pair("gameboy", "galax",
-			"BEEP-BOOP! Galax-Wee detected! Cosmic star-power level: 9999!");
+			"BEEP-BOOP! Miniature galaxy detected! Starlight readings off the chart!");
 
-		// ---- General reactions per Legendary / Mythical ----
+		// ---- Lore-True General Reactions (NO meta/tier words!) ----
 		about("worldsend",
-			"Is it just me, or did the air get quieter when World's End arrived?",
+			"Did the breeze just pause when World's End drifted past? Even the shadows went still.",
 			"Don't stare too long at Mr. End's clockwork halo... you start hearing tomorrow ticking.",
-			"Honestly, having a Mythical deity of time on our side makes me feel WAY safer.");
+			"Whatever old magic forged World's End, I'm deeply relieved it stands on our side.");
 		about("maw",
-			"A living ghost ship sailing right over our heads... only with you would this feel normal!",
-			"Careful around the Cerulean Maw's wake—my eyebrows nearly froze solid!",
-			"That Legendary ship's cannons could rattle a mountain!");
+			"A frozen ghost galleon sailing cleanly over dry land... only with you would this feel normal.",
+			"Mind the frost-mist trailing off the Cerulean Maw's hull—my fingers are tingling!",
+			"Hear those phantom planks groan? Tullius's old ship still has plenty of fight left in her.");
 		about("starmage",
-			"Lyra's starlight feels so warm—nothing at all like the Watchful Witch's cold hexes!",
-			"Did you see Lyra's grimoire flip its own pages? Now THAT is Mythical magic.",
-			"I feel like nothing can knock us down while Lyra's constellations are watching over us.");
+			"Lyra's starlight feels so warm—nothing at all like the Watchful Witch's cold hexes.",
+			"Did you see Lyra's open grimoire flip its own pages? Her constellations light up the whole path.",
+			"Somehow the dark feels half as heavy when Lyra's wand is glowing beside us.");
 		about("pipshark",
-			"Wait—how does one tiny Pipshark summon an entire ocean's worth of glowing fish on command?!",
-			"He's SO cute when he's tiny... and terrifyingly awesome when his whole School assembles!",
-			"Note to any hostile mobs: do NOT poke the tiny luminous shark.");
+			"How does one tiny little shark summon a whole ocean's worth of glowing fish on command?!",
+			"He's adorable when he's minnow-sized—and genuinely jaw-dropping when his whole school rallies!",
+			"Word of advice to anything hostile out here: don't poke the little luminous shark.");
 		about("chubby",
-			"Chubby's little victory dances keep morale at a hundred percent! Just don't make him buff up...",
-			"Have you SEEN the snow-muscles Chubby packs on when a fight starts?! That star-wand hits like a meteor!",
-			"A Mythical snowman in a mistletoe tophat who hates Snowbeasts... I wouldn't trade this crew for anything.");
+			"Chubby's little hat-tipping dances keep everyone's spirits up—just don't make him buff up.",
+			"Did you SEE the snow-muscles Chubby packs onto his arms when trouble starts?! That star wand hits like a hammer!",
+			"A dapper snowman in a mistletoe tophat with a grudge against Snowbeasts... I'm glad he's with us.");
+		about("creeper",
+			"A Creeper who adjusts his monocle, tips his tophat, and apologizes before blasting monsters... what a gentleman!",
+			"Hear that polite little hiss? Don't worry—Sir Sizzle's sparks never even scorch the grass.",
+			"You can smell ozone whenever Sir Sizzle walks past, right underneath the scent of peppermint.");
 		about("shadow",
-			"A tamed Dread Shadow fighting FOR us... still gives me chills, the good kind!",
-			"You know we've made it when the scariest thing in the dark has our back.");
+			"A Dread Shadow walking quietly at our heel instead of hunting us... still gives me chills.",
+			"It doesn't say a word, just watches the dark so we don't have to.");
 		about("vornsuit",
-			"I swear I just heard the tiny Vorn pilot inside that Mythical mech cheering!",
-			"Having an Elite Vorn chassis on OUR team feels almost unfair. Almost.");
+			"I swear I just heard the tiny Vorn pilot inside that mech suit cheering!",
+			"Seeing a captured Vorn chassis marching on our side is something I'll never get tired of.");
 		about("chaos",
-			"The Gem of Chaos crackles like lightning before a storm—good thing it likes you!",
-			"Mythical chaos power right beside us... try not to blink if reality bends a little.");
+			"The Gem of Chaos crackles like dry lightning before a storm—good thing it's fond of you.",
+			"Try not to blink when the Gem of Chaos starts spinning; the air bends right around it.");
 		about("gem",
-			"The Gem of Creativity makes the whole world look painted in gold and prism-light!",
-			"A true Legendary shard—just being near it makes me want to make something wonderful.");
+			"The Gem of Creativity makes even plain cobblestone look painted in gold and sunlight.",
+			"Just being near the Gem of Creativity makes you want to build something wonderful.");
 		about("rex",
-			"Every time Rex stomps, my teeth rattle! ...I'm SO glad he's on our side.",
-			"Bringing a Legendary Kaiju out for a stroll? Classic.");
+			"Every time Rex takes a step, the pebbles bounce! ...So glad he's on our side.",
+			"Bringing a kaiju along for a stroll certainly keeps the road clear.");
 		about("talus",
-			"Talus could hold up a falling sky without breaking a sweat. Solid Legendary backup!",
-			"Feels like walking beside a living mountain when Talus is with us.");
+			"Talus feels like walking beside a living mountain—nothing gets through him.",
+			"Steady as bedrock, that one. Makes the whole crew feel safer.");
 		about("trivyrn",
-			"Look at Trivyrn riding the wind up there—a true Legendary storm-drake!",
-			"Nothing in the skies is going to bother us with Trivyrn circling overhead.");
+			"Look at Trivyrn carving arcs through the clouds up there!",
+			"Nothing in the sky is going to bother us while Trivyrn is circling overhead.");
 		about("fract",
-			"Fractured Light refracts into colors I don't even have names for!",
-			"Watch your eyes when Fractured Light charges up—Legendary prism beams are NO joke.");
+			"Fractured Light splits sunbeams into colors I don't even have names for.",
+			"Shield your eyes when Fractured Light flares up—those prism beams are dazzling.");
 		about("galax",
-			"Wait... is Galax-Wee literally a miniature galaxy floating along beside us?!",
-			"My compass keeps spinning toward Galax-Wee! That's Legendary gravity for you.");
+			"Wait... is Galax-Wee literally carrying a pocketful of stars around inside itself?",
+			"My compass needle keeps drifting toward Galax-Wee!");
 		about("lightbringer",
-			"Darkness practically runs away when the Lightbringer steps forward.",
-			"A Legendary paladin of pure dawn... it's an honor fighting alongside him.");
+			"Even the deepest shadows seem to step back when the Lightbringer raises his blade.",
+			"Walking beside the Lightbringer feels like keeping sunrise close at hand.");
 		about("gdoodle",
-			"Never, EVER underestimate the Golden Doodle. That Mythical honk rattled my bones.",
-			"All that glitters really IS a chaos goose.");
+			"Never, ever underestimate that golden goose. One honk and the whole clearing shakes.",
+			"All that glitters really is a very loud goose.");
 		about("keeper",
-			"The Keeper of Bonds remembers every kindness we've ever shown each other.",
-			"Walking beside the Keeper feels like carrying every friend's promise at once.");
+			"The Keeper of Bonds remembers every promise made along this road.",
+			"There's something deeply comforting about the Keeper watching over our crew.");
 		about("ratking",
-			"The Rat King himself out in the field! Word of this is going to spread across the whole Market.",
-			"Mythical royalty on patrol—keep your best manners sharp!");
+			"The Rat King himself out walking the open road! Half the Black Market would drop their crates.",
+			"Keep your manners sharp—the sovereign of the Market is keeping pace with us.");
 		about("apo",
-			"Apophiss's shadow alone makes regular monsters think twice.",
-			"Having an ancient Mythical serpent watching our flank? Yeah, we're unstoppable.");
+			"Apophiss's shadow alone makes wild monsters turn right back into the trees.",
+			"Still takes getting used to... fighting alongside the ancient serpent instead of against him.");
 		about("omega",
-			"Omega's spectral fire doesn't even feel cold anymore—it feels protective.",
-			"A Mythical king of old, riding into battle for us!");
+			"Omega's spectral flame doesn't feel cold anymore—just watchful.",
+			"An old king riding out beside us... makes you stand a little straighter.");
 		about("sovereign",
-			"The Dread Sovereign's aura still makes the air hum... glad that crown fights for us now.",
-			"From Undercrown monarch to Mythical ally—what a story!");
+			"The Dread Sovereign's presence still makes the air hum, yet it guards us all the same.",
+			"From the Undercrown's throne to walking under open stars with us—quite a turn.");
 		about("vexis",
-			"Vexis's shields could bounce a meteor! Best Mythical strategist we could ask for.",
-			"Even the stars look disciplined when Vexis is on duty.");
+			"Vexis's shields could turn aside a falling star. Sharp strategist, too.",
+			"Even the clouds seem to fall into formation when Vexis is on watch.");
 	}
 
 	private static void pair(String speaker, String legend, String... lines) {
@@ -228,18 +250,15 @@ final class LegendChatter {
 		ABOUT_LEGEND.put(legend, lines);
 	}
 
-	/** Called periodically from Life.tick (~once per second). */
 	static void tick(ServerPlayer p, List<Life.S> crew, boolean fight) {
 		if (fight || p.isSpectator() || Chatter.hushed(p) || crew.isEmpty()) return;
-		if (Life.now - LAST_ANY.getOrDefault(p.getUUID(), -100000) < 2600) return; // ~2.1 min cooldown
+		if (Life.now - LAST_ANY.getOrDefault(p.getUUID(), -100000) < 2600) return;
 		if (!Life.chance(0.06)) return;
 		trigger(p, crew, false);
 	}
 
-	/** Also usable via /bmcompanion town legendtalk for testing! */
 	static boolean trigger(ServerPlayer p, List<Life.S> crew, boolean force) {
 		if (!force && !Chatter.quiet(p)) return false;
-		// Collect ALL active Legendary/Mythical follower keys around this player (datapack + native!)
 		List<String> legends = new ArrayList<>();
 		for (TamableAnimal f : Crew.mine(p, 28)) {
 			if (!f.isAlive() || f.level() != p.level()) continue;
@@ -250,18 +269,18 @@ final class LegendChatter {
 		}
 		if (legends.isEmpty()) return false;
 
-		// Pick a regular (or any other) roster follower in Life.STATES who can speak
 		List<Life.S> speakers = new ArrayList<>();
 		for (Life.S st : crew) {
 			if (st.lying != 0 || st.scene != null || st.f.distanceTo(p) > 20) continue;
 			if (!st.f.isAlive()) continue;
+			// The Shadow barely ever speaks and never initiates casual chatter!
+			if ("shadow".equals(st.r.key)) continue;
 			speakers.add(st);
 		}
 		if (speakers.isEmpty()) return false;
 		Collections.shuffle(speakers);
 		Collections.shuffle(legends);
 
-		// Prefer bespoke pair lines first!
 		for (Life.S sp : speakers) {
 			for (String lg : legends) {
 				if (sp.r.key.equals(lg)) continue;
@@ -279,7 +298,6 @@ final class LegendChatter {
 			}
 		}
 
-		// Fallback to general reactions about that Legendary / Mythical follower!
 		for (Life.S sp : speakers) {
 			for (String lg : legends) {
 				if (sp.r.key.equals(lg)) continue;

@@ -658,10 +658,8 @@ public final class WorldEnd {
 		PETS.put(w.getUUID(), ps);
 		FAINT_RETURN.remove(p.getUUID());
 
-		// Entrance shimmer
-		sl.sendParticles(ParticleTypes.END_ROD, spot.x, spot.y + 1.5, spot.z, 32, 0.55, 0.8, 0.55, 0.06);
-		sl.sendParticles(aspect == 3 ? DUST_DREAD : aspect == 2 ? DUST_DIAM : DUST_GOLD, spot.x, spot.y + 1.4, spot.z, 26, 0.6, 0.7, 0.6, 0.02);
-		sl.playSound(null, BlockPos.containing(spot), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.75f, aspect == 3 ? 0.65f : 1.15f);
+		// Entrance choreography
+		EntranceVfx.playArrive(sl, KEY, spot);
 
 		String hello = aspect == 3 ? "The dial turns backward. World's End stands at your side."
 			: aspect == 2 ? "Twilight holds the scale. World's End answers."
@@ -683,6 +681,7 @@ public final class WorldEnd {
 			if (StarMage.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(StarMage.HOST_TAG))) jc++;
 			if (Pipshark.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(Pipshark.HOST_TAG))) jc++;
 			if (Chubby.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(Chubby.HOST_TAG))) jc++;
+			if (GentleCreeper.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(GentleCreeper.HOST_TAG))) jc++;
 			n = Math.max(n, jc);
 		}
 		int most = vault ? Math.max(1, ChaosGem.score(s, net.minecraft.world.scores.ScoreHolder.forNameOnly("#lim"), "bm.rng")) : 3;
@@ -726,13 +725,17 @@ public final class WorldEnd {
 		if (w == null) return;
 		PetState ps = PETS.remove(w.getUUID());
 		if (w.level() instanceof ServerLevel sl) {
-			if (ps != null) discardParts(sl.getServer(), ps.parts);
-			for (Display.ItemDisplay d : sl.getEntitiesOfClass(Display.ItemDisplay.class, w.getBoundingBox().inflate(8),
-				x -> x.entityTags().contains("bm.wep_part") && x.entityTags().contains("bm.weo_" + w.getId()))) {
-				d.discard();
+			boolean animated = ps != null && EntranceVfx.playLeave(sl, KEY, w.position(), ps.parts.values());
+			if (ps != null) {
+				if (animated) ps.parts.clear();
+				else discardParts(sl.getServer(), ps.parts);
 			}
-			sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 1.1, w.getZ(), 18, 0.35, 0.45, 0.35, 0.04);
-			sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7f, 0.85f);
+			if (!animated) {
+				for (Display.ItemDisplay d : sl.getEntitiesOfClass(Display.ItemDisplay.class, w.getBoundingBox().inflate(8),
+					x -> x.entityTags().contains("bm.wep_part") && x.entityTags().contains("bm.weo_" + w.getId()))) {
+					d.discard();
+				}
+			}
 		}
 		Crew.release(w);
 		for (Entity pass : new ArrayList<>(w.getPassengers())) pass.discard();

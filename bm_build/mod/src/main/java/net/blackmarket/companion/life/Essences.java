@@ -307,6 +307,7 @@ public final class Essences {
 		if (StarMage.clearFaintCooldown(p)) revived++;
 		if (Pipshark.clearFaintCooldown(p)) revived++;
 		if (Chubby.clearFaintCooldown(p)) revived++;
+		if (GentleCreeper.clearFaintCooldown(p)) revived++;
 
 		// 2. Clear Nullified (bm.nul) on player
 		Objective nulObj = sb.getObjective("bm.nul");
@@ -412,6 +413,7 @@ public final class Essences {
 		if (StarMage.KEY.equals(key)) return "Lyra";
 		if (Pipshark.KEY.equals(key)) return "Chomping Pipshark";
 		if (Chubby.KEY.equals(key)) return "Chubby";
+		if (GentleCreeper.KEY.equals(key)) return "Sir Sizzle";
 		Roster.F rf = Roster.get(key);
 		if (rf != null && rf.name != null && !rf.name.isEmpty()) return rf.name;
 		Crew.Info info = Crew.named(key);

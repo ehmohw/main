@@ -400,7 +400,7 @@ public final class Pipshark {
 		);
 		st.set(DataComponents.LORE, new ItemLore(lore));
 		CompoundTag tag = new CompoundTag();
-		tag.putString("bm_id", ITEM_ID);
+		tag.putString("bm", ITEM_ID);
 		st.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 		return st;
 	}
@@ -532,10 +532,7 @@ public final class Pipshark {
 		Bonds.Memo m = Bonds.of(p.getUUID(), KEY);
 		Bonds.noteMet(sl.getServer(), m);
 
-		sl.sendParticles(ParticleTypes.SPLASH, spawn.x, spawn.y + 0.7, spawn.z, 26, 0.5, 0.4, 0.5, 0.12);
-		sl.sendParticles(ParticleTypes.BUBBLE_POP, spawn.x, spawn.y + 0.7, spawn.z, 18, 0.4, 0.4, 0.4, 0.05);
-		sl.sendParticles(DUST_AQUA, spawn.x, spawn.y + 0.8, spawn.z, 16, 0.45, 0.35, 0.45, 0.02);
-		sl.playSound(null, w.blockPosition(), SoundEvents.DOLPHIN_SPLASH, SoundSource.PLAYERS, 0.9f, 1.35f);
+		EntranceVfx.playArrive(sl, KEY, spawn);
 		say(p, w, "*blub-blub!* Ready to swim and chomp!", "happy");
 		return true;
 	}
@@ -548,6 +545,7 @@ public final class Pipshark {
 		if (CeruleanMaw.isOut(p) && Crew.mine(p, 128).stream().noneMatch(e -> e.entityTags().contains(CeruleanMaw.HOST_TAG))) n++;
 		if (StarMage.isOut(p) && Crew.mine(p, 128).stream().noneMatch(e -> e.entityTags().contains(StarMage.HOST_TAG))) n++;
 		if (Chubby.isOut(p) && Crew.mine(p, 128).stream().noneMatch(e -> e.entityTags().contains(Chubby.HOST_TAG))) n++;
+		if (GentleCreeper.isOut(p) && Crew.mine(p, 128).stream().noneMatch(e -> e.entityTags().contains(GentleCreeper.HOST_TAG))) n++;
 		return n >= 3;
 	}
 
@@ -564,11 +562,12 @@ public final class Pipshark {
 			for (ServerLevel sl : p.level().getServer().getAllLevels()) {
 				Entity ent = sl.getEntity(id);
 				if (ent != null) {
-					sl.sendParticles(ParticleTypes.SPLASH, ent.getX(), ent.getY() + 0.6, ent.getZ(), 18, 0.4, 0.3, 0.4, 0.08);
-					sl.playSound(null, ent.blockPosition(), SoundEvents.DOLPHIN_SPLASH, SoundSource.PLAYERS, 0.7f, 1.45f);
+					Vec3 at = ent.position();
 					ent.discard();
+					if (!EntranceVfx.playLeave(sl, KEY, at, ps.parts.values())) removeParts(sl, ps.parts);
+					ps.parts.clear();
+					break;
 				}
-				removeParts(sl, ps.parts);
 			}
 		}
 	}

@@ -80,6 +80,7 @@ public final class Dex {
 		if (net.blackmarket.companion.life.StarMage.KEY.equals(k)) return net.blackmarket.companion.life.StarMage.hasShiny(p);
 		if (net.blackmarket.companion.life.Pipshark.KEY.equals(k)) return net.blackmarket.companion.life.Pipshark.hasShiny(p);
 		if (net.blackmarket.companion.life.Chubby.KEY.equals(k)) return net.blackmarket.companion.life.Chubby.hasShiny(p);
+		if (net.blackmarket.companion.life.GentleCreeper.KEY.equals(k)) return net.blackmarket.companion.life.GentleCreeper.hasShiny(p);
 		ShinyRule rule = shinyRules().get(k);
 		if (rule == null) return false;
 		int bits = Pack.score(s, p, rule.unlockObj);
@@ -96,6 +97,7 @@ public final class Dex {
 		if (net.blackmarket.companion.life.StarMage.isOut(p)) out.add(net.blackmarket.companion.life.StarMage.KEY);
 		if (net.blackmarket.companion.life.Pipshark.isOut(p)) out.add(net.blackmarket.companion.life.Pipshark.KEY);
 		if (net.blackmarket.companion.life.Chubby.isOut(p)) out.add(net.blackmarket.companion.life.Chubby.KEY);
+		if (net.blackmarket.companion.life.GentleCreeper.isOut(p)) out.add(net.blackmarket.companion.life.GentleCreeper.KEY);
 		long day = s.overworld().getDefaultClockTime() / 24000L;
 		ListTag l = new ListTag();
 		for (Crew.Info i : Crew.everyone()) {
@@ -111,6 +113,7 @@ public final class Dex {
 				: k.equals(net.blackmarket.companion.life.StarMage.KEY) ? net.blackmarket.companion.life.StarMage.owns(p)
 			: k.equals(net.blackmarket.companion.life.Pipshark.KEY) ? net.blackmarket.companion.life.Pipshark.owns(p)
 			: k.equals(net.blackmarket.companion.life.Chubby.KEY) ? net.blackmarket.companion.life.Chubby.owns(p)
+			: k.equals(net.blackmarket.companion.life.GentleCreeper.KEY) ? net.blackmarket.companion.life.GentleCreeper.owns(p)
 				: k.equals("vornsuit") ? OwnElite.owns(p)
 				: a != null && p.getAdvancements().getOrStartProgress(a).isDone());
 			c.putBoolean("met", met);
@@ -149,6 +152,7 @@ public final class Dex {
 			: k.equals(net.blackmarket.companion.life.StarMage.KEY) ? net.blackmarket.companion.life.StarMage.owns(p)
 			: k.equals(net.blackmarket.companion.life.Pipshark.KEY) ? net.blackmarket.companion.life.Pipshark.owns(p)
 			: k.equals(net.blackmarket.companion.life.Chubby.KEY) ? net.blackmarket.companion.life.Chubby.owns(p)
+			: k.equals(net.blackmarket.companion.life.GentleCreeper.KEY) ? net.blackmarket.companion.life.GentleCreeper.owns(p)
 			: k.equals("vornsuit") ? OwnElite.owns(p)
 			: Crew.everyone().stream().anyMatch(i -> i.key().equals(k) && net.blackmarket.companion.body.Keep.on(p, i.tag()));
 		if (mine && a != null) for (String c : p.getAdvancements().getOrStartProgress(a).getRemainingCriteria()) p.getAdvancements().award(a, c);

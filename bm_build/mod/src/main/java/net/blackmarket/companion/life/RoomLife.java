@@ -601,6 +601,7 @@ public final class RoomLife {
 
 
 	static boolean say(Live l, ServerPlayer near, boolean close, String k, double chance) {
+		if ("shadow".equals(l.r.key)) return false;
 		return close && Life.chance(chance) && Chatter.quiet(near) && Words.say(near, l.host, Dangers.word(l.r.key, k), Chatter.Kind.ANSWER, "", "");
 	}
 

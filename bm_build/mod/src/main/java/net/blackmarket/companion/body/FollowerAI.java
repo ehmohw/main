@@ -70,11 +70,27 @@ public final class FollowerAI {
 		return owner.isInWater() && (owner.isUnderWater() || owner.isSwimming() || owner.getY() < f.getY() - 0.8);
 	}
 
+	private static final java.util.Map<java.util.UUID, net.minecraft.world.phys.Vec3> LAST_SWIM_POS = new java.util.HashMap<>();
+	private static final java.util.Map<java.util.UUID, Integer> OWNER_IDLE_WATER_TICKS = new java.util.HashMap<>();
+
+	private static boolean isOwnerIdleUnderwater(ServerPlayer p) {
+		return OWNER_IDLE_WATER_TICKS.getOrDefault(p.getUUID(), 0) >= 12;
+	}
+
 	private static void tickUnderwaterSwim(MinecraftServer s) {
 		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
 			if (!(p.level() instanceof ServerLevel lv)) continue;
 			boolean pInWater = p.isInWater();
+			if (pInWater) {
+				net.minecraft.world.phys.Vec3 prev = LAST_SWIM_POS.put(p.getUUID(), p.position());
+				boolean moved = prev == null || prev.distanceToSqr(p.position()) > 0.0035;
+				OWNER_IDLE_WATER_TICKS.put(p.getUUID(), moved ? 0 : Math.min(200, OWNER_IDLE_WATER_TICKS.getOrDefault(p.getUUID(), 0) + 1));
+			} else {
+				LAST_SWIM_POS.remove(p.getUUID());
+				OWNER_IDLE_WATER_TICKS.remove(p.getUUID());
+			}
 			if (!pInWater && (s.getTickCount() & 3) != 0) continue;
+			boolean ownerIdle = isOwnerIdleUnderwater(p);
 			for (TamableAnimal f : Crew.mine(p, 40)) {
 				if (!f.isAlive() || f.level() != lv || !f.isInWater() || f.isOrderedToSit() || f.isPassenger()) continue;
 				if (!wantsUnderwaterSwim(f, p)) continue;
@@ -84,17 +100,48 @@ public final class FollowerAI {
 					f.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WATER_BREATHING, 80, 0, true, false, false));
 				}
 				LivingEntity tgt = f.getTarget();
-				net.minecraft.world.phys.Vec3 goal;
-				double stopDist;
 				if (tgt != null && tgt.isAlive() && tgt.level() == lv && tgt.isInWater()) {
-					goal = tgt.position().add(0, tgt.getBbHeight() * 0.45, 0);
-					stopDist = 1.6;
-				} else {
-					// Fan slightly behind/beside the swimming player so followers don't crowd their face
-					double rad = Math.toRadians(p.getYRot() + 180.0 + ((f.getId() % 3) - 1) * 42.0);
-					goal = p.position().add(-Math.sin(rad) * 2.4, 0.2, Math.cos(rad) * 2.4);
-					stopDist = 1.9;
+					net.minecraft.world.phys.Vec3 goal = tgt.position().add(0, tgt.getBbHeight() * 0.45, 0);
+					net.minecraft.world.phys.Vec3 delta = goal.subtract(f.position());
+					double dist = delta.length();
+					if (dist > 1.6) {
+						double spd = Math.min(0.32, 0.14 + dist * 0.025);
+						net.minecraft.world.phys.Vec3 want = delta.scale(spd / dist);
+						net.minecraft.world.phys.Vec3 cur = f.getDeltaMovement();
+						f.setDeltaMovement(cur.x * 0.45 + want.x * 0.55, cur.y * 0.45 + want.y * 0.55, cur.z * 0.45 + want.z * 0.55);
+						f.syncVelocity = true;
+						float yaw = (float) Math.toDegrees(Math.atan2(-delta.x, delta.z));
+						f.setYRot(yaw); f.setYBodyRot(yaw); f.setYHeadRot(yaw);
+					}
+					continue;
 				}
+				// 8.3g: When the player is idle underwater, stop circling/pushing them — smoothly tread water in place!
+				double distToOwner = f.distanceTo(p);
+				if (ownerIdle && distToOwner <= 6.2) {
+					f.getNavigation().stop();
+					net.minecraft.world.phys.Vec3 cur = f.getDeltaMovement();
+					double targetY = p.getY() + 0.15 + 0.08 * Math.sin((s.getTickCount() + f.getId() * 11) * 0.09);
+					double dy = Math.clamp((targetY - f.getY()) * 0.14, -0.07, 0.07);
+					double vx = cur.x * 0.45, vz = cur.z * 0.45;
+					// If crowding right against the player, drift gently outward so we NEVER push them!
+					if (distToOwner < 2.2) {
+						net.minecraft.world.phys.Vec3 away = f.position().subtract(p.position()).multiply(1, 0, 1);
+						if (away.lengthSqr() < 0.001) away = new net.minecraft.world.phys.Vec3(Math.cos(f.getId()), 0, Math.sin(f.getId()));
+						away = away.normalize().scale(0.08);
+						vx = away.x; vz = away.z;
+					}
+					f.setDeltaMovement(vx, dy, vz);
+					f.syncVelocity = true;
+					net.minecraft.world.phys.Vec3 toOwner = p.position().subtract(f.position());
+					if (toOwner.horizontalDistanceSqr() > 0.05) {
+						float yaw = (float) Math.toDegrees(Math.atan2(-toOwner.x, toOwner.z));
+						f.setYRot(yaw); f.setYBodyRot(yaw); f.setYHeadRot(yaw);
+					}
+					continue;
+				}
+				// Swimming along with a moving player (keep a polite 3.0 block radius so they never collide)
+				double rad = Math.toRadians(p.getYRot() + 180.0 + ((f.getId() % 3) - 1) * 48.0);
+				net.minecraft.world.phys.Vec3 goal = p.position().add(-Math.sin(rad) * 3.0, 0.25, Math.cos(rad) * 3.0);
 				net.minecraft.world.phys.Vec3 delta = goal.subtract(f.position());
 				double dist = delta.length();
 				if (dist > 28.0 && p.isUnderWater()) {
@@ -104,7 +151,7 @@ public final class FollowerAI {
 						continue;
 					}
 				}
-				if (dist > stopDist) {
+				if (dist > 2.2 && distToOwner > 2.4) {
 					double spd = Math.min(0.32, 0.14 + dist * 0.025);
 					net.minecraft.world.phys.Vec3 want = delta.scale(spd / dist);
 					net.minecraft.world.phys.Vec3 cur = f.getDeltaMovement();
@@ -113,10 +160,10 @@ public final class FollowerAI {
 					float yaw = (float) Math.toDegrees(Math.atan2(-delta.x, delta.z));
 					f.setYRot(yaw); f.setYBodyRot(yaw); f.setYHeadRot(yaw);
 				} else {
-					// Neutral buoyancy hover beside the player underwater!
+					f.getNavigation().stop();
 					net.minecraft.world.phys.Vec3 cur = f.getDeltaMovement();
-					double dy = Math.clamp((goal.y - f.getY()) * 0.15, -0.10, 0.10);
-					f.setDeltaMovement(cur.x * 0.72, dy, cur.z * 0.72);
+					double dy = Math.clamp((goal.y - f.getY()) * 0.14, -0.08, 0.08);
+					f.setDeltaMovement(cur.x * 0.55, dy, cur.z * 0.55);
 					f.syncVelocity = true;
 				}
 			}
