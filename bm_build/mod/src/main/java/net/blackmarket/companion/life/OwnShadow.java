@@ -125,6 +125,7 @@ public final class OwnShadow {
 		void each(ServerLevel lv, Vec3 at, float bodyRot, float look, boolean hit, boolean sitting, boolean riding) {
 			float to = loom; if (Life.now % 5 == 0 || big < to || down) { double room = Headroom0(lv, at, h.tall * loom); to = (float) Math.min(loom, Math.max(.5, room / h.tall)); boolean wait = born >= 0 && Life.now - born < 16; if (down || wait) to = .04f; float sp = pure && born >= 0 ? .035f : .06f; big += Math.clamp(to - big, -.06f, sp); }                    // (it gets up out of the floor; and stoops, where it won't fit)
 			sit += ((sitting ? 1f : 0f) - sit) * .25f;
+			if (was == null || at.distanceToSqr(was) > 36.0) { was = at; drip.gone(); } // 8.3d: clean reset on teleport / Keep Up!
 			double v = sitting ? 0 : at.subtract(was).multiply(1, 0, 1).length(); was = at; boolean moving = !sitting && v > .015; amp += ((moving ? Math.min(1, (float) (v / .2)) : 0) - amp) * .35f; phase += (float) Math.min(.9, v * 3.4 / Math.max(1, big)); if (hit && swing <= 0) swing = 1; swing = Math.max(0, swing - .12f);
 			float D = (float) Math.PI / 180, sw = (float) Math.sin(phase) * amp * (1f - sit), arm = swing > 0 ? -(float) Math.sin((1 - swing) * Math.PI) * 2f : 0, slump = (.16f + .05f * (float) Math.sin(Life.now * .05)) * (1f - sit * .55f), sway = .05f * (float) Math.sin(Life.now * .037) * (1f - sit * .6f);
 			float baseLift = .05f + .04f * (float) Math.sin(Life.now * .07);
@@ -221,10 +222,14 @@ public final class OwnShadow {
 		for (int i = 0; i < 50; i++) { int q = i; Duo.later(i, () -> { for (int j = 0; j < 9; j++) { double a = j * Math.PI * 2 / 9 + q * .09, k = 2.4 * (1 - q / 60.0); lv.sendParticles(new DustParticleOptions(j % 3 == 0 ? 0xFF1028 : 0x1A0610, 1.5f), c.x + Math.cos(a) * k, c.y + .2 + q * .035, c.z + Math.sin(a) * k, 1, 0, 0, 0, 0); } }); } p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 70, 0, false, false));
 		Duo.later(52, () -> { r.discard(); lv.sendParticles(ParticleTypes.SCULK_SOUL, c.x, c.y + 1, c.z, 40, .4, .6, .4, .06); ItemStack t = tether(); if (!p.getInventory().add(t)) Life.give(p, t); p.sendSystemMessage(Component.literal("Your shadow stands up. It looks at you. It holds out the end of itself, and you take it.").withColor(0xE04060).withStyle(s -> s.withItalic(true))); if (room(p)) call(p); });
 	}
-	private static void call(ServerPlayer p) {
+	private static void call(ServerPlayer p) { call(p, true); }
+	private static void call(ServerPlayer p, boolean entrance) {
 		ServerLevel lv = p.level(); if (ALL.containsKey(p.getUUID()) || shape("emma") == null) return; Wolf w = EntityTypes.WOLF.create(lv, EntitySpawnReason.EVENT); if (w == null) return; double r = Math.toRadians(p.getYRot()); Vec3 at = p.position().add(Math.sin(r) * 1.4, 0, -Math.cos(r) * 1.4); if (!lv.noCollision(w, w.getDimensions(w.getPose()).makeBoundingBox(at))) at = p.position(); w.setPos(at.x, at.y, at.z); w.setYRot(p.getYRot());
 		w.addTag(HOST); w.addTag(PET); w.addTag("bm.seen"); w.addTag("bm.ally"); w.addTag("bm.named"); w.tame(p); w.setPersistenceRequired(); w.setSilent(true); w.setInvisible(true); w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); w.setCustomName(Component.literal("The Shadow").withColor(0xE04060)); Shadows.set(w, Attributes.MAX_HEALTH, 160); w.setHealth(160); Shadows.set(w, Attributes.ATTACK_DAMAGE, 14); Shadows.set(w, Attributes.MOVEMENT_SPEED, .36); Shadows.set(w, Attributes.ARMOR, 10); Shadows.set(w, Attributes.FOLLOW_RANGE, 32); Shadows.set(w, Attributes.STEP_HEIGHT, 1.1); lv.addFreshEntity(w);
-		int pid = ChaosGem.score(p.level().getServer(), p, "bm.pid"); if (pid > 0) ChaosGem.setScore(p.level().getServer(), w, "bm.pid", pid); Own o = new Own(); o.p = p; o.w = w; o.bond = level(p) / 10; String k = of(p).now; if (!could(p).contains(k)) k = "emma"; int c = k.indexOf(':'); o.form = c < 0 ? "" : k.substring(c + 1); o.u = new Puppet(lv, p, k, at, of(p).bright); ALL.put(p.getUUID(), o); Duo.later(24, () -> { if (ALL.containsValue(o)) { if (!Modes.sayRemembered(p, w, KEY)) whisper(o, "sh.call"); } }); double hp = 160 + (o.u.loom > 1.2f ? 60 : 0) + o.power() * 15; Shadows.set(w, Attributes.MAX_HEALTH, hp); w.setHealth((float) hp);
+		int pid = ChaosGem.score(p.level().getServer(), p, "bm.pid"); if (pid > 0) ChaosGem.setScore(p.level().getServer(), w, "bm.pid", pid); Own o = new Own(); o.p = p; o.w = w; o.bond = level(p) / 10; String k = of(p).now; if (!could(p).contains(k)) k = "emma"; int c = k.indexOf(':'); o.form = c < 0 ? "" : k.substring(c + 1); o.u = new Puppet(lv, p, k, at, of(p).bright); ALL.put(p.getUUID(), o);
+		if (entrance) Duo.later(24, () -> { if (ALL.containsValue(o)) { if (!Modes.sayRemembered(p, w, KEY)) whisper(o, "sh.call"); } });
+		double hp = 160 + (o.u.loom > 1.2f ? 60 : 0) + o.power() * 15; Shadows.set(w, Attributes.MAX_HEALTH, hp); w.setHealth((float) hp);
+		if (!entrance) { o.u.big = o.u.loom; return; }
 		if (o.u.pure) { comes(lv, o.u, at); return; } Shadows.snd(lv, at, "rise", .3, 1.4); lv.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + .6, at.z, 26, .3, .6, .3, .02);
 	}
 	// ---- 7.5, purified. The owner: "calming, nice sound effects (when summoned and departed too. This is one of the few shinies to have its own entrance and exit animation)"
@@ -338,7 +343,29 @@ public final class OwnShadow {
 		for (var e : List.copyOf(HOMES.entrySet())) { Wolf w = e.getKey(); if (w.isRemoved() || !w.isAlive()) { e.getValue().gone(); HOMES.remove(w); } else if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); }
 		for (Own o : List.copyOf(ALL.values())) {
 			if (o.p.isRemoved() || o.p.hasDisconnected()) { gone(o, false); continue; } if (!o.w.isAlive() || o.w.isRemoved()) { BACK.put(o.p.getUUID(), Life.now + 3600); if (o.w.level() instanceof ServerLevel lv) { if (o.u.pure) hear(lv, o.w.position(), "pure_rest", 1, 1); else Shadows.snd(lv, o.w.position(), "die", 1.2, 1.3); } o.p.sendOverlayMessage(Component.literal("The Shadow's put out. Three minutes.").withColor(0xE04060)); gone(o, false); continue; }
-			if (!o.w.isPassenger() && (o.w.level() != o.p.level() || o.w.distanceTo(o.p) > 40)) { ServerPlayer p = o.p; gone(o, false); if (p.isAlive() && !p.isSpectator() && (!p.level().dimension().identifier().toString().equals("bm:gutter") || room(p))) call(p); continue; }
+			// 8.3d: Fixed Keep Up! Respect sitting & grounded landing; teleport in-place within the same dimension instead of destroying/re-summoning (which replayed the purified shrink+beam animation and looped when flying!).
+			if (!o.w.isPassenger() && !o.w.isOrderedToSit()) {
+				if (o.w.level() != o.p.level()) {
+					ServerPlayer p = o.p;
+					gone(o, false);
+					if (p.isAlive() && !p.isSpectator() && (!p.level().dimension().identifier().toString().equals("bm:gutter") || room(p))) call(p, false);
+					continue;
+				}
+				if (o.w.distanceTo(o.p) > 36 && (o.p.onGround() || o.p.isInWater())) {
+					ServerLevel plv = (ServerLevel) o.p.level();
+					double rad = Math.toRadians(o.p.getYRot());
+					Vec3 spot = o.p.position().add(Math.sin(rad) * 1.8, 0.05, -Math.cos(rad) * 1.8);
+					if (!plv.noCollision(o.w, o.w.getDimensions(o.w.getPose()).makeBoundingBox(spot))) spot = o.p.position();
+					o.w.getNavigation().stop();
+					o.w.teleportTo(spot.x, spot.y, spot.z);
+					o.w.setDeltaMovement(Vec3.ZERO);
+					o.w.resetFallDistance();
+					o.u.was = spot;
+					o.u.drip.gone();
+					if (o.u.pure) plv.sendParticles(ParticleTypes.END_ROD, spot.x, spot.y + 1.0, spot.z, 10, 0.35, 0.5, 0.35, 0.03);
+					else plv.sendParticles(ParticleTypes.SMOKE, spot.x, spot.y + 0.8, spot.z, 10, 0.3, 0.4, 0.3, 0.02);
+				}
+			}
 			ServerLevel lv = (ServerLevel) o.w.level(); Wolf w = o.w; if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); boolean lit = !o.u.pure && lv.getMaxLocalRawBrightness(w.blockPosition()) > 11;               // (purified, it isn't afraid of the light)
 			 if (Life.now % 20 == 0) { double hard = 14 + o.power() + (o.u.loom > 1.2f ? 2 : 0); Shadows.set(w, Attributes.ATTACK_DAMAGE, lit ? hard * .5 : hard); Shadows.set(w, Attributes.MOVEMENT_SPEED, lit ? .31 : .36); if (!lit && w.getHealth() < w.getMaxHealth()) w.heal(2); }
 			if (Life.now % 20 == 0) follower(o, lit); boolean calm = of(o.p).calm || o.mode == 2 || w.isOrderedToSit(); LivingEntity t = w.getTarget(); if (calm && t != null) { w.setTarget(null); t = null; } if (t != null && Foes.spared(t, o.p)) { w.setTarget(null); t = null; }

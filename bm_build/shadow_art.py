@@ -317,7 +317,8 @@ def pure(rp, here):
     ST = [box((8 - w, 8 - h_, 8 - d_), (8 + w, 8 + h_, 8 + d_), t, ('z', q, (8, 8, 8)), 15) for w, h_, d_, t, q in ((1.1, 7, 1.0, 'y', 0), (7, 1.1, 1.0, 'y', 0), (2.3, 4, 1.4, 'w', 0), (4, 2.3, 1.4, 'w', 0), (.8, 4.2, .8, 'b', 45), (4.2, .8, .8, 'b', 45))]; jd({'textures': {'y': 'bm:block/dsh_pblush_y', 'w': 'bm:block/dsh_peye', 'b': 'bm:block/dsh_pvoid', 'particle': 'bm:block/dsh_peye'}, 'elements': ST}, f'{M}/dsp__star.json'); item('dsp__star')
     jd({'parent': 'bm:item/dsh_beam', 'textures': {k: 'bm:block/dsh_phalo' for k in ('h', 'i', 'j', 'particle')}}, f'{M}/dsp__beam.json'); item('dsp__beam'); n += 2
     ev = {**json.load(open(here + '/mod/src/main/resources/data/bmcompanion/eyes.json')), **MORE_EYES}; tx = {'ps': 'bm:block/dsh_pseam', 'pe': 'bm:block/dsh_peye', 'pb': 'bm:block/dsh_pblush', 'pm': 'bm:block/dsh_psmile', 'particle': 'bm:block/dsh_pseam'}
-    for h, v in ev.items(): jd({'textures': tx, 'elements': happy(v, __import__('re').sub(r'_(head|eyes).*', '', h) in SMILES, json.load(open(f'{M}/dsk_{h}.json')).get('elements', []) if os.path.exists(f'{M}/dsk_{h}.json') else ())}, f'{M}/dsp_eyes_{h}.json'); item('dsp_eyes_' + h); n += 1
+    # 8.3d: Keep only the blue eyes and blush on the purified Shadow — smile removed!
+    for h, v in ev.items(): jd({'textures': tx, 'elements': happy(v, False, json.load(open(f'{M}/dsk_{h}.json')).get('elements', []) if os.path.exists(f'{M}/dsk_{h}.json') else ())}, f'{M}/dsp_eyes_{h}.json'); item('dsp_eyes_' + h); n += 1
     return n
 
 

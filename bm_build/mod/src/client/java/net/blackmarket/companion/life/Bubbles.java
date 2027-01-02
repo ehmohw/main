@@ -310,7 +310,24 @@ public final class Bubbles {
 					case "maw"       -> y = Math.max(y, 2.35);
 					case "starmage"  -> y = Math.max(y, 2.05);
 					case "vornsuit"  -> y = Math.max(y, 2.25);
-					case "shadow"    -> y = Math.max(y, 1.75);
+					case "shadow"    -> {
+						y = Math.max(y, 2.45);
+						// 8.3d: Measure The Shadow's live shape height directly from its eyes/halo Display so bubbles always float cleanly above ANY copied form (Emma, Mega Axiom, Apophiss, etc.)!
+						for (Display.ItemDisplay disp : mc.level.getEntitiesOfClass(Display.ItemDisplay.class, h.getBoundingBox().inflate(1.5, 2.5, 1.5))) {
+							var st = ((net.blackmarket.companion.mixin.ItemDisplayAccess) disp).bm$item();
+							if (st == null || st.isEmpty()) continue;
+							var mid = st.get(net.minecraft.core.component.DataComponents.ITEM_MODEL);
+							if (mid == null) continue;
+							String mp = mid.getPath();
+							if (mp.startsWith("dsh_eyes_") || mp.startsWith("dsp_eyes_") || mp.equals("dsp__halo")) {
+								var rs = disp.renderState();
+								if (rs != null) {
+									float ty = rs.transformation().get(1.0f).translation().y();
+									y = Math.max(y, (disp.getY() - h.getY()) + ty + (mp.equals("dsp__halo") ? 0.35 : 0.72));
+								}
+							}
+						}
+					}
 					default -> {}
 				}
 			}
