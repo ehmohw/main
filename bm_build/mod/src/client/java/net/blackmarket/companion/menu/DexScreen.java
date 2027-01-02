@@ -256,9 +256,9 @@ public class DexScreen extends Screen {
 			Pixel.rect(g, sx, sy, sx + sw, sy + 4, 0xFF000000); Pixel.rect(g, sx + 1, sy + 1, sx + 1 + Math.round((sw - 2) * c.getFloatOr("pr", 0)), sy + 3, lv >= mxl ? 0xFFFFCA38 : 0xFFFF6FA8); sy += 9;
 			int hon = c.getIntOr("hon", 0);
 			if (selRar == net.blackmarket.companion.Rarity.MYTHICAL) {
-				sy = stat(g, sx, sy, sw, "Tier", "\u2726 Mythical", net.blackmarket.companion.Rarity.iridescent(nowMs, 0.15f));
+				sy = stat(g, sx, sy, sw, "Tier", "\u2726 V · Mythical", net.blackmarket.companion.Rarity.iridescent(nowMs, 0.15f));
 			} else if (selRar == net.blackmarket.companion.Rarity.LEGENDARY) {
-				sy = stat(g, sx, sy, sw, "Tier", "\u2605 Legendary", net.blackmarket.companion.Rarity.legendaryAmber(nowMs, 0.15f));
+				sy = stat(g, sx, sy, sw, "Tier", "\u2605 IV · Legendary", net.blackmarket.companion.Rarity.legendaryAmber(nowMs, 0.15f));
 			} else {
 				sy = stat(g, sx, sy, sw, "Honour", hon == 0 ? "-" : hon >= 3 ? "Champion" : "Rank " + "I".repeat(hon), 0xFFFFD040);
 			}
@@ -271,9 +271,9 @@ public class DexScreen extends Screen {
 		} else {
 			g.text(f, Component.literal("Not met yet"), sx, sy, 0xFFB8AECB, false);
 			if (selRar == net.blackmarket.companion.Rarity.MYTHICAL) {
-				g.text(f, Component.literal("\u2726 Mythical").withStyle(s -> s.withBold(true)), sx, sy + 13, net.blackmarket.companion.Rarity.iridescent(nowMs, 0.15f), true);
+				g.text(f, Component.literal("\u2726 Tier V · Mythical").withStyle(s -> s.withBold(true)), sx, sy + 13, net.blackmarket.companion.Rarity.iridescent(nowMs, 0.15f), true);
 			} else if (selRar == net.blackmarket.companion.Rarity.LEGENDARY) {
-				g.text(f, Component.literal("\u2605 Legendary").withStyle(s -> s.withBold(true)), sx, sy + 13, net.blackmarket.companion.Rarity.legendaryAmber(nowMs, 0.15f), true);
+				g.text(f, Component.literal("\u2605 Tier IV · Legendary").withStyle(s -> s.withBold(true)), sx, sy + 13, net.blackmarket.companion.Rarity.legendaryAmber(nowMs, 0.15f), true);
 			}
 		}
 		// ---- what's written

@@ -68,6 +68,26 @@ public final class Rarity {
 		return NORMAL;
 	}
 
+	/** 8.3c: Legendaries are innate Tier IV; Mythicals are innate Tier V! */
+	public static int innateTier(String key) {
+		return switch (of(key)) {
+			case MYTHICAL -> 5;
+			case LEGENDARY -> 4;
+			default -> 0;
+		};
+	}
+
+	public static String tierRoman(int tier) {
+		return switch (tier) {
+			case 1 -> "I";
+			case 2 -> "II";
+			case 3 -> "III";
+			case 4 -> "IV";
+			case 5 -> "V";
+			default -> tier > 5 ? "V" : "";
+		};
+	}
+
 	public static boolean isLegendary(String key) { return of(key) == LEGENDARY; }
 	public static boolean isMythical(String key) { return of(key) == MYTHICAL; }
 	public static boolean isElevated(String key) { return of(key) != NORMAL; }

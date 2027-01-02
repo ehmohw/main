@@ -527,11 +527,11 @@ public final class CeruleanMaw {
 		w.addTag("bm.named");
 		w.addTag("bm.seen");
 
-		// Innate Tier III Legendary attributes (240 HP, Armor 16, Toughness 6, Damage 14, fast glide speed)
-		if (w.getAttribute(Attributes.MAX_HEALTH) != null) w.getAttribute(Attributes.MAX_HEALTH).setBaseValue(240.0);
-		if (w.getAttribute(Attributes.ARMOR) != null) w.getAttribute(Attributes.ARMOR).setBaseValue(16.0);
-		if (w.getAttribute(Attributes.ARMOR_TOUGHNESS) != null) w.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(6.0);
-		if (w.getAttribute(Attributes.ATTACK_DAMAGE) != null) w.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(14.0);
+		// Innate Tier IV Legendary attributes (255 HP, Armor 18, Toughness 8, Damage 15.5, fast glide speed)
+		if (w.getAttribute(Attributes.MAX_HEALTH) != null) w.getAttribute(Attributes.MAX_HEALTH).setBaseValue(255.0);
+		if (w.getAttribute(Attributes.ARMOR) != null) w.getAttribute(Attributes.ARMOR).setBaseValue(18.0);
+		if (w.getAttribute(Attributes.ARMOR_TOUGHNESS) != null) w.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(8.0);
+		if (w.getAttribute(Attributes.ATTACK_DAMAGE) != null) w.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(15.5);
 		if (w.getAttribute(Attributes.MOVEMENT_SPEED) != null) w.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.36);
 		if (w.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null) w.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.85);
 		w.setHealth(w.getMaxHealth());
@@ -1266,7 +1266,7 @@ public final class CeruleanMaw {
 		String modeStr = fmode == 0 ? "Aggressive" : fmode == 1 ? "Neutral" : "Passive";
 
 		List<DialogBody> body = List.of(
-			new PlainMessage(txt("\u2605 LEGENDARY FOLLOWER", 0xFFB838, true).append(txt("  ·  Innate Tier III  ·  Bond " + bond + "/100", 0xD8E8F4, false)), 320),
+			new PlainMessage(txt("\u2605 LEGENDARY FOLLOWER", 0xFFB838, true).append(txt("  ·  Innate Tier IV  ·  Bond " + bond + "/100", 0xD8E8F4, false)), 320),
 			new PlainMessage(txt("Tullius's living, frozen ghost ship. Commands Ice-Jaw Chomp, Spectral Broadside Volley, Maelstrom Wake (Frost Shield), and a High Seas Aura.", 0xB8DCE8, false), 320),
 			new PlainMessage(txt("Status: ", 0xAAAAAA, false).append(txt(out ? (w != null && w.isOrderedToSit() ? "Anchored" : "Sailing with you") : "At rest in the deep", out ? 0x7AFF9A : 0xCCCCCC, true))
 				.append(txt("   ·   Mode: ", 0xAAAAAA, false)).append(txt(modeStr, 0xFFE07A, true)), 320)

@@ -549,10 +549,10 @@ public final class StarMage {
 		for (String tag : new String[] { HOST_TAG, "bm.ally", "bm.named", "bm.seen" }) w.addTag(tag);
 
 		// Mythical Tier III stats
-		if (w.getAttribute(Attributes.MAX_HEALTH) != null) w.getAttribute(Attributes.MAX_HEALTH).setBaseValue(240.0);
-		if (w.getAttribute(Attributes.ARMOR) != null) w.getAttribute(Attributes.ARMOR).setBaseValue(20.0);
-		if (w.getAttribute(Attributes.ARMOR_TOUGHNESS) != null) w.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(10.0);
-		if (w.getAttribute(Attributes.ATTACK_DAMAGE) != null) w.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(14.0);
+		if (w.getAttribute(Attributes.MAX_HEALTH) != null) w.getAttribute(Attributes.MAX_HEALTH).setBaseValue(265.0);
+		if (w.getAttribute(Attributes.ARMOR) != null) w.getAttribute(Attributes.ARMOR).setBaseValue(22.0);
+		if (w.getAttribute(Attributes.ARMOR_TOUGHNESS) != null) w.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(11.0);
+		if (w.getAttribute(Attributes.ATTACK_DAMAGE) != null) w.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(15.5);
 		if (w.getAttribute(Attributes.MOVEMENT_SPEED) != null) w.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.37);
 		if (w.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null) w.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.65);
 		w.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0, false, false, false));
@@ -1369,7 +1369,7 @@ public final class StarMage {
 		String modeStr = fmode == 0 ? "Aggressive" : fmode == 1 ? "Neutral" : "Passive";
 
 		List<DialogBody> body = List.of(
-			new PlainMessage(txt("\u2726 MYTHICAL FOLLOWER", 0xF0C8FF, true).append(txt("  ·  Innate Tier III  ·  Bond " + bond + "/100", 0xE8E0F8, false)), 320),
+			new PlainMessage(txt("\u2726 MYTHICAL FOLLOWER", 0xF0C8FF, true).append(txt("  ·  Innate Tier V  ·  Bond " + bond + "/100", 0xE8E0F8, false)), 320),
 			new PlainMessage(txt("The good, starry-eyed counterpart to the Watchful Witch. Casts Starlight Bolts, Constellation Mend & Astral Bubble (party heal + cleanse + shield), and Starfall Shower.", 0xD2C4F0, false), 320),
 			new PlainMessage(txt("Status: ", 0xAAAAAA, false).append(txt(out ? (w != null && w.isOrderedToSit() ? "Hovering (Study Break)" : "Adventuring with you") : "Tucked inside her Grimoire", out ? 0x7AFF9A : 0xCCCCCC, true))
 				.append(txt("  ·  Combat: ", 0xAAAAAA, false)).append(txt(modeStr, 0xFFE680, true)), 320)

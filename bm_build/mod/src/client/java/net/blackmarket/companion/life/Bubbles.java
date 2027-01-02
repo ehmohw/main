@@ -37,6 +37,8 @@ public final class Bubbles {
 	static final float CPS = 38;
 	static final Map<Integer, Line> LINES = new HashMap<>();
 	static final Map<Integer, String> HOST_KEYS = new HashMap<>();
+	private static final Map<Integer, Double> SMOOTH_HEAD_Y = new HashMap<>();
+	private static long lastFrameMs = 0L;
 
 	record Note(String text, int col, long at) {}
 	static final Map<Integer, Note> NOTES = new HashMap<>();
@@ -102,7 +104,7 @@ public final class Bubbles {
 		Line cur = LINES.get(host);
 		if (cur != null && cur.text.startsWith("♪")) LINES.remove(host);
 	}
-	public static void clear() { LINES.clear(); NOTES.clear(); QUIET.clear(); HOST_KEYS.clear(); Hums.clear(); Chiptune.clear(); }
+	public static void clear() { LINES.clear(); NOTES.clear(); QUIET.clear(); HOST_KEYS.clear(); SMOOTH_HEAD_Y.clear(); Hums.clear(); Chiptune.clear(); }
 
 	static void blip(Minecraft mc, int host, ClientLife.Who w) {
 		if (mc.level == null || w.voice.isEmpty()) return;
@@ -122,7 +124,10 @@ public final class Bubbles {
 		if (mc.level == null || mc.player == null) { if (mc.level == null) { LINES.clear(); Hums.clear(); Chiptune.clear(); } return; }
 		LifeSettings.read();
 		long now = System.currentTimeMillis();
+		float dt = lastFrameMs == 0L ? 0.016f : Math.clamp((now - lastFrameMs) / 1000f, 0.001f, 0.1f);
+		lastFrameMs = now;
 		LINES.values().removeIf(l -> now - l.at > l.life() || mc.level.getEntity(l.host) == null);
+		if (SMOOTH_HEAD_Y.size() > 128) SMOOTH_HEAD_Y.clear();
 		float pt = g.partialTicks();
 		var cam = mc.gameRenderer.mainCamera();
 		Vec3 eye = cam.position();
@@ -132,7 +137,7 @@ public final class Bubbles {
 			Entity h = mc.level.getEntity(en.getKey());
 			if (h == null) continue;
 			Vec3 at = mouth(mc, en.getKey(), h, pt);
-			int[] xy = screen(mc, g, eye, at);
+			float[] xy = screen(mc, g, eye, at);
 			if (xy == null) continue;
 			double dist = eye.distanceTo(at);
 			// (3.4u, the owner: "if a follower is bringing me a drop, i can see the drop they're holding through walls" - it's
@@ -147,7 +152,7 @@ public final class Bubbles {
 			g.item(en.getValue().carried, -8, -8);
 			g.pose().popMatrix();
 		}
-		notes(g, mc, eye, now, pt);
+		notes(g, mc, eye, now, pt, dt);
 		if (!LifeSettings.where.bubbles || onAxiom(mc)) {          // (blips alone, with no bubble: they still type, unseen)
 			for (Line l : LINES.values()) type(mc, l, now);
 			return;
@@ -157,10 +162,10 @@ public final class Bubbles {
 		for (Line l : LINES.values()) {
 			Entity h = mc.level.getEntity(l.host);
 			type(mc, l, now);
-			Vec3 at = top(mc, l.host, h, pt);
+			Vec3 at = top(mc, l.host, h, pt, dt);
 			double dist = eye.distanceTo(at);
 			if (dist > 28) continue;
-			int[] xy = screen(mc, g, eye, at);
+			float[] xy = screen(mc, g, eye, at);
 			if (xy == null) continue;
 			float alpha = (float) Math.min(1, Math.max(0, (28 - dist) / 8));
 			long left = l.at + l.life() - now;
@@ -171,9 +176,9 @@ public final class Bubbles {
 			todo.add(new Object[] { l, xy, dist, alpha });
 		}
 		todo.sort(java.util.Comparator.comparingDouble(o -> (double) o[2]));
-		List<int[]> placed = new java.util.ArrayList<>();
+		List<float[]> placed = new java.util.ArrayList<>();
 		for (Object[] o : todo) {
-			Line l = (Line) o[0]; int[] xy = (int[]) o[1]; double dist = (double) o[2]; float alpha = (float) o[3];
+			Line l = (Line) o[0]; float[] xy = (float[]) o[1]; double dist = (double) o[2]; float alpha = (float) o[3];
 			int col = l.col;
 			boolean doing = l.text.startsWith("(");
 			List<String> rows = wrap(mc, l.text, 150);
@@ -182,14 +187,14 @@ public final class Bubbles {
 			int bh = rows.size() * 10;
 			float sc = (float) Math.max(0.6, Math.min(1, 9 / Math.max(1, dist))) * (QUIET.contains(l.host) ? 0.8f : 1);
 			// (its box on the screen; lifted clear of any nearer bubble it would cover)
-			int lift = 0;
+			float lift = 0f;
 			for (int tries = 0; tries < 6; tries++) {
-				int rx0 = xy[0] - (int) ((bw / 2 + 5) * sc), rx1 = xy[0] + (int) ((bw / 2 + 5) * sc);
-				int ry1 = xy[1] - lift - (int) (6 * sc), ry0 = ry1 - (int) ((bh + 8) * sc) - 6;
-				int[] hitBox = null;
-				for (int[] p : placed) if (rx0 < p[2] && rx1 > p[0] && ry0 < p[3] && ry1 > p[1]) { hitBox = p; break; }
-				if (hitBox == null) { placed.add(new int[] { rx0, ry0, rx1, ry1 }); break; }
-				lift += ry1 - hitBox[1] + 2;
+				float rx0 = xy[0] - (bw / 2f + 5f) * sc, rx1 = xy[0] + (bw / 2f + 5f) * sc;
+				float ry1 = xy[1] - lift - 6f * sc, ry0 = ry1 - (bh + 8f) * sc - 6f;
+				float[] hitBox = null;
+				for (float[] p : placed) if (rx0 < p[2] && rx1 > p[0] && ry0 < p[3] && ry1 > p[1]) { hitBox = p; break; }
+				if (hitBox == null) { placed.add(new float[] { rx0, ry0, rx1, ry1 }); break; }
+				lift += ry1 - hitBox[1] + 2f;
 			}
 			g.pose().pushMatrix();
 			g.pose().translate(xy[0], xy[1] - lift);
@@ -221,21 +226,21 @@ public final class Bubbles {
 	}
 
 	/** the notes, each just under where its follower's bubble goes, drifting up as it fades */
-	private static void notes(GuiGraphicsExtractor g, Minecraft mc, Vec3 eye, long now, float pt) {
+	private static void notes(GuiGraphicsExtractor g, Minecraft mc, Vec3 eye, long now, float pt, float dt) {
 		NOTES.values().removeIf(n -> now - n.at > NOTE);
 		for (var en : NOTES.entrySet()) {
 			Entity h = mc.level.getEntity(en.getKey());
 			if (h == null) continue;
 			Note n = en.getValue();
-			Vec3 at = top(mc, en.getKey(), h, pt);
+			Vec3 at = top(mc, en.getKey(), h, pt, dt);
 			double dist = eye.distanceTo(at);
-			int[] xy = dist > 20 ? null : screen(mc, g, eye, at);
+			float[] xy = dist > 20 ? null : screen(mc, g, eye, at);
 			if (xy == null) continue;
 			float u = (now - n.at) / (float) NOTE, sc = (float) Math.max(0.5, Math.min(0.8, 7 / Math.max(1, dist)));
 			int a = (int) (255 * Math.min(1, (1 - u) * 4)) << 24;
 			if ((a >>> 24) < 8) continue;
 			g.pose().pushMatrix();
-			g.pose().translate(xy[0], xy[1] + 2 - 6 * u);
+			g.pose().translate(xy[0], xy[1] + 2f - 6f * u);
 			g.pose().scale(sc, sc);
 			int w = mc.font.width(n.text);
 			g.text(mc.font, n.text, -w / 2, 0, a | (n.col & 0xFFFFFF), true);
@@ -269,41 +274,59 @@ public final class Bubbles {
 		l.typed = want;
 	}
 
-	/** over its head (its model's top: the highest of its parts, or its body's top) */
-	static Vec3 top(Minecraft mc, int host, Entity h, float pt) {
+	/**
+	 * 8.3c: Smooth 60-240 FPS bubble anchor over the follower's head!
+	 * Anchors X/Z directly to the living host entity's smoothly-interpolated position h.getPosition(pt)
+	 * (instead of 20Hz-snapping Display.ItemDisplay entities!), and smoothly damps the relative vertical
+	 * head offset so moving and flying followers keep their bubbles glued right above their head with zero stutter.
+	 */
+	static Vec3 top(Minecraft mc, int host, Entity h, float pt, float dt) {
 		double y = h.getBbHeight();
 		ClientLife.Body b = ClientLife.BODIES.get(host);
 		ClientLife.Who w = ClientLife.who(b);
 		Vec3 base = h.getPosition(pt);
-		if (b != null && w != null && w.head != null) {
-			for (int i = 0; i < b.parts.length; i++)
-				if (i < b.roles.length && b.roles[i].equals(w.head) && mc.level.getEntity(b.parts[i]) instanceof Display d)
-					y = Math.max(y, d.getPosition(pt).y - base.y + 0.55);
-		}
-		// (6.3, the owner: "Follower chatter boxes are super jittery when they fly on axiom": where it's drawn, and where it's said to be, are a moment apart at that speed: over what's drawn, then)
-		// (6.4: and anybody going along by themselves, Axiom most of all: every one of them's over what's drawn, always)
+		double relHead = y + 0.45;
 		if (b != null && w != null) {
-			Display body = null, head = null; for (int i = 0; i < b.parts.length; i++) if (i < b.roles.length && mc.level.getEntity(b.parts[i]) instanceof Display d) { if (b.roles[i].equals("body")) body = d; if (b.roles[i].equals(w.head == null ? "body" : w.head)) head = d; }
-			if (head != null) { Vec3 q = (body != null ? body : head).getPosition(pt), t = head.getPosition(pt); double up = h.isPassenger() ? 1.0 : Math.max(1.0, h.getBbHeight() * (Grip.mega(h) ? 1.75 : 1) + .45 - (t.y - q.y) - (h.isPassenger() ? 0 : q.y - base.y)); return new Vec3(q.x, t.y + up, q.z); }
-		}
-		// 8.3b: Tall native followers (World's End, Cerulean Maw, Starlight Mage, Elite Vorn, Shadow) use wolf hosts (bbHeight=0.85) — raise bubble & notes cleanly above their actual head!
-		String hk = LINES.containsKey(host) ? LINES.get(host).key : HOST_KEYS.get(host);
-		if (hk != null) {
-			switch (hk) {
-				case "worldsend" -> y = Math.max(y, 2.75);
-				case "maw"       -> y = Math.max(y, 2.35);
-				case "starmage"  -> y = Math.max(y, 2.05);
-				case "vornsuit"  -> y = Math.max(y, 2.25);
-				case "shadow"    -> y = Math.max(y, 1.75);
-				default -> {}
+			Display body = null, head = null;
+			for (int i = 0; i < b.parts.length; i++) {
+				if (i < b.roles.length && mc.level.getEntity(b.parts[i]) instanceof Display d) {
+					if (b.roles[i].equals("body")) body = d;
+					if (b.roles[i].equals(w.head == null ? "body" : w.head)) head = d;
+				}
 			}
-		}
-		for (Entity pass : h.getPassengers()) {
-			if (pass instanceof net.minecraft.world.entity.Interaction inter) {
-				y = Math.max(y, inter.getBbHeight() + 0.12);
+			if (head != null) {
+				// Use raw host-vs-part relative height (ignoring Display X/Z lag!) so bubbles glide seamlessly at full framerate!
+				double headRelY = head.getY() - h.getY();
+				double bodyRelY = body != null ? (body.getY() - h.getY()) : headRelY;
+				double up = h.isPassenger() ? 1.0 : Math.max(1.0, h.getBbHeight() * (Grip.mega(h) ? 1.75 : 1) + 0.45 - (headRelY - bodyRelY) - (h.isPassenger() ? 0 : bodyRelY));
+				relHead = Math.clamp(headRelY + up, h.getBbHeight() + 0.45, 7.5);
 			}
+		} else {
+			// Tall native followers (World's End, Cerulean Maw, Starlight Mage, Elite Vorn, Shadow) use wolf hosts (bbHeight=0.85)
+			String hk = LINES.containsKey(host) ? LINES.get(host).key : HOST_KEYS.get(host);
+			if (hk != null) {
+				switch (hk) {
+					case "worldsend" -> y = Math.max(y, 2.75);
+					case "maw"       -> y = Math.max(y, 2.35);
+					case "starmage"  -> y = Math.max(y, 2.05);
+					case "vornsuit"  -> y = Math.max(y, 2.25);
+					case "shadow"    -> y = Math.max(y, 1.75);
+					default -> {}
+				}
+			}
+			for (Entity pass : h.getPassengers()) {
+				if (pass instanceof net.minecraft.world.entity.Interaction inter) {
+					y = Math.max(y, inter.getBbHeight() + 0.12);
+				}
+			}
+			relHead = y + 0.45;
 		}
-		return base.add(0, y + 0.45, 0);
+		// Smoothly damp only the relative vertical offset (eliminates Display tick-step bounce while locking X/Z 1:1 to host!)
+		Double prevRel = SMOOTH_HEAD_Y.get(host);
+		double k = 1.0 - Math.exp(-16.0 * dt);
+		double smoothRel = (prevRel == null || Math.abs(relHead - prevRel) > 2.5) ? relHead : (prevRel + (relHead - prevRel) * k);
+		SMOOTH_HEAD_Y.put(host, smoothRel);
+		return new Vec3(base.x, base.y + smoothRel, base.z);
 	}
 
 	/** by its mouth (its head part, a little forward) */
@@ -315,17 +338,17 @@ public final class Bubbles {
 		if (b != null && w != null && w.head != null)
 			for (int i = 0; i < b.parts.length; i++)
 				if (i < b.roles.length && b.roles[i].equals(w.head) && mc.level.getEntity(b.parts[i]) instanceof Display d)
-					return d.getPosition(pt).add(fwd.scale(0.35)).add(0, 0.1, 0);
+					return h.getPosition(pt).add(0, Math.clamp(d.getY() - h.getY(), 0.4, 5.0) + 0.1, 0).add(fwd.scale(0.35));
 		return h.getPosition(pt).add(0, h.getBbHeight() * 0.7, 0).add(fwd.scale(0.4));
 	}
 
-	/** a world point on the HUD (gui pixels), or null behind you */
-	static int[] screen(Minecraft mc, GuiGraphicsExtractor g, Vec3 eye, Vec3 at) {
+	/** a world point on the HUD (sub-pixel gui coordinates), or null behind you */
+	static float[] screen(Minecraft mc, GuiGraphicsExtractor g, Vec3 eye, Vec3 at) {
 		var cam = mc.gameRenderer.mainCamera();
 		Vec3 f = new Vec3(cam.forwardVector().x(), cam.forwardVector().y(), cam.forwardVector().z());
 		if (at.subtract(eye).dot(f) < 0.1) return null;
 		Vec3 ndc = mc.gameRenderer.projectPointToScreen(at);
 		if (Math.abs(ndc.x) > 1.3 || Math.abs(ndc.y) > 1.3) return null;
-		return new int[] { (int) ((ndc.x + 1) / 2 * g.guiWidth()), (int) ((1 - ndc.y) / 2 * g.guiHeight()) };
+		return new float[] { (float) ((ndc.x + 1.0) * 0.5 * g.guiWidth()), (float) ((1.0 - ndc.y) * 0.5 * g.guiHeight()) };
 	}
 }

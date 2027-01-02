@@ -207,12 +207,85 @@ public final class Duel {
 	static void hit(ServerLevel lv, net.minecraft.world.entity.Mob by, LivingEntity t, double n) {
 		hit(lv, by, t, n, false);
 	}
+	// ---------------- 8.3c: Apex Countermeasures (prevents 2-3 Legendaries/Mythicals or Wraithfire Axiom from cheesing Dread Shadows / Elite Vorn!)
+	private static final class BurstTrack { int winStart; float sum; int aegisUntil; int counterCd; }
+	private static final Map<UUID, BurstTrack> BURST = new HashMap<>();
+
+	/** Counts active Tier IV (Legendary) & Tier V (Mythical) followers fighting beside the player. */
+	static int elevatedCount(ServerPlayer p) {
+		if (p == null) return 0;
+		int n = 0;
+		for (var f : net.blackmarket.companion.body.Crew.mine(p, 48)) {
+			if (!f.isAlive() || f.isOrderedToSit()) continue;
+			var info = net.blackmarket.companion.body.Crew.info(f);
+			if (info != null && net.blackmarket.companion.Rarity.isElevated(info.key())) n++;
+		}
+		return n;
+	}
+
+	/**
+	 * Filters follower damage dealt to Dread Shadows & Elite Vorn:
+	 *  - Scales down burst stacking when 1/2/3 Legendaries or Mythicals are out at once (0.90x / 0.72x / 0.56x).
+	 *  - Triggers a 1.2s Adaptive Void/EMP Aegis + counter shockwave if followers dump >30 damage within 1.5s!
+	 */
+	static float filterFollowerBossDmg(ServerLevel lv, ServerPlayer owner, LivingEntity foe, float dmg) {
+		if (foe == null || !foe.isAlive() || dmg <= 0f) return dmg;
+		boolean isShadow = foe.entityTags().contains(Shadows.HOST);
+		boolean isElite  = foe.entityTags().contains(Elites.HOST);
+		if (!isShadow && !isElite) return dmg;
+		int elev = elevatedCount(owner);
+		float mult = elev >= 3 ? 0.56f : elev == 2 ? 0.72f : elev == 1 ? 0.90f : 1.0f;
+		float out = dmg * mult;
+		if (BURST.size() > 64) BURST.clear();
+		BurstTrack bt = BURST.computeIfAbsent(foe.getUUID(), k -> new BurstTrack());
+		if (Life.now < bt.aegisUntil) {
+			// Adaptive Aegis active: cuts rapid burst stacking by 70%
+			lv.sendParticles(new net.minecraft.core.particles.DustParticleOptions(isShadow ? 0xD01838 : 0x5CFF70, 1.3f),
+				foe.getX(), foe.getY() + foe.getBbHeight() * 0.55, foe.getZ(), 4, 0.45, 0.45, 0.45, 0);
+			return out * 0.30f;
+		}
+		if (Life.now - bt.winStart > 30) { bt.winStart = Life.now; bt.sum = 0f; }
+		bt.sum += out;
+		float threshold = elev >= 3 ? 26.0f : elev == 2 ? 32.0f : 42.0f;
+		if (bt.sum >= threshold && Life.now >= bt.counterCd) {
+			bt.aegisUntil = Life.now + 24; // 1.2s Adaptive Void/EMP Aegis
+			bt.counterCd  = Life.now + 110; // 5.5s cooldown before next counter pulse
+			bt.sum = 0f;
+			// Sweeping Apex Counter-Pulse against nearby stacked followers!
+			Vec3 c = foe.position().add(0, foe.getBbHeight() * 0.5, 0);
+			int col = isShadow ? 0xE01840 : 0x5CFF70;
+			for (int i = 0; i < 20; i++) {
+				double a = i * Math.PI * 2.0 / 20.0;
+				lv.sendParticles(new net.minecraft.core.particles.DustParticleOptions(col, 1.65f), c.x + Math.cos(a) * 4.5, c.y, c.z + Math.sin(a) * 4.5, 1, 0.05, 0.1, 0.05, 0);
+			}
+			lv.playSound(null, foe.blockPosition(), isShadow ? net.minecraft.sounds.SoundEvents.WITHER_HURT : net.minecraft.sounds.SoundEvents.BEACON_DEACTIVATE, net.minecraft.sounds.SoundSource.HOSTILE, 0.9f, 0.72f);
+			if (owner != null) {
+				for (var ally : net.blackmarket.companion.body.Crew.mine(owner, 48)) {
+					if (!ally.isAlive() || ally.level() != lv || ally.distanceTo(foe) > 9.5) continue;
+					ally.setInvulnerableTime(0);
+					float cdmg = (float) Math.min(34.0, 10.0 + ally.getMaxHealth() * (elev >= 3 ? 0.11 : 0.08));
+					ally.hurtServer(lv, lv.damageSources().indirectMagic(foe, foe), cdmg);
+					Vec3 push = ally.position().subtract(foe.position()).multiply(1, 0, 1);
+					if (push.lengthSqr() > 0.01) {
+						push = push.normalize().scale(0.85);
+						ally.setDeltaMovement(push.x, 0.35, push.z);
+						ally.syncVelocity = true;
+					}
+				}
+			}
+		}
+		return out;
+	}
+
 	static void hit(ServerLevel lv, net.minecraft.world.entity.Mob by, LivingEntity t, double n, boolean holyWrath) {
 		t.setInvulnerableTime(0);
 		if (t instanceof net.minecraft.world.entity.TamableAnimal && net.blackmarket.companion.Followers.isPackFollower(t)) {
-			boolean green = !t.entityTags().contains(WorldEnd.HOST_TAG) && !t.entityTags().contains(CeruleanMaw.HOST_TAG) && !t.entityTags().contains(StarMage.HOST_TAG) && ((net.minecraft.world.entity.TamableAnimal) t).getOwner() instanceof ServerPlayer o && Life.STATES.get(t) instanceof Life.S st && Shadows.tier(o, st.r.key) < 3;
-			double folMult = holyWrath ? 2.15 : 1.55;
-			double pct = holyWrath ? Math.min(44.0, t.getMaxHealth() * .095) : Math.min(28.0, t.getMaxHealth() * .06);
+			ServerPlayer owner = ((net.minecraft.world.entity.TamableAnimal) t).getOwner() instanceof ServerPlayer o ? o : null;
+			boolean green = !t.entityTags().contains(WorldEnd.HOST_TAG) && !t.entityTags().contains(CeruleanMaw.HOST_TAG) && !t.entityTags().contains(StarMage.HOST_TAG) && owner != null && Life.STATES.get(t) instanceof Life.S st && Shadows.tier(owner, st.r.key) < 3;
+			int elev = owner != null ? elevatedCount(owner) : 0;
+			double apexBoost = elev >= 3 ? 1.30 : elev == 2 ? 1.16 : 1.0;
+			double folMult = (holyWrath ? 2.15 : 1.55) * apexBoost;
+			double pct = (holyWrath ? Math.min(44.0, t.getMaxHealth() * .095) : Math.min(28.0, t.getMaxHealth() * .06)) * apexBoost;
 			t.hurtServer(lv, lv.damageSources().indirectMagic(by, by), (float) ((n * folMult + pct) * (green ? 6 : 1)));
 			return;
 		}
@@ -231,7 +304,7 @@ public final class Duel {
 	/** 8.2s: battle host UUIDs a player died in (immediately lifts sit lock even if they respawn nearby before boss despawns) */
 	private static final Map<UUID, java.util.Set<UUID>> DIED_IN = new HashMap<>();
 	private static final Map<UUID, Integer> SIT_WARN = new HashMap<>();
-	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); DIED_IN.clear(); SIT_WARN.clear(); }
+	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); DIED_IN.clear(); SIT_WARN.clear(); BURST.clear(); }
 
 	static void markDied(ServerPlayer p) {
 		java.util.Set<UUID> active = new java.util.HashSet<>();

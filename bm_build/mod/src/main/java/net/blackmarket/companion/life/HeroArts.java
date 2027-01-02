@@ -188,7 +188,7 @@ public final class HeroArts {
 	private static final Map<UUID, FrozenMob> FROZEN = new HashMap<>();
 
 	static boolean isBusy(UUID id) {
-		return ACTIVE.containsKey(id) || HeroArtsRoster.isBusy(id) || HeroArtsRoster2.isBusy(id) || SupportArts.isBusy(id);
+		return ACTIVE.containsKey(id) || HeroArtsRoster.isBusy(id) || HeroArtsRoster2.isBusy(id) || SupportArts.isBusy(id) || MythicArts.isBusy(id);
 	}
 
 	public static void stopping() {
@@ -207,6 +207,7 @@ public final class HeroArts {
 		HeroArtsRoster.stopping();
 		HeroArtsRoster2.stopping();
 		SupportArts.stopping();
+		MythicArts.stopping();
 	}
 
 	// ================================================================ SHARED SAFETY & MODE HELPERS
@@ -316,14 +317,16 @@ public final class HeroArts {
 		return false;
 	}
 
-	/** Boss-fair damage delivery: normal mobs take full punch; bosses are strictly capped so no art ever one-shots or melts them. */
+	/** Boss-fair damage delivery: normal mobs take full punch; bosses are strictly capped & Duel bosses apply Apex Countermeasures so no stacked mythicals/legendaries can melt or cheese them. */
 	static void dealFairDamage(ServerLevel lv, ServerPlayer owner, LivingEntity foe, float rawDmg, float bossCap) {
 		if (foe == null || !foe.isAlive() || !Foes.caught(foe, owner)) return;
 		float dmg = rawDmg;
 		if (isBoss(foe)) {
 			float pctCap = Math.max(6.0f, foe.getMaxHealth() * 0.075f);
 			dmg = Math.min(rawDmg * 0.55f, Math.min(bossCap, pctCap));
+			dmg = Duel.filterFollowerBossDmg(lv, owner, foe, dmg);
 		}
+		if (dmg <= 0.1f) return;
 		Foes.spark(foe, lv, owner, dmg);
 	}
 
@@ -385,6 +388,7 @@ public final class HeroArts {
 		HeroArtsRoster.tickAll();
 		HeroArtsRoster2.tickAll();
 		SupportArts.tickAll();
+		MythicArts.tickAll();
 
 		// Tick active Cecil & Emma moves
 		for (UUID id : List.copyOf(ACTIVE.keySet())) {
@@ -416,13 +420,17 @@ public final class HeroArts {
 			if (!f.isAlive() || f.isRemoved() || f.isOrderedToSit() || f.isPassenger()) continue;
 			if (f.entityTags().contains(Rooms.PET) || f.entityTags().contains("bm.emcar")) continue;
 			if (st.lying != 0 || st.scene != null || Trance.active(f)) continue;
-			if (ACTIVE.containsKey(f.getUUID()) || HeroArtsRoster.isBusy(f.getUUID()) || HeroArtsRoster2.isBusy(f.getUUID()) || SupportArts.isBusy(f.getUUID())) continue;
+			if (ACTIVE.containsKey(f.getUUID()) || HeroArtsRoster.isBusy(f.getUUID()) || HeroArtsRoster2.isBusy(f.getUUID()) || SupportArts.isBusy(f.getUUID()) || MythicArts.isBusy(f.getUUID())) continue;
 			if (!(f.level() instanceof ServerLevel lv) || !(f.getOwner() instanceof ServerPlayer p)) continue;
 			if (p.isRemoved() || p.level() != lv) continue;
 			if (battleMode(lv.getServer(), p, f) == 2) continue;
 
 			String key = st.r.key;
 			if (SupportArts.tryStart(p, st, lv)) {
+				continue;
+			}
+			// 8.3c: Tier IV Legendary & Tier V Mythical dramatic ultimates (immediately unlocked!)
+			if (MythicArts.tryStart(p, st, lv)) {
 				continue;
 			}
 			if (key.equals("cecil")) {
@@ -437,6 +445,9 @@ public final class HeroArts {
 		}
 
 		// Scan non-Life.STATES special followers: The Shadow, The Gem of Chaos, World's End, and Elite Vorn Suit!
+		for (ServerPlayer pl : srv.getPlayerList().getPlayers()) {
+			if (pl.level() instanceof ServerLevel sl) MythicArts.tickNativeElevated(pl, sl);
+		}
 		HeroArtsRoster.scanSpecialFollowers(srv);
 		HeroArtsRoster2.scanEliteVorn(srv);
 	}

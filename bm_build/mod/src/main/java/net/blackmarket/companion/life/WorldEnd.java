@@ -627,10 +627,10 @@ public final class WorldEnd {
 		for (String tag : new String[] { HOST_TAG, "bm.ally", "bm.named", "bm.seen" }) w.addTag(tag);
 
 		// Pre-unlocked Tier 3 stats — 8.2d: full Tier III Champion-grade armor, toughness, Fire Res, and Resistance I so Dread mobs can't melt it
-		if (w.getAttribute(Attributes.MAX_HEALTH) != null) w.getAttribute(Attributes.MAX_HEALTH).setBaseValue(240.0);
-		if (w.getAttribute(Attributes.ARMOR) != null) w.getAttribute(Attributes.ARMOR).setBaseValue(20.0);
-		if (w.getAttribute(Attributes.ARMOR_TOUGHNESS) != null) w.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(10.0);
-		if (w.getAttribute(Attributes.ATTACK_DAMAGE) != null) w.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(16.0);
+		if (w.getAttribute(Attributes.MAX_HEALTH) != null) w.getAttribute(Attributes.MAX_HEALTH).setBaseValue(270.0);
+		if (w.getAttribute(Attributes.ARMOR) != null) w.getAttribute(Attributes.ARMOR).setBaseValue(22.0);
+		if (w.getAttribute(Attributes.ARMOR_TOUGHNESS) != null) w.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(11.0);
+		if (w.getAttribute(Attributes.ATTACK_DAMAGE) != null) w.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(17.5);
 		if (w.getAttribute(Attributes.MOVEMENT_SPEED) != null) w.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.36);
 		if (w.getAttribute(Attributes.KNOCKBACK_RESISTANCE) != null) w.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.75);
 		w.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0, false, false, false));
@@ -1774,7 +1774,7 @@ public final class WorldEnd {
 		int bond = Roster.bondLevel(Bonds.of(p.getUUID(), KEY).pts);
 		Profile pr = of(p);
 		String aspectName = pr.aspectMode == 0 ? "Adaptive" : pr.aspectMode == 1 ? "Divine" : pr.aspectMode == 2 ? "Twilight" : "Dreadful";
-		String header = "Bond Lv." + bond + " / 100  \u00b7  Tier III (Innate)  \u00b7  Aspect: " + aspectName;
+		String header = "Bond Lv." + bond + " / 100  \u00b7  Tier V Mythical  \u00b7  Aspect: " + aspectName;
 
 		List<ActionButton> acts = new ArrayList<>();
 		// Standard tab buttons lifted cleanly by BmDialogScreen into top Wardrobe / Settings tabs!

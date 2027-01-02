@@ -1,6 +1,6 @@
 # Legendary & Mythical Followers & The Road to 100 — Design Document
 
-> **Status:** Foundation shipped in `v8.3a` (`9175dfc`) & expanded in `v8.3b`. Roster currently stands at **81 / 100 followers** (`61 Regular`, `8 ★ Legendary`, `12 ✦ Mythical`) with `#80 The Cerulean Maw` and `#81 Lyra, the Starlight Mage` live!
+> **Status:** Foundation shipped in `v8.3a` (`9175dfc`), expanded in `v8.3b` (`b477e0d`), and upgraded to **Tier IV (Legendary) / Tier V (Mythical)** with dramatic ultimates & anti-cheese Duel Apex Countermeasures in `v8.3c`. Roster currently stands at **81 / 100 followers** (`61 Regular`, `8 ★ Legendary`, `12 ✦ Mythical`) with `#80 The Cerulean Maw` and `#81 Lyra, the Starlight Mage` live!
 > **Audience:** Shared design + engineering handoff between Claude and Gemini for building out followers `#81`–`#100` cleanly without regressions or drift.
 > **Rule:** Always read `CLAUDE.md` and `GEMINI_NOTES.md` first. Every art generator (`*_art.py`), portrait PNG (`heads/*.png`), and Java source file MUST be committed to GitHub so both agents stay in sync.
 
@@ -27,17 +27,18 @@ Taking inspiration from Pokémon's Legendary vs. Mythical split, elevated follow
 
 | Tier | Badge & Border | Identity | How You Obtain Them |
 |---|---|---|---|
-| **★ Legendary** | **Celestial Solar-Amber** shimmering border + glowing corner star pips + `★III` | **Forces of the World** — tied to major biomes, high seas, structures, weather, or veteran follower lore. You *can* purposefully hunt them once you learn their clue. | Rare biome/weather encounters, structure trials, or mandatory veteran-follower teamups (e.g., bringing **Tullius** to cold seas for **The Cerulean Maw**). |
-| **✦ Mythical** | **Animated Iridescent / Prismatic Opal** rainbow-shifting border + opal corners + `✦III` | **Living Legends & Anomalies** — one-of-a-kind cosmic, chaotic, or secret mysteries whispered about on an SMP. | Multi-item ground-forge rituals (like **World's End**), ultra-rare world/lightning events, or defeating apex endgame threats. |
+| **★ Legendary** | **Celestial Solar-Amber** shimmering border + glowing corner star pips + `★IV` | **Forces of the World** — tied to major biomes, high seas, structures, weather, or veteran follower lore. You *can* purposefully hunt them once you learn their clue. | Rare biome/weather encounters, structure trials, or mandatory veteran-follower teamups (e.g., bringing **Tullius** to cold seas for **The Cerulean Maw**). |
+| **✦ Mythical** | **Animated Iridescent / Prismatic Opal** rainbow-shifting border + opal corners + `✦V` | **Living Legends & Anomalies** — one-of-a-kind cosmic, chaotic, or secret mysteries whispered about on an SMP. | Multi-item ground-forge rituals (like **World's End**), post-game boss-token encounters (like **Lyra**), ultra-rare world/lightning events, or defeating apex endgame threats. |
 
 ### Mandatory System Rules (Single Source of Truth: `Rarity.java`)
 
 All rarity rules live centrally in [`net.blackmarket.companion.Rarity`](../bm_build/mod/src/main/java/net/blackmarket/companion/Rarity.java) (shared by BOTH server and client):
 
-1. **Innate Tier III Everywhere:**
-   - `Shadows.tier(p, key)` returns `3` for any `Rarity.isElevated(key)` follower.
-   - Grants automatic **Duel bravery** (never cowers or flees from Dread Shadows or Elite Vorn), **Tier III choreographed arts**, **Duel winning-streak bond XP**, and **Tier III HUD/Dex rank**.
-   - `Honours.keep(s)` automatically applies full Tier III Champion attributes (`1555`: Vitality V +100% HP, Bulwark V +15 Armor / +5 Toughness, Might V +75% Damage) via `applyJavaHonour` without clashing regalia crowns.
+1. **Innate Tier IV (Legendary) & Tier V (Mythical) Everywhere (`v8.3c`):**
+   - `Rarity.innateTier(key)` / `Shadows.tier(p, key)` returns **`4` for ★ Legendary** and **`5` for ✦ Mythical**.
+   - Grants automatic **Duel bravery** (never cowers or flees from Dread Shadows or Elite Vorn), immediate access to **Tier III/IV/V choreographed arts + dramatic `MythicArts.java` ultimates**, **Duel winning-streak bond XP**, and `★IV` / `✦V` HUD & Dex badges.
+   - `Honours.keep(s)` automatically applies modest, balanced elevated attributes (`applyElevatedHonour`: Tier IV = `+115% HP / +17 Armor / +7 Toughness / +85% AD`, Tier V = `+130% HP / +19 Armor / +8 Toughness / +95% AD`) without clashing regalia crowns.
+   - **Anti-Cheese Duel Apex Countermeasures (`Duel.java`):** Dread Shadows & Elite Vorn dynamically scale damage resistance (`0.90x / 0.72x / 0.56x` for 1/2/3 elevated followers), raise anti-follower pressure (`+16% / +30%`), and trigger a 1.2s **Adaptive Void/EMP Aegis + Counter-Pulse** against rapid follower burst stacks so even 3 Mythicals at once is a real fight!
 2. **Excluded from Queen Ava's Honours:**
    - Legendary & Mythical followers NEVER appear in **Queen Ava's Honours** (neither the **Tide Conch** nor the **Tide Font**).
    - `FormButtons.tidy()` strips matching buttons by both display name (`Rarity.HONOUR_SKIP_NAMES`) and Tide Conch action code (`Rarity.HONOUR_SKIP_CODES`, catching unmet `"???"` entries).

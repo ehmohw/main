@@ -113,7 +113,7 @@ public final class Dex {
 				c.putBoolean("out", out.contains(k));
 				c.putBoolean("sh", hasShiny(s, p, k));
 				c.putInt("lv", Roster.bondLevel(pts)); c.putInt("max", Roster.bondMaxLevel()); c.putFloat("pr", Roster.bondProgress(pts)); c.putString("bn", Roster.bondName(pts));
-				c.putInt("hon", net.blackmarket.companion.Rarity.isElevated(k) ? 3 : (lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0));
+				c.putInt("hon", net.blackmarket.companion.Rarity.isElevated(k) ? net.blackmarket.companion.Rarity.innateTier(k) : (lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0));
 				if (m != null) {
 					if (m.met >= 0 || m.metGameDay >= 0 || m.minutesTogether > 0 || m.pts > 0) c.putInt("days", Bonds.daysTogether(s, m));
 					c.putInt("pets", m.pets); c.putInt("places", m.places.size()); c.putInt("wishes", m.wishes); c.putBoolean("kin", m.kindred);

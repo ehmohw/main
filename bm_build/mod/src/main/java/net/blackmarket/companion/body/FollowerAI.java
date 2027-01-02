@@ -55,7 +55,86 @@ public final class FollowerAI {
 	static final double NEAR = 16;            // (how far round you a follower looks for a foe, in Aggressive)
 
 	public static void init() {
-		ServerTickEvents.END_SERVER_TICK.register(s -> { if (net.blackmarket.companion.Perf.every(s.getTickCount(), 10, 7)) tick(s); });
+		ServerTickEvents.END_SERVER_TICK.register(s -> {
+			tickUnderwaterSwim(s);
+			if (net.blackmarket.companion.Perf.every(s.getTickCount(), 10, 7)) tick(s);
+		});
+	}
+
+	/** 8.3c: Smooth 3D underwater swimming so followers dive and swim alongside you instead of bobbing on the surface! */
+	private static boolean wantsUnderwaterSwim(TamableAnimal f, ServerPlayer owner) {
+		if (owner == null || !f.isAlive() || f.isOrderedToSit() || f.isPassenger() || Crew.post(f) != null) return false;
+		if (f.level() != owner.level()) return false;
+		LivingEntity tgt = f.getTarget();
+		if (tgt != null && tgt.isAlive() && tgt.isInWater() && (tgt.isUnderWater() || tgt.getY() < f.getY() - 0.6)) return true;
+		return owner.isInWater() && (owner.isUnderWater() || owner.isSwimming() || owner.getY() < f.getY() - 0.8);
+	}
+
+	private static void tickUnderwaterSwim(MinecraftServer s) {
+		for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+			if (!(p.level() instanceof ServerLevel lv)) continue;
+			boolean pInWater = p.isInWater();
+			if (!pInWater && (s.getTickCount() & 3) != 0) continue;
+			for (TamableAnimal f : Crew.mine(p, 40)) {
+				if (!f.isAlive() || f.level() != lv || !f.isInWater() || f.isOrderedToSit() || f.isPassenger()) continue;
+				if (!wantsUnderwaterSwim(f, p)) continue;
+				// Never drown while diving with the player!
+				if (f.getAirSupply() < f.getMaxAirSupply()) f.setAirSupply(f.getMaxAirSupply());
+				if (s.getTickCount() % 20 == 0) {
+					f.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WATER_BREATHING, 80, 0, true, false, false));
+				}
+				LivingEntity tgt = f.getTarget();
+				net.minecraft.world.phys.Vec3 goal;
+				double stopDist;
+				if (tgt != null && tgt.isAlive() && tgt.level() == lv && tgt.isInWater()) {
+					goal = tgt.position().add(0, tgt.getBbHeight() * 0.45, 0);
+					stopDist = 1.6;
+				} else {
+					// Fan slightly behind/beside the swimming player so followers don't crowd their face
+					double rad = Math.toRadians(p.getYRot() + 180.0 + ((f.getId() % 3) - 1) * 42.0);
+					goal = p.position().add(-Math.sin(rad) * 2.4, 0.2, Math.cos(rad) * 2.4);
+					stopDist = 1.9;
+				}
+				net.minecraft.world.phys.Vec3 delta = goal.subtract(f.position());
+				double dist = delta.length();
+				if (dist > 28.0 && p.isUnderWater()) {
+					net.minecraft.core.BlockPos bp = net.minecraft.core.BlockPos.containing(goal);
+					if (lv.getFluidState(bp).is(net.minecraft.tags.FluidTags.WATER)) {
+						f.teleportTo(goal.x, goal.y, goal.z);
+						continue;
+					}
+				}
+				if (dist > stopDist) {
+					double spd = Math.min(0.32, 0.14 + dist * 0.025);
+					net.minecraft.world.phys.Vec3 want = delta.scale(spd / dist);
+					net.minecraft.world.phys.Vec3 cur = f.getDeltaMovement();
+					f.setDeltaMovement(cur.x * 0.45 + want.x * 0.55, cur.y * 0.45 + want.y * 0.55, cur.z * 0.45 + want.z * 0.55);
+					f.syncVelocity = true;
+					float yaw = (float) Math.toDegrees(Math.atan2(-delta.x, delta.z));
+					f.setYRot(yaw); f.setYBodyRot(yaw); f.setYHeadRot(yaw);
+				} else {
+					// Neutral buoyancy hover beside the player underwater!
+					net.minecraft.world.phys.Vec3 cur = f.getDeltaMovement();
+					double dy = Math.clamp((goal.y - f.getY()) * 0.15, -0.10, 0.10);
+					f.setDeltaMovement(cur.x * 0.72, dy, cur.z * 0.72);
+					f.syncVelocity = true;
+				}
+			}
+		}
+	}
+
+	/** 8.3c: Replaces vanilla FloatGoal — floats normally on the surface unless diving underwater with owner/target! */
+	static final class SmartSwimGoal extends FloatGoal {
+		private final TamableAnimal f;
+		SmartSwimGoal(TamableAnimal f) { super(f); this.f = f; }
+		@Override public boolean canUse() {
+			if (f.getOwner() instanceof ServerPlayer sp && wantsUnderwaterSwim(f, sp)) return false;
+			return super.canUse();
+		}
+		@Override public boolean canContinueToUse() {
+			if (f.getOwner() instanceof ServerPlayer sp && wantsUnderwaterSwim(f, sp)) return false;
+			return super.canContinueToUse();
+		}
 	}
 
 	static void tick(MinecraftServer s) {
@@ -81,7 +160,7 @@ public final class FollowerAI {
 		MobGoalsAccess g = (MobGoalsAccess) f;
 		g.bm$goals().removeAllGoals(x -> true);
 		g.bm$targets().removeAllGoals(x -> true);
-		g.bm$goals().addGoal(1, new FloatGoal(f));
+		g.bm$goals().addGoal(1, new SmartSwimGoal(f));
 		// (3.2r) the way to you: through doors (opened, and shut behind - never in a protected place: GuardDoorMixin), and across
 		// water rather than round every pond
 		f.getNavigation().setCanOpenDoors(true);

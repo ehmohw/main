@@ -214,7 +214,8 @@ public final class CrewHud {
 				//  references attack strength": it says Bond, in a heart's pink; Queen Ava's honours, which ARE strength, a gold star;
 				//  8.3a: Legendary gets solar ★III, Mythical gets animated iridescent ✦III)
 				String hGlyph = rar == net.blackmarket.companion.Rarity.LEGENDARY ? "\u2605" : "\u2726";
-				String hon = c.hon > 0 ? hGlyph + "I".repeat(Math.min(3, c.hon)) + " " : "", lvTxt = hon + "Bond " + c.blv;
+				int shownTier = rar != net.blackmarket.companion.Rarity.NORMAL ? net.blackmarket.companion.Rarity.innateTier(c.key) : c.hon;
+				String hon = shownTier > 0 ? hGlyph + net.blackmarket.companion.Rarity.tierRoman(shownTier) + " " : "", lvTxt = hon + "Bond " + c.blv;
 				int lvW = Math.round(f.width(lvTxt) * 0.75f);
 				int expW = Math.max(24, bw - lvW - 4);
 				// Minecraft-style segmented EXP bar

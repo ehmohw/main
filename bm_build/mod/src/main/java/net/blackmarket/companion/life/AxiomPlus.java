@@ -381,14 +381,16 @@ public final class AxiomPlus {
 		double mult = isSpecial ? 1.50 : isDarkOrAlien ? 1.30 : 1.0;
 		double formMult = isSpecial ? 1.0 : ((Grip.mega(f) || AxiomFire.on(f)) ? 1.25 : 1.0);
 		double base = (fromSky ? (18 + 4 * tier) : (12 + 3 * tier)) * mult * formMult;
+		// 8.3c: Keep Holy Lightning strong vs Dread Shadows & Elite Vorn without melting them in 2 casts!
+		if (isSpecial) base = Math.min(fromSky ? 22.0 : 16.0, base * 0.68);
 
 		// 8.1d: Using Holy Lightning against an Elite Vorn or Dread Shadow provokes them into a 9-second empowered retaliation state!
 		if (isVornBoss) Elites.provokeByHoly(e, p, 180);
 		else if (isShadowBoss) Shadows.provokeByHoly(e, p, 180);
 
-		// Boss counters (12-second cooldown per boss so counters feel fair, tactical, and dramatic!)
+		// Boss counters (8-second cooldown per boss so counters stay tactical, dramatic, and prevent Holy spam!)
 		if (isSpecial && Life.now >= BOSS_COUNTER_CD.getOrDefault(e, 0)) {
-			BOSS_COUNTER_CD.put(e, Life.now + 240);
+			BOSS_COUNTER_CD.put(e, Life.now + 160);
 			if (isVornBoss) {
 				// Elite Vorn counter: Grounding Coil Feedback (halves damage, skips immobilize, bounces shock arc back at Axiom)
 				e.setInvulnerableTime(0);
@@ -428,8 +430,9 @@ public final class AxiomPlus {
 		}
 
 		// Full sanctified lightning hit!
+		float finalHoly = isSpecial ? Duel.filterFollowerBossDmg(lv, p, e, (float) base) : (float) base;
 		e.setInvulnerableTime(0);
-		e.hurtServer(lv, lv.damageSources().indirectMagic(f, f), (float) base);
+		e.hurtServer(lv, lv.damageSources().indirectMagic(f, f), finalHoly);
 		if (AxiomFire.on(f)) AxiomFire.addHeat(f, 7f);
 		AxiomFight.heavyImpact(f, lv, e, pos.subtract(f.position()).multiply(1, 0, 1).normalize(), fromSky ? .4 : .2, fromSky ? .35 : .15, 1.0);
 		AxiomFight.sound(f, "entity.lightning_bolt.impact", .65, fromSky ? 1.25 : 1.45);

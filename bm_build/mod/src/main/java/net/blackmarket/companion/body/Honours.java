@@ -121,8 +121,8 @@ public final class Honours {
 			for (Entity e : hosts.toArray(Entity[]::new)) {
 				if (e.isRemoved() || !e.isAlive() || e.getType() != f.type || !(e.level() instanceof ServerLevel lvl)) continue;
 				if (elevated && e instanceof net.minecraft.world.entity.LivingEntity le) {
-					// 8.3a: Legendary & Mythical followers automatically receive full Tier III (Champion) stats without Ava's Honours
-					applyJavaHonour(le, hnap, kua, 1555);
+					// 8.3c: Legendaries receive modest Tier IV stats; Mythicals receive modest Tier V stats!
+					applyElevatedHonour(le, hnap, kua, net.blackmarket.companion.Rarity.innateTier(fkey));
 					continue;
 				}
 				Integer p = get(e, pid);
@@ -189,18 +189,50 @@ public final class Honours {
 		}
 	}
 
+	/** 8.3c: Slight, balanced Tier IV (Legendary) and Tier V (Mythical) attribute bumps — strong, never crazy OP! */
+	private static void applyElevatedHonour(net.minecraft.world.entity.LivingEntity le, Objective hnap, Objective kua, int tier) {
+		int code = tier >= 5 ? 3777 : 2666;
+		Integer was = get(le, hnap);
+		if (was != null && was == code) return;
+		set(le, hnap, code);
+		if (kua != null) set(le, kua, 5);
+		double hpMult  = tier >= 5 ? 1.30 : 1.15; // Tier III = +100%, Tier IV = +115%, Tier V = +130%
+		double armor   = tier >= 5 ? 19.0 : 17.0; // Tier III = +15,   Tier IV = +17,   Tier V = +19
+		double tough   = tier >= 5 ?  8.0 :  7.0; // Tier III = +5,    Tier IV = +7,    Tier V = +8
+		double dmgMult = tier >= 5 ? 0.95 : 0.85; // Tier III = +75%,  Tier IV = +85%,  Tier V = +95%
+		var mh = le.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+		if (mh != null) {
+			mh.removeModifier(ID_VIT);
+			mh.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ID_VIT, hpMult, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+			le.setHealth(le.getMaxHealth());
+		}
+		var ar = le.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+		if (ar != null) {
+			ar.removeModifier(ID_BUL);
+			ar.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ID_BUL, armor, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+		}
+		var tg = le.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS);
+		if (tg != null) {
+			tg.removeModifier(ID_BUL);
+			tg.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ID_BUL, tough, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+		}
+		var ad = le.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+		if (ad != null) {
+			ad.removeModifier(ID_MIG);
+			ad.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(ID_MIG, dmgMult, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+		}
+	}
+
 	static void keepShadowAndElite(MinecraftServer s, Objective hnap) {
 		Objective kua = sb.getObjective("bm.kua");
 		for (ServerPlayer pl : s.getPlayerList().getPlayers()) {
 			var sw = net.blackmarket.companion.life.OwnShadow.body(pl);
 			if (sw != null && sw.isAlive()) {
-				// 8.3a: The Shadow is Mythical — innate Tier III stats!
-				applyJavaHonour(sw, hnap, kua, 1555);
+				applyElevatedHonour(sw, hnap, kua, 5);
 			}
 			var vw = net.blackmarket.companion.life.OwnElite.body(pl);
 			if (vw != null && vw.isAlive()) {
-				// 8.3a: Elite Vorn (The Vorn Suit) is Mythical — innate Tier III stats!
-				applyJavaHonour(vw, hnap, kua, 1555);
+				applyElevatedHonour(vw, hnap, kua, 5);
 			}
 		}
 	}
@@ -212,8 +244,7 @@ public final class Honours {
 		if (kua == null) kua = sb.addObjective("bm.kua", net.minecraft.world.scores.criteria.ObjectiveCriteria.DUMMY, net.minecraft.network.chat.Component.literal("bm.kua"), net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType.INTEGER, false, null);
 		for (Entity e : hosts.toArray(Entity[]::new)) {
 			if (e.isRemoved() || !e.isAlive() || !(e instanceof net.minecraft.world.entity.LivingEntity le)) continue;
-			// 8.3a: The Gem of Chaos is Mythical — innate Tier III stats!
-			applyJavaHonour(le, hnap, kua, 1555);
+			applyElevatedHonour(le, hnap, kua, 5);
 		}
 	}
 

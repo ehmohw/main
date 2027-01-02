@@ -105,7 +105,7 @@ public final class Shadows {
 	/** how far Ava's honored this one: 0 to 3 */
 	public static int honors(ServerPlayer p, String key) { return tier(p, key); }
 	static int tier(ServerPlayer p, String key) {
-		if (net.blackmarket.companion.Rarity.isElevated(key)) return 3; // 8.3a: All Legendary & Mythical followers are innate Tier III!
+		if (net.blackmarket.companion.Rarity.isElevated(key)) return net.blackmarket.companion.Rarity.innateTier(key); // 8.3c: Legendaries = Tier IV, Mythicals = Tier V!
 		var sb = p.level().getServer().getScoreboard(); var o = sb.getObjective("bm.hn_" + key); var i = o == null ? null : sb.getPlayerScoreInfo(p, o); if (i == null) return 0; int d = Math.floorMod(i.value(), 1000), lo = Math.min(d / 100, Math.min(d / 10 % 10, d % 10)); return lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0;
 	}
 	/** the strongest you've got out with you */
@@ -114,8 +114,17 @@ public final class Shadows {
 		for (Life.S st : Life.crew(p)) { if (st.r.key.equals("sovereign") || !st.f.isAlive() || st.f.isInvulnerable() || st.f.level() != p.level() || st.f.distanceTo(p) > 28 || !(Bodies.of(st.f) instanceof Bodies.Body)) continue; int t = tier(p, st.r.key); if (t < 1) continue; double v = t * 1000 + st.f.getMaxHealth() + 6 * st.f.getAttributeValue(Attributes.ATTACK_DAMAGE) + Rooms.rnd(12); if (v > bd) { bd = v; b = st; } }
 		return b;
 	}
+	/** 8.3c: Reliable Overworld night check (handles MC 26.4 isDarkOutside edge cases at dusk/night). */
+	private static boolean isNightSky(ServerLevel lv) {
+		if (lv.dimension() != net.minecraft.world.level.Level.OVERWORLD) return false;
+		if (lv.isDarkOutside()) return true;
+		long tod = lv.getDefaultClockTime() % 24000L;
+		return tod >= 12600L && tod <= 23400L;
+	}
+	private static final Map<UUID, String> LAST_FAIL = new HashMap<>();
+
 	/** somewhere a thing like that could be: dark, and wild */
-	static boolean dark(ServerLevel lv, BlockPos b) { boolean over = lv.dimension() == net.minecraft.world.level.Level.OVERWORLD; if (!over && lv.dimension() != net.minecraft.world.level.Level.NETHER) return false; if (lv.getBrightness(LightLayer.BLOCK, b) > 5) return false; return !over || lv.getBrightness(LightLayer.SKY, b) < 4 || lv.isDarkOutside(); }
+	static boolean dark(ServerLevel lv, BlockPos b) { boolean over = lv.dimension() == net.minecraft.world.level.Level.OVERWORLD; if (!over && lv.dimension() != net.minecraft.world.level.Level.NETHER) return false; if (lv.getBrightness(LightLayer.BLOCK, b) > 5) return false; return !over || lv.getBrightness(LightLayer.SKY, b) < 4 || isNightSky(lv); }
 
 	/** (8.0g) A placed Golden Cross (bm.gcd) wards off Dread Shadow spawns within radius blocks (64 blocks keeps a base safe). */
 	static boolean nearCross(ServerLevel lv, Vec3 at, double radius) {
@@ -139,18 +148,22 @@ public final class Shadows {
 		// (8.2c: 30s login grace normally, ~20s when The Shadow is out at night)
 		boolean drawn = OwnShadow.out(p);
 		if (p.tickCount < (drawn ? 400 : 600)) return;
-		boolean dimNight = lv.dimension() == net.minecraft.world.level.Level.NETHER || lv.isDarkOutside();
+		boolean dimNight = lv.dimension() == net.minecraft.world.level.Level.NETHER || isNightSky(lv);
 		if (!moon) {
 			long d = Ties.today();
-			if (drawn && dimNight && !Long.valueOf(d).equals(DRAWN.put(p.getUUID(), d))) {
-				NEXT.put(p.getUUID(), Math.min(NEXT.getOrDefault(p.getUUID(), Integer.MAX_VALUE), Life.now + 400 + Rooms.rnd(800)));
+			if (drawn && dimNight) {
+				// 8.3c: Having The Shadow follower out at night guarantees a timely Dread Shadow check (never stuck 15-26 min away!)
+				int curNext = NEXT.getOrDefault(p.getUUID(), Integer.MAX_VALUE);
+				if (!Long.valueOf(d).equals(DRAWN.put(p.getUUID(), d)) || (Duel.may(p, "duel") && curNext > Life.now + 900)) {
+					NEXT.put(p.getUUID(), Math.min(curNext, Life.now + 300 + Rooms.rnd(400)));
+				}
 			}
 			if (!drawn && Math.floorMod((d * 31 + p.getUUID().hashCode()) * 2654435761L >>> 9, 2) == 0) return;
 		}
 		if (moon) { if (Life.chance(.0045)) NEXT.put(p.getUUID(), 0); else if (!hard(s)) return; }
-		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + (drawn ? 400 + Rooms.rnd(800) : Rooms.rnd(1200))); if (Life.now < at) return;
-		// (8.1e / 8.2a: at night outdoors in the Overworld, don't fail just because the player stands near torches/lamps — spot() still places the Shadow 28-40 blocks away in the dark, and Golden Crosses still ward normally.)
-		boolean canHere = (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && lv.isDarkOutside())
+		int at = NEXT.computeIfAbsent(p.getUUID(), k -> Life.now + (drawn ? 300 + Rooms.rnd(400) : Rooms.rnd(1200))); if (Life.now < at) return;
+		// (8.1e / 8.2a / 8.3c: at night outdoors in the Overworld, don't fail just because the player stands near torches/lamps — spot() still places the Shadow 24-44 blocks away, and Golden Crosses still ward normally.)
+		boolean canHere = (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && isNightSky(lv))
 			|| (drawn ? dimNight : dark(lv, p.blockPosition()));
 		boolean ridingBlocked = p.isPassenger() && !(p.getVehicle() instanceof TamableAnimal ax && Axiom.is(ax));
 		if (!canHere || nearCross(lv, p.position(), 64.0) || Tethers.hasPackedCross(p) || Tethers.holdsCross(p) || !Duel.may(p, "duel") || Chatter.hushed(p) || ridingBlocked) { NEXT.put(p.getUUID(), Life.now + (drawn ? 100 : 200)); return; }
@@ -161,16 +174,42 @@ public final class Shadows {
 				if (!cand.r.key.equals("sovereign") && cand.f.isAlive() && !cand.f.isInvulnerable() && cand.f.level() == lv && cand.f.distanceTo(p) <= 32 && Bodies.of(cand.f) instanceof Bodies.Body) { st = cand; break; }
 			}
 		}
-		boolean up = rise(p, st, true, false); if (up) Duel.came(p, "duel");
-		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : 400));
+		boolean up = rise(p, st, true, false);
+		if (up) {
+			Duel.came(p, "duel");
+			LAST_FAIL.remove(p.getUUID());
+		} else {
+			LAST_FAIL.put(p.getUUID(), nearCross(lv, p.position(), 104.0) ? "surrounding ground 22-48 blocks away is inside a Golden Cross's 64-block safe radius" : "no valid dry ground found 22-48 blocks away (water/forest/cliffs)");
+		}
+		NEXT.put(p.getUUID(), Life.now + (up ? bait(p) ? 9000 + Rooms.rnd(9000) : 17000 + Rooms.rnd(15000) : (drawn ? 160 : 400)));
 	}
-	/** a bit of floor, out of the light, some way off */
+	/** a bit of floor, out of the light, some way off (8.3c: uses Overworld surface heightmap first so cliffs, roofs, and dense forests never swallow valid spawns!) */
 	static Vec3 spot(ServerLevel lv, ServerPlayer p, double near, double far, boolean must) {
 		return spot(lv, p, near, far, must, false);
 	}
 	static Vec3 spot(ServerLevel lv, ServerPlayer p, double near, double far, boolean must, boolean ignoreCross) {
-		for (int i = 0; i < 80; i++) {
-			double a = Rooms.rnd(628) / 100.0, r = near + Rooms.rnd(100) / 100.0 * (far - near); BlockPos q = BlockPos.containing(p.getX() + Math.cos(a) * r, p.getY() + 14, p.getZ() + Math.sin(a) * r);
+		boolean over = lv.dimension() == net.minecraft.world.level.Level.OVERWORLD;
+		for (int i = 0; i < 96; i++) {
+			double a = Rooms.rnd(628) / 100.0, r = near + Rooms.rnd(100) / 100.0 * (far - near);
+			int qx = (int) Math.floor(p.getX() + Math.cos(a) * r), qz = (int) Math.floor(p.getZ() + Math.sin(a) * r);
+			if (over && i < 64) {
+				BlockPos topCheck = new BlockPos(qx, (int) p.getY(), qz);
+				if (!lv.isLoaded(topCheck)) continue;
+				int sy = lv.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, qx, qz);
+				if (sy > lv.getMinY() + 2 && Math.abs(sy - p.getY()) <= 32) {
+					BlockPos b = new BlockPos(qx, sy, qz);
+					if (lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), net.minecraft.core.Direction.UP)
+						&& lv.getBlockState(b).getCollisionShape(lv, b).isEmpty()
+						&& lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty()
+						&& lv.getFluidState(b).isEmpty()
+						&& lv.getFluidState(b.below()).isEmpty()
+						&& (!must || dark(lv, b))
+						&& (ignoreCross || !nearCross(lv, Vec3.atBottomCenterOf(b), 64.0))) {
+						return Vec3.atBottomCenterOf(b);
+					}
+				}
+			}
+			BlockPos q = BlockPos.containing(qx + 0.5, p.getY() + 14, qz + 0.5);
 			for (int y = 0; y < 28; y++) { BlockPos b = q.below(y); if (!lv.isLoaded(b)) break; if (lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), net.minecraft.core.Direction.UP) && lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty() && lv.getFluidState(b).isEmpty() && (!must || dark(lv, b)) && (ignoreCross || !nearCross(lv, Vec3.atBottomCenterOf(b), 64.0))) return Vec3.atBottomCenterOf(b); }
 		}
 		return null;
@@ -224,10 +263,10 @@ public final class Shadows {
 		if (cmdIdle) {
 			at = commandSpot(lv, p);
 		} else {
-			at = far ? spot(lv, p, 28, 40, true, ignoreCross) : spot(lv, p, 9, 14, true, ignoreCross);
-			if (at == null) at = far ? spot(lv, p, 24, 42, false, ignoreCross) : spot(lv, p, 8, 16, false, ignoreCross);
+			at = far ? spot(lv, p, 26, 42, true, ignoreCross) : spot(lv, p, 9, 14, true, ignoreCross);
+			if (at == null) at = far ? spot(lv, p, 20, 48, false, ignoreCross) : spot(lv, p, 8, 16, false, ignoreCross);
 			if (at == null && ignoreCross) at = floor(lv, p.position().add(-Math.sin(Math.toRadians(p.getYRot())) * (far ? 28 : 10), 0, Math.cos(Math.toRadians(p.getYRot())) * (far ? 28 : 10)));
-			if (at == null || (!ignoreCross && at.distanceTo(p.position()) < (far ? 22 : 7))) return false;
+			if (at == null || (!ignoreCross && at.distanceTo(p.position()) < (far ? 19 : 7))) return false;
 		}
 		if (at == null) return false;
 		Mob h = EntityTypes.HUSK.create(lv, EntitySpawnReason.EVENT); if (h == null) return false;
@@ -977,12 +1016,13 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		if (Tethers.hasPackedCross(p)) reasons.add("Golden Cross packed on Rat Pack");
 		if (Tethers.holdsCross(p)) reasons.add("holding Golden Cross");
 		if (nearCross(lv, p.position(), 64.0)) reasons.add("placed Golden Cross within 64 blocks");
-		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !lv.isDarkOutside() && !dark(lv, p.blockPosition())) reasons.add("daytime / too bright");
+		if (lv.dimension() == net.minecraft.world.level.Level.OVERWORLD && !isNightSky(lv) && !dark(lv, p.blockPosition())) reasons.add("daytime / too bright");
 		String duelWhy = Duel.whyBlocked(p, "duel");
 		if (!duelWhy.isEmpty()) reasons.add(duelWhy);
 		if (Chatter.hushed(p)) reasons.add("hushed/low-HP/vault");
 		if (p.tickCount < (OwnShadow.out(p) ? 400 : 600)) reasons.add("login grace (" + (((OwnShadow.out(p) ? 400 : 600) - p.tickCount + 19) / 20) + "s left)");
+		String lf = LAST_FAIL.get(p.getUUID());
 		int wait = Math.max(0, (NEXT.getOrDefault(p.getUUID(), 0) - Life.now) / 20);
-		return reasons.isEmpty() ? "eligible (next check in ~" + wait + "s, shadowOut=" + OwnShadow.out(p) + ")" : "blocked by: " + String.join(", ", reasons);
+		return reasons.isEmpty() ? "eligible (next check in ~" + wait + "s, shadowOut=" + OwnShadow.out(p) + (lf != null ? "; last spot attempt: " + lf : "") + ")" : "blocked by: " + String.join(", ", reasons);
 	}
 }
