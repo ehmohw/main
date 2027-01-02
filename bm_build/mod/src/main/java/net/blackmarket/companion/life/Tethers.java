@@ -94,7 +94,7 @@ public final class Tethers {
 				return net.minecraft.world.InteractionResult.SUCCESS;
 			}
 			if (!wheel && net.blackmarket.companion.ui.Pack.goes(it)) { if (player instanceof ServerPlayer p) { net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount(); net.blackmarket.companion.ui.Pack.offhand(p.level().getServer(), p); p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(" x" + n + " is on your Rat Pack.").withColor(0xFFE08A))); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); } return net.minecraft.world.InteractionResult.SUCCESS; }
-			boolean ward = !wheel && (CROSS.equals(id) || JAMMER.equals(id) || UNDERCROWN_TOKENS.contains(id) || USUMMONS.equals(id));
+			boolean ward = !wheel && id != null && (CROSS.equals(id) || JAMMER.equals(id) || UNDERCROWN_TOKENS.contains(id) || USUMMONS.equals(id));
 			boolean keepsake = !wheel && Hearts.isKeepsake(it);
 			if (!(id != null && IDS.contains(id)) && !ward && !keepsake && (wheel || !Bond100.is(it))) return net.minecraft.world.InteractionResult.PASS;
 			if (player instanceof ServerPlayer p) { net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount(); if ((put(p, it) || Heirlooms.put(p, it) || Hearts.putKeepsake(p, it)) && it.getCount() < n) { p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(wheel ? " is on your Partner Wheel." : " is on your Rat Pack.").withColor(0xFFE08A))); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); } }
@@ -165,8 +165,8 @@ public final class Tethers {
 		ItemStack.CODEC.encodeStart(ops, shown).result().ifPresent(t -> c.put("item", t));
 		list.add(c);
 	}
-	public static boolean use(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { if (id.equals("vorn_key")) OwnElite.open(p); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.openMenu(p); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.openMenu(p); else if (id.equals(StarMage.ITEM_ID)) StarMage.openMenu(p); else if (id.equals(Pipshark.ITEM_ID)) Pipshark.openMenu(p); else if (id.equals(Chubby.ITEM_ID)) Chubby.openMenu(p); else OwnShadow.open(p); } return true; }
-	public static boolean take(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { set(p, id, false); Life.give(p, made(id)); } return true; }
+	public static boolean use(ServerPlayer p, String id) { if (id == null || !IDS.contains(id)) return false; if (on(p, id)) { if (id.equals("vorn_key")) OwnElite.open(p); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.openMenu(p); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.openMenu(p); else if (id.equals(StarMage.ITEM_ID)) StarMage.openMenu(p); else if (id.equals(Pipshark.ITEM_ID)) Pipshark.openMenu(p); else if (id.equals(Chubby.ITEM_ID)) Chubby.openMenu(p); else OwnShadow.open(p); } return true; }
+	public static boolean take(ServerPlayer p, String id) { if (id == null || !IDS.contains(id)) return false; if (on(p, id)) { set(p, id, false); Life.give(p, made(id)); } return true; }
 	public static boolean put(ServerPlayer p, ItemStack it) {
 		String id = ChaosGem.bmId(it); if (id == null) return false;
 		if (CROSS.equals(id)) {
