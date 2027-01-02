@@ -85,7 +85,8 @@ def generate(G):
     fn('p282/call', [f'execute if score @s bm.fhw matches {idx[w]} run return run function bm:p282/call/{w}' for w in ws])
     fn('p282/never', [f'execute if score @s bm.fhw matches {idx[w]} run return run function bm:p282/back/{w}' for w in ws])
     for w in ws:
-        fn(f'p282/call/{w}', ['scoreboard players operation #me bm.pid = @s bm.pid', f'function bm:{WHO[w][5]}'] + back_to(w))
+        # 8.2v: After swapping a follower from Full House, summon the new one and close cleanly (do NOT pop open its menu!)
+        fn(f'p282/call/{w}', ['scoreboard players operation #me bm.pid = @s bm.pid', f'function bm:{WHO[w][5]}', 'scoreboard players set @s bm.menu 0'])
         fn(f'p282/back/{w}', back_to(w) or ['scoreboard players set @s bm.menu 0'])
     F['p28/act'].append(f'execute if score #act bm.pay matches {MENU + 1}..{NEVER} run return run function bm:p282/act')
     return gated, sum(1 for w in ws if menu_of(w))
