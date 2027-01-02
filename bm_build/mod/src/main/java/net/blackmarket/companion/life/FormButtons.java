@@ -4,8 +4,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.dialog.ActionButton;
 import net.minecraft.server.dialog.CommonButtonData;
+import net.minecraft.server.dialog.CommonDialogData;
 import net.minecraft.server.dialog.Dialog;
 import net.minecraft.server.dialog.MultiActionDialog;
+import net.minecraft.server.dialog.body.DialogBody;
+import net.minecraft.server.dialog.body.PlainMessage;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.scores.ScoreHolder;
 
@@ -91,7 +94,19 @@ public final class FormButtons {
 			out.addAll(colBtns);
 			any = true;
 		}
-		return any && !out.isEmpty() ? Holder.direct(new MultiActionDialog(m.common(), out, m.exitAction(), m.columns())) : d;
+		CommonDialogData common = m.common();
+		if (honoursDlg) {
+			// 8.3e: Disclaimer on the Tide Conch / Queen Ava's Honours page for Legendary & Mythical followers
+			List<DialogBody> body = new ArrayList<>(common.body());
+			Component note = Component.literal("\u2605 Legendary (Tier IV) ").withStyle(st -> st.withColor(0xFFC848).withBold(true))
+				.append(Component.literal("and ").withStyle(st -> st.withColor(0xB8C4D4).withBold(false)))
+				.append(Component.literal("\u2726 Mythical (Tier V) ").withStyle(st -> st.withColor(0xE8B8FF).withBold(true)))
+				.append(Component.literal("followers arrive already elevated and do not receive Ava's Honours tier upgrades.").withStyle(st -> st.withColor(0xB8C4D4).withBold(false)));
+			body.add(new PlainMessage(note, 320));
+			common = new CommonDialogData(common.title(), common.externalTitle(), common.canCloseWithEscape(), common.pause(), common.afterAction(), body, common.inputs());
+			any = true;
+		}
+		return any && !out.isEmpty() ? Holder.direct(new MultiActionDialog(common, out, m.exitAction(), m.columns())) : d;
 	}
 
 	private static int actCodeOf(ActionButton b) {

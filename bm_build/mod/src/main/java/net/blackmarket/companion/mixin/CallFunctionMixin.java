@@ -104,6 +104,8 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			net.blackmarket.companion.life.WorldEnd.dismissAllFor(q);
 			net.blackmarket.companion.life.CeruleanMaw.dismissAllFor(q);
 			net.blackmarket.companion.life.StarMage.dismissAllFor(q);
+			net.blackmarket.companion.life.Pipshark.dismissAllFor(q);
+			net.blackmarket.companion.life.Chubby.dismissAllFor(q);
 			net.blackmarket.companion.life.OwnElite.dismiss(q);
 			net.blackmarket.companion.life.OwnShadow.dismiss(q);
 		}

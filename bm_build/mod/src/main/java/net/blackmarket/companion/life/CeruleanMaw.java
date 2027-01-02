@@ -570,6 +570,9 @@ public final class CeruleanMaw {
 		if (OwnShadow.out(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(OwnShadow.PET))) count++;
 		if (OwnElite.out(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(OwnElite.PET))) count++;
 		if (WorldEnd.isOut(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(WorldEnd.HOST_TAG))) count++;
+		if (StarMage.isOut(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(StarMage.HOST_TAG))) count++;
+		if (Pipshark.isOut(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(Pipshark.HOST_TAG))) count++;
+		if (Chubby.isOut(p) && Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(Chubby.HOST_TAG))) count++;
 		return count >= cap;
 	}
 

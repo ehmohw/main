@@ -2182,7 +2182,7 @@ public final class ChaosGem {
 	}
 
 	public static void appendPartnerRow(ServerPlayer p, net.minecraft.nbt.ListTag acts) {
-		OwnShadow.row(p, acts); OwnElite.row(p, acts); WorldEnd.row(p, acts); CeruleanMaw.row(p, acts); StarMage.row(p, acts);
+		OwnShadow.row(p, acts); OwnElite.row(p, acts); WorldEnd.row(p, acts); CeruleanMaw.row(p, acts); StarMage.row(p, acts); Pipshark.row(p, acts); Chubby.row(p, acts);
 		if (!onWheel(p)) return;
 		boolean out = isOut(p);
 		CompoundTag lead = new CompoundTag();

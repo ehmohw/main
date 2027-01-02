@@ -18,7 +18,7 @@ import java.util.List;
 /** 7.3: the Shadow Tether and the Vorn Command Key, on the Rat Pack (ui/Pack asks each of these in turn). Using either from there opens its page, which calls it and sends it away as well. 8.0j: also handles Golden Cross as a passive portable Dread Shadow ward on the Rat Pack. */
 public final class Tethers {
 	private Tethers() {}
-	public static final java.util.List<String> IDS = java.util.List.of("shadow_tether", "vorn_key", WorldEnd.ITEM_ID, CeruleanMaw.ITEM_ID, StarMage.ITEM_ID);
+	public static final java.util.List<String> IDS = java.util.List.of("shadow_tether", "vorn_key", WorldEnd.ITEM_ID, CeruleanMaw.ITEM_ID, StarMage.ITEM_ID, Pipshark.ITEM_ID, Chubby.ITEM_ID);
 	public static final String CROSS = "golden_cross";
 	public static final String JAMMER = Wards.JAMMER;
 	public static final String TOK_FROST = "tok_frost";
@@ -103,9 +103,9 @@ public final class Tethers {
 	}
 	/** (/bmcompanion town tether) straight onto it, whether it's with you or not */
 	static void grant(ServerPlayer p) { OwnShadow.pack(p, true); for (int i = 0; i < p.getInventory().getContainerSize(); i++) if ("shadow_tether".equals(ChaosGem.bmId(p.getInventory().getItem(i)))) { p.getInventory().getItem(i).shrink(1); break; } p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("The Shadow Tether is on your Rat Pack.").withColor(0xFFE08A)); }
-	private static boolean on(ServerPlayer p, String id) { return id.equals("vorn_key") ? OwnElite.packed(p) : id.equals(WorldEnd.ITEM_ID) ? WorldEnd.packed(p) : id.equals(CeruleanMaw.ITEM_ID) ? CeruleanMaw.packed(p) : id.equals(StarMage.ITEM_ID) ? StarMage.packed(p) : OwnShadow.packed(p); }
-	private static void set(ServerPlayer p, String id, boolean on) { if (id.equals("vorn_key")) OwnElite.pack(p, on); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.pack(p, on); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.setPacked(p, on); else if (id.equals(StarMage.ITEM_ID)) StarMage.setPacked(p, on); else OwnShadow.pack(p, on); }
-	private static ItemStack made(String id) { return id.equals("vorn_key") ? OwnElite.made() : id.equals(WorldEnd.ITEM_ID) ? WorldEnd.clockItem() : id.equals(CeruleanMaw.ITEM_ID) ? CeruleanMaw.makeSummonItem() : id.equals(StarMage.ITEM_ID) ? StarMage.makeSummonItem() : OwnShadow.made(); }
+	private static boolean on(ServerPlayer p, String id) { return id.equals("vorn_key") ? OwnElite.packed(p) : id.equals(WorldEnd.ITEM_ID) ? WorldEnd.packed(p) : id.equals(CeruleanMaw.ITEM_ID) ? CeruleanMaw.packed(p) : id.equals(StarMage.ITEM_ID) ? StarMage.packed(p) : id.equals(Pipshark.ITEM_ID) ? Pipshark.packed(p) : id.equals(Chubby.ITEM_ID) ? Chubby.packed(p) : OwnShadow.packed(p); }
+	private static void set(ServerPlayer p, String id, boolean on) { if (id.equals("vorn_key")) OwnElite.pack(p, on); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.pack(p, on); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.setPacked(p, on); else if (id.equals(StarMage.ITEM_ID)) StarMage.setPacked(p, on); else if (id.equals(Pipshark.ITEM_ID)) Pipshark.setPacked(p, on); else if (id.equals(Chubby.ITEM_ID)) Chubby.setPacked(p, on); else OwnShadow.pack(p, on); }
+	private static ItemStack made(String id) { return id.equals("vorn_key") ? OwnElite.made() : id.equals(WorldEnd.ITEM_ID) ? WorldEnd.clockItem() : id.equals(CeruleanMaw.ITEM_ID) ? CeruleanMaw.makeSummonItem() : id.equals(StarMage.ITEM_ID) ? StarMage.makeSummonItem() : id.equals(Pipshark.ITEM_ID) ? Pipshark.makeSummonItem() : id.equals(Chubby.ITEM_ID) ? Chubby.makeSummonItem() : OwnShadow.made(); }
 	public static void entries(ServerPlayer p, ListTag list, String cat) {
 		var ops = RegistryOps.create(NbtOps.INSTANCE, p.level().getServer().registryAccess());
 		// 8.0j: shadow_tether and vorn_key live exclusively on the Partners/Followers page (OwnShadow.row / OwnElite.row), not on the Rat Pack's pocket/tools tab.
@@ -165,7 +165,7 @@ public final class Tethers {
 		ItemStack.CODEC.encodeStart(ops, shown).result().ifPresent(t -> c.put("item", t));
 		list.add(c);
 	}
-	public static boolean use(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { if (id.equals("vorn_key")) OwnElite.open(p); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.openMenu(p); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.openMenu(p); else if (id.equals(StarMage.ITEM_ID)) StarMage.openMenu(p); else OwnShadow.open(p); } return true; }
+	public static boolean use(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { if (id.equals("vorn_key")) OwnElite.open(p); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.openMenu(p); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.openMenu(p); else if (id.equals(StarMage.ITEM_ID)) StarMage.openMenu(p); else if (id.equals(Pipshark.ITEM_ID)) Pipshark.openMenu(p); else if (id.equals(Chubby.ITEM_ID)) Chubby.openMenu(p); else OwnShadow.open(p); } return true; }
 	public static boolean take(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { set(p, id, false); Life.give(p, made(id)); } return true; }
 	public static boolean put(ServerPlayer p, ItemStack it) {
 		String id = ChaosGem.bmId(it); if (id == null) return false;

@@ -1,6 +1,6 @@
 # Legendary & Mythical Followers & The Road to 100 — Design Document
 
-> **Status:** Foundation shipped in `v8.3a` (`9175dfc`), expanded in `v8.3b` (`b477e0d`), and upgraded to **Tier IV (Legendary) / Tier V (Mythical)** with dramatic ultimates & anti-cheese Duel Apex Countermeasures in `v8.3c`. Roster currently stands at **81 / 100 followers** (`61 Regular`, `8 ★ Legendary`, `12 ✦ Mythical`) with `#80 The Cerulean Maw` and `#81 Lyra, the Starlight Mage` live!
+> **Status:** Foundation shipped in `v8.3a` (`9175dfc`), expanded in `v8.3b` (`b477e0d`), upgraded to **Tier IV (Legendary) / Tier V (Mythical)** with dramatic ultimates & anti-cheese Duel Apex Countermeasures in `v8.3c`, and expanded in `v8.3e` with the complete Undercrown Boss Token Mythical trio! Roster currently stands at **83 / 100 followers** (`61 Regular`, `8 ★ Legendary`, `14 ✦ Mythical`) with `#80 The Cerulean Maw`, `#81 Lyra`, `#82 Chomping Pipshark`, and `#83 Chubby, the Snowman` live!
 > **Audience:** Shared design + engineering handoff between Claude and Gemini for building out followers `#81`–`#100` cleanly without regressions or drift.
 > **Rule:** Always read `CLAUDE.md` and `GEMINI_NOTES.md` first. Every art generator (`*_art.py`), portrait PNG (`heads/*.png`), and Java source file MUST be committed to GitHub so both agents stay in sync.
 
@@ -87,12 +87,14 @@ All rarity rules live centrally in [`net.blackmarket.companion.Rarity`](../bm_bu
 | `sovereign` | **The Dread Sovereign** | Undercrown Monarch | Promoted to Mythical in `8.3b` (hard-mode Undercrown boss); stripped from Ava's Honours (`4167`). |
 | `vexis` | **Vexis** | Vorn Sovereign | Promoted to Mythical in `8.3b` (hard-mode Armada boss); stripped from Ava's Honours (`4168`). Tank/Defender *Kinetic Aegis Matrix*. |
 | `starmage` | **Lyra, the Starlight Mage** (`#81`) | Good Counterpart to Watchful Witch | **Shipped in `8.3b`!** Hard-mode post-game Mythical — requires carrying **Hexbound Token** (`tok_hex`, inventory OR Rat Pack, **NOT consumed!**). Healer/Barrier + Starfall (`StarMage.java`, `StarMageAnim.java`, `starmage_art.py`). |
+| `pipshark` | **Chomping Pipshark** (`#82`) | Good Schooling Counterpart to Chomping Sawshark | **Shipped in `8.3e`!** Hard-mode post-game Mythical — requires carrying **Sawtooth Token** (`tok_saw`, inventory OR Rat Pack, **NOT consumed!**). Wishiwashi-style Solo ↔ Abyssal School Leviathan dual-form rig (`Pipshark.java`, `PipsharkAnim.java`, `pipshark_art.py`). |
+| `chubby` | **Chubby, the Snowman** (`#83`) | Jolly Muscular Counterpart to Malevolent Snowbeast | **Shipped in `8.3e`!** Hard-mode post-game Mythical — requires carrying **Frostbitten Token** (`tok_frost`, inventory OR Rat Pack, **NOT consumed!**). Loves to dance, hates Snowbeasts, packs massive snow-muscles onto his arms & fights aggressively with his glowing Star-Mace (`Chubby.java`, `ChubbyAnim.java`, `chubby_art.py`). |
 
-> **Hard-Mode Boss Token Post-Game Unlock Pattern (`v8.3b+`):**
-> Three Mythical "good counterparts" to the three Undercrown Dread Bosses require holding (inventory OR Rat Pack — **NEVER consumed!**) their respective boss token:
+> **Hard-Mode Boss Token Post-Game Unlock Pattern (COMPLETE in `v8.3e`!):**
+> All three Mythical "good counterparts" to the three Undercrown Dread Bosses require holding (inventory OR Rat Pack — **NEVER consumed!**) their respective boss token:
 > 1. **Hexbound Token (`tok_hex`, Watchful Witch)** → **#81 Lyra, the Starlight Mage** *(shipped in `8.3b`!)*
-> 2. **Frostbitten Token (`tok_frost`, Malevolent Snowbeast)** → **Chubby, the Snowman** *(upcoming!)*
-> 3. **Sawtooth Token (`tok_saw`, Chomping Sawshark)** → **Schooling Ocean Leviathan** *(upcoming!)*
+> 2. **Sawtooth Token (`tok_saw`, Chomping Sawshark)** → **#82 Chomping Pipshark** *(shipped in `8.3e`!)*
+> 3. **Frostbitten Token (`tok_frost`, Malevolent Snowbeast)** → **#83 Chubby, the Snowman** *(shipped in `8.3e`!)*
 
 ---
 

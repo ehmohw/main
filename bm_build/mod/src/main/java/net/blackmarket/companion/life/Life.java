@@ -108,6 +108,7 @@ public final class Life {
 	public static void stopping() {
 		Barefoot.stopping();   // [feet]
 		HeroArts.stopping();
+		LegendChatter.stopping();
 		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Shadows.stopping(); Ferro.stopping(); Elites.stopping(); OwnElite.stopping(); Snare.stopping(); Thrones.stopping(); AxiomPlus.stopping(); CakeWear.stopping(); Duel.stopping(); Hunters.stopping(); AxiomFire.stopping(); Watchers.stopping(); OwnShadow.stopping(); Dragging.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Pocket.stopping(); HeroFlight.stopping(); AxiomFight.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
 		Seat.stopping();   // [skirts]
 		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping(); Essences.stopping(); Collectors.stopping();
@@ -258,7 +259,7 @@ public final class Life {
 				if (p.level() instanceof ServerLevel here && !pp.sleeping) { Dress.tick(p, crew, fight); Wardrobe.tick(p, crew, fight); Forms.tick(here, p, crew, fight); Gear.tick(here, p, crew, fight); Ensemble.tick(p, crew); }
 			}
 			if (net.blackmarket.companion.Perf.every(now, 20, 10)) {
-				if (p.level() instanceof ServerLevel here && !pp.sleeping) { Quirks.tick(p, crew, fight); Outdoors.tick(here, p, pp, crew, fight); Haunts.tick(here, p, pp, crew, fight); Vistas.tick(here, p, pp, crew, fight); Opinions.tick(here, p, fight); }
+				if (p.level() instanceof ServerLevel here && !pp.sleeping) { Quirks.tick(p, crew, fight); Outdoors.tick(here, p, pp, crew, fight); Haunts.tick(here, p, pp, crew, fight); Vistas.tick(here, p, pp, crew, fight); Opinions.tick(here, p, fight); LegendChatter.tick(p, crew, fight); }
 			}
 			if (net.blackmarket.companion.Perf.every(now, 20, 14)) {
 				if (p.level() instanceof ServerLevel here && !pp.sleeping) { Rooms.abroad(p, crew, fight); Homecoming.tick(here, p, crew, fight); Doubles.tick(here, p, crew, fight); Doings.tick(p, crew, fight); Temper.tick(here, p, fight); }

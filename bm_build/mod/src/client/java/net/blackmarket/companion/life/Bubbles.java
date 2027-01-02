@@ -309,6 +309,8 @@ public final class Bubbles {
 					case "worldsend" -> y = Math.max(y, 2.75);
 					case "maw"       -> y = Math.max(y, 2.35);
 					case "starmage"  -> y = Math.max(y, 2.05);
+					case "pipshark"  -> y = Math.max(y, 1.95);
+					case "chubby"    -> y = Math.max(y, 2.45);
 					case "vornsuit"  -> y = Math.max(y, 2.25);
 					case "shadow"    -> {
 						y = Math.max(y, 2.45);

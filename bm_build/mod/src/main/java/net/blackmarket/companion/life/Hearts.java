@@ -629,6 +629,26 @@ public final class Hearts {
 		return it;
 	}
 
+	/** 8.3e: Admin command `/bmcompanion keepsake <follower>` to recover a lost Kindred bond keepsake (e.g. `emma`). */
+	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> keepsakeCommand() {
+		return net.minecraft.commands.Commands.literal("keepsake")
+			.requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+			.then(net.minecraft.commands.Commands.argument("follower", net.minecraft.commands.arguments.StringArgument.word()).executes(ctx -> {
+				ServerPlayer p = ctx.getSource().getPlayerOrException();
+				String key = net.minecraft.commands.arguments.StringArgument.getString(ctx, "follower").toLowerCase(java.util.Locale.ROOT);
+				load();
+				H h = ALL.get(key);
+				Roster.F r = Roster.get(key);
+				if (h == null || h.gift == null || r == null) {
+					ctx.getSource().sendFailure(Component.literal("Unknown follower keepsake '" + key + "'. Example: /bmcompanion keepsake emma"));
+					return 0;
+				}
+				Life.give(p, keepsake(r, h.gift, p));
+				ctx.getSource().sendSuccess(() -> Component.literal("Gave " + r.name + "'s Kindred keepsake: " + h.gift.name).withColor(r.col), false);
+				return 1;
+			}));
+	}
+
 	// ================================================================ 8.2f: Kindred Keepsakes on the Rat Pack (Passives tab)
 	public static final String KEEPSAKE_PRE = "keepsake:";
 

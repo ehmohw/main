@@ -681,6 +681,8 @@ public final class WorldEnd {
 			int jc = (int) Crew.mine(p, 96).stream().filter(f -> !f.entityTags().contains("bm.kpbpet")).count();
 			if (CeruleanMaw.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(CeruleanMaw.HOST_TAG))) jc++;
 			if (StarMage.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(StarMage.HOST_TAG))) jc++;
+			if (Pipshark.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(Pipshark.HOST_TAG))) jc++;
+			if (Chubby.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(Chubby.HOST_TAG))) jc++;
 			n = Math.max(n, jc);
 		}
 		int most = vault ? Math.max(1, ChaosGem.score(s, net.minecraft.world.scores.ScoreHolder.forNameOnly("#lim"), "bm.rng")) : 3;

@@ -305,6 +305,8 @@ public final class Essences {
 		if (WorldEnd.clearFaintCooldown(p)) revived++;
 		if (CeruleanMaw.clearFaintCooldown(p)) revived++;
 		if (StarMage.clearFaintCooldown(p)) revived++;
+		if (Pipshark.clearFaintCooldown(p)) revived++;
+		if (Chubby.clearFaintCooldown(p)) revived++;
 
 		// 2. Clear Nullified (bm.nul) on player
 		Objective nulObj = sb.getObjective("bm.nul");
@@ -408,6 +410,8 @@ public final class Essences {
 		if (WorldEnd.KEY.equals(key)) return "World's End";
 		if (CeruleanMaw.KEY.equals(key)) return "The Cerulean Maw";
 		if (StarMage.KEY.equals(key)) return "Lyra";
+		if (Pipshark.KEY.equals(key)) return "Chomping Pipshark";
+		if (Chubby.KEY.equals(key)) return "Chubby";
 		Roster.F rf = Roster.get(key);
 		if (rf != null && rf.name != null && !rf.name.isEmpty()) return rf.name;
 		Crew.Info info = Crew.named(key);
