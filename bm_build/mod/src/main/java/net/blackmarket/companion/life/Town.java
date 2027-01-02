@@ -355,13 +355,13 @@ final class Town {
 	private static boolean say(ServerPlayer p, Life.S st, String s, String face) { st.lookId = p.getId(); st.lookUntil = Life.now + 80; return s != null && Words.say(p, st.f, s, Chatter.Kind.IDLE, face, ""); }
 
 	// ------------------------------------------------------------------------------------------------ /bmcompanion town
-	static final List<String> THINGS = List.of("haunt", "tether", "shade", "purify", "classic", "concert", "flayer", "voice", "splicer", "eliteorb", "elitetoy", "eliteown", "dna", "essence", "phase2", "shadowaway", "shadowcheck", "shadowreset", "eliteaway", "shadowsun", "shadowhands", "shadowstorm", "shadow", "hunt", "quirks", "status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "pajamas", "arms", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "thanks", "bday", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "outside", "catch", "frisbee", "jumprope", "outread", "outnap", "clouds", "puddles", "easel", "paintmess", "flourmess", "giveround", "buddies", "buddiestag", "buddiesball", "buddiesdance", "buddiesparade", "buddiesshow", "buddiespeekaboo", "bakecake", "bakecookies", "valentine", "yoga", "laps", "garden", "picnic", "kite", "hide", "dodge", "fireflies", "marsh", "constellations", "tales", "boats", "storm", "snowfight", "snowman", "skate", "castle", "shells", "petals", "leaves", "duel", "dig", "forage", "skip", "busk", "sweep", "dust", "cleanwin", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
+	static final List<String> THINGS = List.of("haunt", "tether", "shade", "purify", "classic", "concert", "flayer", "voice", "splicer", "eliteorb", "elitetoy", "eliteown", "dna", "essence", "phase2", "shadowaway", "shadowcheck", "shadowreset", "mirecheck", "eliteaway", "shadowsun", "shadowhands", "shadowstorm", "shadow", "hunt", "quirks", "status", "week", "spa", "teaparty", "sleepover", "bookclub", "danceparty", "manners", "visit", "relax", "pajamas", "arms", "tread", "sockrun", "soar", "dirty", "socks", "tidysocks", "xmas", "halloween", "easter", "thanks", "bday", "newyear", "offseason", "today", "gifts", "present", "trick", "costume", "countdown", "window", "monster", "stars", "outside", "catch", "frisbee", "jumprope", "outread", "outnap", "clouds", "puddles", "easel", "paintmess", "flourmess", "giveround", "buddies", "buddiestag", "buddiesball", "buddiesdance", "buddiesparade", "buddiesshow", "buddiespeekaboo", "bakecake", "bakecookies", "valentine", "yoga", "laps", "garden", "picnic", "kite", "hide", "dodge", "fireflies", "marsh", "constellations", "tales", "boats", "storm", "snowfight", "snowman", "skate", "castle", "shells", "petals", "leaves", "duel", "dig", "forage", "skip", "busk", "sweep", "dust", "cleanwin", "mess", "warm", "band", "usual", "missed", "recall", "pillow", "ghost", "pets", "kin", "kindred", "nails", "zoom", "bounce", "feetup", "tummy", "hair", "blush", "lotion", "cream", "trim", "grow", "teeth", "clean", "loo", "paint", "darts", "spar", "lift", "grill", "size", "trash", "quiet", "wash", "fallout", "makeup", "cheer", "news", "hear", "cook", "project", "birthday", "eve", "gamenight", "tired", "buzz", "ask");
 	static String now(ServerPlayer p, String what) {
 		UUID id = p.getUUID(); House h = of(id); ServerLevel lv = (ServerLevel) p.level(); long day = Ties.today();
 		List<Life.S> all = Ties.about(p, 16); all.removeIf(s -> !Hearts.known(s.r.key));
 		List<Rooms.Live> home = new ArrayList<>(); for (Life.S st : all) if (Duo.live(st) != null) home.add(Duo.live(st));
 		home.sort(Comparator.comparingDouble(l -> (l.scan != null && l.scan.cells.contains(p.blockPosition()) ? 0 : 1000) + l.host.distanceTo(p)));      // (those whose room you're standing in, first)
-		if (what.equals("shadow")) return "shadow: " + Shadows.now(p); if (what.equals("shadowcheck")) return "shadowcheck: " + Shadows.diagnose(p); if (what.equals("shadowreset")) { Duel.clearCooldown(p, "duel"); Duel.clearCooldown(p, "vorn"); return "shadowreset: cleared duel & vorn cooldowns"; } if (what.equals("hunt")) return "hunt: " + Hunters.now(p);
+		if (what.equals("shadow")) return "shadow: " + Shadows.now(p); if (what.equals("shadowcheck")) return "shadowcheck: " + Shadows.diagnose(p); if (what.equals("mirecheck")) return "mirecheck: " + diagnoseMire(p); if (what.equals("shadowreset")) { Duel.clearCooldown(p, "duel"); Duel.clearCooldown(p, "vorn"); return "shadowreset: cleared duel & vorn cooldowns"; } if (what.equals("hunt")) return "hunt: " + Hunters.now(p);
 		if (what.equals("zoom") || what.equals("bounce") || what.equals("soar")) return what + ": " + Zoomies.now(p, what.equals("bounce") ? "bed" : what.equals("soar") ? "soar" : "");
 		if (!what.equals("status") && !what.equals("quiet")) { ASKED.removeIf(a -> !a.here); for (Rooms.Live l : home) RoomLife.breakUp(l); }
 		if (!what.equals("status")) for (Rooms.Live l : home) if (!l.task.isEmpty() && !l.task.equals("sleep") && RoomLife.party(l) == null) Rooms.stop(l);      // (they put down whatever they're at)
@@ -461,5 +461,31 @@ final class Town {
 		for (Project x : h.projects) o.append("\nA ").append(x.what).append(": ").append(Ties.name(x.a)).append(" and ").append(Ties.name(x.b)).append(", ").append(x.step).append("/").append(STEPS);
 		for (News.Item i : h.news) o.append("\nNews: ").append(i.kind).append(' ').append(i.x).append(' ').append(i.y).append(' ').append(i.knows);
 		return o.toString();
+	}
+
+	/** 8.3h: (/bmcompanion town mirecheck) — diagnose why natural Dread Mires (p246/roll) are or aren't spawning near this player. */
+	private static String diagnoseMire(ServerPlayer p) {
+		if (!(p.level() instanceof ServerLevel lv)) return "not in level";
+		MinecraftServer s = lv.getServer();
+		List<String> reasons = new ArrayList<>();
+		if (!Shadows.hard(s)) reasons.add("not hard mode (#hard bm.cfg != 1)");
+		if (Shadows.score(s, "#dfell", "bm.cfg") == 1) reasons.add("Dread Sovereign defeated (#dfell=1 — rekindle the Ember to resume natural Dread Mires)");
+		String dim = lv.dimension().identifier().toString();
+		if (dim.equals("bm:gutter") || dim.equals("bm:hollow_throne")) reasons.add("dimension=" + dim);
+		if (p.isCreative() || p.isSpectator()) reasons.add("creative/spectator");
+		if (Wards.hasPackedCross(p)) reasons.add("Golden Cross packed on Rat Pack (blocks Dread Mires within 64 blocks)");
+		if (Wards.nearPlacedCross(lv, p.position(), 64.0)) reasons.add("placed Golden Cross within 64 blocks");
+		int dayNow = Shadows.score(s, "#day", "bm.bm");
+		int mday = ChaosGem.score(s, p, "bm.mday");
+		if (mday > 0 && mday == dayNow) reasons.add("already rolled a natural Dread Mire today (bm.mday=" + mday + " == #day " + dayNow + ")");
+		if (!lv.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, p.getBoundingBox().inflate(96), e -> e.entityTags().contains("bm.mire")).isEmpty()) {
+			reasons.add("Dread Mire already exists within 96 blocks");
+		}
+		int light = lv.getMaxLocalRawBrightness(p.blockPosition());
+		boolean special = Shadows.score(s, "#dnight", "bm.bm") == 1 || Shadows.score(s, "#active", "bm.bm") == 1;
+		String rate = special ? "3/300 (1% per dark hostile mob spawn)" : "1/300 (0.33% per dark hostile mob spawn)";
+		return reasons.isEmpty()
+			? "eligible (rate=" + rate + ", your light=" + light + " [needs <=4 at mob spawn spot])"
+			: "blocked by: " + String.join(", ", reasons) + " (rate when open=" + rate + ")";
 	}
 }

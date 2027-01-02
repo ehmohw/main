@@ -36,7 +36,7 @@ public final class Duel {
 		return false;
 	}
 	static void init() {
-		Present.watch("bm.salboss"); net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> { if (e instanceof ServerPlayer p) { snap(p, "You died: the winning streak's over."); markDied(p); if (Shadows.on(p)) clearOnLoss(p, "duel"); if (Elites.on(p)) clearOnLoss(p, "vorn"); } });
+		Present.watch("bm.salboss"); net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> { if (e instanceof ServerPlayer p) { snap(p, "You died: the winning streak's over."); markDied(p); DIED_AT.put(p.getUUID(), Life.now); if (Shadows.on(p)) clearOnLoss(p, "duel"); if (Elites.on(p)) clearOnLoss(p, "vorn"); } });
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> { if (!e.entityTags().contains(IDLE)) return true; if (src.getEntity() instanceof ServerPlayer) { Shadows.poke(e); Elites.poke(e); } return src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL); });
 		// (the owner: "Life-leeching weapons and passives won't work on Elite Vorn or Dread Shadows": whatever a blow at one of them gives you back, you haven't got it. However it's given: an enchantment, the pack's own, a set)
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, base, took, blocked) -> { if ((e.entityTags().contains(Shadows.HOST) || e.entityTags().contains(Elites.HOST)) && src.getEntity() instanceof ServerPlayer p && DRY != null) DRY.computeIfAbsent(p.getUUID(), k -> new float[] { 0, p.getHealth(), p.getAbsorptionAmount() })[0] = Life.now + 3; if (src.getEntity() instanceof ServerPlayer p) Snare.felt(e, p); });
@@ -71,7 +71,7 @@ public final class Duel {
 		Town.touch();
 	}
 	static void clearOnLoss(ServerPlayer p, String who) {
-		if (p.isRemoved()) return;
+		if (p == null) return;
 		Town.House h = Town.of(p.getUUID());
 		h.did.put(who + ".next", 0L);
 		h.did.put(who + ".won", 0L);
@@ -112,12 +112,13 @@ public final class Duel {
 	private static boolean boss(ServerLevel lv, ServerPlayer p) { return !lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(96), m -> m.isAlive() && (m.entityTags().contains("bm.boss") || m.entityTags().contains("bm.vboss") || m.entityTags().contains("bm.salboss") || m instanceof net.minecraft.world.entity.boss.wither.WitherBoss || m instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon || m instanceof net.minecraft.world.entity.monster.warden.Warden || m instanceof net.minecraft.world.entity.monster.ElderGuardian) && !(m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame())).isEmpty(); }
 	/** 8.2c: One's come — only records night/count; cooldown is ONLY applied if you ignore it without fighting (ignored) or win (won)! */
 	static void came(ServerPlayer p, String who) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), night = now / 24000L; h.did.put(who + ".count", h.did.getOrDefault(who + ".night", -1L) == night ? h.did.getOrDefault(who + ".count", 0L) + 1 : 1L); h.did.put(who + ".night", night); Town.touch(); }
-	/** Player ignored an idle warning until it left on its own: apply the 5-10 min breather */
-	static void ignored(ServerPlayer p, String who) { if (p.isRemoved()) return; MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s); h.did.put(who + ".next", now + 6000 + Rooms.rnd(6000)); Town.touch(); }
+	/** 8.3h: Walking away from or ignoring an idle encounter NEVER triggers the duel cooldown (only winning activates cooldown). */
+	static void ignored(ServerPlayer p, String who) { }
 	/** Fleeing an initiated fight or dying NEVER activates duel cooldown — only winning activates it! */
-	static void fled(ServerPlayer p, String who) { if (p.isRemoved()) return; snap(p, "You ran: the winning streak's over."); clearOnLoss(p, who); }
+	static void fled(ServerPlayer p, String who) { if (p == null) return; snap(p, "You ran: the winning streak's over."); clearOnLoss(p, who); }
 	/** and been beaten: that's the last, till it's dark again tomorrow. (And five to ten minutes from now, whatever sort of night it is) */
-	static void won(ServerPlayer p, String who) { MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), t = now % 24000L, dusk = now - t + 13000 + (t >= 13000 ? 24000 : 0); h.did.put(who + ".won", dusk); h.did.put(who + ".next", Math.max(h.did.getOrDefault(who + ".next", 0L), now + 6000 + Rooms.rnd(6000))); Town.touch(); }
+	private static final Map<UUID, Integer> DIED_AT = new HashMap<>();
+	static void won(ServerPlayer p, String who) { if (Life.now - DIED_AT.getOrDefault(p.getUUID(), -99999) < 1200) return; /* 8.3h: you died in it - a loss never sets the cooldown */ MinecraftServer s = p.level().getServer(); Town.House h = Town.of(p.getUUID()); long now = clock(s), t = now % 24000L, dusk = now - t + 13000 + (t >= 13000 ? 24000 : 0); h.did.put(who + ".won", dusk); h.did.put(who + ".next", Math.max(h.did.getOrDefault(who + ".next", 0L), now + 6000 + Rooms.rnd(6000))); Town.touch(); }
 
 	/**
 	 * 6.9, the owner: "Don't let followers play victory celebration animations when tons of enemies are still nearby. They constantly celebrate when im surrounded lol. only when its safe do they play that animation". Anything that's after you or yours within two dozen blocks, or anything that would be, within a dozen, that you can see. (Looked at twice a second)

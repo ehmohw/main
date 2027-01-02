@@ -36,7 +36,7 @@ public final class Stomp {
 	private static final Map<Integer, St> ALL = new HashMap<>();
 
 	static Display.RenderState wrap(Display d, int host, Display.RenderState rs) {
-		var mc = Minecraft.getInstance(); if (mc.level == null || !(mc.level.getEntity(host) instanceof LivingEntity h) || !h.isAlive()) return rs; int id = d.getId();
+		if (rs == null) return null; var mc = Minecraft.getInstance(); if (mc.level == null || !(mc.level.getEntity(host) instanceof LivingEntity h) || !h.isAlive()) return rs; int id = d.getId();
 		return new Display.RenderState(p -> {
 			Transformation was = rs.transformation().get(p);
 			try {
@@ -244,7 +244,7 @@ public final class Stomp {
 	public static Integer riding(Display d) { if (ALL.isEmpty()) return null; Integer h = ClientLife.PART.get(d.getId()); return h; }
 	public static Display.RenderState over(Display d, int host, Display.RenderState rs) { return carry(d, host, rs); }
 	static Display.RenderState carry(Display d, int host, Display.RenderState rs) {
-		var mc = Minecraft.getInstance(); if (mc.level == null || !(mc.level.getEntity(host) instanceof LivingEntity h) || !(h.getVehicle() instanceof LivingEntity v) || !ALL.containsKey(v.getId())) return rs; St s = ALL.get(v.getId());
+		if (rs == null) return null; var mc = Minecraft.getInstance(); if (mc.level == null || !(mc.level.getEntity(host) instanceof LivingEntity h) || !(h.getVehicle() instanceof LivingEntity v) || !ALL.containsKey(v.getId())) return rs; St s = ALL.get(v.getId());
 		return new Display.RenderState(p -> {
 			Transformation t = rs.transformation().get(p); if (calm(s)) return t; float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false); Vec3 at = d.getPosition(pt); float yaw = d.getYRot(pt); Quaternionf level = new Quaternionf().rotationY(yaw * D), vy = new Quaternionf().rotationY((v instanceof LivingEntity ? s.yaw : yaw) * D), q = new Quaternionf(); Vector3f mv = new Vector3f(); turn(s, v, h, vy, q, mv, pt);
 			Quaternionf ql = new Quaternionf(level).mul(q).mul(new Quaternionf(level).conjugate()); Vec3 c = h.getPosition(pt).add(0, .9, 0); Vector3f n = level.transform(new Vector3f((float) (at.x - c.x), (float) (at.y - c.y), (float) (at.z - c.z))), m = level.transform(new Vector3f(mv));

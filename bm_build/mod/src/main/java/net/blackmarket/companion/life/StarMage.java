@@ -269,18 +269,30 @@ public final class StarMage {
 	private static final Map<UUID, Integer> PETTED = new HashMap<>();
 	private static final List<StarBolt> BOLTS = new ArrayList<>();
 
+	public static void stopping(MinecraftServer s) {
+		for (var e : List.copyOf(PETS.entrySet())) {
+			discardParts(s, e.getValue().parts);
+			for (ServerLevel lv : s.getAllLevels()) {
+				Entity ent = lv.getEntity(e.getKey());
+				if (ent != null && !ent.isRemoved()) {
+					if (ent instanceof Wolf w) Crew.release(w);
+					for (Entity pass : new ArrayList<>(ent.getPassengers())) pass.discard();
+					ent.discard();
+				}
+			}
+		}
+		PETS.clear();
+		for (var w : List.copyOf(WILD.values())) cleanupWild(s, w);
+		WILD.clear();
+		for (var b : BOLTS) if (b.disp != null && !b.disp.isRemoved()) b.disp.discard();
+		BOLTS.clear();
+		save();
+	}
+
 	// ================================================================ INIT
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(StarMage::load);
-		ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
-			for (var p : List.copyOf(PETS.values())) discardParts(s, p.parts);
-			PETS.clear();
-			for (var w : List.copyOf(WILD.values())) cleanupWild(s, w);
-			WILD.clear();
-			for (var b : BOLTS) if (b.disp != null && !b.disp.isRemoved()) b.disp.discard();
-			BOLTS.clear();
-			save();
-		});
+		ServerLifecycleEvents.SERVER_STOPPING.register(StarMage::stopping);
 		ServerTickEvents.END_SERVER_TICK.register(StarMage::tick);
 
 		UseItemCallback.EVENT.register((player, level, hand) -> {
@@ -607,6 +619,7 @@ public final class StarMage {
 	}
 
 	public static void dismissAllFor(ServerPlayer p) {
+		KeepUp.cancel(p, KEY);
 		if (p == null) return;
 		MinecraftServer s = p.level().getServer();
 		for (var it = PETS.entrySet().iterator(); it.hasNext(); ) {
@@ -957,9 +970,15 @@ public final class StarMage {
 			for (ServerLevel lv : s.getAllLevels()) {
 				if (lv.getEntity(e.getKey()) instanceof Wolf found) { w = found; sl = lv; break; }
 			}
-			if (w == null || !w.isAlive()) {
+			if (w == null || !w.isAlive() || w.isRemoved()) {
 				discardParts(s, ps.parts);
 				it.remove();
+				if (!ps.roomHome) {
+					ServerPlayer left = s.getPlayerList().getPlayer(ps.owner);
+					if (left != null && left.isAlive() && !KeepUp.isRealDeath(w)) {
+						KeepUp.fellBehind(left, KEY, "Lyra", COLOR);
+					}
+				}
 				continue;
 			}
 			ps.tick++;
@@ -1000,9 +1019,17 @@ public final class StarMage {
 			if (ps.starfallCd > 0) ps.starfallCd--;
 
 			if (ps.tick % 20 == 0 && owner.level() != w.level() && !w.isOrderedToSit()) { across.add(owner); continue; }
-			if (ps.tick % 20 == 0 && pr.keepUp && !w.isOrderedToSit() && owner.level() == sl && owner.distanceToSqr(w) > 30 * 30 && (owner.onGround() || owner.isInWater())) {
-				Vec3 sp = spawnSpot(owner);
-				w.teleportTo(sp.x, sp.y, sp.z);
+			if (ps.tick % 20 == 0 && !w.isOrderedToSit() && !w.isPassenger() && owner.level() == sl) {
+				double d2 = owner.distanceToSqr(w);
+				if (d2 > 96 * 96) {
+					discardParts(s, ps.parts); Crew.release(w); w.discard(); it.remove();
+					KeepUp.fellBehind(owner, KEY, "Lyra", COLOR);
+					continue;
+				}
+				if (d2 > 30 * 30 && (KeepUp.enabled(owner) || pr.keepUp) && KeepUp.onSafeGround(owner)) {
+					Vec3 sp = spawnSpot(owner);
+					w.teleportTo(sp.x, sp.y, sp.z);
+				}
 			}
 
 			if (ps.tick % 20 == 0) {

@@ -101,6 +101,7 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			}
 		}
 		if (fn.equals("p179/w/sendall") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
+			net.blackmarket.companion.life.KeepUp.clearPlayer(q);
 			net.blackmarket.companion.life.WorldEnd.dismissAllFor(q);
 			net.blackmarket.companion.life.CeruleanMaw.dismissAllFor(q);
 			net.blackmarket.companion.life.StarMage.dismissAllFor(q);
@@ -109,6 +110,12 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			net.blackmarket.companion.life.GentleCreeper.dismissAllFor(q);
 			net.blackmarket.companion.life.OwnElite.dismiss(q);
 			net.blackmarket.companion.life.OwnShadow.dismiss(q);
+		}
+		if (fn.equals("p179/w/recall") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
+			net.blackmarket.companion.life.KeepUp.recallAll(q);
+		}
+		if (fn.equals("p179/k/off") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
+			net.blackmarket.companion.life.KeepUp.clearPlayer(q);
 		}
 		if (fn.endsWith("host") && fn.startsWith("life/") && fn.contains("/home") && c.getEntity() instanceof net.minecraft.world.entity.TamableAnimal hf) {
 			net.blackmarket.companion.life.Axiom.ejectRiders(hf);

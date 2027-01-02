@@ -139,7 +139,8 @@ public final class OwnElite {
 	public static Wolf body(ServerPlayer p) { return p != null && ALL.get(p.getUUID()) instanceof Own o && o.w.isAlive() ? o.w : null; }
 	public static String suitKind(Wolf w) { if (w == null) return "fl"; for (Own o : ALL.values()) if (o.w == w) return o.k; return "fl"; }
 	static boolean clearFaintCooldown(ServerPlayer p) { Integer prev = BACK.remove(p.getUUID()); return prev != null && prev > Life.now; }
-	public static void dismiss(ServerPlayer p) { if (p != null && ALL.get(p.getUUID()) instanceof Own o) gone(o, true); }
+	public static void dismiss(ServerPlayer p) { KeepUp.cancel(p, KEY); if (p != null && ALL.get(p.getUUID()) instanceof Own o) gone(o, true); }
+	static void keepUpReturn(ServerPlayer p) { if (p == null || out(p) || !has(p)) return; BACK.remove(p.getUUID()); call(p); }
 
 	private static boolean has(ServerPlayer p) {
 		if (packed(p)) return true;
@@ -411,9 +412,17 @@ public final class OwnElite {
 	}
 
 	private static void one(Own o) {
-		if (o.p.isRemoved() || o.p.hasDisconnected()) { gone(o, false); return; }
+		if (o.p.isRemoved() || o.p.hasDisconnected() || !o.p.isAlive()) { KeepUp.cancel(o.p, KEY); gone(o, false); return; }
 		Wolf w = o.w;
-		if (!w.isAlive() || w.isRemoved()) {
+		boolean died = KeepUp.isRealDeath(w);
+		if (!died && (w.isRemoved() || (!w.isOrderedToSit() && !w.isPassenger() && w.level() == o.p.level() && w.distanceTo(o.p) > 96))) {
+			ServerPlayer p = o.p;
+			int col = o.col;
+			gone(o, false);
+			KeepUp.fellBehind(p, KEY, "The Vorn Suit", col);
+			return;
+		}
+		if (died || !w.isAlive() || w.isRemoved()) {
 			BACK.put(o.p.getUUID(), Life.now + 3600);
 			if (w.level() instanceof ServerLevel lv) {
 				Elites.snd(lv, w.position(), "fall", 1.4, 1.4);
@@ -423,11 +432,24 @@ public final class OwnElite {
 			gone(o, false);
 			return;
 		}
-		if (!w.isPassenger() && (w.level() != o.p.level() || w.distanceTo(o.p) > 44)) {
-			ServerPlayer p = o.p;
-			gone(o, false);
-			if (p.isAlive() && !p.isSpectator() && (!p.level().dimension().identifier().toString().equals("bm:gutter") || room(p))) call(p);
-			return;
+		if (!w.isPassenger() && !w.isOrderedToSit()) {
+			if (w.level() != o.p.level()) {
+				ServerPlayer p = o.p; int col = o.col;
+				gone(o, false);
+				if (p.isAlive() && !p.isSpectator() && !KeepUp.inGutter(p)) {
+					if (KeepUp.onSafeGround(p)) call(p);
+					else KeepUp.fellBehind(p, KEY, "The Vorn Suit", col);
+				}
+				return;
+			}
+			if (w.distanceTo(o.p) > 36 && KeepUp.enabled(o.p) && KeepUp.onSafeGround(o.p)) {
+				double rad = Math.toRadians(o.p.getYRot());
+				Vec3 spot = o.p.position().add(-Math.sin(rad) * 2.4, 0.1, Math.cos(rad) * 2.4);
+				w.getNavigation().stop();
+				w.teleportTo(spot.x, spot.y, spot.z);
+				w.setDeltaMovement(Vec3.ZERO);
+				w.resetFallDistance();
+			}
 		}
 		ServerLevel lv = (ServerLevel) w.level();
 		int age = Life.now - o.born;

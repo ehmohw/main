@@ -264,7 +264,9 @@ public final class OwnShadow {
 	public static boolean hasShiny(ServerPlayer p) { return p != null && of(p).pure; }
 	public static boolean out(ServerPlayer p) { return ALL.containsKey(p.getUUID()); }
 	static boolean clearFaintCooldown(ServerPlayer p) { Integer prev = BACK.remove(p.getUUID()); return prev != null && prev > Life.now; }
-	public static void dismiss(ServerPlayer p) { if (ALL.get(p.getUUID()) instanceof Own o) { whisper(o, "sh.home"); gone(o, true); } }
+	public static void dismiss(ServerPlayer p) { KeepUp.cancel(p, KEY); if (ALL.get(p.getUUID()) instanceof Own o) { whisper(o, "sh.home"); gone(o, true); } }
+	/** 8.3h: Claude-exact Keep Up safe-ground return (silent, no cooldown, no purified entrance replay). */
+	static void keepUpReturn(ServerPlayer p) { if (p == null || out(p) || !has(p)) return; BACK.remove(p.getUUID()); call(p, false); }
 	public static boolean action(ServerPlayer p, int c) {
 		if (c < TOGGLE || c > SWAP) return false; if (c == SWAP) { dismiss(p); p.removeTag("bm.fhcard"); ChaosGem.runAs(p.level().getServer(), p, "scoreboard players operation #me bm.pid = @s bm.pid"); ChaosGem.runAs(p.level().getServer(), p, "function bm:p282/call"); return true; } if (!has(p)) { p.sendOverlayMessage(Component.literal("You need the Shadow Tether.").withColor(0xE04060)); return true; }
 		switch (c) { case TOGGLE -> { if (out(p)) dismiss(p); else toggle(p); } case MENU -> Front.shadow(p); case BACKT -> { if (packed(p)) { pack(p, false); Life.give(p, tether()); } } default -> page(p); } return true;
@@ -342,16 +344,28 @@ public final class OwnShadow {
 		if (Life.now % 100 == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) try { study(p); } catch (Exception e) { net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: what your shadow saw", e); }
 		for (var e : List.copyOf(HOMES.entrySet())) { Wolf w = e.getKey(); if (w.isRemoved() || !w.isAlive()) { e.getValue().gone(); HOMES.remove(w); } else if (Life.now % 40 == 0) w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 1200, 7, false, false)); }
 		for (Own o : List.copyOf(ALL.values())) {
-			if (o.p.isRemoved() || o.p.hasDisconnected()) { gone(o, false); continue; } if (!o.w.isAlive() || o.w.isRemoved()) { BACK.put(o.p.getUUID(), Life.now + 3600); if (o.w.level() instanceof ServerLevel lv) { if (o.u.pure) hear(lv, o.w.position(), "pure_rest", 1, 1); else Shadows.snd(lv, o.w.position(), "die", 1.2, 1.3); } o.p.sendOverlayMessage(Component.literal("The Shadow's put out. Three minutes.").withColor(0xE04060)); gone(o, false); continue; }
+			if (o.p.isRemoved() || o.p.hasDisconnected() || !o.p.isAlive()) { KeepUp.cancel(o.p, KEY); gone(o, false); continue; }
+			// 8.3h: Claude-exact Keep Up! Unloaded / fell >96 blocks behind is NEVER fainting (zero 3-min cooldown!)
+			boolean died = KeepUp.isRealDeath(o.w);
+			if (!died && (o.w.isRemoved() || (!o.w.isOrderedToSit() && !o.w.isPassenger() && o.w.level() == o.p.level() && o.w.distanceTo(o.p) > 96))) {
+				ServerPlayer lp = o.p;
+				gone(o, false);
+				KeepUp.fellBehind(lp, KEY, "The Shadow", 0xE04060);
+				continue;
+			}
+			if (died || !o.w.isAlive() || o.w.isRemoved()) { BACK.put(o.p.getUUID(), Life.now + 3600); if (o.w.level() instanceof ServerLevel lv) { if (o.u.pure) hear(lv, o.w.position(), "pure_rest", 1, 1); else Shadows.snd(lv, o.w.position(), "die", 1.2, 1.3); } o.p.sendOverlayMessage(Component.literal("The Shadow's put out. Three minutes.").withColor(0xE04060)); gone(o, false); continue; }
 			// 8.3d: Fixed Keep Up! Respect sitting & grounded landing; teleport in-place within the same dimension instead of destroying/re-summoning (which replayed the purified shrink+beam animation and looped when flying!).
 			if (!o.w.isPassenger() && !o.w.isOrderedToSit()) {
 				if (o.w.level() != o.p.level()) {
 					ServerPlayer p = o.p;
 					gone(o, false);
-					if (p.isAlive() && !p.isSpectator() && (!p.level().dimension().identifier().toString().equals("bm:gutter") || room(p))) call(p, false);
+					if (p.isAlive() && !p.isSpectator() && !KeepUp.inGutter(p)) {
+						if (KeepUp.onSafeGround(p)) call(p, false);
+						else KeepUp.fellBehind(p, KEY, "The Shadow", 0xE04060);
+					}
 					continue;
 				}
-				if (o.w.distanceTo(o.p) > 36 && (o.p.onGround() || o.p.isInWater())) {
+				if (o.w.distanceTo(o.p) > 30 && KeepUp.enabled(o.p) && KeepUp.onSafeGround(o.p)) {
 					ServerLevel plv = (ServerLevel) o.p.level();
 					double rad = Math.toRadians(o.p.getYRot());
 					Vec3 spot = o.p.position().add(Math.sin(rad) * 1.8, 0.05, -Math.cos(rad) * 1.8);

@@ -556,7 +556,24 @@ public final class Chubby {
 		return n >= 3;
 	}
 
+	public static void stopping(MinecraftServer s) {
+		for (var entry : List.copyOf(PETS.entrySet())) {
+			for (ServerLevel lv : s.getAllLevels()) {
+				removeParts(lv, entry.getValue().parts);
+				Entity ent = lv.getEntity(entry.getKey());
+				if (ent != null && !ent.isRemoved()) {
+					if (ent instanceof Wolf w) Crew.release(w);
+					for (Entity pass : new ArrayList<>(ent.getPassengers())) pass.discard();
+					ent.discard();
+				}
+			}
+		}
+		PETS.clear();
+		save();
+	}
+
 	public static void dismissAllFor(ServerPlayer p) {
+		KeepUp.cancel(p, KEY);
 		if (p == null || p.level().getServer() == null) return;
 		UUID pid = p.getUUID();
 		List<UUID> drop = new ArrayList<>();
@@ -848,6 +865,13 @@ public final class Chubby {
 			if (w == null || w.isRemoved() || !w.isAlive()) {
 				PETS.remove(wid);
 				if (sl != null) removeParts(sl, ps.parts);
+				else for (ServerLevel lv : s.getAllLevels()) removeParts(lv, ps.parts);
+				if (!ps.roomHome) {
+					ServerPlayer left = s.getPlayerList().getPlayer(ps.owner);
+					if (left != null && left.isAlive() && !KeepUp.isRealDeath(w)) {
+						KeepUp.fellBehind(left, KEY, "Chubby", COLOR);
+					}
+				}
 				continue;
 			}
 			tickPet(s, sl, w, ps);
@@ -876,16 +900,33 @@ public final class Chubby {
 			return;
 		}
 
-		if (owner == null || owner.isRemoved()) return;
+		if (owner == null || owner.isRemoved() || !owner.isAlive()) {
+			removeParts(sl, ps.parts); Crew.release(w);
+			for (Entity pass : new ArrayList<>(w.getPassengers())) pass.discard();
+			w.discard(); PETS.remove(w.getUUID());
+			return;
+		}
+		if (ps.tick % 40 == 0 && !w.hasEffect(MobEffects.INVISIBILITY)) {
+			w.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, Integer.MAX_VALUE, 0, false, false, false));
+		}
 
-		// Keep up with owner
-		if (!w.isOrderedToSit() && pr.keepUp) {
+		// Claude-exact Keep Up
+		if (!w.isOrderedToSit() && !w.isPassenger()) {
 			if (w.level() != owner.level()) {
 				dismissAllFor(owner);
-				summonPet(owner);
+				if (KeepUp.onSafeGround(owner)) summonPet(owner);
+				else KeepUp.fellBehind(owner, KEY, "Chubby", COLOR);
 				return;
 			}
-			if (w.distanceToSqr(owner) > 34 * 34 && (owner.onGround() || owner.isInWater())) {
+			double d2 = w.distanceToSqr(owner);
+			if (d2 > 96 * 96) {
+				removeParts(sl, ps.parts); Crew.release(w);
+				for (Entity pass : new ArrayList<>(w.getPassengers())) pass.discard();
+				w.discard(); PETS.remove(w.getUUID());
+				KeepUp.fellBehind(owner, KEY, "Chubby", COLOR);
+				return;
+			}
+			if (d2 > 34 * 34 && (KeepUp.enabled(owner) || pr.keepUp) && KeepUp.onSafeGround(owner)) {
 				Vec3 to = owner.position().add(1.5, 0.2, 1.5);
 				w.teleportTo(to.x, to.y, to.z);
 			}

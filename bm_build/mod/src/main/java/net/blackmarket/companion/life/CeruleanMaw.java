@@ -270,18 +270,32 @@ public final class CeruleanMaw {
 	private static final Map<UUID, Long> WILD_COOLDOWN = new HashMap<>();
 	private static final List<Cannonball> BALLS = new ArrayList<>();
 
+	public static void stopping(MinecraftServer s) {
+		for (var e : List.copyOf(PETS.entrySet())) {
+			discardParts(s, e.getValue().parts);
+			for (ServerLevel lv : s.getAllLevels()) {
+				Entity ent = lv.getEntity(e.getKey());
+				if (ent != null && !ent.isRemoved()) {
+					if (ent instanceof Wolf w) Crew.release(w);
+					for (Entity pass : new ArrayList<>(ent.getPassengers())) {
+						if (!(pass instanceof ServerPlayer)) pass.discard();
+					}
+					ent.discard();
+				}
+			}
+		}
+		PETS.clear();
+		for (var w : List.copyOf(WILD.values())) cleanupWild(s, w);
+		WILD.clear();
+		for (var b : BALLS) if (b.disp != null && !b.disp.isRemoved()) b.disp.discard();
+		BALLS.clear();
+		save();
+	}
+
 	// ================================================================ INIT
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(CeruleanMaw::load);
-		ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
-			for (var p : List.copyOf(PETS.values())) discardParts(s, p.parts);
-			PETS.clear();
-			for (var w : List.copyOf(WILD.values())) cleanupWild(s, w);
-			WILD.clear();
-			for (var b : BALLS) if (b.disp != null && !b.disp.isRemoved()) b.disp.discard();
-			BALLS.clear();
-			save();
-		});
+		ServerLifecycleEvents.SERVER_STOPPING.register(CeruleanMaw::stopping);
 		ServerTickEvents.END_SERVER_TICK.register(CeruleanMaw::tick);
 
 		UseItemCallback.EVENT.register((player, level, hand) -> {
@@ -482,6 +496,7 @@ public final class CeruleanMaw {
 	}
 
 	public static void dismissAllFor(ServerPlayer p) {
+		KeepUp.cancel(p, KEY);
 		if (p == null || p.level().getServer() == null) return;
 		MinecraftServer s = p.level().getServer();
 		for (var it = PETS.entrySet().iterator(); it.hasNext(); ) {
@@ -1092,9 +1107,15 @@ public final class CeruleanMaw {
 			for (ServerLevel lv : s.getAllLevels()) {
 				if (lv.getEntity(e.getKey()) instanceof Wolf found) { w = found; sl = lv; break; }
 			}
-			if (w == null || !w.isAlive()) {
+			if (w == null || !w.isAlive() || w.isRemoved()) {
 				discardParts(s, ps.parts);
 				it.remove();
+				if (!ps.roomHome) {
+					ServerPlayer left = s.getPlayerList().getPlayer(ps.owner);
+					if (left != null && left.isAlive() && !KeepUp.isRealDeath(w)) {
+						KeepUp.fellBehind(left, KEY, "The Cerulean Maw", COLOR);
+					}
+				}
 				continue;
 			}
 			ps.tick++;
@@ -1128,9 +1149,17 @@ public final class CeruleanMaw {
 			if (ps.wakeCd > 0) ps.wakeCd--;
 
 			if (ps.tick % 20 == 0 && owner.level() != w.level() && !w.isOrderedToSit()) { across.add(owner); continue; }
-			if (ps.tick % 20 == 0 && pr.keepUp && !ps.sailing && !w.isOrderedToSit() && owner.level() == sl && owner.distanceToSqr(w) > 30 * 30 && (owner.onGround() || owner.isInWater())) {
-				Vec3 sp = spawnSpot(owner);
-				w.teleportTo(sp.x, sp.y, sp.z);
+			if (ps.tick % 20 == 0 && !ps.sailing && !w.isOrderedToSit() && !w.isPassenger() && owner.level() == sl) {
+				double d2 = owner.distanceToSqr(w);
+				if (d2 > 96 * 96) {
+					discardParts(s, ps.parts); Crew.release(w); w.discard(); it.remove();
+					KeepUp.fellBehind(owner, KEY, "The Cerulean Maw", COLOR);
+					continue;
+				}
+				if (d2 > 30 * 30 && (KeepUp.enabled(owner) || pr.keepUp) && KeepUp.onSafeGround(owner)) {
+					Vec3 sp = spawnSpot(owner);
+					w.teleportTo(sp.x, sp.y, sp.z);
+				}
 			}
 
 			// 8.3g: Open-sea Galleon sailing with Captain + up to 3 active followers on deck!

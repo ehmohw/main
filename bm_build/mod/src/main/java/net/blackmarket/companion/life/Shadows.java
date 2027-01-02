@@ -198,7 +198,7 @@ public final class Shadows {
 				int sy = lv.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, qx, qz);
 				if (sy > lv.getMinY() + 2 && Math.abs(sy - p.getY()) <= 32) {
 					BlockPos b = new BlockPos(qx, sy, qz);
-					if (lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), net.minecraft.core.Direction.UP)
+					if (!lv.getBlockState(b.below()).getCollisionShape(lv, b.below()).isEmpty()
 						&& lv.getBlockState(b).getCollisionShape(lv, b).isEmpty()
 						&& lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty()
 						&& lv.getFluidState(b).isEmpty()
@@ -210,7 +210,7 @@ public final class Shadows {
 				}
 			}
 			BlockPos q = BlockPos.containing(qx + 0.5, p.getY() + 14, qz + 0.5);
-			for (int y = 0; y < 28; y++) { BlockPos b = q.below(y); if (!lv.isLoaded(b)) break; if (lv.getBlockState(b.below()).isFaceSturdy(lv, b.below(), net.minecraft.core.Direction.UP) && lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty() && lv.getFluidState(b).isEmpty() && (!must || dark(lv, b)) && (ignoreCross || !nearCross(lv, Vec3.atBottomCenterOf(b), 64.0))) return Vec3.atBottomCenterOf(b); }
+			for (int y = 0; y < 28; y++) { BlockPos b = q.below(y); if (!lv.isLoaded(b)) break; if (!lv.getBlockState(b.below()).getCollisionShape(lv, b.below()).isEmpty() && lv.getBlockState(b).getCollisionShape(lv, b).isEmpty() && lv.getBlockState(b.above()).getCollisionShape(lv, b.above()).isEmpty() && lv.getFluidState(b).isEmpty() && (!must || dark(lv, b)) && (ignoreCross || !nearCross(lv, Vec3.atBottomCenterOf(b), 64.0))) return Vec3.atBottomCenterOf(b); }
 		}
 		return null;
 	}
@@ -379,7 +379,7 @@ public final class Shadows {
 		int go = Duel.stir(lv, h, x.poked, x.stir, k, "The shadow is taking form...", 0xE04060); x.stir = Math.max(0, go);
 		if (go > 0) Duel.cow(x.p, h, null, "fl.dread");
 		if (go > 0 && go % 20 == 1) snd(lv, c, "heart", 2.4, .8 + go * .003); if (go < 0) { near = Duel.nearest(lv, h, 200); if (near != null && near != x.p && !on(near)) x.p = near; begin(lv, x); return; }
-		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 80) { if (!x.p.isRemoved()) { x.p.sendOverlayMessage(Component.literal("The Dread Shadow sinks back into the dark.").withColor(0xB01838)); Duel.ignored(x.p, "duel"); } end(x, true); }
+		if (k > 1200 && go == 0 || x.p.isRemoved() || x.p.level() != lv || x.p.distanceTo(h) > 80) { if (!x.p.isRemoved()) { x.p.sendOverlayMessage(Component.literal("The Dread Shadow sinks back into the dark.").withColor(0xB01838)); NEXT.put(x.p.getUUID(), Life.now + 900); } end(x, true); }
 	}
 	/** and now it's a fight: the whole of its entrance, every time */
 	private static boolean begin(ServerLevel lv, Sh x) {
@@ -473,7 +473,10 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		Mob h = x.host; if (!(h.level() instanceof ServerLevel lv)) { end(x, false); return; }
 		// (some of what's done to it doesn't ask first: a follower's extra blow takes the health straight off. It still has its second half, and its end)
 		if (!h.isRemoved() && !h.isAlive() && !h.entityTags().contains("bm.zqkill")) { h.deathTime = 0; if (x.dying > 0) h.setHealth(1); else if (!x.raging) { h.setHealth(h.getMaxHealth() * .5f); if (x.rageAt == 0) worse(x); } else { h.setHealth(1); x.dying = Life.now; h.setPermanentlyInvulnerable(true); } }
-		if (h.isRemoved() || !h.isAlive()) { fell(lv, x); return; }
+		if (x.p.isRemoved()) { ServerPlayer q = Life.server.getPlayerList().getPlayer(x.p.getUUID()); if (q != null) x.p = q; }
+		// 8.3h: unloaded/discarded OR player already died in this fight is NEVER a win - no duel cooldown
+		if (h.isRemoved() && h.getRemovalReason() != Entity.RemovalReason.KILLED && x.dying == 0) { if (Duel.diedIn(x.p, h.getUUID())) Duel.clearOnLoss(x.p, "duel"); if (x.seen) NEXT.put(x.p.getUUID(), Life.now + 600); end(x, true); return; }
+		if (h.isRemoved() || !h.isAlive()) { if (Duel.diedIn(x.p, h.getUUID())) { Duel.clearOnLoss(x.p, "duel"); end(x, true); } else fell(lv, x); return; }
 		// (the owner: "there seemed to be no spawn animation that gave me time to prep", "They move way too fast and don't seem choreographed": a server that's fallen behind runs its ticks all in a heap to catch up, and a whole entrance could go by in one breath. It doesn't hurry for that)
 		if (Duel.rushed(lv, x.clock)) { x.born++; x.blow++; x.lunge++; x.busy++; x.rest++; x.stun++; x.maw++; x.hold++; x.gone0++; if (x.holyWrath > Life.now) x.holyWrath++; if (x.rageAt > 0) x.rageAt++; if (x.dying > 0) x.dying++; h.getNavigation().stop(); h.setDeltaMovement(0, h.getDeltaMovement().y, 0); return; } x.clock = System.nanoTime();
 		if (x.wait) { lurk(lv, x); return; }
@@ -1021,6 +1024,8 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		if (!duelWhy.isEmpty()) reasons.add(duelWhy);
 		if (Chatter.hushed(p)) reasons.add("hushed/low-HP/vault");
 		if (p.tickCount < (OwnShadow.out(p) ? 400 : 600)) reasons.add("login grace (" + (((OwnShadow.out(p) ? 400 : 600) - p.tickCount + 19) / 20) + "s left)");
+		if (p.isPassenger() && !(p.getVehicle() instanceof TamableAnimal ax && Axiom.is(ax))) reasons.add("riding non-Axiom mount");
+		if (!OwnShadow.out(p) && night.isEmpty() && Math.floorMod((Ties.today() * 31 + p.getUUID().hashCode()) * 2654435761L >>> 9, 2) == 0) reasons.add("tonight is a quiet night for you (1 in 2 nights; having The Shadow out overrides this)");
 		String lf = LAST_FAIL.get(p.getUUID());
 		int wait = Math.max(0, (NEXT.getOrDefault(p.getUUID(), 0) - Life.now) / 20);
 		return reasons.isEmpty() ? "eligible (next check in ~" + wait + "s, shadowOut=" + OwnShadow.out(p) + (lf != null ? "; last spot attempt: " + lf : "") + ")" : "blocked by: " + String.join(", ", reasons);

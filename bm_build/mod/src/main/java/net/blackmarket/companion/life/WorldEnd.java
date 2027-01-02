@@ -744,6 +744,7 @@ public final class WorldEnd {
 	}
 
 	public static void dismissAllFor(ServerPlayer p) {
+		KeepUp.cancel(p, KEY);
 		if (p == null) return;
 		MinecraftServer s = p.level().getServer();
 		if (s == null) return;
@@ -1096,7 +1097,7 @@ public final class WorldEnd {
 					ServerPlayer left = s.getPlayerList().getPlayer(ps.owner);
 					if (left != null && left.isAlive()) {
 						Profile pr = of(left);
-						boolean died = ent instanceof Wolf w0 && !w0.isAlive();
+						boolean died = KeepUp.isRealDeath(ent);
 						if (died) {
 							int secs = faintSeconds(left);
 							long readyAt = Life.now + secs * 20L;
@@ -1108,8 +1109,8 @@ public final class WorldEnd {
 								.append(Component.literal("] ").withColor(0x555555))
 								.append(Component.literal("World's End faints! ").withColor(COLOR).withStyle(st -> st.withBold(true)))
 								.append(Component.literal("Its chronometer needs " + label + " before it can reform.").withColor(0xAAAAAA)));
-						} else if (pr.keepUp && (left.onGround() || left.isInWater())) {
-							across.add(left);
+						} else {
+							KeepUp.fellBehind(left, KEY, "World's End", COLOR);
 						}
 					}
 				}
@@ -1157,11 +1158,19 @@ public final class WorldEnd {
 			if (ps.stasisCd > 0) ps.stasisCd--;
 			if (ps.eclipseCd > 0) ps.eclipseCd--;
 
-			// Cross-dimension follow & Keep Up
+			// Cross-dimension follow & Claude-exact Keep Up
 			if (ps.tick % 20 == 0 && owner.level() != w.level() && !w.isOrderedToSit()) { across.add(owner); continue; }
-			if (ps.tick % 20 == 0 && pr.keepUp && !w.isOrderedToSit() && owner.level() == sl && owner.distanceToSqr(w) > 30 * 30 && (owner.onGround() || owner.isInWater())) {
-				Vec3 spot = spawnSpot(owner);
-				w.teleportTo(spot.x, spot.y, spot.z);
+			if (ps.tick % 20 == 0 && !w.isOrderedToSit() && !w.isPassenger() && owner.level() == sl) {
+				double d2 = owner.distanceToSqr(w);
+				if (d2 > 96 * 96) {
+					discardParts(s, ps.parts); Crew.release(w); w.discard(); it.remove();
+					KeepUp.fellBehind(owner, KEY, "World's End", COLOR);
+					continue;
+				}
+				if (d2 > 30 * 30 && (KeepUp.enabled(owner) || pr.keepUp) && KeepUp.onSafeGround(owner)) {
+					Vec3 spot = spawnSpot(owner);
+					w.teleportTo(spot.x, spot.y, spot.z);
+				}
 			}
 
 			// Dynamic alignment aspect check every 10 ticks (0.5s) for crisp live form-shifting!
@@ -1709,6 +1718,7 @@ public final class WorldEnd {
 	// ================================================================ INTERACTIONS
 	private static void toggleSit(ServerPlayer p, Wolf w, PetState ps) {
 		boolean sit = !w.isOrderedToSit();
+		if (sit && Duel.blockSit(w)) return;
 		if (sit && Duel.sitLocked(p)) { Duel.warnNoSit(p); return; }
 		w.setOrderedToSit(sit); w.setInSittingPose(sit); w.getNavigation().stop();
 		if (ps != null) ps.lastSyncedState = -1;
