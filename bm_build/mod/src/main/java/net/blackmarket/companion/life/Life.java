@@ -110,7 +110,7 @@ public final class Life {
 		HeroArts.stopping();
 		Heirlooms.stopping(); Museum.stopping(); Vistas.stopping(); Mounts.stopping(); Shadows.stopping(); Ferro.stopping(); Elites.stopping(); OwnElite.stopping(); Snare.stopping(); Thrones.stopping(); AxiomPlus.stopping(); CakeWear.stopping(); Duel.stopping(); Hunters.stopping(); AxiomFire.stopping(); Watchers.stopping(); OwnShadow.stopping(); Dragging.stopping(); Smudge.stopping(); Axiom.stopping(); Steve.stopping(); Pocket.stopping(); HeroFlight.stopping(); AxiomFight.stopping(); Newcomers.stopping(); Buddies.stopping(); Fiddle.stopping(); Brew.stopping(); Match.stopping(); net.blackmarket.companion.body.Ufos.stopping();
 		Seat.stopping();   // [skirts]
-		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping(); Essences.stopping();
+		GemSongs.stopping(); GemDraw.stopping(); MetagrossForge.stopping(); Essences.stopping(); Collectors.stopping();
 		Arms.save();
 		Boats.stopping();
 		Dreams.stopping(); Pranks.stopping(); Town.stopping();

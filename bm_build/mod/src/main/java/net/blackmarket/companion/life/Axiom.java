@@ -637,11 +637,17 @@ public final class Axiom {
 			if (!awake || !mega && (!Boats.fitsInBoat(o) && !light || Mounts.can(o.f))) continue;
 			if (!o.f.startRiding(f, true, true)) continue; o.moveTo = null; seated(o.f, true); a.riders.add(o.f); Life.at(o.f, "playsound minecraft:entity.iron_golem.step neutral @a[distance=..14] ~ ~ ~ 0.7 1.3");
 		}
-		// (8.0e: allow the Shadow follower to mount Axiom as well)
+		// (8.0e / 8.2t: allow the Shadow follower and Mega-mounted Elite Vorn Suit to mount Axiom as well)
 		if (a.riders.size() < (mega ? 7 : 2)) {
 			TamableAnimal sh = OwnShadow.body(p);
 			if (sh != null && sh != f && !sh.isPassenger() && sh.distanceTo(f) <= 18 && !sh.isOrderedToSit() && sh.getTarget() == null && sh.startRiding(f, true, true)) {
 				seated(sh, true); a.riders.add(sh); Life.at(sh, "playsound minecraft:entity.iron_golem.step neutral @a[distance=..14] ~ ~ ~ 0.7 1.3");
+			}
+		}
+		if (mega && a.riders.size() < 7) {
+			TamableAnimal ve = OwnElite.body(p);
+			if (ve != null && ve != f && !ve.isPassenger() && ve.distanceTo(f) <= 18 && !ve.isOrderedToSit() && ve.getTarget() == null && ve.startRiding(f, true, true)) {
+				seated(ve, true); a.riders.add(ve); Life.at(ve, "playsound minecraft:entity.iron_golem.step neutral @a[distance=..14] ~ ~ ~ 0.7 1.3");
 			}
 		}
 	}

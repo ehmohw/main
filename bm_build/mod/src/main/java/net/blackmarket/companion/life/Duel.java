@@ -197,6 +197,10 @@ public final class Duel {
 				COWED.put(sw.getUUID(), Life.now);
 				Duo.later(30, () -> { if (!p.isRemoved() && OwnShadow.out(p)) { OwnShadow.dismiss(p); p.sendSystemMessage(Component.literal("The Shadow shrank away and returned home. ").withColor(0xFF9A5A).append(Component.literal("Only Tier III followers are brave enough to fight a Dread Shadow.").withColor(0xC8C8C8))); } });
 			}
+			if (OwnElite.body(p) instanceof net.minecraft.world.entity.TamableAnimal vw && vw.distanceTo(host) <= 40 && Shadows.tier(p, "vornsuit") < 3 && Life.now - COWED.getOrDefault(vw.getUUID(), -9000) >= 200) {
+				COWED.put(vw.getUUID(), Life.now);
+				Duo.later(30, () -> { if (!p.isRemoved() && OwnElite.out(p)) { OwnElite.dismiss(p); p.sendSystemMessage(Component.literal("The Vorn Suit pulled back and returned home. ").withColor(0xFF9A5A).append(Component.literal("Only Tier III followers are brave enough to fight a Dread Shadow.").withColor(0xC8C8C8))); } });
+			}
 		}
 	}
 	/** a blow of theirs: to one of yours, even harder than to you (and dramatically boosted while holy-provoked); to you, partly armor-piercing (bm:sunder) */
@@ -294,7 +298,7 @@ public final class Duel {
 	 * "Only the followers u went into a dread shadow/elite vorn fight with at the beginning get the XP. No swapping mid-fight to get easy levels for multiple followers": who's there is taken down once, as it begins (and that's whoever fell in it, too). Anybody who came in later gets the usual, and no more.
 	 */
 	private static final Map<UUID, java.util.Set<String>> WITH = new HashMap<>();
-	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64 && Shadows.tier(p, st.r.key) >= 3) s.add(st.r.key); if (ChaosGem.isOut(p) && Shadows.tier(p, "chaos") >= 3) s.add("chaos"); if (WorldEnd.isOut(p)) s.add(WorldEnd.KEY);
+	static void with(ServerPlayer p) { java.util.Set<String> s = new java.util.LinkedHashSet<>(); WITH.put(p.getUUID(), s); for (Life.S st : Life.crew(p)) if (st.f.isAlive() && st.f.distanceTo(p) < 64 && Shadows.tier(p, st.r.key) >= 3) s.add(st.r.key); if (ChaosGem.isOut(p) && Shadows.tier(p, "chaos") >= 3) s.add("chaos"); if (OwnShadow.out(p) && Shadows.tier(p, "shadow") >= 3) s.add("shadow"); if (OwnElite.out(p) && Shadows.tier(p, "vornsuit") >= 3) s.add("vornsuit"); if (WorldEnd.isOut(p)) s.add(WorldEnd.KEY);
 		Town.House h = Town.of(p.getUUID()); if (h.chain > 0 && !h.chained.containsAll(s)) snap(p, "Somebody new's with you: the winning streak starts over."); }
 	/** 8.0, the owner: "shadow dread/elite vorn victories in succession can chain (assuming u use the same followers). 1 win = 1 level, 2 wins = 2 levels, up to 5 wins in a row = 5 levels for the followers u kept using. Dying breaks the chain. So does fleeing a fight u started. using any 1 different follower ... also breaks the chain. The chain is shared between vorn elite and shadows" */
 	static void snap(ServerPlayer p, String why) { Town.House h = Town.of(p.getUUID()); if (h.chain == 0) return; h.chain = 0; h.chained.clear(); Town.touch(); p.sendSystemMessage(Component.literal(why).withColor(0xC08080)); }
@@ -302,7 +306,7 @@ public final class Duel {
 		java.util.Set<String> s = WITH.remove(p.getUUID()); if (s == null || s.isEmpty() || p.isRemoved()) return; net.minecraft.network.chat.MutableComponent out = Component.literal("Bond level up! ").withColor(0xFFE066); int n = 0; Town.House h = Town.of(p.getUUID()); int win = h.chain = Math.min(5, h.chain + 1); h.chained = new java.util.HashSet<>(s); Town.touch();
 		for (String k : s) {
 			Bonds.Memo m = Bonds.of(p.getUUID(), k); int l = Roster.bondLevel(m.pts); if (l + 1 >= Roster.bondAt.length) continue; int to = Math.min(Roster.bondAt.length - 1, l + win), more = Math.max(1, Roster.bondAt[to] - Roster.bondAt[l]); if (Roster.bondLevel(m.pts + more) < to) more = Roster.bondAt[to] - m.pts; Life.S st = null; for (Life.S q : Life.crew(p)) if (q.r.key.equals(k)) st = q;
-			if (st != null) Memory.gain(st, more); else Bonds.gain(p.getUUID(), k, more); String who = k.equals("chaos") ? "The Gem of Chaos" : Roster.get(k) == null ? k : Roster.get(k).name; int col = k.equals("chaos") ? 0xC084FC : Roster.get(k) == null ? 0xFFFFFF : Roster.get(k).col; out.append(Component.literal((n++ == 0 ? "" : ", ") + who + " ").withColor(col)).append(Component.literal("" + Roster.bondLevel(m.pts)).withColor(0xFFFFFF));
+			if (st != null) Memory.gain(st, more); else Bonds.gain(p.getUUID(), k, more); String who = k.equals("chaos") ? "The Gem of Chaos" : k.equals("shadow") ? "The Shadow" : k.equals("vornsuit") ? "The Vorn Suit" : k.equals(WorldEnd.KEY) ? "World's End" : Roster.get(k) == null ? k : Roster.get(k).name; int col = k.equals("chaos") ? 0xC084FC : k.equals("shadow") ? 0xE04060 : k.equals("vornsuit") ? 0x5CFF70 : k.equals(WorldEnd.KEY) ? 0xE8D48A : Roster.get(k) == null ? 0xFFFFFF : Roster.get(k).col; out.append(Component.literal((n++ == 0 ? "" : ", ") + who + " ").withColor(col)).append(Component.literal("" + Roster.bondLevel(m.pts)).withColor(0xFFFFFF));
 		}
 		for (Life.S q : Life.crew(p)) if (!s.contains(q.r.key) && q.f.isAlive() && q.f.distanceTo(p) < 48) Memory.gain(q, 6);
 		if (n > 0) { p.sendSystemMessage(out); p.sendSystemMessage(Component.literal(win >= 5 ? "Winning streak: 5. That's the most there is: 5 levels each win, for as long as you keep it." : "Winning streak: " + win + ". Win the next one with the same followers for " + (win + 1) + " levels each. Dying, running, or bringing somebody new ends it.").withColor(0xFFB04A)); Life.at(p, "playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.8 0.9"); }

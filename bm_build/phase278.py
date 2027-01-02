@@ -75,8 +75,8 @@ KINDS = {   # key: (item, name, colour, [(category, [items])], auto-collect at f
                              'glowstone_dust', 'echo_shard']))], True),
     'mob': ('spirit_jar', "Pistachio's Spirit Jar", '#9ae8c8', [
         ('Monster drops', ok(['rotten_flesh', 'bone', 'bone_meal', 'string', 'spider_eye', 'gunpowder', 'slime_ball', 'ender_pearl', 'blaze_rod',
-                              'blaze_powder', 'magma_cream', 'phantom_membrane', 'breeze_rod', 'wind_charge', 'arrow', 'ghast_tear', 'shulker_shell',
-                              'sugar', 'glass_bottle', 'stick', 'carrot', 'potato'])),
+                              'blaze_powder', 'magma_cream', 'phantom_membrane', 'breeze_rod', 'wind_charge', 'ice_ball', 'arrow', 'spectral_arrow',
+                              'ghast_tear', 'shulker_shell', 'sugar', 'glass_bottle', 'stick', 'carrot', 'potato'])),
         ('Animal goods', ok(['leather', 'feather', 'rabbit_hide', 'rabbit_foot', 'beef', 'porkchop', 'mutton', 'chicken', 'rabbit', 'egg', 'honeycomb',
                              'armadillo_scute', 'turtle_scute'] +
                             [f'{c}_wool' for c in ('white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan',

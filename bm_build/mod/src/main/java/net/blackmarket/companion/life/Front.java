@@ -36,7 +36,10 @@ public final class Front {
 		if (ent instanceof net.minecraft.world.entity.Interaction inter && inter.getVehicle() instanceof TamableAnimal veh) ent = veh;
 		if (!(ent instanceof TamableAnimal f) || f.distanceTo(p) > 24) return;
 		for (Rooms.Live l : Rooms.LIVE.values()) if (l.host == f) { if (l.r.owner.equals(p.getUUID().toString()) && Rooms.idOf(l.r) instanceof String i) Rooms.page(p, i, l.r); return; }      // (at home: its room's page is that)
-		if (f.getOwner() == p && Crew.info(f) instanceof Crew.Info i) page(p, i);
+		if (f.getOwner() == p) {
+			if (f.entityTags().contains(OwnElite.PET) || f.entityTags().contains(OwnElite.HOST)) { vornsuit(p); return; }
+			if (Crew.info(f) instanceof Crew.Info i) page(p, i);
+		}
 	}
 	/** (the pack's own page is wanted: it was the front page that asked) */
 	private static boolean direct;
@@ -50,11 +53,28 @@ public final class Front {
 		if (i == null) i = Crew.named(key);
 		if (i != null) page(p, i);
 	}
-	/** (OwnShadow) */
+	/** (OwnShadow / OwnElite) */
 	static void shadow(ServerPlayer p) { if (Crew.named("shadow") instanceof Crew.Info i) page(p, i); }
+	static void vornsuit(ServerPlayer p) {
+		if (Crew.named("vornsuit") instanceof Crew.Info i) { page(p, i); return; }
+		WHO.put(p.getUUID(), "vornsuit");
+		var g = new net.blackmarket.companion.ui.Page("The Vorn Suit", 0x5CFF70).text(OwnElite.bond(p));
+		boolean out = OwnElite.out(p);
+		g.button(out ? "Send home" : "Call", out ? 0xD0A8A8 : 0x8AE08A, out ? "Lets the Vorn Suit go home." : "Drops the Vorn Suit in beside you.", q -> { OwnElite.action(q, OwnElite.TOGGLE); Duo.later(3, () -> { if (OwnElite.out(q)) vornsuit(q); }); });
+		g.button("Suits & Combat", 0x5CFF70, "Choose Flayer, Voice, or Splicer, and whether it fights.", q -> OwnElite.open(q));
+		if (room(p, "vornsuit") != null) g.button("Room", 0xB8E0A0, "Open The Vorn Suit's room menu.", q -> { if (room(q, "vornsuit") instanceof Rooms.Room r && Rooms.idOf(r) instanceof String id) Rooms.page(q, id, r); });
+		g.show(p, 2);
+	}
 	static void page(ServerPlayer p, Crew.Info i) {
 		if (i.key().equals("chaos")) { ChaosGem.openMenu(p); return; }
 		if (i.key().equals("worldsend")) { WorldEnd.openMenu(p); return; }
+		if (i.key().equals("vornsuit")) {
+			WHO.put(p.getUUID(), i.key()); var g = new net.blackmarket.companion.ui.Page("The Vorn Suit", i.color()).text(OwnElite.bond(p)); boolean out = OwnElite.out(p);
+			g.button(out ? "Send home" : "Call", out ? 0xD0A8A8 : 0x8AE08A, out ? "Lets the Vorn Suit go home." : "Drops the Vorn Suit in beside you.", q -> { OwnElite.action(q, OwnElite.TOGGLE); Duo.later(3, () -> { if (OwnElite.out(q)) vornsuit(q); }); });
+			g.button("Suits & Combat", 0x5CFF70, "Choose Flayer, Voice, or Splicer, and whether it fights.", q -> OwnElite.open(q));
+			if (room(p, "vornsuit") != null) g.button("Room", 0xB8E0A0, "Open The Vorn Suit's room menu.", q -> { if (room(q, "vornsuit") instanceof Rooms.Room r && Rooms.idOf(r) instanceof String id) Rooms.page(q, id, r); });
+			g.show(p, 2); return;
+		}
 		if (i.key().equals("shadow")) {
 			WHO.put(p.getUUID(), i.key()); var g = new net.blackmarket.companion.ui.Page("The Shadow", i.color()).text(OwnShadow.bond(p)); boolean out = OwnShadow.out(p);
 			g.button(out ? "Send home" : "Call", out ? 0xD0A8A8 : 0x8AE08A, out ? "The Shadow lies down again." : "Call the Shadow to you.", q -> { OwnShadow.action(q, OwnShadow.TOGGLE); Duo.later(3, () -> { if (OwnShadow.out(q)) shadow(q); }); });

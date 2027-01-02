@@ -60,8 +60,26 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			ci.cancel();
 			return;
 		}
+		if (fn.equals("p278/c/stone") || fn.equals("p278/c/wood") || fn.equals("p278/c/ore") || fn.equals("p278/c/mob")) {
+			if (c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
+				net.blackmarket.companion.life.Collectors.collect(q, fn.substring(7));
+				if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }
+				ci.cancel();
+				return;
+			}
+		}
+		if (fn.equals("p278/depall/stone") || fn.equals("p278/depall/wood") || fn.equals("p278/depall/ore") || fn.equals("p278/depall/mob")) {
+			if (c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
+				net.blackmarket.companion.life.Collectors.depositAll(q, fn.substring(12));
+				if (this.returnParentFrame) { frame.returnFailure(); frame.discard(); }
+				ci.cancel();
+				return;
+			}
+		}
 		if (fn.equals("p179/w/sendall") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
 			net.blackmarket.companion.life.WorldEnd.dismissAllFor(q);
+			net.blackmarket.companion.life.OwnElite.dismiss(q);
+			net.blackmarket.companion.life.OwnShadow.dismiss(q);
 		}
 		if (fn.endsWith("host") && fn.startsWith("life/") && fn.contains("/home") && c.getEntity() instanceof net.minecraft.world.entity.TamableAnimal hf) {
 			net.blackmarket.companion.life.Axiom.ejectRiders(hf);

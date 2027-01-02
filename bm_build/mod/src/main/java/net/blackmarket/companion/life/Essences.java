@@ -95,9 +95,9 @@ public final class Essences {
 			boolean isDread = "dread_essence".equals(id);
 			if (!isHoly && !isShadow && !isDread) return InteractionResult.PASS;
 
-			// Resolve follower (field or home, including ChaosGem and OwnShadow)
+			// Resolve follower (field or home, including ChaosGem, OwnShadow, and OwnElite)
 			TamableAnimal f = GemSongs.resolveTarget(lv, target);
-			if (f == null && target instanceof TamableAnimal ta && (ta.entityTags().contains(OwnShadow.PET) || ta.entityTags().contains(ChaosGem.HOST_TAG))) {
+			if (f == null && target instanceof TamableAnimal ta && (ta.entityTags().contains(OwnShadow.PET) || ta.entityTags().contains(OwnElite.PET) || ta.entityTags().contains(OwnElite.HOST) || ta.entityTags().contains(ChaosGem.HOST_TAG))) {
 				f = ta;
 			}
 			if (f == null) return InteractionResult.PASS;
@@ -105,6 +105,7 @@ public final class Essences {
 			String key = GemSongs.keyOf(f);
 			if (key == null || key.isEmpty()) {
 				if (f.entityTags().contains(OwnShadow.PET)) key = OwnShadow.KEY;
+				else if (f.entityTags().contains(OwnElite.PET) || f.entityTags().contains(OwnElite.HOST)) key = OwnElite.KEY;
 				else if (f.entityTags().contains(ChaosGem.HOST_TAG)) key = "chaos";
 				else return InteractionResult.PASS;
 			}
@@ -196,6 +197,7 @@ public final class Essences {
 			// Purified Shadow is radiant and prefers Holy Essence; dark Shadow prefers Shadow Essence
 			return !(f instanceof Wolf w && OwnShadow.pure(w));
 		}
+		if (OwnElite.KEY.equals(key)) return true;
 		return Temper.villainCombat(key);
 	}
 
@@ -299,6 +301,7 @@ public final class Essences {
 		}
 		if (ChaosGem.clearFaintCooldown(p)) revived++;
 		if (OwnShadow.clearFaintCooldown(p)) revived++;
+		if (OwnElite.clearFaintCooldown(p)) revived++;
 		if (WorldEnd.clearFaintCooldown(p)) revived++;
 
 		// 2. Clear Nullified (bm.nul) on player
@@ -399,6 +402,8 @@ public final class Essences {
 	private static String displayName(String key) {
 		if ("chaos".equals(key)) return "The Gem of Chaos";
 		if (OwnShadow.KEY.equals(key)) return "The Shadow";
+		if (OwnElite.KEY.equals(key)) return "The Vorn Suit";
+		if (WorldEnd.KEY.equals(key)) return "World's End";
 		Roster.F rf = Roster.get(key);
 		if (rf != null && rf.name != null && !rf.name.isEmpty()) return rf.name;
 		Crew.Info info = Crew.named(key);

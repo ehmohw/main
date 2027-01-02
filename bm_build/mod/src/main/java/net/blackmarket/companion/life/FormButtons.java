@@ -78,6 +78,11 @@ public final class FormButtons {
 			out.addAll(extraHonours);
 			any = true;
 		}
+		List<ActionButton> colBtns = Collectors.extraButtons(p, m);
+		if (!colBtns.isEmpty()) {
+			out.addAll(colBtns);
+			any = true;
+		}
 		return any && !out.isEmpty() ? Holder.direct(new MultiActionDialog(m.common(), out, m.exitAction(), m.columns())) : d;
 	}
 }
