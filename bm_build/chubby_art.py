@@ -65,13 +65,14 @@ PALETTES = {
         star=0xFFE464, star_hi=0xFFFFDF,
     ),
     "sh": dict(
-        snow_hi=0xF0FFF9, snow_mid=0xCCF4EA, snow_sh=0x8CD6CE,
-        hat_dark=0x1B1842, hat_mid=0x302A68, hat_band=0xFFE074,
-        leaf=0x38C698, leaf_hi=0x88FFD6, berry=0xFF66B2,
-        bow=0xB858FF, bow_hi=0xE6A4FF, coal=0x1C1A38,
-        carrot=0xFF9A3C, carrot_sh=0xD26A18, blush=0xFF8CC6,
-        wood=0x4E5C88, wood_hi=0x7A8EC2, gold=0xFFE680,
-        star=0x7CF8FF, star_hi=0xFFFFFF,
+        # Prismatic Aurora Crystal Prince (Shiny!) — glacial diamond-aqua snow, starry midnight-royal tophat with 24k gold band, frosted mint mistletoe, ruby-rose berries & aurora-gold star mace!
+        snow_hi=0xF4FFFF, snow_mid=0xB8F4FA, snow_sh=0x68C4E8,
+        hat_dark=0x120E36, hat_mid=0x261E68, hat_band=0xFFE26A,
+        leaf=0x2EE0A8, leaf_hi=0x96FFE4, berry=0xFF4C9E,
+        bow=0xD856FF, bow_hi=0xFFC2FF, coal=0x181442,
+        carrot=0xFFD04A, carrot_sh=0xD48A18, blush=0xFF82CA,
+        wood=0x383276, wood_hi=0x6C66B8, gold=0xFFE874,
+        star=0xFF8CF8, star_hi=0xFFFFFF,
     ),
     "c1": dict(
         snow_hi=0xFFF9F0, snow_mid=0xF2E2CC, snow_sh=0xD2B89A,

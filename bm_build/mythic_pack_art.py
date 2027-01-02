@@ -73,20 +73,28 @@ def save_flat(rp: Path, name: str):
     ip.parent.mkdir(parents=True, exist_ok=True)
     ip.write_text(json.dumps({"model": {"type": "minecraft:model", "model": f"bm:item/{name}"}}, separators=(",",":")), encoding="utf-8")
 
-def make_atlas(pal: dict, eye_style="cute"):
+def make_atlas(pal: dict, eye_style="cute", is_shiny: bool = False):
     W, H = 64, 64
     img = [[rgba(pal["main"]) for _ in range(W)] for _ in range(H)]
     def fill(x0, y0, c, pattern=0):
-        c_d, c_h = shade(c, 0.84), shade(c, 1.14)
+        c_d, c_h = shade(c, 0.80), shade(c, 1.18)
+        gold_sp = rgba(pal.get("trim", 0xFFE878))
+        glow_sp = rgba(pal.get("glow", 0x8CF6FF))
         for y in range(16):
             for x in range(16):
-                if pattern == 1: # woven/shell highlight
+                if pattern == 1: # woven/shell highlight + shiny crystal/starlight speckles!
                     px = c_h if (x + y) % 5 == 0 else (c_d if y > 12 or x in (0,15) else c)
+                    if is_shiny and ((x * 7 + y * 13) % 29 == 0):
+                        px = lerp(px, gold_sp, 0.72)
+                    elif is_shiny and ((x * 11 + y * 5) % 37 == 0):
+                        px = lerp(px, glow_sp, 0.65)
                 elif pattern == 2: # glow radial
                     d = math.hypot(x - 7.5, y - 7.5) / 8.0
                     px = lerp(c_h, c_d, min(1.0, d))
-                elif pattern == 3: # striped trim
+                elif pattern == 3: # striped/filigree trim
                     px = c_h if y % 4 == 0 else (c_d if y % 4 == 3 else c)
+                    if is_shiny and (x == 0 or x == 15 or y == 0 or y == 15):
+                        px = gold_sp
                 else:
                     px = c_d if (x + y) % 3 == 0 else (c_h if (x * 3 + y) % 7 == 0 else c)
                 img[y0 + y][x0 + x] = px
@@ -253,7 +261,8 @@ def make_portrait_32(pal: dict, style: str):
 # ============================================================================
 WEEVIL_PALS = {
     "std": dict(main=0xB87A3A, sub=0xE4B264, accent=0xD83A3A, trim=0xFFD25A, dark=0x3E2414, glow=0xFFE878, boot=0xA82028, eye=0x160C08, blush=0xF58498),
-    "sh":  dict(main=0xF0C84A, sub=0xFFF0A6, accent=0x46E0D0, trim=0xFFFFFF, dark=0x5E4212, glow=0x9EF8FF, boot=0x34B8B0, eye=0x1E2844, blush=0xFF9EC0),
+    # El Dorado Jewel Scarab (Shiny!) — iridescent emerald-jade & 24k gold carapace, royal crimson-gold sombrero, ruby boots & golden eyes!
+    "sh":  dict(main=0x1E9A74, sub=0xF6CF58, accent=0xB81C3E, trim=0xFFF094, dark=0x12342C, glow=0x78FFE6, boot=0xD62848, eye=0xFFE866, blush=0xFF8EC2),
 }
 def weevil_parts():
     body = [
@@ -298,7 +307,8 @@ def weevil_parts():
 # ============================================================================
 BLOOP_PALS = {
     "std": dict(main=0x2692B8, sub=0x48CBE0, accent=0x1C5886, trim=0x8CF6FF, dark=0x0E2844, glow=0x68F8FF, boot=0x1B466C, eye=0xFFF07A, blush=0xFF88B4),
-    "sh":  dict(main=0xD85CA8, sub=0xFF9CD8, accent=0x88308A, trim=0xFFE698, dark=0x3E1448, glow=0xFFF29A, boot=0x6E2468, eye=0x68F8FF, blush=0xFFB6D8),
+    # Cosmic Abyssal Biolume (Shiny!) — starry pitch-midnight indigo mantle with neon-magenta & 24k gold bioluminescence & starlight cyan eyes!
+    "sh":  dict(main=0x1C1446, sub=0x46288E, accent=0xD83A9E, trim=0xFFE678, dark=0x0B0822, glow=0xFF6CE6, boot=0x2C1866, eye=0x74FCFF, blush=0xFF98D4),
 }
 def bloop_parts():
     body = [
@@ -342,7 +352,8 @@ KITSY_PALS = {
     "sum": dict(main=0xF4682E, sub=0xFFE09E, accent=0xC82818, trim=0xFFF066, dark=0x4E160A, glow=0xFFAE38, boot=0xA42014, eye=0xFFF468, blush=0xFF8266),
     "aut": dict(main=0xD86C28, sub=0xF8E2B8, accent=0x9E301E, trim=0xF4B63A, dark=0x421E10, glow=0xFFC258, boot=0x5E2814, eye=0x66E89A, blush=0xF49078),
     "win": dict(main=0xE8F6FF, sub=0x9CD8FF, accent=0x4A8CE8, trim=0xFFFFFF, dark=0x1E3868, glow=0x8CF6FF, boot=0x3E74C8, eye=0xFFE66A, blush=0xB8C6FF),
-    "sh":  dict(main=0xFFF8FE, sub=0xDCC2FF, accent=0x9C68F8, trim=0xFFE878, dark=0x361E66, glow=0x9CF6FF, boot=0x784CE0, eye=0xFFE866, blush=0xFFA4D8),
+    # Celestial Nine-Star Spirit (Shiny!) — pure moonlit pearl-white fur, starry twilight-violet & champagne-gold tips, glowing opal-gold eyes!
+    "sh":  dict(main=0xFBF6FF, sub=0xD8C6FF, accent=0x6A3CE0, trim=0xFFE874, dark=0x241452, glow=0x8CF8FF, boot=0x4E28B4, eye=0xFFE864, blush=0xFF96D0),
 }
 def kitsy_parts():
     body = [
@@ -391,7 +402,8 @@ def kitsy_parts():
 # ============================================================================
 BRASS_PALS = {
     "std": dict(main=0xE8B43C, sub=0xC87A32, accent=0x8C4A22, trim=0xFFF098, dark=0x342416, glow=0x68F4FF, boot=0x6E3E1C, eye=0x68F4FF, blush=0xFFE078),
-    "sh":  dict(main=0xF4F0E8, sub=0xF8D264, accent=0x58B4D8, trim=0xFFFFFF, dark=0x263248, glow=0xFFE878, boot=0x446888, eye=0xFFE878, blush=0xA8F6FF),
+    # Obsidian & Astral-Gold Automaton (Shiny!) — blackened volcanic-obsidian plating, rose-gold filigree, blazing diamond-blue plasma furnace & turquoise visor!
+    "sh":  dict(main=0x242034, sub=0xE6A468, accent=0x42385E, trim=0xFFE684, dark=0x100E1C, glow=0x64F8FF, boot=0x181426, eye=0x64F8FF, blush=0xFFE288),
 }
 def brass_parts():
     body = [
@@ -447,7 +459,7 @@ def build_all(rp_root: Path, heads_dirs: list[Path]):
     for key, pre, pals, parts, eye_st, item_id, icon_kind, ic_bg, ic_fg, ic_hi in specs:
         for pk, pal in pals.items():
             tname = f"{pre}_tex_{pk}"
-            write_png(tex_dir / f"{tname}.png", 64, 64, make_atlas(pal, eye_st))
+            write_png(tex_dir / f"{tname}.png", 64, 64, make_atlas(pal, eye_st, pk == "sh"))
             for role, els in parts.items():
                 save_model(rp_root, f"{pre}_{role}_{pk}", tname, els)
         # Flat 16x16 summon item

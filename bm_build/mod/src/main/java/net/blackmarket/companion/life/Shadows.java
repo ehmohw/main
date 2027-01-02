@@ -1086,8 +1086,8 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		int shCount = 1 + x.mimicTier;
 		net.minecraft.world.entity.item.ItemEntity es = new net.minecraft.world.entity.item.ItemEntity(lv, at.x, at.y + .6, at.z, OwnShadow.essence(shCount)); lv.addFreshEntity(es);
 		if (x.mimicTier >= 1) {
-			for (int i = 0; i < x.mimicTier; i++) run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:items/dread_essence");
-			if (!x.p.isRemoved()) x.p.sendSystemMessage(Component.literal("Apex Dread Shadow defeated! Bonus Shadow & Dread Essence dropped (+" + x.mimicTier + ")!").withColor(0xF068A8));
+			for (int i = 0; i < 3; i++) run(lv, at, "loot spawn ~ ~0.6 ~ loot bm:items/dread_essence");
+			if (!x.p.isRemoved()) x.p.sendSystemMessage(Component.literal("Apex Dread Shadow defeated! Dropped 3 Dread Essence + " + shCount + " Shadow Essence!").withColor(0xF068A8));
 		}
 		if (x.as != null && !x.as.isEmpty() && !x.p.isRemoved()) OwnShadow.beat(x.p, x.as.contains(":") ? x.as.substring(0, x.as.indexOf(':')) : x.as);
 		if (x.of != null && x.of.isAlive() && Life.STATES.get(x.of) instanceof Life.S st && x.p.level() == lv) { Bonds.of(x.p.getUUID(), st.r.key); Memory.gain(st, 6); OwnShadow.beat(x.p, st.r.key); st.f.heal(st.f.getMaxHealth() * .5f); st.f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 2400, 0, true, false)); Life.face(st.f, st.r, "happy", 60); x.p.sendSystemMessage(Component.literal("The light closes, and there's nothing where it stood. That one won't be back. " + st.r.name + " stands a little taller.").withColor(0xE8B0C0).withStyle(z -> z.withItalic(true))); Duo.later(26, () -> { if (st.f.isAlive()) Words.say(x.p, st.f, Dangers.word(st.r.key, "ds.won"), Chatter.Kind.SCENE, "happy", "cheer"); }); relief(x.p, st, "ds.slain", 140); }
@@ -1146,7 +1146,11 @@ Mob m = (switch (kind) { case "skeleton" -> EntityTypes.SKELETON; case "spider" 
 		}
 		return true;
 	}
-	private static void music(ServerLevel lv, Sh x, boolean on) { Duel.music(lv, x.host.position(), x.p, x.dying > 0 ? "shadow.ending" : x.rageAt > 0 && Life.now - x.rageAt < 100 ? "shadow.turning" : !on ? "" : x.raging || x.rageAt > 0 ? "shadow.rage" : "shadow.battle"); }
+	private static void music(ServerLevel lv, Sh x, boolean on) {
+		String base = x.dying > 0 ? "shadow.ending" : x.rageAt > 0 && Life.now - x.rageAt < 100 ? "shadow.turning" : !on ? "" : x.raging || x.rageAt > 0 ? "shadow.rage" : "shadow.battle";
+		String track = (x.mimicTier >= 1 && !base.isEmpty() && !base.equals("shadow.ending")) ? "apex:" + base : base;
+		Duel.music(lv, x.host.position(), x.p, track);
+	}
 	/** the light goes, for as long as a breath: as it comes, and as it gets worse, and never else (Nulls.dark) */
 	private static void dim(ServerLevel lv, Vec3 at) { for (ServerPlayer q : lv.players()) if (!q.isCreative() && !q.isSpectator() && q.position().distanceTo(at) < 32) Nulls.dim(q, 70); }
 	private static void end(Sh x, boolean seen) {

@@ -670,6 +670,7 @@ public final class CeruleanMaw {
 	}
 
 	private static void spawnRigParts(ServerLevel sl, Entity host, Map<String, UUID> out, float scale, String pal, int stateBits) {
+		if (host == null) return;
 		spawnRigPartsAt(sl, host, host.getX(), host.getY() + 1.28, host.getZ(), host.getYRot(), out, scale, pal, stateBits);
 	}
 
@@ -1356,7 +1357,7 @@ public final class CeruleanMaw {
 				anc.setPosRotInterpolationDuration(2);
 				anc.addTag("bm.cm_proj");
 				ItemStack st = new ItemStack(Items.PAPER);
-				st.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "cm_cannonball"));
+				st.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "maw_cannonball"));
 				anc.setItemStack(st);
 				((DisplayAccess) anc).bm$setTransformation(new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(1.35f, 1.35f, 1.35f), new Quaternionf()));
 				((DisplayAccess) anc).bm$setBrightness(new net.minecraft.util.Brightness(15, 15));

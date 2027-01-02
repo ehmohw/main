@@ -87,7 +87,7 @@ def draw_line(px: bytearray, w: int, h: int, x0: int, y0: int, x1: int, y1: int,
 
 # ================================================================ 64x64 PIXEL-ART MATERIAL SHADERS
 def tex_cloth_folds(light: tuple[int, int, int], base: tuple[int, int, int], dark: tuple[int, int, int],
-                    trim: tuple[int, int, int], seed: int, embroidered: bool = False) -> bytes:
+                    trim: tuple[int, int, int], seed: int, embroidered: bool = False, starry: bool = False) -> bytes:
     """64x64 woven mythological drapery with organic grain, vertical shadow folds, and subtle hem trim."""
     W = H = 64
     px = mk_px(W, H)
@@ -122,6 +122,15 @@ def tex_cloth_folds(light: tuple[int, int, int], base: tuple[int, int, int], dar
                 elif y in (58, 59, 60):
                     pat = ((x + y) % 6 == 0) or ((x - y) % 6 == 0)
                     put(px, W, H, x, y, mix(trim, dark, 0.15 if pat else 0.72, 255))
+    if starry:
+        for _ in range(42):
+            sx, sy = rnd.randint(2, W - 3), rnd.randint(2, H - 10)
+            sc = (255, 248, 210) if rnd.random() < 0.6 else (150, 245, 255)
+            put(px, W, H, sx, sy, (sc[0], sc[1], sc[2], 255))
+            if rnd.random() < 0.35:
+                for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    cur = get_px(px, W, sx + ox, sy + oy)[:3]
+                    put(px, W, H, sx + ox, sy + oy, mix(cur, sc, 0.45, 255))
     return write_png(W, H, px)
 
 
@@ -712,17 +721,17 @@ PALETTES = {
         visor_bg=(10, 5, 14), eye_l=(252, 46, 82), eye_r=(252, 46, 82),
         trim=(188, 122, 56), rune=(246, 56, 94), dread_face=True, variant='drd',
     ),
-    'sh': dict(  # Astral Shiny — deep indigo-violet & moon-silver with prismatic cyan/magenta glow
-        cloth=((232, 226, 252), (168, 156, 224), (92, 80, 158)),
-        cloak=((66, 52, 124), (36, 26, 78), (18, 12, 46)),
-        metal=((255, 242, 182), (224, 186, 94), (144, 106, 42), (255, 255, 236)),
-        plat=((238, 234, 255), (178, 168, 236), (104, 92, 178), (255, 255, 255)),
-        dread=((34, 24, 68), (18, 12, 42), (8, 6, 24), (112, 88, 206)),
-        diam=((228, 250, 255), (138, 224, 255), (96, 124, 238), (255, 255, 255), (32, 44, 96)),
-        crim=((252, 188, 242), (206, 104, 242), (118, 48, 188), (255, 240, 255), (52, 22, 86)),
-        vorn=((206, 255, 246), (98, 242, 224), (44, 164, 186), (255, 255, 255), (20, 68, 82)),
-        visor_bg=(14, 10, 34), eye_l=(164, 246, 255), eye_r=(240, 172, 255),
-        trim=(238, 212, 134), rune=(132, 248, 242), dread_face=False, variant='div',
+    'sh': dict(  # Astral Eclipse Seraph (Shiny) — starry obsidian-indigo velvet, molten rose-gold armor & iridescent opal prism wings!
+        cloth=((56, 42, 96), (26, 18, 54), (10, 7, 26)),
+        cloak=((38, 22, 68), (18, 10, 38), (7, 4, 18)),
+        metal=((255, 228, 174), (232, 162, 96), (138, 76, 44), (255, 252, 236)),
+        plat=((252, 236, 255), (206, 178, 244), (118, 92, 182), (255, 255, 255)),
+        dread=((28, 16, 56), (14, 8, 34), (6, 3, 18), (148, 112, 248)),
+        diam=((244, 252, 255), (124, 244, 255), (84, 116, 248), (255, 255, 255), (28, 36, 98)),
+        crim=((255, 194, 244), (238, 96, 228), (134, 34, 174), (255, 242, 255), (56, 16, 86)),
+        vorn=((218, 255, 248), (94, 252, 232), (42, 168, 196), (255, 255, 255), (18, 66, 86)),
+        visor_bg=(8, 6, 24), eye_l=(124, 250, 255), eye_r=(255, 144, 246),
+        trim=(255, 214, 134), rune=(255, 226, 128), dread_face=False, variant='div',
     ),
     'c1': dict(  # Gilded Eternity
         cloth=((244, 228, 174), (202, 164, 72), (128, 92, 30)),
@@ -1238,11 +1247,12 @@ def generate_all(rp_root: pathlib.Path, mod_assets_root: pathlib.Path) -> dict[s
         t_names: dict[str, str] = {}
 
         # Woven cloth folds (base cowl/robe, embroidered stole/cuff hem, deep inner cloak)
-        (tex_we / f'we_cloth_{pkey}.png').write_bytes(tex_cloth_folds(*pal['cloth'], pal['trim'], seed_base + 1, False))
+        is_sh = (pkey == 'sh')
+        (tex_we / f'we_cloth_{pkey}.png').write_bytes(tex_cloth_folds(*pal['cloth'], pal['trim'], seed_base + 1, False, is_sh))
         t_names['cloth'] = f'bm:item/we/we_cloth_{pkey}'
-        (tex_we / f'we_hem_{pkey}.png').write_bytes(tex_cloth_folds(*pal['cloth'], pal['trim'], seed_base + 2, True))
+        (tex_we / f'we_hem_{pkey}.png').write_bytes(tex_cloth_folds(*pal['cloth'], pal['trim'], seed_base + 2, True, is_sh))
         t_names['hem'] = f'bm:item/we/we_hem_{pkey}'
-        (tex_we / f'we_cloak_{pkey}.png').write_bytes(tex_cloth_folds(*pal['cloak'], pal['trim'], seed_base + 3, False))
+        (tex_we / f'we_cloak_{pkey}.png').write_bytes(tex_cloth_folds(*pal['cloak'], pal['trim'], seed_base + 3, False, is_sh))
         t_names['cloak'] = f'bm:item/we/we_cloak_{pkey}'
         n_tex += 3
 

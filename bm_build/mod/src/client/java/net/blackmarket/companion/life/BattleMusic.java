@@ -10,9 +10,20 @@ import net.minecraft.sounds.SoundSource;
 /** 6.5b, 6.7: a Dread Shadow's battle music, and an Elite Vorn's (shadow_music.py, rage_music.py), on the Music slider: which one's told by name (assets/bmcompanion/sounds.json). All at once as it sees you, round and round; the next one over the top of it when the fight turns; and gone in a second and a half when it's over (or when the server's stopped saying so) */
 public final class BattleMusic extends AbstractTickableSoundInstance {
 	private static BattleMusic now; private long told = System.currentTimeMillis(); private boolean out; private float fade = .03f; private final float fadeIn; private final String which; private final boolean once; private static String lastOnce = ""; private static long lastAt;
-	private static Identifier soundId(String w) { return w.indexOf(':') >= 0 ? Identifier.parse(w) : Identifier.fromNamespaceAndPath("bmcompanion", w); }
+	private static Identifier soundId(String w) {
+		String s = w.startsWith("apex:") ? w.substring(5) : w;
+		return s.indexOf(':') >= 0 ? Identifier.parse(s) : Identifier.fromNamespaceAndPath("bmcompanion", s);
+	}
 	private static boolean smoothIntro(String w) { return w.startsWith("bm:music."); }
-	private BattleMusic(String w) { super(SoundEvent.createVariableRangeEvent(soundId(w)), SoundSource.MUSIC, SoundInstance.createUnseededRandom()); which = w; once = single(w); looping = !once; delay = 0; relative = true; attenuation = SoundInstance.Attenuation.NONE; boolean smooth = smoothIntro(w); fadeIn = smooth ? .022f : .05f; volume = smooth ? .02f : .85f; }
+	private BattleMusic(String w) {
+		super(SoundEvent.createVariableRangeEvent(soundId(w)), SoundSource.MUSIC, SoundInstance.createUnseededRandom());
+		which = w; once = single(w); looping = !once; delay = 0; relative = true; attenuation = SoundInstance.Attenuation.NONE;
+		boolean smooth = smoothIntro(w); fadeIn = smooth ? .022f : .05f; volume = smooth ? .02f : .85f;
+		// 8.3j: Apex Dread Shadows play a deeper, heavier, more ominous battle theme revision!
+		if (w.startsWith("apex:")) {
+			pitch = w.endsWith(".rage") ? 0.92f : w.endsWith(".turning") ? 0.90f : 0.89f;
+		}
+	}
 	/**
 	 * 6.9, the owner: "The music plays INCREDIBLY fast as opposed to the tracks you sent here", "The music continue playing even after I had fled". Whether one's playing was asked of the game, and where the game said no (it was still loading, or something else that's to do with sound was in the way) another was started, a second later, and another:
 	 * all at once, a second apart; and only the last was ever told to stop. So it's kept here which there are. There's one; anything else is stopped, and by the game itself, whatever it's doing.

@@ -62,12 +62,13 @@ PALETTES = {
         tooth=0xF6FCFF, mouth=0x1E2842, blush=0xFF8AA8,
     ),
     "sh": dict(
-        top_dark=0x9A3B74, top_mid=0xDB6AA6, top_hi=0xFFA8D2,
-        belly=0xFFF6FA, belly_sh=0xE8CEDC,
-        fin_dark=0xB24686, fin_tip=0xFFE08C,
-        glow=0xFFE278, glow_hi=0xFFFFE4,
-        eye_dark=0x421438, eye_glow=0xFFF096,
-        tooth=0xFFFDF8, mouth=0x4E1B3A, blush=0xFF7098,
+        # Cosmic Nebula Koi (Shiny!) — starry velvet-obsidian & nebula-violet dorsal scales, blazing molten-gold & rose-crimson fins, stardust gold eyes!
+        top_dark=0x160C30, top_mid=0x321A66, top_hi=0x6A3AB8,
+        belly=0xFFF8EE, belly_sh=0xE2CEE6,
+        fin_dark=0xB82856, fin_tip=0xFFE074,
+        glow=0xFFE86C, glow_hi=0xFFFFFF,
+        eye_dark=0x220C3A, eye_glow=0x76F8FF,
+        tooth=0xFFFDF8, mouth=0x260E34, blush=0xFF7CA8,
     ),
     "c1": dict(
         top_dark=0x8C222C, top_mid=0xD64246, top_hi=0xFA7E5E,

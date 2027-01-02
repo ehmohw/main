@@ -73,13 +73,14 @@ PALETTES = {
         star=0xFFE578, star_hi=0xFFFCE0, book=0x52348E, page=0xFAF2DE,
     ),
     "sh": dict(
-        robe_dark=0x965884, robe_mid=0xD48CB8, robe_hi=0xF8C8E0,
-        cape=0xB8709E, trim=0xFFE494, trim_hi=0xFFF9D8,
-        cream=0xFFF8FC, ribbon=0x78E8E4, boot=0x7A486C,
-        skin=0xFFE4D4, skin_sh=0xEEC2AC, blush=0xFF9AB0,
-        hair=0xFFE4F0, hair_sh=0xE8B4CE, hair_hi=0xFFFFFF,
-        eye_dark=0x1C6E8C, eye_mid=0x5EE0F0, eye_glow=0xFFF2A0,
-        star=0x8CF6FF, star_hi=0xFFFFFF, book=0xC278A8, page=0xFFFBF0,
+        # Celestial Eclipse Star-Witch (Shiny!) — starry pitch-midnight indigo velvet cloak with 24k gold constellations, snow-platinum ponytail & glowing aqua-gold eyes!
+        robe_dark=0x160E34, robe_mid=0x2C1B62, robe_hi=0x6644B4,
+        cape=0x1E1248, trim=0xFFE47A, trim_hi=0xFFFFDC,
+        cream=0xF4F8FF, ribbon=0x6CF4FF, boot=0x1A1238,
+        skin=0xFFE4D4, skin_sh=0xEEC2AC, blush=0xFF88BE,
+        hair=0xF2FAFF, hair_sh=0xBDD8F8, hair_hi=0xFFFFFF,
+        eye_dark=0x10587A, eye_mid=0x5CF6FF, eye_glow=0xFFF696,
+        star=0x78F8FF, star_hi=0xFFFFFF, book=0x221452, page=0xFFFBE8,
     ),
     "c1": dict(
         robe_dark=0x1E3068, robe_mid=0x3658A8, robe_hi=0x6A92DC,

@@ -49,10 +49,11 @@ PALETTES = {
         glass=0xB8F4FF, spark=0x62F4FF, spark_hi=0xE8FFFF, spats=0xF2F0E8,
     ),
     "sh": dict(
-        skin_hi=0xFFF2B4, skin_mid=0xE8C258, skin_sh=0xB08624,
-        face_dark=0x1E1832, hat_dark=0x1A163E, hat_mid=0x302A68,
-        bow=0xC858FF, bow_hi=0xF0A6FF, gold=0xFFF08C, gold_hi=0xFFFFFF,
-        glass=0xD4F8FF, spark=0x90F4FF, spark_hi=0xFFFFFF, spats=0xFFFBF0,
+        # Gilded Obsidian Baroque (Shiny!) — regal obsidian-slate hide inlaid with 24k gold sheen, crimson-velvet silk tophat, sapphire-diamond monocle & magenta-gold royal storm aura!
+        skin_hi=0x5A4C7A, skin_mid=0x2B2440, skin_sh=0x141022,
+        face_dark=0xFFE678, hat_dark=0x4C0E22, hat_mid=0x7E1838,
+        bow=0xF5C642, bow_hi=0xFFF4A8, gold=0xFFE878, gold_hi=0xFFFFFF,
+        glass=0x6CEEFF, spark=0xFF72E8, spark_hi=0xFFF2AA, spats=0xFFF8E4,
     ),
     "c1": dict(
         skin_hi=0x58B46E, skin_mid=0x32884A, skin_sh=0x1B5830,

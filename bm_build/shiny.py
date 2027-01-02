@@ -10,7 +10,7 @@ SHINY_ODDS = 100                 # one summon in this many (a follower whose shi
 
 # follower: (name, (dark, mid, light), dye for the item's look)
 LOOKS = {
-    'leo': ('Shiny Rosegold', ('#3a1a1a', '#c87a6a', '#ffd0c0'), 'pink'),
+    'leo': ('Shiny Obsidian Rust', ('#18141c', '#b86250', '#f0a684'), 'pink'),
     'demo': ('Shiny Ghost Teal', ('#062626', '#2aa0a0', '#b0fff0'), 'cyan'),
     'cecil': ('Shiny Sunset', ('#2a0e04', '#d0701a', '#ffc080'), 'orange'),
     'apo': ('Shiny Albino', ('#5a4a4a', '#e8d8d0', '#fffaf4'), 'white'),
@@ -61,8 +61,8 @@ LOOKS = {
 if __import__('rkflag').ON: LOOKS['ratking'] = __import__('ratking_pet_art').SHINY_LOOK   # (drawn, not recoloured - ratking_pet_art.SHINY_TEX)      # (3.0k: the Rat King - rkflag)
 __import__('fol5').reg(__name__, globals())      # (3.1: the new followers - fol5, fol5flag)
 KW = ('Shiny Ultraviolet', (('#12041e', '#5a1aa0', '#c08aff'), ('#ff6ad8', '#ffe0f8')))
-EMMA = ('Shiny Lilac Gown', '#c8a0ff', '#a07ae0')            # (her dresses: the cloth's two colours)
-CELI = ('Shiny Rose Frost', '#ff8ad8', '#e060b0')
+EMMA = ('Shiny Starlight Gown', '#4c2c86', '#281452')            # (8.3j: Royal Starlight Velvet & Champagne-Gold)
+CELI = ('Shiny Aurora Solstice', '#226688', '#7848cc')           # (8.3j: Aurora Borealis Valkyrie)
 ZIB = ('Shiny Magenta Ace', '#e04ab0')
 FROG_SKIN = ('pink_wool', 'magenta_wool')                    # (his skin is wool - the light and the dark)
 WIL_SHIELD = ('pink', [('flower', 'white'), ('border', 'magenta')])
