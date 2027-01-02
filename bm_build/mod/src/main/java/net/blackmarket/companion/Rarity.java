@@ -3,11 +3,13 @@ package net.blackmarket.companion;
 import java.util.Set;
 
 /**
- * 8.3a: LEGENDARY & MYTHICAL FOLLOWER TIERS (shared server + client).
+ * 8.3b: LEGENDARY & MYTHICAL FOLLOWER TIERS (shared server + client).
  *
- * Legendary (6): Rex, Talus, Trivyrn, Fractured Light, Galax-Wee, The Cerulean Maw.
- * Mythical  (7): The Gem of Chaos, Elite Vorn (The Vorn Suit), The Shadow, Golden Doodle,
- *                World's End, Keeper of Bonds, The Rat King.
+ * Legendary (8): Rex, Talus, Trivyrn, Fractured Light, Galax-Wee, The Cerulean Maw,
+ *                The Gem of Creativity, The Lightbringer.
+ * Mythical (12): The Gem of Chaos, Elite Vorn (The Vorn Suit), The Shadow, Golden Doodle,
+ *                World's End, Keeper of Bonds, The Rat King, Apophiss, Omega,
+ *                The Dread Sovereign, Vexis, Lyra (Starlight Mage).
  *
  * All Legendary & Mythical followers arrive Tier III battle-ready out of the box (no Queen Ava's
  * Honours required), are excluded from Ava's Honours menus, receive full Champion stats automatically,
@@ -22,15 +24,22 @@ public final class Rarity {
 	public static final int MYTHICAL  = 2;
 
 	public static final Set<String> LEGENDARIES = Set.of(
-		"rex", "talus", "trivyrn", "fract", "galax", "maw"
+		"rex", "talus", "trivyrn", "fract", "galax", "maw", "gem", "lightbringer"
 	);
 
 	public static final Set<String> MYTHICALS = Set.of(
-		"chaos", "vornsuit", "shadow", "gdoodle", "worldsend", "keeper", "ratking"
+		"chaos", "vornsuit", "shadow", "gdoodle", "worldsend", "keeper", "ratking",
+		"apo", "omega", "sovereign", "vexis", "starmage"
 	);
 
 	/** Tide Conch (p201/far/list_dlg) action codes for Legendary/Mythical followers — stripped from Ava's Honours. */
 	public static final Set<Integer> HONOUR_SKIP_CODES = Set.of(
+		4128, // apo
+		4136, // omega
+		4156, // gem
+		4165, // lightbringer
+		4167, // sovereign
+		4168, // vexis
 		4170, // keeper
 		4171, // ratking
 		4180, // rex
@@ -44,9 +53,12 @@ public final class Rarity {
 	/** Display names stripped from Tide Font / Tide Conch Queen Ava's Honours dialogs. */
 	public static final Set<String> HONOUR_SKIP_NAMES = Set.of(
 		"rex", "talus", "trivyrn", "fractured light", "galax-wee", "the cerulean maw", "cerulean maw",
+		"the gem of creativity", "gem of creativity", "lightbringer", "the lightbringer",
 		"the gem of chaos", "gem of chaos", "the vorn suit", "vorn suit", "elite vorn",
 		"the shadow", "shadow", "golden doodle", "the golden goose", "golden goose",
-		"world's end", "keeper of bonds", "the keeper of bonds", "the rat king", "rat king"
+		"world's end", "keeper of bonds", "the keeper of bonds", "the rat king", "rat king",
+		"apophiss", "omega", "dread sovereign", "the dread sovereign", "vexis",
+		"lyra", "starlight mage", "lyra, the starlight mage"
 	);
 
 	public static int of(String key) {

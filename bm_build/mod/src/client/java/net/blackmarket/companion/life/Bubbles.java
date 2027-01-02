@@ -36,6 +36,7 @@ public final class Bubbles {
 
 	static final float CPS = 38;
 	static final Map<Integer, Line> LINES = new HashMap<>();
+	static final Map<Integer, String> HOST_KEYS = new HashMap<>();
 
 	record Note(String text, int col, long at) {}
 	static final Map<Integer, Note> NOTES = new HashMap<>();
@@ -87,6 +88,7 @@ public final class Bubbles {
 		if (LifeSettings.where == LifeSettings.Where.OFF) return;
 		if (!text.startsWith("♪") && Chiptune.isPlaying(host)) return;
 		LINES.put(host, new Line(host, key, n, c, text));
+		HOST_KEYS.put(host, key);
 		if (LifeSettings.blips && w != null && !w.each) blip(mc, host, w);        // (an animal: its call, once)
 	}
 
@@ -100,7 +102,7 @@ public final class Bubbles {
 		Line cur = LINES.get(host);
 		if (cur != null && cur.text.startsWith("♪")) LINES.remove(host);
 	}
-	public static void clear() { LINES.clear(); NOTES.clear(); QUIET.clear(); Hums.clear(); Chiptune.clear(); }
+	public static void clear() { LINES.clear(); NOTES.clear(); QUIET.clear(); HOST_KEYS.clear(); Hums.clear(); Chiptune.clear(); }
 
 	static void blip(Minecraft mc, int host, ClientLife.Who w) {
 		if (mc.level == null || w.voice.isEmpty()) return;
@@ -283,6 +285,23 @@ public final class Bubbles {
 		if (b != null && w != null) {
 			Display body = null, head = null; for (int i = 0; i < b.parts.length; i++) if (i < b.roles.length && mc.level.getEntity(b.parts[i]) instanceof Display d) { if (b.roles[i].equals("body")) body = d; if (b.roles[i].equals(w.head == null ? "body" : w.head)) head = d; }
 			if (head != null) { Vec3 q = (body != null ? body : head).getPosition(pt), t = head.getPosition(pt); double up = h.isPassenger() ? 1.0 : Math.max(1.0, h.getBbHeight() * (Grip.mega(h) ? 1.75 : 1) + .45 - (t.y - q.y) - (h.isPassenger() ? 0 : q.y - base.y)); return new Vec3(q.x, t.y + up, q.z); }
+		}
+		// 8.3b: Tall native followers (World's End, Cerulean Maw, Starlight Mage, Elite Vorn, Shadow) use wolf hosts (bbHeight=0.85) — raise bubble & notes cleanly above their actual head!
+		String hk = LINES.containsKey(host) ? LINES.get(host).key : HOST_KEYS.get(host);
+		if (hk != null) {
+			switch (hk) {
+				case "worldsend" -> y = Math.max(y, 2.75);
+				case "maw"       -> y = Math.max(y, 2.35);
+				case "starmage"  -> y = Math.max(y, 2.05);
+				case "vornsuit"  -> y = Math.max(y, 2.25);
+				case "shadow"    -> y = Math.max(y, 1.75);
+				default -> {}
+			}
+		}
+		for (Entity pass : h.getPassengers()) {
+			if (pass instanceof net.minecraft.world.entity.Interaction inter) {
+				y = Math.max(y, inter.getBbHeight() + 0.12);
+			}
 		}
 		return base.add(0, y + 0.45, 0);
 	}

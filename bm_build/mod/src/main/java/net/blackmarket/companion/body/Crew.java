@@ -267,6 +267,7 @@ public final class Crew {
 				net.blackmarket.companion.life.ChaosGem.dismissAllFor(p);
 				net.blackmarket.companion.life.WorldEnd.dismissAllFor(p);
 				net.blackmarket.companion.life.CeruleanMaw.dismissAllFor(p);
+				net.blackmarket.companion.life.StarMage.dismissAllFor(p);
 				run(s, p, "function bm:p179/w/sendall", "tag @s remove bm.pwreo");
 				hud(s);
 			}

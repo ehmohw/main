@@ -1,6 +1,6 @@
 # Legendary & Mythical Followers & The Road to 100 — Design Document
 
-> **Status:** Foundation shipped in `v8.3a` (commit `9175dfc`). Roster currently stands at **80 / 100 followers** with `#80 The Cerulean Maw` live as the first new Legendary testbed.
+> **Status:** Foundation shipped in `v8.3a` (`9175dfc`) & expanded in `v8.3b`. Roster currently stands at **81 / 100 followers** (`61 Regular`, `8 ★ Legendary`, `12 ✦ Mythical`) with `#80 The Cerulean Maw` and `#81 Lyra, the Starlight Mage` live!
 > **Audience:** Shared design + engineering handoff between Claude and Gemini for building out followers `#81`–`#100` cleanly without regressions or drift.
 > **Rule:** Always read `CLAUDE.md` and `GEMINI_NOTES.md` first. Every art generator (`*_art.py`), portrait PNG (`heads/*.png`), and Java source file MUST be committed to GitHub so both agents stay in sync.
 
@@ -10,8 +10,8 @@
 
 The Black Market Companion roster has grown to **80 followers** (`#01`–`#80`). Reaching **100 followers** is the pack's flagship roster milestone, and we want the final 20 slots (`#81`–`#100`) to feel like a true late-game expedition rather than filler:
 
-- **Current count:** `80 / 100` (`67 Regular`, `6 ★ Legendary`, `7 ✦ Mythical`)
-- **Remaining slots:** `20` (`#81`–`#100`)
+- **Current count:** `81 / 100` (`61 Regular`, `8 ★ Legendary`, `12 ✦ Mythical`)
+- **Remaining slots:** `19` (`#82`–`#100`)
 - **Target composition for the final 20:**
   - **~7–8 Quirky / Story Regular & Rare Followers** (personality-rich encounters, cross-follower friendships, funny gimmicks — e.g., *Good Hooded Mage*, *Chubby the Snowman*, *Señor Weevil*).
   - **~7–8 ★ Legendary Followers** (forces of biomes, weather, oceans, structures, and iconic pack lore — e.g., *Schooling Ocean Leviathan*, *Vivienne Vault's Golden Steampunk Robot*, *The Bloop*, plus future elemental/biome legends).
@@ -55,9 +55,9 @@ All rarity rules live centrally in [`net.blackmarket.companion.Rarity`](../bm_bu
 
 ---
 
-## 3. Current Elevated Roster (13 Followers Shipped in `v8.3a`)
+## 3. Current Elevated Roster (20 Followers as of `v8.3b`)
 
-### ★ Legendary (6)
+### ★ Legendary (8)
 
 | Key | Name | Origin / Theme | Notes |
 |---|---|---|---|
@@ -66,9 +66,11 @@ All rarity rules live centrally in [`net.blackmarket.companion.Rarity`](../bm_bu
 | `trivyrn` | **Trivyrn** | Sky/Wyvern Kaiju | Promoted to Legendary in `8.3a`; stripped from Ava's Honours (`4182`). |
 | `fract` | **Fractured Light** | Crystalline Light Anomaly | Promoted to Legendary in `8.3a`; stripped from Ava's Honours (`4193`). |
 | `galax` | **Galax-Wee** | Miniature Cosmic Nebula | Promoted to Legendary in `8.3a`; stripped from Ava's Honours (`4194`). Defense/Control Gravity Well. |
+| `gem` | **The Gem of Creativity** | Prismatic Creator Shard | Promoted to Legendary in `8.3b`; stripped from Ava's Honours (`4156`). Healer/Support *Inspiring Muse Chorus*. |
+| `lightbringer` | **The Lightbringer** | Radiant Paladin | Promoted to Legendary in `8.3b`; stripped from Ava's Honours (`4165`). Healer *Solar Benediction Dome*. |
 | `maw` | **The Cerulean Maw** (`#80`) | Tullius's Living Frozen Ghost Ship | **First new Legendary (`8.3a`).** Mandatory Tullius sea encounter, 5-part 60 FPS rig (`CeruleanMaw.java`, `CeruleanMawAnim.java`, `cerulean_maw_art.py`). |
 
-### ✦ Mythical (7)
+### ✦ Mythical (12)
 
 | Key | Name | Origin / Theme | Notes |
 |---|---|---|---|
@@ -76,9 +78,20 @@ All rarity rules live centrally in [`net.blackmarket.companion.Rarity`](../bm_bu
 | `vornsuit` | **Elite Vorn (The Vorn Suit)** | Captured Vorn Mech Chassis | Promoted to Mythical in `8.3a`; removed from `ExtraHonours`. |
 | `shadow` | **The Shadow** | Tamed Dread Shadow | Promoted to Mythical in `8.3a`; removed from `ExtraHonours`. |
 | `gdoodle` | **Golden Doodle** | Golden Chaos Goose | Promoted to Mythical in `8.3a`; stripped from Ava's Honours (`4183`). |
-| `worldsend` | **World's End** (`#78`) | Alignment-Shifting Chrono Deity | 4-item Ground Forge Mythical (`WorldEnd.java`). Regal redesign shipped in `8.2u`. |
+| `worldsend` | **World's End** (`#78`) | Alignment-Shifting Chrono Deity | 4-item Ground Forge Mythical (`WorldEnd.java`, 1-time forge per player). Regal redesign shipped in `8.2u`. |
 | `keeper` | **Keeper of Bonds** | Guardian of All Bonds | Promoted to Mythical in `8.3a`; stripped from Ava's Honours (`4170`). Support/Defense *Covenant Ward*. |
 | `ratking` | **The Rat King** | Sovereign of the Black Market | Promoted to Mythical in `8.3a`; stripped from Ava's Honours (`4171`). |
+| `apo` | **Apophiss** | Ancient Serpent Deity | Promoted to Mythical in `8.3b` (story/hard-mode boss); stripped from Ava's Honours (`4128`). |
+| `omega` | **Omega** | Spectral End-Bringer | Promoted to Mythical in `8.3b` (story/hard-mode boss); stripped from Ava's Honours (`4136`). |
+| `sovereign` | **The Dread Sovereign** | Undercrown Monarch | Promoted to Mythical in `8.3b` (hard-mode Undercrown boss); stripped from Ava's Honours (`4167`). |
+| `vexis` | **Vexis** | Vorn Sovereign | Promoted to Mythical in `8.3b` (hard-mode Armada boss); stripped from Ava's Honours (`4168`). Tank/Defender *Kinetic Aegis Matrix*. |
+| `starmage` | **Lyra, the Starlight Mage** (`#81`) | Good Counterpart to Watchful Witch | **Shipped in `8.3b`!** Hard-mode post-game Mythical — requires carrying **Hexbound Token** (`tok_hex`, inventory OR Rat Pack, **NOT consumed!**). Healer/Barrier + Starfall (`StarMage.java`, `StarMageAnim.java`, `starmage_art.py`). |
+
+> **Hard-Mode Boss Token Post-Game Unlock Pattern (`v8.3b+`):**
+> Three Mythical "good counterparts" to the three Undercrown Dread Bosses require holding (inventory OR Rat Pack — **NEVER consumed!**) their respective boss token:
+> 1. **Hexbound Token (`tok_hex`, Watchful Witch)** → **#81 Lyra, the Starlight Mage** *(shipped in `8.3b`!)*
+> 2. **Frostbitten Token (`tok_frost`, Malevolent Snowbeast)** → **Chubby, the Snowman** *(upcoming!)*
+> 3. **Sawtooth Token (`tok_saw`, Chomping Sawshark)** → **Schooling Ocean Leviathan** *(upcoming!)*
 
 ---
 

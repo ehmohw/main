@@ -30,6 +30,30 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 			ci.cancel();
 			return;
 		}
+		String fn0 = this.function.id().getPath();
+		// 8.3b: Undercrown gate & 3 altar hollows recognize the 3 Dread Boss Tokens even when stored on the player's Rat Pack!
+		if (fn0.equals("p237/gate/has") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer gp) {
+			if (net.blackmarket.companion.life.Tethers.hasAllUndercrownTokens(gp)) {
+				this.resultCallback.onResult(true, 1);
+				ci.cancel();
+				return;
+			}
+		}
+		if ((fn0.equals("p237/gate/hollow_snow") || fn0.equals("p237/gate/hollow_witch") || fn0.equals("p237/gate/hollow_shark"))
+			&& c.getLevel() instanceof net.minecraft.server.level.ServerLevel hlv) {
+			String tok = fn0.endsWith("snow") ? net.blackmarket.companion.life.Tethers.TOK_FROST
+				: fn0.endsWith("witch") ? net.blackmarket.companion.life.Tethers.TOK_HEX
+				: net.blackmarket.companion.life.Tethers.TOK_SAW;
+			int col = fn0.endsWith("snow") ? 0x99D9FF : fn0.endsWith("witch") ? 0x7AFF59 : 0xFFD11A;
+			var pos = c.getPosition();
+			for (var pl : hlv.players()) {
+				if (pl.position().distanceToSqr(pos) <= 36.0 && net.blackmarket.companion.life.Tethers.hasToken(pl, tok)) {
+					hlv.sendParticles(new net.minecraft.core.particles.DustParticleOptions(col, 1.4f), pos.x, pos.y + 0.4, pos.z, 4, 0.15, 0.15, 0.15, 0);
+					ci.cancel();
+					return;
+				}
+			}
+		}
 		if (c.getEntity() == null) return;
 		if (c.getEntity() instanceof net.minecraft.server.level.ServerPlayer p && this.function.id().getPath().contains("/has")) {      // (3.6d: the Unbound Crown, gear/Partners)
 			Integer v = net.blackmarket.companion.gear.Partners.whole(this.function.id().getPath(), p);
@@ -79,6 +103,7 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 		if (fn.equals("p179/w/sendall") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
 			net.blackmarket.companion.life.WorldEnd.dismissAllFor(q);
 			net.blackmarket.companion.life.CeruleanMaw.dismissAllFor(q);
+			net.blackmarket.companion.life.StarMage.dismissAllFor(q);
 			net.blackmarket.companion.life.OwnElite.dismiss(q);
 			net.blackmarket.companion.life.OwnShadow.dismiss(q);
 		}

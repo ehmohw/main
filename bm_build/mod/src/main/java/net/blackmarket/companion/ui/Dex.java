@@ -77,6 +77,7 @@ public final class Dex {
 		if ("shadow".equals(k)) return OwnShadow.hasShiny(p);
 		if ("worldsend".equals(k)) return WorldEnd.hasShiny(p);
 		if (net.blackmarket.companion.life.CeruleanMaw.KEY.equals(k)) return net.blackmarket.companion.life.CeruleanMaw.hasShiny(p);
+		if (net.blackmarket.companion.life.StarMage.KEY.equals(k)) return net.blackmarket.companion.life.StarMage.hasShiny(p);
 		ShinyRule rule = shinyRules().get(k);
 		if (rule == null) return false;
 		int bits = Pack.score(s, p, rule.unlockObj);
@@ -90,6 +91,7 @@ public final class Dex {
 		if (OwnElite.out(p)) out.add(OwnElite.KEY);
 		if (WorldEnd.isOut(p)) out.add(WorldEnd.KEY);
 		if (net.blackmarket.companion.life.CeruleanMaw.isOut(p)) out.add(net.blackmarket.companion.life.CeruleanMaw.KEY);
+		if (net.blackmarket.companion.life.StarMage.isOut(p)) out.add(net.blackmarket.companion.life.StarMage.KEY);
 		long day = s.overworld().getDefaultClockTime() / 24000L;
 		ListTag l = new ListTag();
 		for (Crew.Info i : Crew.everyone()) {
@@ -102,6 +104,7 @@ public final class Dex {
 				: k.equals("shadow") ? OwnShadow.owns(p)
 				: k.equals("worldsend") ? WorldEnd.owns(p)
 				: k.equals(net.blackmarket.companion.life.CeruleanMaw.KEY) ? net.blackmarket.companion.life.CeruleanMaw.owns(p)
+				: k.equals(net.blackmarket.companion.life.StarMage.KEY) ? net.blackmarket.companion.life.StarMage.owns(p)
 				: k.equals("vornsuit") ? OwnElite.owns(p)
 				: a != null && p.getAdvancements().getOrStartProgress(a).isDone());
 			c.putBoolean("met", met);
@@ -137,6 +140,7 @@ public final class Dex {
 			: k.equals("shadow") ? OwnShadow.owns(p)
 			: k.equals("worldsend") ? WorldEnd.owns(p)
 			: k.equals(net.blackmarket.companion.life.CeruleanMaw.KEY) ? net.blackmarket.companion.life.CeruleanMaw.owns(p)
+			: k.equals(net.blackmarket.companion.life.StarMage.KEY) ? net.blackmarket.companion.life.StarMage.owns(p)
 			: k.equals("vornsuit") ? OwnElite.owns(p)
 			: Crew.everyone().stream().anyMatch(i -> i.key().equals(k) && net.blackmarket.companion.body.Keep.on(p, i.tag()));
 		if (mine && a != null) for (String c : p.getAdvancements().getOrStartProgress(a).getRemainingCriteria()) p.getAdvancements().award(a, c);

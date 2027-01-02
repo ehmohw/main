@@ -70,6 +70,7 @@ final class Modes {
 			if (g != a.mode) {
 				GameType was = a.mode;
 				a.mode = g; a.since = Life.now; a.told = false; a.air = 0; a.back = g == GameType.SURVIVAL && was == GameType.CREATIVE;
+				StarMage.onGamemodeChange(p, g);
 				if (g == GameType.SPECTATOR) vanish(p, a);
 				else if (was == GameType.SPECTATOR && a.gone >= 0) back(p, a);
 			}
@@ -235,6 +236,8 @@ final class Modes {
 				if (i.key().equals("shadow")) { OwnShadow.dismiss(p); continue; }
 				if (i.key().equals("chaos")) { ChaosGem.dismissAllFor(p); continue; }
 				if (i.key().equals("worldsend")) { WorldEnd.dismissAllFor(p); continue; }
+				if (i.key().equals(CeruleanMaw.KEY)) { CeruleanMaw.dismissAllFor(p); continue; }
+				if (i.key().equals(StarMage.KEY)) { StarMage.dismissAllFor(p); continue; }
 				if (i.home().isEmpty()) continue;
 				var src = s.createCommandSourceStack().withSuppressedOutput();
 				for (String c : new String[] { "scoreboard players operation #me bm.pid = @s bm.pid", "function bm:" + i.home() }) s.getCommands().performPrefixedCommand(src, "execute as " + p.getStringUUID() + " at @s run " + c);

@@ -482,7 +482,10 @@ public final class WorldEnd {
 		});
 	}
 
-	/** 8.2e: Feeding & offerings for World's End (any vanilla food, gold, diamond, amethyst, clock, or star; blocks Bond 100 heirlooms). */
+	private static final Map<UUID, Integer> PETTED = new HashMap<>();
+	private static final Map<UUID, Integer> FORGE_WARN = new HashMap<>();
+
+	/** 8.3b: Feeding & offerings for World's End — matches Claude's exact 1 meal/day & 1 gift/day bond rules (no spam!). */
 	private static boolean tryFeed(ServerPlayer p, Wolf w, PetState ps, ItemStack held) {
 		if (held == null || held.isEmpty()) return false;
 		if (Bond100.is(held)) {
@@ -495,24 +498,58 @@ public final class WorldEnd {
 		if (!isFood && !isTreasure) return false;
 		if (!(w.level() instanceof ServerLevel sl)) return false;
 
-		int xp = held.is(Items.NETHER_STAR) || held.is(Items.ENCHANTED_GOLDEN_APPLE) ? 45
-			: held.is(Items.DIAMOND) || held.is(Items.GOLDEN_APPLE) || held.is(Items.CLOCK) ? 24
-			: isTreasure ? 16 : 12;
-		float healAmt = isTreasure ? 40.0f : 28.0f;
-		if (!p.getAbilities().instabuild) held.shrink(1);
+		long day = sl.getDefaultClockTime() / 24000L;
+		Bonds.Memo m = Bonds.of(p.getUUID(), KEY);
+		String itemName = held.getHoverName().getString();
 
-		w.heal(healAmt);
+		if (isTreasure) {
+			if (m.lastGiftDay == day && sl.getGameTime() - m.lastGiftAt < 24000L) {
+				ps.happyAnim = 24;
+				sayWE(w, p, "One tribute a day is plenty, mortal. Keep that " + itemName + " until tomorrow's dawn.", Chatter.Kind.ANSWER);
+				Speech.note(p, w, Component.literal("one gift a day").withColor(0xAAAAAA));
+				return true;
+			}
+			if (!p.getAbilities().instabuild) held.shrink(1);
+			m.lastGiftDay = day;
+			m.lastGiftAt = sl.getGameTime();
+			int xp = held.is(Items.NETHER_STAR) ? 14 : (held.is(Items.DIAMOND) || held.is(Items.CLOCK) ? 12 : 10);
+			w.heal(40.0f);
+			ps.happyAnim = 42;
+			Bonds.gain(p.getUUID(), KEY, xp);
+			Bonds.touch();
+			sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 2.6, w.getZ(), 7, 0.45, 0.35, 0.45, 0.02);
+			sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 2.0, w.getZ(), 14, 0.4, 0.45, 0.4, 0.05);
+			sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.35f);
+			sayWE(w, p, held.is(Items.CLOCK) ? "A tiny sibling of my own dial. I will treasure every tick."
+				: "Refined matter, polished by eras. Thank you, mortal.", Chatter.Kind.ANSWER);
+			Speech.note(p, w, Component.literal("+" + xp + " bond").withColor(0xFFE066));
+			return true;
+		}
+
+		// Food: strictly 1 meal per in-game day (matching Claude's Touch.java)
+		if (m.lastFedDay == day) {
+			ps.happyAnim = 24;
+			String fullLine = ps.aspect == 3
+				? "Even the dark needs no second helping today. Save that " + itemName + " for tomorrow."
+				: "I am still content from today's offering. Save that " + itemName + " for tomorrow.";
+			sayWE(w, p, fullLine, Chatter.Kind.ANSWER);
+			Speech.note(p, w, Component.literal("one meal a day").withColor(0xAAAAAA));
+			return true;
+		}
+		if (!p.getAbilities().instabuild) held.shrink(1);
+		m.lastFedDay = day;
+		int xp = held.is(Items.ENCHANTED_GOLDEN_APPLE) ? 14 : held.is(Items.GOLDEN_APPLE) ? 12 : 8;
+		w.heal(28.0f);
 		ps.happyAnim = 36;
 		Bonds.gain(p.getUUID(), KEY, xp);
 		Bonds.touch();
-		sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 2.35, w.getZ(), 7, 0.45, 0.35, 0.45, 0.02);
-		sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 1.8, w.getZ(), 14, 0.4, 0.45, 0.4, 0.05);
+		sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 2.6, w.getZ(), 6, 0.45, 0.35, 0.45, 0.02);
+		sl.sendParticles(ParticleTypes.END_ROD, w.getX(), w.getY() + 2.0, w.getZ(), 10, 0.4, 0.45, 0.4, 0.04);
 		sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.35f);
-		String reply = held.is(Items.CLOCK) ? "A tiny sibling of my own dial. I will treasure every tick."
-			: isTreasure ? "Refined matter, polished by eras. Thank you, mortal."
-			: ps.aspect == 3 ? "A small warmth against the dark. ...Accepted."
+		String reply = ps.aspect == 3 ? "A small warmth against the dark. ...Accepted."
 			: "Sweetness offered in good faith. My gratitude, friend.";
 		sayWE(w, p, reply, Chatter.Kind.ANSWER);
+		Speech.note(p, w, Component.literal("+" + xp + " bond").withColor(xp >= 12 ? 0xFFE066 : 0x80FF40));
 		return true;
 	}
 
@@ -643,6 +680,7 @@ public final class WorldEnd {
 		if (!vault) {
 			int jc = (int) Crew.mine(p, 96).stream().filter(f -> !f.entityTags().contains("bm.kpbpet")).count();
 			if (CeruleanMaw.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(CeruleanMaw.HOST_TAG))) jc++;
+			if (StarMage.isOut(p) && Crew.mine(p, 96).stream().noneMatch(f -> f.entityTags().contains(StarMage.HOST_TAG))) jc++;
 			n = Math.max(n, jc);
 		}
 		int most = vault ? Math.max(1, ChaosGem.score(s, net.minecraft.world.scores.ScoreHolder.forNameOnly("#lim"), "bm.rng")) : 3;
@@ -1353,6 +1391,18 @@ public final class WorldEnd {
 			if (dread.position().distanceTo(center) > 3.5 || shadow.position().distanceTo(center) > 3.5
 				|| holy.position().distanceTo(center) > 3.5 || vorn.position().distanceTo(center) > 3.5) continue;
 
+			// 8.3b: World's End can only be ground-forged ONCE per player!
+			Profile pr = of(p);
+			boolean alreadyForging = RITUALS.stream().anyMatch(r -> p.getUUID().equals(r.triggerPlayer));
+			if (owns(p) || alreadyForging) {
+				if (Life.now - FORGE_WARN.getOrDefault(p.getUUID(), -200) > 100) {
+					FORGE_WARN.put(p.getUUID(), Life.now);
+					p.sendOverlayMessage(Component.literal("You have already bound World's End — its Chronometer can only be forged once.").withColor(COLOR));
+				}
+				continue;
+			}
+			pr.owned = true; touch(); save();
+
 			// Consume 1 of each catalyst
 			consumeOne(dread); consumeOne(shadow); consumeOne(holy); consumeOne(vorn);
 			startForgeRitual(sl, center, p);
@@ -1663,10 +1713,19 @@ public final class WorldEnd {
 
 	private static void petWorldEnd(ServerPlayer p, Wolf w, PetState ps) {
 		if (!(w.level() instanceof ServerLevel sl)) return;
-		sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 2.1, w.getZ(), 5, 0.4, 0.3, 0.4, 0.02);
+		if (Life.now - PETTED.getOrDefault(w.getUUID(), -100) < 10) return;
+		PETTED.put(w.getUUID(), Life.now);
+		sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 2.6, w.getZ(), 5, 0.4, 0.3, 0.4, 0.02);
 		sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.65f, 1.45f);
 		if (ps != null) { ps.happyAnim = 40; ps.lastSyncedState = -1; }
-		Bonds.gain(p.getUUID(), KEY, 2); Bonds.touch();
+		Bonds.Memo m = Bonds.of(p.getUUID(), KEY);
+		m.pets++;
+		if (Life.now - m.lastPetGain > 600) {
+			m.lastPetGain = Life.now;
+			Bonds.gain(p.getUUID(), KEY, 1);
+			Speech.note(p, w, Component.literal("+1 bond").withColor(0x80FF40));
+		}
+		Bonds.touch();
 		String[] lines = {
 			"(the clock hands dip softly in a quiet bow)",
 			"(its hourglass shimmers with warm golden sand)",

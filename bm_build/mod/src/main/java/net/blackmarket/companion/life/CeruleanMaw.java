@@ -631,11 +631,15 @@ public final class CeruleanMaw {
 	}
 
 	private static void spawnRigParts(ServerLevel sl, Entity host, Map<String, UUID> out, float scale, String pal, int stateBits) {
+		spawnRigPartsAt(sl, host, host.getX(), host.getY() + 1.28, host.getZ(), host.getYRot(), out, scale, pal, stateBits);
+	}
+
+	private static void spawnRigPartsAt(ServerLevel sl, Entity host, double x, double y, double z, float yaw, Map<String, UUID> out, float scale, String pal, int stateBits) {
 		for (String role : PART_ROLES) {
 			Display.ItemDisplay d = EntityTypes.ITEM_DISPLAY.create(sl, EntitySpawnReason.EVENT);
 			if (d == null) continue;
-			d.setPos(host.getX(), host.getY() + 1.28, host.getZ());
-			d.setYRot(host.getYRot()); d.setXRot(0f);
+			d.setPos(x, y, z);
+			d.setYRot(yaw); d.setXRot(0f);
 			d.setItemTransform(ItemDisplayContext.FIXED);
 			d.setPosRotInterpolationDuration(2);
 			d.addTag("bm.maw_part");
@@ -769,7 +773,7 @@ public final class CeruleanMaw {
 		float yaw = yawToward(anchor, p.position());
 
 		WildEncounter we = new WildEncounter(sl, p.getUUID(), anchor, yaw);
-		spawnRigParts(sl, null, we.parts, 2.20f, "std", 0);
+		spawnRigPartsAt(sl, null, anchor.x, anchor.y + 1.75, anchor.z, yaw, we.parts, 2.20f, "std", 0);
 		Interaction hit = EntityTypes.INTERACTION.create(sl, EntitySpawnReason.EVENT);
 		if (hit != null) {
 			hit.setWidth(3.2f); hit.setHeight(3.6f); hit.setResponse(true);
@@ -1196,34 +1200,51 @@ public final class CeruleanMaw {
 		}
 	}
 
+	private static final Map<UUID, Integer> PETTED = new HashMap<>();
+
 	private static void petShip(ServerPlayer p, Wolf w, PetState ps) {
+		if (Life.now - PETTED.getOrDefault(w.getUUID(), -100) < 10) return;
+		PETTED.put(w.getUUID(), Life.now);
 		ps.happyAnim = 36;
 		Bonds.Memo m = Bonds.of(p.getUUID(), KEY);
 		m.pets++;
-		Bonds.gain(p.getUUID(), KEY, 5);
-		Bonds.touch();
 		if (p.level() instanceof ServerLevel sl) {
-			sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 1.8, w.getZ(), 6, 0.5, 0.4, 0.5, 0.02);
+			sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 2.1, w.getZ(), 5, 0.5, 0.4, 0.5, 0.02);
 			sl.playSound(null, w.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.35f);
 		}
-		p.sendOverlayMessage(Component.literal("The Cerulean Maw rumbles warmly like a distant harbor bell.").withColor(COLOR));
+		if (Life.now - m.lastPetGain > 600) {
+			m.lastPetGain = Life.now;
+			Bonds.gain(p.getUUID(), KEY, 1);
+			Speech.note(p, w, Component.literal("+1 bond").withColor(0x80FF40));
+		}
+		Bonds.touch();
+		Speech.say(w, KEY, "The Cerulean Maw", COLOR, "(a warm harbor bell hums deep inside its frozen hull)", p, Chatter.Kind.ANSWER);
 	}
 
 	private static void feedShip(ServerPlayer p, Wolf w, PetState ps, ItemStack held) {
-		Profile pr = of(p);
 		long day = p.level().getDefaultClockTime() / 24000L;
-		held.shrink(1);
+		Bonds.Memo m = Bonds.of(p.getUUID(), KEY);
+		if (m.lastFedDay == day) {
+			ps.happyAnim = 24;
+			Speech.say(w, KEY, "The Cerulean Maw", COLOR, "(its ice-jaw clicks contentedly — already full of cold offerings today)", p, Chatter.Kind.ANSWER);
+			Speech.note(p, w, Component.literal("one meal a day").withColor(0xAAAAAA));
+			return;
+		}
+		if (!p.getAbilities().instabuild) held.shrink(1);
+		m.lastFedDay = day;
+		of(p).lastFedDay = day; touch();
 		ps.happyAnim = 42;
 		w.heal(40.0f);
-		if (pr.lastFedDay != day) {
-			pr.lastFedDay = day; touch();
-			Bonds.gain(p.getUUID(), KEY, 12); Bonds.touch();
-		}
+		int xp = 12;
+		Bonds.gain(p.getUUID(), KEY, xp);
+		Bonds.touch();
 		if (p.level() instanceof ServerLevel sl) {
-			sl.sendParticles(ParticleTypes.SNOWFLAKE, w.getX(), w.getY() + 1.4, w.getZ(), 18, 0.5, 0.4, 0.5, 0.05);
+			sl.sendParticles(ParticleTypes.HEART, w.getX(), w.getY() + 2.1, w.getZ(), 6, 0.5, 0.4, 0.5, 0.02);
+			sl.sendParticles(ParticleTypes.SNOWFLAKE, w.getX(), w.getY() + 1.5, w.getZ(), 18, 0.5, 0.4, 0.5, 0.05);
 			sl.playSound(null, w.blockPosition(), SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.PLAYERS, 0.7f, 1.25f);
 		}
-		p.sendOverlayMessage(Component.literal("The Cerulean Maw snaps up the cold offering!").withColor(COLOR));
+		Speech.say(w, KEY, "The Cerulean Maw", COLOR, "(it snaps up the cold offering with a frosty rumble of delight)", p, Chatter.Kind.ANSWER);
+		Speech.note(p, w, Component.literal("+" + xp + " bond").withColor(0xFFE066));
 	}
 
 	// ================================================================ MENUS & ACTIONS

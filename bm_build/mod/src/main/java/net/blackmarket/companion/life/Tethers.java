@@ -18,12 +18,36 @@ import java.util.List;
 /** 7.3: the Shadow Tether and the Vorn Command Key, on the Rat Pack (ui/Pack asks each of these in turn). Using either from there opens its page, which calls it and sends it away as well. 8.0j: also handles Golden Cross as a passive portable Dread Shadow ward on the Rat Pack. */
 public final class Tethers {
 	private Tethers() {}
-	public static final java.util.List<String> IDS = java.util.List.of("shadow_tether", "vorn_key", WorldEnd.ITEM_ID, CeruleanMaw.ITEM_ID);
+	public static final java.util.List<String> IDS = java.util.List.of("shadow_tether", "vorn_key", WorldEnd.ITEM_ID, CeruleanMaw.ITEM_ID, StarMage.ITEM_ID);
 	public static final String CROSS = "golden_cross";
 	public static final String JAMMER = Wards.JAMMER;
+	public static final String TOK_FROST = "tok_frost";
+	public static final String TOK_HEX   = "tok_hex";
+	public static final String TOK_SAW   = "tok_saw";
+	public static final String USUMMONS  = "usummons";
+	public static final java.util.List<String> UNDERCROWN_TOKENS = java.util.List.of(TOK_FROST, TOK_HEX, TOK_SAW);
 
 	/** Whether this bm item ID is handled by Tethers on the Rat Pack. */
-	public static boolean handles(String id) { return id != null && (IDS.contains(id) || CROSS.equals(id) || JAMMER.equals(id)); }
+	public static boolean handles(String id) {
+		return id != null && (IDS.contains(id) || CROSS.equals(id) || JAMMER.equals(id)
+			|| UNDERCROWN_TOKENS.contains(id) || USUMMONS.equals(id));
+	}
+
+	/** 8.3b: True when the player carries a Dread Boss Token in inventory (incl. offhand) OR stored on their Rat Pack. */
+	public static boolean hasToken(ServerPlayer p, String tokenId) {
+		if (p == null || tokenId == null) return false;
+		var inv = p.getInventory();
+		for (int i = 0; i < inv.getContainerSize(); i++) {
+			if (tokenId.equals(ChaosGem.bmId(inv.getItem(i)))) return true;
+		}
+		if (tokenId.equals(ChaosGem.bmId(p.getOffhandItem()))) return true;
+		return net.blackmarket.companion.ui.Pack.carries(p) && Stash.count(p, tokenId) > 0;
+	}
+
+	/** 8.3b: True when the player holds all 3 Dread Boss Tokens across inventory and/or Rat Pack — opens the Undercrown gate! */
+	public static boolean hasAllUndercrownTokens(ServerPlayer p) {
+		return hasToken(p, TOK_FROST) && hasToken(p, TOK_HEX) && hasToken(p, TOK_SAW);
+	}
 
 	/** 8.0j: True when the player carries their Rat Pack and has a Golden Cross attached to it (portable Dread Shadow / Blood Moon / Dread mob ward; does NOT repel Stalkers unless placed). */
 	public static boolean hasPackedCross(ServerPlayer p) {
@@ -70,7 +94,7 @@ public final class Tethers {
 				return net.minecraft.world.InteractionResult.SUCCESS;
 			}
 			if (!wheel && net.blackmarket.companion.ui.Pack.goes(it)) { if (player instanceof ServerPlayer p) { net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount(); net.blackmarket.companion.ui.Pack.offhand(p.level().getServer(), p); p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(" x" + n + " is on your Rat Pack.").withColor(0xFFE08A))); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); } return net.minecraft.world.InteractionResult.SUCCESS; }
-			boolean ward = !wheel && (CROSS.equals(id) || JAMMER.equals(id));
+			boolean ward = !wheel && (CROSS.equals(id) || JAMMER.equals(id) || UNDERCROWN_TOKENS.contains(id) || USUMMONS.equals(id));
 			boolean keepsake = !wheel && Hearts.isKeepsake(it);
 			if (!(id != null && IDS.contains(id)) && !ward && !keepsake && (wheel || !Bond100.is(it))) return net.minecraft.world.InteractionResult.PASS;
 			if (player instanceof ServerPlayer p) { net.minecraft.network.chat.Component name = it.getHoverName().copy(); int n = it.getCount(); if ((put(p, it) || Heirlooms.put(p, it) || Hearts.putKeepsake(p, it)) && it.getCount() < n) { p.sendOverlayMessage(name.copy().append(net.minecraft.network.chat.Component.literal(wheel ? " is on your Partner Wheel." : " is on your Rat Pack.").withColor(0xFFE08A))); Life.at(p, "playsound minecraft:item.armor.equip_leather player @s ~ ~ ~ 0.8 1.2"); } }
@@ -79,9 +103,9 @@ public final class Tethers {
 	}
 	/** (/bmcompanion town tether) straight onto it, whether it's with you or not */
 	static void grant(ServerPlayer p) { OwnShadow.pack(p, true); for (int i = 0; i < p.getInventory().getContainerSize(); i++) if ("shadow_tether".equals(ChaosGem.bmId(p.getInventory().getItem(i)))) { p.getInventory().getItem(i).shrink(1); break; } p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("The Shadow Tether is on your Rat Pack.").withColor(0xFFE08A)); }
-	private static boolean on(ServerPlayer p, String id) { return id.equals("vorn_key") ? OwnElite.packed(p) : id.equals(WorldEnd.ITEM_ID) ? WorldEnd.packed(p) : id.equals(CeruleanMaw.ITEM_ID) ? CeruleanMaw.packed(p) : OwnShadow.packed(p); }
-	private static void set(ServerPlayer p, String id, boolean on) { if (id.equals("vorn_key")) OwnElite.pack(p, on); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.pack(p, on); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.setPacked(p, on); else OwnShadow.pack(p, on); }
-	private static ItemStack made(String id) { return id.equals("vorn_key") ? OwnElite.made() : id.equals(WorldEnd.ITEM_ID) ? WorldEnd.clockItem() : id.equals(CeruleanMaw.ITEM_ID) ? CeruleanMaw.makeSummonItem() : OwnShadow.made(); }
+	private static boolean on(ServerPlayer p, String id) { return id.equals("vorn_key") ? OwnElite.packed(p) : id.equals(WorldEnd.ITEM_ID) ? WorldEnd.packed(p) : id.equals(CeruleanMaw.ITEM_ID) ? CeruleanMaw.packed(p) : id.equals(StarMage.ITEM_ID) ? StarMage.packed(p) : OwnShadow.packed(p); }
+	private static void set(ServerPlayer p, String id, boolean on) { if (id.equals("vorn_key")) OwnElite.pack(p, on); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.pack(p, on); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.setPacked(p, on); else if (id.equals(StarMage.ITEM_ID)) StarMage.setPacked(p, on); else OwnShadow.pack(p, on); }
+	private static ItemStack made(String id) { return id.equals("vorn_key") ? OwnElite.made() : id.equals(WorldEnd.ITEM_ID) ? WorldEnd.clockItem() : id.equals(CeruleanMaw.ITEM_ID) ? CeruleanMaw.makeSummonItem() : id.equals(StarMage.ITEM_ID) ? StarMage.makeSummonItem() : OwnShadow.made(); }
 	public static void entries(ServerPlayer p, ListTag list, String cat) {
 		var ops = RegistryOps.create(NbtOps.INSTANCE, p.level().getServer().registryAccess());
 		// 8.0j: shadow_tether and vorn_key live exclusively on the Partners/Followers page (OwnShadow.row / OwnElite.row), not on the Rat Pack's pocket/tools tab.
@@ -114,8 +138,34 @@ public final class Tethers {
 			ItemStack.CODEC.encodeStart(ops, shown).result().ifPresent(t -> c.put("item", t));
 			list.add(c);
 		}
+		// 8.3b: The 3 Dread Boss Tokens (Keyring) + The Sovereign's Summons Undercrown Lodestone Compass (Maps)
+		addRelicEntry(p, list, ops, TOK_FROST, "keys", "Frostbitten Token", 0x9AD8FF, true);
+		addRelicEntry(p, list, ops, TOK_HEX,   "keys", "Hexbound Token",    0x7AFF5A, true);
+		addRelicEntry(p, list, ops, TOK_SAW,   "keys", "Sawtooth Token",    0xFFD21A, true);
+		addRelicEntry(p, list, ops, USUMMONS,  "maps", "The Sovereign's Summons", 0xD0182E, false);
 	}
-	public static boolean use(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { if (id.equals("vorn_key")) OwnElite.open(p); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.openMenu(p); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.openMenu(p); else OwnShadow.open(p); } return true; }
+
+	private static void addRelicEntry(ServerPlayer p, ListTag list, RegistryOps<net.minecraft.nbt.Tag> ops, String id, String cat, String name, int col, boolean active) {
+		int n = Stash.count(p, id);
+		if (n <= 0) return;
+		ItemStack raw = Stash.show(p, id);
+		if (raw.isEmpty()) return;
+		ItemStack shown = raw.copy();
+		if (UNDERCROWN_TOKENS.contains(id)) {
+			List<Component> lore = new ArrayList<>();
+			ItemLore cur = shown.get(DataComponents.LORE);
+			if (cur != null) lore.addAll(cur.lines());
+			lore.add(Component.literal("On Rat Pack: recognized by the Undercrown gate!").withStyle(s -> s.withColor(col).withItalic(false)));
+			shown.set(DataComponents.LORE, new ItemLore(lore));
+		}
+		CompoundTag c = new CompoundTag();
+		c.putString("iid", id); c.putString("cat", cat); c.putString("name", name);
+		c.putInt("col", col); c.putInt("n", n); c.putString("kind", "item");
+		c.putBoolean("use", false); c.putBoolean("takeOnly", true); c.putBoolean("on", active);
+		ItemStack.CODEC.encodeStart(ops, shown).result().ifPresent(t -> c.put("item", t));
+		list.add(c);
+	}
+	public static boolean use(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { if (id.equals("vorn_key")) OwnElite.open(p); else if (id.equals(WorldEnd.ITEM_ID)) WorldEnd.openMenu(p); else if (id.equals(CeruleanMaw.ITEM_ID)) CeruleanMaw.openMenu(p); else if (id.equals(StarMage.ITEM_ID)) StarMage.openMenu(p); else OwnShadow.open(p); } return true; }
 	public static boolean take(ServerPlayer p, String id) { if (!IDS.contains(id)) return false; if (on(p, id)) { set(p, id, false); Life.give(p, made(id)); } return true; }
 	public static boolean put(ServerPlayer p, ItemStack it) {
 		String id = ChaosGem.bmId(it); if (id == null) return false;
@@ -127,6 +177,11 @@ public final class Tethers {
 		if (JAMMER.equals(id)) {
 			if (Stash.count(p, JAMMER) > 0) p.sendOverlayMessage(Component.literal("A Vorn Signal Jammer is already on your Rat Pack.").withColor(0x6AFFC8));
 			else Stash.add(p, JAMMER, it.split(1));
+			return true;
+		}
+		if (UNDERCROWN_TOKENS.contains(id) || USUMMONS.equals(id)) {
+			if (Stash.count(p, id) > 0) p.sendOverlayMessage(Component.literal("That relic is already on your Rat Pack.").withColor(0xFFE08A));
+			else Stash.add(p, id, it.split(1));
 			return true;
 		}
 		if (!IDS.contains(id)) return false;

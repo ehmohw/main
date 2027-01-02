@@ -25,6 +25,8 @@ import java.util.Collection;
 public abstract class ParticleHushMixin {
 	@Inject(method = "sendParticles", at = @At("HEAD"), cancellable = true)
 	private static void bm$atHome(CommandSourceStack src, ParticleOptions what, Vec3 at, Vec3 spread, float speed, int count, boolean force, Collection<ServerPlayer> to, CallbackInfoReturnable<Integer> cir) {
+		// 8.3b: Petting / feeding heart particles must ALWAYS appear, even when ambient follower particles or room particles are hushed!
+		if (what == ParticleTypes.HEART) return;
 		Entity e = src.getEntity();
 		// 4.1d: Honor follower particle toggles (bm.fnop, bm.fnopp, bm.fnp_<key>) even when Life.speaking is true (e.g. max-bond wax_on sparkles)
 		if (e instanceof TamableAnimal f && Followers.isPackFollower(f) && f.getOwner() instanceof ServerPlayer op) {
