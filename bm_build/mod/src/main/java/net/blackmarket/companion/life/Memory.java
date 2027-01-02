@@ -20,9 +20,11 @@ final class Memory {
 		String here = p.level().dimension().identifier() + "|" + (p.getBlockX() >> 4) + "|" + (p.getBlockZ() >> 4);
 		for (Life.S st : crew) {
 			Bonds.Memo m = Bonds.of(p.getUUID(), st.r.key);
-			if (m.met < 0) { m.met = day; m.lastDay = day; }
+			if (m.met < 0) m.lastDay = day;
+			Bonds.noteMet(p.level().getServer(), m);
 			if (minute) {
 				gain(st, 1);
+				m.minutesTogether++;
 				m.spots.merge(here, 1, Integer::sum);
 				if (m.spots.size() > 64) trim(m.spots);
 			}
@@ -35,11 +37,12 @@ final class Memory {
 				m.lastSpot = here;
 			}
 			// the day you met, remembered
-			if (day != m.lastDay && pp.idleSince < Life.now - 60) {
-				long n = day - m.met;
+			long gDay = p.level().getServer().overworld().getGameTime() / 24000L;
+			if (gDay != m.lastDay && pp.idleSince < Life.now - 60) {
+				long n = Bonds.daysTogether(p.level().getServer(), m) - 1L;
 				if (n == 7 || n == 30 || n == 100 || n == 365 || (n > 100 && n % 100 == 0)) {
-					if (Life.say(st, "days", Map.of("days", Long.toString(n)), false)) { m.lastDay = day; Life.gesture(st.f, "cheer", 24, p.getId()); }
-				} else m.lastDay = day;
+					if (Life.say(st, "days", Map.of("days", Long.toString(n)), false)) { m.lastDay = gDay; Life.gesture(st.f, "cheer", 24, p.getId()); }
+				} else m.lastDay = gDay;
 			}
 		}
 	}

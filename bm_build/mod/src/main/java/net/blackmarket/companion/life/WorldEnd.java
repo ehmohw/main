@@ -289,8 +289,10 @@ public final class WorldEnd {
 		int aspect = 1; // 1=div, 2=twi, 3=drd
 		int tick;
 		int atkCd, stasisCd, eclipseCd, chatterCd = 420, atkAnim, castAnim, happyAnim;
+		int blinkTimer = 95, blinkTicks;
 		int lastSyncedState = -1;
 		String lastSyncedPal = "";
+		String lastSyncedExpr = "";
 		boolean walking;
 		PetState(UUID owner, float yaw, boolean roomHome) {
 			this.owner = owner; this.yaw = yaw; this.roomHome = roomHome;
@@ -848,9 +850,7 @@ public final class WorldEnd {
 			d.addTag("bm.wep_part");
 			d.addTag("bm.wep_" + role);
 			d.addTag("bm.weo_" + host.getId());
-			if ("halo".equals(role) || "head".equals(role)) {
-				((DisplayAccess) d).bm$setBrightness(new Brightness(14, 15));
-			}
+			// 8.2u: No fullbright override — let Minecraft directional shading sculpt cloth folds, cowl & antique bronze!
 			setSyncedItem(d, "bm:we_" + role + "_" + pal, roleId(role), stateBits);
 			Transformation tr = new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(scale, scale, scale), new Quaternionf());
 			((DisplayAccess) d).bm$setTransformation(tr);
@@ -869,12 +869,20 @@ public final class WorldEnd {
 		d.setItemStack(it);
 	}
 
-	private static void syncRigItems(ServerLevel sl, Map<String, UUID> parts, String pal, int stateBits) {
+	private static void syncRigItems(ServerLevel sl, Map<String, UUID> parts, String pal, int stateBits, String expr) {
 		for (String role : PART_ROLES) {
 			UUID id = parts.get(role);
 			if (id != null && sl.getEntity(id) instanceof Display.ItemDisplay d) {
-				setSyncedItem(d, "bm:we_" + role + "_" + pal, roleId(role), stateBits);
+				String modelId = "head".equals(role) ? ("bm:we_head_" + pal + expr) : ("bm:we_" + role + "_" + pal);
+				setSyncedItem(d, modelId, roleId(role), stateBits);
 			}
+		}
+	}
+
+	private static void syncHeadExpr(ServerLevel sl, Map<String, UUID> parts, String pal, int stateBits, String expr) {
+		UUID id = parts.get("head");
+		if (id != null && sl.getEntity(id) instanceof Display.ItemDisplay d) {
+			setSyncedItem(d, "bm:we_head_" + pal + expr, roleId("head"), stateBits);
 		}
 	}
 
@@ -897,7 +905,7 @@ public final class WorldEnd {
 			Entity e = level.getEntity(entry.getKey());
 			if (!(e instanceof Wolf w) || !w.isAlive()) continue;
 			PetState ps = entry.getValue();
-			double targetH = w.isOrderedToSit() ? 1.02 : 1.48;
+			double targetH = w.isOrderedToSit() ? 1.06 : 1.48;
 			ps.height += Math.clamp(targetH - ps.height, -0.018, 0.018);
 
 			float targetYaw = w.getYRot();
@@ -917,12 +925,12 @@ public final class WorldEnd {
 				if (!(level.getEntity(pe.getValue()) instanceof Display.ItemDisplay d)) continue;
 				double localL = 0, localU = ps.height, localF = 0;
 				switch (pe.getKey()) {
-					case "head"  -> { localU = ps.height + 0.78; localF =  0.00; }
-					case "halo"  -> { localU = ps.height + 0.96; localF = -0.58; }
-					case "wingr" -> { localL = -0.56; localU = ps.height + 0.34; localF = -0.44; }
-					case "wingl" -> { localL =  0.56; localU = ps.height + 0.34; localF = -0.44; }
-					case "armr"  -> { localL = -0.96; localU = ps.height + 0.08; localF =  0.22; }
-					case "arml"  -> { localL =  0.78; localU = ps.height + 0.10; localF =  0.26; }
+					case "head"  -> { localU = ps.height + 0.80; localF =  0.00; }
+					case "halo"  -> { localU = ps.height + 0.90; localF = -0.50; }
+					case "wingr" -> { localL = -0.44; localU = ps.height + 0.44; localF = -0.34; }
+					case "wingl" -> { localL =  0.44; localU = ps.height + 0.44; localF = -0.34; }
+					case "armr"  -> { localL = -0.54; localU = ps.height + 0.36; localF =  0.04; }
+					case "arml"  -> { localL =  0.54; localU = ps.height + 0.36; localF =  0.04; }
 					default -> {}
 				}
 				d.setPos(hx + lx * localL + fx * localF, hy + localU, hz + lz * localL + fz * localF);
@@ -1073,10 +1081,16 @@ public final class WorldEnd {
 					ps.aspect = aspect; ps.pal = pal;
 				}
 				if (ps.happyAnim > 0) ps.happyAnim--;
+				if (ps.blinkTicks > 0) ps.blinkTicks--;
+				else if (--ps.blinkTimer <= 0) { ps.blinkTicks = 4; ps.blinkTimer = 75 + ThreadLocalRandom.current().nextInt(70); }
+				String expr = ps.happyAnim > 0 ? "_happy" : (ps.blinkTicks > 0 ? "_blink" : "");
 				int stBits = (w.isOrderedToSit() ? ST_SIT : 0) | (ps.happyAnim > 0 ? ST_HAPPY : 0) | aspectBits(ps.aspect);
 				if (stBits != ps.lastSyncedState || !ps.pal.equals(ps.lastSyncedPal)) {
-					ps.lastSyncedState = stBits; ps.lastSyncedPal = ps.pal;
-					syncRigItems(sl, ps.parts, ps.pal, stBits);
+					ps.lastSyncedState = stBits; ps.lastSyncedPal = ps.pal; ps.lastSyncedExpr = expr;
+					syncRigItems(sl, ps.parts, ps.pal, stBits, expr);
+				} else if (!expr.equals(ps.lastSyncedExpr)) {
+					ps.lastSyncedExpr = expr;
+					syncHeadExpr(sl, ps.parts, ps.pal, stBits, expr);
 				}
 				continue;
 			}
@@ -1130,11 +1144,14 @@ public final class WorldEnd {
 				ensureHitbox(sl, w);
 				// Steady Tier III sustain (stronger out of combat, gentle in combat so Dread mobs don't chip it down)
 				if (w.getHealth() < w.getMaxHealth()) w.heal(w.getTarget() == null ? 3.5f : 1.5f);
-				// Bond XP growth over time
+				// Bond XP & Together-day growth over time
+				Bonds.Memo wm = Bonds.of(owner.getUUID(), KEY);
+				Bonds.noteMet(s, wm);
 				if (ps.tick % 1200 == 0) {
-					int before = Roster.bondLevel(Bonds.of(owner.getUUID(), KEY).pts);
+					wm.minutesTogether++;
+					int before = Roster.bondLevel(wm.pts);
 					Bonds.gain(owner.getUUID(), KEY, 8); Bonds.touch();
-					int after = Roster.bondLevel(Bonds.of(owner.getUUID(), KEY).pts);
+					int after = Roster.bondLevel(wm.pts);
 					if (after > before) {
 						owner.sendSystemMessage(Component.literal("Your bond with World's End is now level " + after + ".").withColor(COLOR));
 					}
@@ -1180,6 +1197,13 @@ public final class WorldEnd {
 				}
 			}
 
+			// Expressive mask states (blink, happy, fierce in combat/cast)
+			if (ps.blinkTicks > 0) ps.blinkTicks--;
+			else if (--ps.blinkTimer <= 0) { ps.blinkTicks = 4; ps.blinkTimer = 75 + ThreadLocalRandom.current().nextInt(70); }
+			String expr = ps.happyAnim > 0 ? "_happy"
+				: (ps.atkAnim > 0 || ps.castAnim > 0 || w.getTarget() != null ? "_fierce"
+				: (ps.blinkTicks > 0 ? "_blink" : ""));
+
 			// Sync animation state bits & palette to client displays
 			int stBits = (w.isOrderedToSit() ? ST_SIT : 0)
 				| (ps.walking ? ST_WALK : 0)
@@ -1188,8 +1212,11 @@ public final class WorldEnd {
 				| (ps.castAnim > 0 ? ST_CAST : 0)
 				| aspectBits(ps.aspect);
 			if (stBits != ps.lastSyncedState || !ps.pal.equals(ps.lastSyncedPal)) {
-				ps.lastSyncedState = stBits; ps.lastSyncedPal = ps.pal;
-				syncRigItems(sl, ps.parts, ps.pal, stBits);
+				ps.lastSyncedState = stBits; ps.lastSyncedPal = ps.pal; ps.lastSyncedExpr = expr;
+				syncRigItems(sl, ps.parts, ps.pal, stBits, expr);
+			} else if (!expr.equals(ps.lastSyncedExpr)) {
+				ps.lastSyncedExpr = expr;
+				syncHeadExpr(sl, ps.parts, ps.pal, stBits, expr);
 			}
 		}
 

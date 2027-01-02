@@ -109,7 +109,7 @@ public final class Dex {
 				c.putInt("lv", Roster.bondLevel(pts)); c.putInt("max", Roster.bondMaxLevel()); c.putFloat("pr", Roster.bondProgress(pts)); c.putString("bn", Roster.bondName(pts));
 				c.putInt("hon", "worldsend".equals(k) ? 3 : (lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0));
 				if (m != null) {
-					if (m.met >= 0) c.putInt("days", (int) Math.max(1, day - m.met + 1));
+					if (m.met >= 0 || m.metGameDay >= 0 || m.minutesTogether > 0 || m.pts > 0) c.putInt("days", Bonds.daysTogether(s, m));
 					c.putInt("pets", m.pets); c.putInt("places", m.places.size()); c.putInt("wishes", m.wishes); c.putBoolean("kin", m.kindred);
 					String fav = net.blackmarket.companion.life.Hearts.favourite(k);
 					if (m.foundFavFood && fav != null) c.putString("fav", fav);

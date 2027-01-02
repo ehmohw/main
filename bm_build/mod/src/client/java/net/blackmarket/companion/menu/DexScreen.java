@@ -40,7 +40,7 @@ import java.util.Map;
  * are getting on. Someone you haven't met is a question mark and a hint where to look. Arrows or the wheel go from one to the next.
  */
 public class DexScreen extends Screen {
-	record One(int no, String key, String name, int col, String kind, String entry, String hint, JsonArray parts, JsonArray shinyParts) {}
+	record One(int no, String key, String name, int col, String kind, String entry, String hint, JsonArray parts, JsonArray shinyParts, float fitCx, float fitCy, float fitCz, float fitTall) {}
 	private static List<One> all;
 	private final Map<String, CompoundTag> mine = new HashMap<>();
 	private final Map<String, List<Entity>> models = new HashMap<>();
@@ -62,7 +62,26 @@ public class DexScreen extends Screen {
 		try (var in = new InputStreamReader(DexScreen.class.getResourceAsStream("/assets/bmcompanion/dex.json"), StandardCharsets.UTF_8)) {
 			for (var e : JsonParser.parseReader(in).getAsJsonArray()) {
 				JsonObject o = e.getAsJsonObject();
-				l.add(new One(l.size() + 1, o.get("k").getAsString(), o.get("n").getAsString(), Integer.parseInt(o.get("c").getAsString().replace("#", ""), 16), o.get("kind").getAsString(), o.get("e").getAsString(), o.get("h").getAsString(), o.getAsJsonArray("p"), o.has("sp") ? o.getAsJsonArray("sp") : null));
+				JsonArray p = o.getAsJsonArray("p");
+				float cx = 0f, cy = 0.72f, cz = 0f, tall = 1.62f;
+				if (o.has("fit")) {
+					JsonArray fit = o.getAsJsonArray("fit");
+					cx = fit.get(0).getAsFloat(); cy = fit.get(1).getAsFloat(); cz = fit.get(2).getAsFloat(); tall = fit.get(3).getAsFloat();
+				} else if (p != null && !p.isEmpty()) {
+					float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f, z0 = 1e9f, z1 = -1e9f;
+					for (var pe : p) {
+						JsonObject po = pe.getAsJsonObject();
+						JsonArray t = po.getAsJsonArray("t"), s = po.getAsJsonArray("s");
+						float tx = t.get(0).getAsFloat(), ty = t.get(1).getAsFloat(), tz = t.get(2).getAsFloat();
+						float sx = Math.abs(s.get(0).getAsFloat()) * 0.45f, sy = Math.abs(s.get(1).getAsFloat()) * 0.45f, sz = Math.abs(s.get(2).getAsFloat()) * 0.45f;
+						x0 = Math.min(x0, tx - sx); x1 = Math.max(x1, tx + sx);
+						y0 = Math.min(y0, ty - sy); y1 = Math.max(y1, ty + sy);
+						z0 = Math.min(z0, tz - sz); z1 = Math.max(z1, tz + sz);
+					}
+					cx = (x0 + x1) * 0.5f; cy = (y0 + y1) * 0.5f; cz = (z0 + z1) * 0.5f;
+					tall = Math.max(1.25f, Math.max(y1 - y0, Math.max(x1 - x0, z1 - z0)) * 1.24f);
+				}
+				l.add(new One(l.size() + 1, o.get("k").getAsString(), o.get("n").getAsString(), Integer.parseInt(o.get("c").getAsString().replace("#", ""), 16), o.get("kind").getAsString(), o.get("e").getAsString(), o.get("h").getAsString(), p, o.has("sp") ? o.getAsJsonArray("sp") : null, cx, cy, cz, tall));
 			}
 		} catch (Exception e) { org.slf4j.LoggerFactory.getLogger("bmcompanion").warn("the Follower Dex didn't read", e); }
 		return all = l;
@@ -109,7 +128,13 @@ public class DexScreen extends Screen {
 				JsonObject p = e.getAsJsonObject();
 				try {
 					CompoundTag t = new CompoundTag(), tr = new CompoundTag(), it = new CompoundTag(), co = new CompoundTag(), br = new CompoundTag();
-					tr.put("translation", floats(p.getAsJsonArray("t"))); tr.put("left_rotation", floats(p.getAsJsonArray("l"))); tr.put("scale", floats(p.getAsJsonArray("s"))); tr.put("right_rotation", floats(p.getAsJsonArray("r")));
+					// 8.2u: Shift horizontally by (-fitCx, 0, -fitCz) so every follower spins around its true visual center!
+					JsonArray tv = p.getAsJsonArray("t");
+					ListTag shifted = new ListTag();
+					shifted.add(FloatTag.valueOf(tv.get(0).getAsFloat() - o.fitCx));
+					shifted.add(FloatTag.valueOf(tv.get(1).getAsFloat()));
+					shifted.add(FloatTag.valueOf(tv.get(2).getAsFloat() - o.fitCz));
+					tr.put("translation", shifted); tr.put("left_rotation", floats(p.getAsJsonArray("l"))); tr.put("scale", floats(p.getAsJsonArray("s"))); tr.put("right_rotation", floats(p.getAsJsonArray("r")));
 					co.putString("minecraft:item_model", p.get("m").getAsString());
 					it.putString("id", "minecraft:paper"); it.putInt("count", 1); it.put("components", co);
 					br.putInt("block", 15); br.putInt("sky", 15);
@@ -188,7 +213,7 @@ public class DexScreen extends Screen {
 			boolean canShiny = c.getBooleanOr("sh", false) && o.shinyParts != null && !o.shinyParts.isEmpty();
 			boolean showSh = canShiny && shinyView;
 			Pixel.rect(g, rx + 8, mb - 9, mid - 8, mb - 7, showSh ? 0x60FFE066 : 0x50000000);
-			FollowerPreview.still(g, model(o, showSh), rx + 1, top + 1, mid - 1, mb - 1, turn, 0.72f, 1.62f / zoom);
+			FollowerPreview.still(g, model(o, showSh), rx + 1, top + 1, mid - 1, mb - 1, turn, o.fitCy, o.fitTall / zoom);
 			if (canShiny) {
 				shBtnW = 46; shBtnH = 13; shBtnX = mid - shBtnW - 3; shBtnY = mb - shBtnH - 3; shBtnShown = true;
 				boolean shHov = mx >= shBtnX && mx < shBtnX + shBtnW && my >= shBtnY && my < shBtnY + shBtnH;

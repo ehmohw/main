@@ -26,6 +26,8 @@ public final class Bonds {
 	public static final class Memo {
 		public int pts;
 		public long met = -1;                  // (the world's day you met, as the mod first saw you together)
+		public long metGameDay = -1;           // (8.2u: monotonic overworld gameTime/24000 day you met — immune to /time set!)
+		public int minutesTogether;            // (8.2u: cumulative real minutes spent out together)
 		public long lastDay = -1;              // (the day its anniversary line was last said)
 		public transient long lastBedSay = -1;         // (3.5t: the night it last said good night)
 		public long lastFedDay = -1;           // (3.5o: in-game day last fed — 1 meal per in-game day)
@@ -68,7 +70,26 @@ public final class Bonds {
 				if (m != null) {
 					data = m;
 					// 4.1d: Grandfather existing Level 6 Kindred players so they never lose their Matching Cosmetic
-					for (var perPlayer : data.values()) if (perPlayer != null) for (Memo memo : perPlayer.values()) if (memo != null && memo.kindred && !memo.cosmetic) { memo.cosmetic = true; dirty = true; }
+					// 8.2u: Backfill minutesTogether from accumulated spots so long-time followers never drop back to "1 day"
+					long gDay = s.overworld().getGameTime() / 24000L;
+					long cDay = s.overworld().getDefaultClockTime() / 24000L;
+					for (var perPlayer : data.values()) if (perPlayer != null) for (Memo memo : perPlayer.values()) {
+						if (memo == null) continue;
+						if (memo.kindred && !memo.cosmetic) { memo.cosmetic = true; dirty = true; }
+						if (memo.minutesTogether <= 0 && memo.spots != null && !memo.spots.isEmpty()) {
+							int sum = 0; for (int v : memo.spots.values()) sum += Math.max(0, v);
+							if (sum > 0) { memo.minutesTogether = sum; dirty = true; }
+						}
+						if (memo.metGameDay < 0 && (memo.met >= 0 || memo.minutesTogether > 0 || memo.pts > 0)) {
+							long elapsed = 0;
+							if (memo.met >= 0 && cDay >= memo.met) elapsed = Math.max(elapsed, cDay - memo.met);
+							if (memo.minutesTogether > 0) elapsed = Math.max(elapsed, memo.minutesTogether / 20L);
+							if (memo.pets >= 20) elapsed = Math.max(elapsed, memo.pets / 15L);
+							memo.metGameDay = Math.max(0L, gDay - elapsed);
+							if (memo.met > cDay) memo.met = Math.max(0L, cDay - elapsed);
+							dirty = true;
+						}
+					}
 				}
 			}
 		} catch (Exception e) {
@@ -109,6 +130,44 @@ public final class Bonds {
 		String best = null; int n = 0;
 		for (var e : m.gifts.entrySet()) if (e.getValue() > n) { n = e.getValue(); best = e.getKey(); }
 		return best;
+	}
+
+	/** 8.2u: Ensures met / metGameDay are stamped and heals clock-day rollbacks from /time set. */
+	public static void noteMet(MinecraftServer s, Memo m) {
+		if (s == null || m == null) return;
+		long cDay = s.overworld().getDefaultClockTime() / 24000L;
+		long gDay = s.overworld().getGameTime() / 24000L;
+		boolean changed = false;
+		if (m.met < 0) { m.met = cDay; changed = true; }
+		if (m.metGameDay < 0) {
+			long elapsed = 0;
+			if (cDay >= m.met) elapsed = Math.max(elapsed, cDay - m.met);
+			if (m.minutesTogether > 0) elapsed = Math.max(elapsed, m.minutesTogether / 20L);
+			m.metGameDay = Math.max(0L, gDay - elapsed);
+			changed = true;
+		}
+		if (m.met > cDay) {
+			long monoElapsed = Math.max(0L, gDay - m.metGameDay);
+			m.met = Math.max(0L, cDay - monoElapsed);
+			changed = true;
+		}
+		if (changed) touch();
+	}
+
+	/** 8.2u: Accurate "Together" days that never get stuck at 1 day after /time set or sleep skips. */
+	public static int daysTogether(MinecraftServer s, Memo m) {
+		if (m == null || s == null) return 1;
+		long cDay = s.overworld().getDefaultClockTime() / 24000L;
+		long gDay = s.overworld().getGameTime() / 24000L;
+		long byClock = (m.met >= 0 && cDay >= m.met) ? (cDay - m.met + 1L) : 1L;
+		long byMono = (m.metGameDay >= 0 && gDay >= m.metGameDay) ? (gDay - m.metGameDay + 1L) : 1L;
+		long mins = m.minutesTogether;
+		if (mins <= 0 && m.spots != null && !m.spots.isEmpty()) {
+			for (int v : m.spots.values()) mins += Math.max(0, v);
+		}
+		long byMins = (mins / 20L) + 1L;
+		long best = Math.max(byClock, Math.max(byMono, byMins));
+		return (int) Math.min(Integer.MAX_VALUE, Math.max(1L, best));
 	}
 
 	/** its favourite place with you: the square you've stood about in longest (5 minutes at least), or null */

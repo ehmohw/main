@@ -171,14 +171,14 @@ public final class WorldEndAnim {
 					.translate(0f, hover, 0f)
 					.rotate(new Quaternionf().rotateY(swingY).rotateX(swingX).rotateZ(swingZ));
 			}
-			case 7 -> { // Left arm + Astral Hourglass
+			case 7 -> { // Left arm + Refined Lantern Astral Hourglass (8.2u: graceful lift/tilt without twisting the shoulder 360°)
 				float liftX = cast
-					? -62f * D
-					: sit ? -24f * D : happy ? -38f * D + 10f * D * (float) Math.sin(t * 0.32f) : -12f * D + 5f * D * (float) Math.sin(t * 0.10f);
-				float spinY = (cast || happy) ? (t * 0.22f) : (0.12f * (float) Math.sin(t * 0.08f));
+					? -36f * D + 6f * D * (float) Math.sin(t * 0.35f)
+					: sit ? -18f * D : happy ? -28f * D + 8f * D * (float) Math.sin(t * 0.32f) : -8f * D + 4f * D * (float) Math.sin(t * 0.10f);
+				float tiltZ = (cast || happy) ? (-10f * D + 6f * D * (float) Math.cos(t * 0.25f)) : (-6f * D + 2.5f * D * (float) Math.cos(t * 0.08f));
 				yield new Matrix4f()
-					.translate(0f, hover + (cast ? 0.12f : 0f), 0f)
-					.rotate(new Quaternionf().rotateX(liftX).rotateY(spinY));
+					.translate(0f, hover + (cast ? 0.08f : 0f), 0f)
+					.rotate(new Quaternionf().rotateX(liftX).rotateZ(tiltZ));
 			}
 			default -> null;
 		};

@@ -276,7 +276,10 @@ public final class OwnShadow {
 	private static boolean whisper(Own o, String key) { boolean s = Words.say(o.p, o.w, Dangers.word(KEY, key), key.equals("sh.idle") ? Chatter.Kind.IDLE : Chatter.Kind.REACT, "", ""); if (s) SAID.put(o.p.getUUID(), Life.now); return s; }
 	/** (once a second) */
 	private static void follower(Own o, boolean lit) {
-		glad(o); ServerPlayer p = o.p; int m = Math.clamp(ChaosGem.score(p.level().getServer(), p, "bm.fmode"), 0, 2); ChaosGem.setScore(p.level().getServer(), o.w, "bm.fmode", m); o.mode = m; if (Life.now % 1200 < 20) closer(o, 6);
+		glad(o); ServerPlayer p = o.p; var srv = p.level().getServer();
+		Bonds.Memo sm = Bonds.of(p.getUUID(), KEY); Bonds.noteMet(srv, sm);
+		int m = Math.clamp(ChaosGem.score(srv, p, "bm.fmode"), 0, 2); ChaosGem.setScore(srv, o.w, "bm.fmode", m); o.mode = m;
+		if (Life.now % 1200 < 20) { sm.minutesTogether++; closer(o, 6); }
 		LivingEntity t = o.w.getTarget(); if (o.prey != null && !o.prey.isAlive()) { closer(o, 4); if (Rooms.rnd(4) == 0) whisper(o, "sh.kill"); } o.prey = t; if (Life.now - SAID.getOrDefault(p.getUUID(), -9999) < 1200 || Chatter.hushed(p)) return;
 		if (p.getHealth() < p.getMaxHealth() * .3f) whisper(o, "sh.low"); else if (t == null && Rooms.rnd(60) == 0) whisper(o, lit && Rooms.rnd(2) == 0 ? "sh.lit" : "sh.idle");
 	}

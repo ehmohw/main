@@ -788,7 +788,10 @@ public final class Hearts {
 		Life.S best = null; String bf = null; int n = FRIENDS - 1;
 		for (String o : ALL.keySet()) if (!o.equals(key)) { int k = friends(p, key, o) ; if (Bonds.peek(p.getUUID(), pair(key, o)) != null && k > n) { n = k; bf = o; } }
 		MutableComponent s = t("Feeling ", 0xAAAAAA).append(t(mood, me.mood <= -30 ? 0x8AB0FF : me.mood >= 45 ? 0xFFE066 : 0xFFFFFF)).append(t(".  Bond: ", 0xAAAAAA)).append(t(Roster.bondName(me.pts), 0x7AFF7A));
-		if (me.met >= 0) s.append(t("  -  " + Math.max(1, today - me.met + 1) + " days together", 0xAAAAAA));
+		if (me.met >= 0 || me.metGameDay >= 0 || me.minutesTogether > 0 || me.pts > 0) {
+			int dTogether = Bonds.daysTogether(p.level().getServer(), me);
+			s.append(t("  -  " + dTogether + (dTogether == 1 ? " day together" : " days together"), 0xAAAAAA));
+		}
 		body.add(s);
 		if (Ties.why(p.getUUID(), key) != null) { String y = Ties.why(p.getUUID(), key); body.add(t(Character.toUpperCase(y.charAt(0)) + y.substring(1) + ".", 0xE8DCC8)); }
 		if (Ties.cross(p.getUUID(), key) != null) body.add(t("Not speaking to " + Ties.name(Ties.cross(p.getUUID(), key)) + " just now. It'll pass.", 0xE09060));

@@ -381,10 +381,12 @@ public final class OwnElite {
 	private static void follower(Own o) {
 		ServerPlayer p = o.p;
 		MinecraftServer s = p.level().getServer();
+		Bonds.Memo em = Bonds.of(p.getUUID(), KEY);
+		Bonds.noteMet(s, em);
 		int m = Math.clamp(ChaosGem.score(s, p, "bm.fmode"), 0, 2);
 		ChaosGem.setScore(s, o.w, "bm.fmode", m);
 		o.mode = m;
-		if (Life.now % 1200 < 20) closer(o, 6);
+		if (Life.now % 1200 < 20) { em.minutesTogether++; closer(o, 6); }
 		LivingEntity t = o.w.getTarget();
 		if (o.prey != null && !o.prey.isAlive()) closer(o, 4);
 		o.prey = t;
