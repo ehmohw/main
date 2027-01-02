@@ -81,6 +81,17 @@ public final class Bond100 {
 		DEFS.put("bones", new Def("Ossuary Whistle", "bm:hl_bones", 0xECE4D0, "(only good boys can hear it.)", "Right-click: call a Bone Hound to fight beside you for 45 seconds."));
 		DEFS.put("kettle", new Def("Endless Campfire Pot", "bm:hl_kettle", 0xFFB06A, "It's NEVER all gone!", "Right-click the ground: set up a campfire for 5 minutes. Once a day, it heals everyone near it."));
 		DEFS.put("pistachio", new Def("Bottomless Berry Basket", "bm:hl_pistachio", 0xFF7A8A, "I've popped a few more in. I do hope that's all right.", "Eat: sweet berries, very quickly. Never runs out."));
+		// 8.3k: Full Claude-parity Bond 100 Heirlooms for all 10 new Legendary & Mythical followers
+		DEFS.put("worldsend", new Def("Hourglass of the Eleventh Hour", "bm:hl_worldsend", 0xE8D48C, "Keep one extra chime in your pocket, mortal.", "Right-click: freeze nearby monsters in temporal stasis for 6s and restore 4 hearts."));
+		DEFS.put("maw", new Def("Phantom Ship's Anchor", "bm:hl_maw", 0x4AD4F0, "Drop anchor anywhere, Captain—even on dry land!", "Right-click: crash a phantom anchor ahead, dragging foes together and granting ocean vigor."));
+		DEFS.put("starmage", new Def("Constellation Grimoire", "bm:hl_starmage", 0xC8A8FF, "Heehee! I drew little stars in all the margins!", "Right-click: weave a starlight dome that cleanses dark debuffs, heals, and zaps nearby monsters."));
+		DEFS.put("pipshark", new Def("Tide-Caller's Tooth", "bm:hl_pipshark", 0x4AB8E8, "(one sharp gleaming tooth—the whole school answers!)", "Right-click: launch a rushing school of shimmering pipsharks forward and surge ahead with speed."));
+		DEFS.put("chubby", new Def("Starlight Snowglobe", "bm:hl_chubby", 0xC8F0FF, "Shake well for instant winter spirit, pal!", "Right-click: conjure a swirling frost chime that slows monsters and heals nearby allies."));
+		DEFS.put("creeper", new Def("Polite Detonator", "bm:hl_creeper", 0x5CE86A, "All the dignity of a blast, none of the property damage.", "Right-click: unleash a refined emerald blast where you look that launches foes without breaking blocks."));
+		DEFS.put("weevil", new Def("Orchard Flute", "bm:hl_weevil", 0xE8A84A, "¡Música para las frutas, amigo!", "Right-click: play a lively orchard melody that ripens crops & saplings within 8 blocks and heals pets."));
+		DEFS.put("bloop", new Def("Abyssal Conch", "bm:hl_bloop", 0x3AD8E8, "(BWOOOOMP! The deep sea answers!)", "Right-click: emit a bioluminescent sonar pulse revealing nearby creatures and knocking back hostiles."));
+		DEFS.put("kitsy", new Def("Seasonal Earth Prism", "bm:hl_kitsy", 0xFFB07A, "All four seasons humming in the palm of your hand~", "Right-click: unleash the active season's blessing (Spring, Summer, Autumn, Winter). Sneak + right-click: switch season."));
+		DEFS.put("brasswork", new Def("Grand Regulator Key", "bm:hl_brasswork", 0xE8C05A, "WIND CLOCKWISE FOR MAXIMUM OPERATIONAL EFFICIENCY.", "Right-click: overclock yourself and nearby followers with Haste II, Speed II, and Strength I for 20s."));
 	}
 	public static final java.util.Set<String> KEYS = new java.util.LinkedHashSet<>(DEFS.keySet());
 	static { KEYS.add("chef"); }

@@ -56,15 +56,19 @@ public final class Match {
 		var ops = RegistryOps.create(NbtOps.INSTANCE, p.level().getServer().registryAccess());
 		for (Piece x : ALL.values()) {
 			if (!has(p, x.key)) continue;
-			Roster.F r = Roster.get(x.key); if (r == null) continue;
+			Roster.F r = Roster.get(x.key);
+			var ci = r == null ? net.blackmarket.companion.body.Crew.named(x.key) : null;
+			if (r == null && ci == null) continue;
+			String rName = r != null ? r.name : ci.name();
+			int rCol = r != null ? r.col : ci.color();
 			ItemStack it = new ItemStack(Items.PAPER);
 			it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "match_" + x.key));
-			it.set(DataComponents.ITEM_NAME, Component.literal(x.name).withStyle(Style.EMPTY.withColor(r.col)));
+			it.set(DataComponents.ITEM_NAME, Component.literal(x.name).withStyle(Style.EMPTY.withColor(rCol)));
 			Style grey = Style.EMPTY.withColor(0xC8B8A0).withItalic(false);
-			it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("One of " + (r.name.endsWith("s") ? r.name + "'" : r.name + "'s") + ", for you.").withStyle(grey),
+			it.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("One of " + (rName.endsWith("s") ? rName + "'" : rName + "'s") + ", for you.").withStyle(grey),
 				Component.literal("Worn on your " + x.place + ", over any armor.").withStyle(grey), Component.literal("With them out, you both glimmer.").withStyle(grey))));
 			CompoundTag c = new CompoundTag();
-			c.putString("iid", "match_" + x.key); c.putString("cat", "match"); c.putString("name", x.name); c.putInt("col", r.col); c.putInt("n", 1);
+			c.putString("iid", "match_" + x.key); c.putString("cat", "match"); c.putString("name", x.name); c.putInt("col", rCol); c.putInt("n", 1);
 			c.putString("kind", "worn"); c.putBoolean("use", true); c.putBoolean("on", on(p, x.key));
 			ItemStack.CODEC.encodeStart(ops, it).result().ifPresent(t -> c.put("item", t));
 			list.add(c);
@@ -106,9 +110,19 @@ public final class Match {
 			if (Life.now / 20 % 3 != 0 || p.isSpectator() || p.isInvisible()) continue;
 			for (String k : worn(p)) {
 				Life.S st = out(p, k);
-				if (st == null || st.lying != 0) continue;
-				int c = st.r.col; String dust = String.format(Locale.ROOT, "particle minecraft:dust{color:[%.2f,%.2f,%.2f],scale:0.5} ", (0.4 + 0.6 * (c >> 16 & 255) / 255), (0.4 + 0.6 * (c >> 8 & 255) / 255), (0.4 + 0.6 * (c & 255) / 255));
-				Life.at(p, dust + "~ ~1.5 ~ 0.3 0.4 0.3 0 2"); Life.at(st.f, dust + String.format(Locale.ROOT, "~ ~%.2f ~ 0.3 0.4 0.3 0 2", st.f.getBbHeight() * 0.8));
+				if (st != null && st.lying == 0) {
+					int c = st.r.col; String dust = String.format(Locale.ROOT, "particle minecraft:dust{color:[%.2f,%.2f,%.2f],scale:0.5} ", (0.4 + 0.6 * (c >> 16 & 255) / 255), (0.4 + 0.6 * (c >> 8 & 255) / 255), (0.4 + 0.6 * (c & 255) / 255));
+					Life.at(p, dust + "~ ~1.5 ~ 0.3 0.4 0.3 0 2"); Life.at(st.f, dust + String.format(Locale.ROOT, "~ ~%.2f ~ 0.3 0.4 0.3 0 2", st.f.getBbHeight() * 0.8));
+				} else if (st == null) {
+					for (var f : net.blackmarket.companion.body.Crew.mine(p, 24)) {
+						var ci = net.blackmarket.companion.body.Crew.info(f);
+						if (ci != null && ci.key().equals(k) && f.isAlive()) {
+							int c = ci.color(); String dust = String.format(Locale.ROOT, "particle minecraft:dust{color:[%.2f,%.2f,%.2f],scale:0.5} ", (0.4 + 0.6 * (c >> 16 & 255) / 255), (0.4 + 0.6 * (c >> 8 & 255) / 255), (0.4 + 0.6 * (c & 255) / 255));
+							Life.at(p, dust + "~ ~1.5 ~ 0.3 0.4 0.3 0 2"); Life.at(f, dust + String.format(Locale.ROOT, "~ ~%.2f ~ 0.3 0.4 0.3 0 2", f.getBbHeight() * 0.8));
+							break;
+						}
+					}
+				}
 			}
 		}
 		for (Life.S st : Life.STATES.values()) {

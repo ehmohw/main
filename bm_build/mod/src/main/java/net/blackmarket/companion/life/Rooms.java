@@ -152,7 +152,7 @@ public final class Rooms {
 			if (l.startsWith("@")) { who = l.substring(1).trim(); continue; }
 			Matcher m = own.matcher(l);
 			var item = m.matches() ? BuiltInRegistries.ITEM.getOptional(Identifier.withDefaultNamespace(m.group(2))) : Optional.<net.minecraft.world.item.Item>empty();
-			if (item.isPresent()) THINGS.get(who).add(new Thing(item.get(), m.group(5), m.group(6), switch (m.group(1)) { case "wear" -> 'w'; case "show" -> 's'; default -> 'b'; }, m.group(3) == null ? -1 : Integer.parseInt(m.group(3), 16), m.group(4)));
+			if (item.isPresent()) THINGS.computeIfAbsent(who, k -> new ArrayList<>()).add(new Thing(item.get(), m.group(5), m.group(6), switch (m.group(1)) { case "wear" -> 'w'; case "show" -> 's'; default -> 'b'; }, m.group(3) == null ? -1 : Integer.parseInt(m.group(3), 16), m.group(4)));
 			else net.blackmarket.companion.BMCompanion.LOG.warn("Black Market: {}: {}", file, l);
 		}
 		for (String l : Words.lines("treats.txt")) { String[] w = l.split(" \\| "); TREATS.put(w[0].trim(), new String[][] { w[1].trim().split(" "), w[2].trim().split(" ") }); }

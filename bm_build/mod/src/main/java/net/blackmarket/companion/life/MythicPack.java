@@ -230,6 +230,32 @@ public final class MythicPack {
 	// ================================================================ PUBLIC API
 	public static boolean owns(ServerPlayer p, String key) { return p != null && of(p, key).owned; }
 	public static boolean hasShiny(ServerPlayer p, String key) { return p != null && of(p, key).shinyOwned; }
+	public static boolean unlockShiny(ServerPlayer p, String key) {
+		if (p == null || !BY_KEY.containsKey(key)) return false;
+		Profile pr = of(p, key);
+		if (pr.shinyOwned) return false;
+		pr.shinyOwned = true; pr.shinyOn = true; touch();
+		return true;
+	}
+
+	/** 8.3k: Chibi / Golden Doll item for #85-#88 (weevil, bloop, kitsy, brasswork). */
+	public static ItemStack dollItem(String key, boolean golden) {
+		Spec sp = BY_KEY.get(key);
+		if (sp == null) return ItemStack.EMPTY;
+		String id = (golden ? "gold_doll_" : "doll_") + key;
+		ItemStack it = new ItemStack(Items.PAPER);
+		it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", id));
+		it.set(DataComponents.CUSTOM_NAME, Component.literal((golden ? "Golden " : "") + sp.name + " Doll").withStyle(s -> s.withColor(golden ? 0xFFD84A : sp.color).withBold(true).withItalic(false)));
+		it.set(DataComponents.MAX_STACK_SIZE, 1);
+		if (golden) it.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+		it.set(DataComponents.LORE, new ItemLore(List.of(
+			Component.literal(golden ? "A gleaming golden keepsake of " + sp.name + "." : "A chibi keepsake of " + sp.name + ".").withStyle(s -> s.withColor(0xD8D0E4).withItalic(true))
+		)));
+		CompoundTag t = new CompoundTag();
+		t.putString("bm", id);
+		it.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
+		return it;
+	}
 	public static boolean isPacked(ServerPlayer p, String key) { return p != null && of(p, key).packed; }
 	public static boolean isOut(ServerPlayer p, String key) { return findActivePet(p, key) != null; }
 
@@ -464,10 +490,7 @@ public final class MythicPack {
 		if (!hasRoom(p, sp)) return false;
 		KeepUp.cancel(p, sp.key);
 		Profile pr = of(p, sp.key);
-		if (!pr.shinyOwned && ThreadLocalRandom.current().nextInt(100) == 0) {
-			pr.shinyOwned = true; pr.shinyOn = true; touch();
-			p.sendSystemMessage(txt("\u2726 SHINY UNLOCKED!! " + sp.name + " shimmered into its rare Shiny form!", 0xFFE680, true));
-		}
+		// 8.3k: Old 1-in-100 on-summon shiny roll retired — unlocked via Shiny Charm!
 
 		Wolf w = EntityTypes.WOLF.create(lv, EntitySpawnReason.EVENT);
 		if (w == null) return false;
@@ -1217,52 +1240,9 @@ public final class MythicPack {
 	// ================================================================ HARD KAIJU-CALIBER MULTI-STEP TRIALS
 	private static void checkWildTriggers(ServerPlayer p) {
 		if (!(p.level() instanceof ServerLevel lv) || !lv.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) return;
-		String bio = lv.getBiome(p.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
 		long now = lv.getGameTime();
-		long tod = lv.getDefaultClockTime() % 24000L;
-
-		// 1. #87 Kitsy — 4-Biome Shrine Pilgrimage tracker (persisted!)
-		if (!owns(p, KEY_KITSY) && !WILD.containsKey(p.getUUID() + ":" + KEY_KITSY)) {
-			ItemStack mh = p.getMainHandItem();
-			if (mh.is(Items.SWEET_BERRIES) || mh.is(Items.AMETHYST_SHARD) || mh.is(Items.LANTERN)) {
-				int sBit = 1 << (detectSeason(lv, p.blockPosition()) - 1);
-				Profile kpr = of(p, KEY_KITSY);
-				if ((kpr.kitsySeasonsMask & sBit) == 0) {
-					kpr.kitsySeasonsMask |= sBit; touch();
-					int done = Integer.bitCount(kpr.kitsySeasonsMask);
-					lv.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 1.1f + done * 0.12f);
-					p.sendSystemMessage(txt("\u2726 Kitsie's Four-Season Pilgrimage: ", KITSY.color, true)
-						.append(txt("Season attuned! (" + done + "/4 biome seasons completed" + (done == 4 ? " — Kitsie's Seasonal Earth Gem Shrine manifests!!" : ")"), 0xFFE8F4, false)));
-				}
-				if (kpr.kitsySeasonsMask == 0xF && now >= WILD_CD.getOrDefault(p.getUUID() + ":" + KEY_KITSY, 0L)) {
-					spawnWildTrial(p, KITSY);
-				}
-			}
-		}
-
-		// 2. #85 Senor Weevil — requires Pale Dryad (out or at home) + fruit held in Pale Garden / Forest / Cherry / Meadow!
-		if (!owns(p, KEY_WEEVIL) && !WILD.containsKey(p.getUUID() + ":" + KEY_WEEVIL) && now >= WILD_CD.getOrDefault(p.getUUID() + ":" + KEY_WEEVIL, 0L)) {
-			boolean hasDryad = Crew.mine(p, 24).stream().anyMatch(f -> f.entityTags().contains("bm.pdpet") || f.getName().getString().toLowerCase(Locale.ROOT).contains("dryad"))
-				|| Rooms.LIVE.values().stream().anyMatch(l -> l.r.owner.equals(p.getStringUUID()) && l.r.key.equals("dryad"));
-			boolean orchard = bio.contains("pale") || bio.contains("forest") || bio.contains("cherry") || bio.contains("meadow");
-			ItemStack mh = p.getMainHandItem();
-			boolean fruit = mh.is(Items.APPLE) || mh.is(Items.GOLDEN_APPLE) || mh.is(Items.SWEET_BERRIES) || mh.is(Items.GLOW_BERRIES) || mh.is(Items.MELON_SLICE);
-			if (hasDryad && orchard && fruit && ThreadLocalRandom.current().nextInt(10) == 0) {
-				spawnWildTrial(p, WEEVIL);
-			}
-		}
-
-		// 3. #86 The Bloop — Deep Ocean + night/rain + holding Nautilus Shell or Heart of the Sea!
-		if (!owns(p, KEY_BLOOP) && !WILD.containsKey(p.getUUID() + ":" + KEY_BLOOP) && now >= WILD_CD.getOrDefault(p.getUUID() + ":" + KEY_BLOOP, 0L)) {
-			boolean deep = bio.contains("deep") && bio.contains("ocean");
-			boolean darkSea = lv.isRaining() || tod >= 13000L;
-			ItemStack mh = p.getMainHandItem();
-			if (deep && darkSea && (mh.is(Items.NAUTILUS_SHELL) || mh.is(Items.HEART_OF_THE_SEA)) && ThreadLocalRandom.current().nextInt(10) == 0) {
-				spawnWildTrial(p, BLOOP);
-			}
-		}
-
-		// 4. #88 Aurelius-IX — requires Vivienne Vault (bm.vvmet + out/at home) + holding Clock / Gold Block!
+		// 8.3k: Senor Weevil, The Bloop, and Kitsie now trigger via unique physical Minecraft world quests in LegendQuests!
+		// #88 Aurelius-IX (Steampunk) stays as-is per user request!
 		if (!owns(p, KEY_BRASS) && !WILD.containsKey(p.getUUID() + ":" + KEY_BRASS) && now >= WILD_CD.getOrDefault(p.getUUID() + ":" + KEY_BRASS, 0L)) {
 			boolean hasVivi = p.entityTags().contains("bm.vvmet") && (
 				Crew.mine(p, 24).stream().anyMatch(f -> f.entityTags().contains("bm.vvpet"))

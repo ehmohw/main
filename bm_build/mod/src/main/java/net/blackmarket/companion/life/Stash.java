@@ -30,9 +30,9 @@ public final class Stash {
 	private Stash() {}
 	private static final class One { int n; JsonElement item; }
 	private static Map<String, Map<String, One>> data = new HashMap<>(); private static MinecraftServer from; private static Path file;
-	private static final Set<String> MORE = Set.of("ethereal_gem", "scorching_heart", "wraithfire_heart", "power_cell", "shadow_essence", "vorn_dna", "dread_token", "gem_fire", "gem_water", "gem_poison", "gem_earth", "gem_electric", "gem_rock", "gem_air", "gem_grass", "gem_ice");
+	private static final Set<String> MORE = Set.of("ethereal_gem", "scorching_heart", "wraithfire_heart", "power_cell", "shadow_essence", "vorn_dna", "dread_token", "shiny_charm", "gem_fire", "gem_water", "gem_poison", "gem_earth", "gem_electric", "gem_rock", "gem_air", "gem_grass", "gem_ice");
 	/** ours alone: the pack has no place for them */
-	public static final Map<String, String> OWN = new LinkedHashMap<>(); static { OWN.put("wraithfire_heart", "Wraithfire Heart"); OWN.put("shadow_essence", "Shadow Essence"); OWN.put("vorn_dna", "Vorn DNA"); }
+	public static final Map<String, String> OWN = new LinkedHashMap<>(); static { OWN.put("wraithfire_heart", "Wraithfire Heart"); OWN.put("shadow_essence", "Shadow Essence"); OWN.put("vorn_dna", "Vorn DNA"); OWN.put("shiny_charm", "Shiny Charm"); }
 	/** (cat: the pack's own page for it) */
 	public static boolean takes(String id, String cat) { return id != null && !id.isEmpty() && (MORE.contains(id) || "rmat".equals(cat)); }
 	private static Map<String, One> of(ServerPlayer p) {

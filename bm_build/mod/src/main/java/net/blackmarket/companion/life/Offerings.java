@@ -129,16 +129,25 @@ final class Offerings {
 
 	private static void ensureCecilWorldEndDoll(net.minecraft.world.entity.npc.villager.AbstractVillager v, ServerPlayer p) {
 		var offers = v.getOffers();
-		if (!WorldEnd.owns(p)) {
-			offers.removeIf(o -> WorldEnd.DOLL_ID.equals(ChaosGem.bmId(o.getResult())));
+		ItemStack coin = ChaosGem.stock("gutter_coin");
+		if (coin.isEmpty()) return;
+		ItemStack c8 = coin.copy(); c8.setCount(8);
+		addDollTradeIfOwned(offers, c8, WorldEnd.DOLL_ID, WorldEnd.owns(p), () -> WorldEnd.dollItem(false));
+		// 8.3k: Cecil also sells Chibi Dolls for #85-#88 once unlocked!
+		for (var sp : MythicPack.ALL) {
+			String did = "doll_" + sp.key();
+			addDollTradeIfOwned(offers, c8, did, MythicPack.owns(p, sp.key()), () -> MythicPack.dollItem(sp.key(), false));
+		}
+	}
+
+	private static void addDollTradeIfOwned(net.minecraft.world.item.trading.MerchantOffers offers, ItemStack cost, String dollId, boolean owned, java.util.function.Supplier<ItemStack> make) {
+		if (!owned) {
+			offers.removeIf(o -> dollId.equals(ChaosGem.bmId(o.getResult())));
 			return;
 		}
-		for (var o : offers) if (WorldEnd.DOLL_ID.equals(ChaosGem.bmId(o.getResult()))) return;
-		ItemStack coin = ChaosGem.stock("gutter_coin");
-		if (!coin.isEmpty()) {
-			ItemStack c = coin.copy(); c.setCount(8);
-			offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(c), WorldEnd.dollItem(false), 999999, 0, 0f));
-		}
+		for (var o : offers) if (dollId.equals(ChaosGem.bmId(o.getResult()))) return;
+		ItemStack res = make.get();
+		if (!res.isEmpty()) offers.add(new net.minecraft.world.item.trading.MerchantOffer(bmCost(cost), res, 999999, 0, 0f));
 	}
 
 	private static net.minecraft.world.item.trading.ItemCost bmCost(ItemStack sample) {

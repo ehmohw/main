@@ -71,8 +71,13 @@ public final class Dex {
 		return map;
 	}
 
+	/** Whether this follower key has a datapack shiny rule. */
+	public static boolean hasShinyRule(String k) {
+		return shinyRules().containsKey(k);
+	}
+
 	/** Whether this player has unlocked this follower's shiny skin. */
-	private static boolean hasShiny(MinecraftServer s, ServerPlayer p, String k) {
+	public static boolean hasShiny(MinecraftServer s, ServerPlayer p, String k) {
 		if ("chaos".equals(k)) return Pack.score(s, p, "bm.cx_shiny_own") >= 1 || Pack.score(s, p, "bm.cx_shiny") >= 1;
 		if ("shadow".equals(k)) return OwnShadow.hasShiny(p);
 		if ("worldsend".equals(k)) return WorldEnd.hasShiny(p);

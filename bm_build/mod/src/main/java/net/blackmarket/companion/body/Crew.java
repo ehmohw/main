@@ -158,6 +158,7 @@ public final class Crew {
 					if (v != Integer.MIN_VALUE) { t.putInt("ch", Math.max(0, Math.min(100, v))); break; }
 				}
 				if (foc != null && f.getTarget() != null && f.getTarget().getUUID().equals(foc.who())) t.putBoolean("ord", true);
+				if (net.blackmarket.companion.ui.Dex.hasShiny(s, p, i.key())) t.putBoolean("sh", true);
 				net.blackmarket.companion.life.Roster.F rf = net.blackmarket.companion.life.Roster.of(f);
 				String bkey = rf != null ? rf.key : i.key();
 				var memo = net.blackmarket.companion.life.Bonds.peek(p.getUUID(), bkey);

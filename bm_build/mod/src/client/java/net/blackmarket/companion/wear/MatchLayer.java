@@ -38,10 +38,10 @@ public final class MatchLayer extends RenderLayer<AvatarRenderState, PlayerModel
 	private static final Map<UUID, List<String>> WORN = new HashMap<>();
 	private static final Map<String, ItemStack> STACKS = new HashMap<>();
 	// 8.2u: Complete BACK & NECK sets loaded dynamically from match.json (with full hardcoded fallback so axiom/gameboy/fract/emerson/aristo/steve always attach to body!)
-	private static final Set<String> BACK = new HashSet<>(Set.of("bones", "nia", "keeper", "axiom", "gameboy", "fract"));
+	private static final Set<String> BACK = new HashSet<>(Set.of("bones", "nia", "keeper", "axiom", "gameboy", "fract", "bloop", "kitsy", "brasswork"));
 	private static final Set<String> NECK = new HashSet<>(Set.of("demo", "pearl", "emerson", "aristo", "steve"));
-	private static final Set<String> HANGS = Set.of("gem", "lightbringer");
-	private static final Set<String> BACK_OVER_WINGS = Set.of("axiom", "gameboy");
+	private static final Set<String> HANGS = Set.of("gem", "lightbringer", "worldsend");
+	private static final Set<String> BACK_OVER_WINGS = Set.of("axiom", "gameboy", "brasswork");
 	static {
 		try (var in = MatchLayer.class.getResourceAsStream("/data/bmcompanion/match.json")) {
 			if (in != null) {

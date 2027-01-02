@@ -378,6 +378,13 @@ public final class GentleCreeper {
 	}
 
 	public static boolean hasShiny(ServerPlayer p) { return p != null && of(p).shinyOwned; }
+	public static boolean unlockShiny(ServerPlayer p) {
+		if (p == null) return false;
+		Profile pr = of(p);
+		if (pr.shinyOwned) return false;
+		pr.shinyOwned = true; pr.shinyOn = true; touch();
+		return true;
+	}
 	public static boolean isOut(ServerPlayer p) { return findActivePet(p) != null; }
 
 	public static Wolf findActivePet(ServerPlayer p) {
@@ -1096,7 +1103,7 @@ public final class GentleCreeper {
 		if (pr.shinyOwned) {
 			acts.add(btn(txt("Shiny: " + (pr.shinyOn ? "ON" : "OFF"), pr.shinyOn ? 0xFFE680 : 0xB0B0B0, pr.shinyOn), "Toggle Gilded Storm Shiny", CODE_SHINY_TOG, 148));
 		} else {
-			acts.add(btn(txt("Unlock Shiny (" + SHINY_COST + " Gems)", 0xFFE680, true), "Unlock Gilded Storm Shiny", CODE_SHINY_BUY, 148));
+			acts.add(btn(txt("Shiny (Locked)", 0x707080, false), "Use a Shiny Charm on Sir Sizzle to unlock.", CODE_WARDROBE, 148));
 		}
 		for (int i = 0; i < COSM_NAMES.length; i++) {
 			boolean owned = i == 0 || ((pr.ownedCosmetics & (1 << i)) != 0);

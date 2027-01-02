@@ -56,8 +56,30 @@ public final class DreadAtmosphere {
 
 	private static final Map<UUID, MoveTrack> MOVES = new HashMap<>();
 	private static final List<TrailMark> TRAILS = new ArrayList<>();
+	/** 8.3k: Tracks players who died during the active Dread Night so bm:buffs/on_death resetting bm.deaths to 0 cannot grant Dread Essence! */
+	private static final java.util.Set<UUID> DIED_TONIGHT = new java.util.HashSet<>();
 	private static boolean wasDread;
 	private static int nextHomeWhisper;
+
+	/** Called by Duel's AFTER_DEATH hook whenever a player dies. */
+	static void onPlayerDeath(ServerPlayer p) {
+		MinecraftServer s = p.level().getServer();
+		if (s == null || !Watchers.dread(s.overworld())) return;
+		DIED_TONIGHT.add(p.getUUID());
+		markDeadScore(s, p);
+	}
+
+	private static void markDeadScore(MinecraftServer s, ServerPlayer p) {
+		var obj = s.getScoreboard().getObjective("bm.dnd0");
+		if (obj != null) s.getScoreboard().getOrCreatePlayerScore(p, obj).set(-999);
+	}
+
+	static void stopping() {
+		MOVES.clear();
+		TRAILS.clear();
+		DIED_TONIGHT.clear();
+		wasDread = false;
+	}
 
 	private static final Set<String> SILENT_KEYS = Set.of(
 		"gem", "chaos", "bender", "rufus", "henry", "nia", "frog", "don", "batty", "eggbert", "count",
@@ -117,7 +139,8 @@ public final class DreadAtmosphere {
 		// Track Dread Night -> Dawn transition to record Dread Night survival
 		if (wasDread && !dread) {
 			for (ServerPlayer p : ow.players()) {
-				if (!p.isSpectator() && p.isAlive() && (p.entityTags().contains("bm.dnwas") || p.entityTags().contains("bm.dnh"))) {
+				if (!p.isSpectator() && p.isAlive() && !DIED_TONIGHT.contains(p.getUUID())
+						&& (p.entityTags().contains("bm.dnwas") || p.entityTags().contains("bm.dnh"))) {
 					Town.House h = Town.of(p.getUUID());
 					if (h.did.getOrDefault("dread.survived", 0L) < 1L) {
 						h.did.put("dread.survived", 1L);
@@ -125,8 +148,18 @@ public final class DreadAtmosphere {
 					}
 				}
 			}
+			DIED_TONIGHT.clear();
 		}
+		if (!wasDread && dread) DIED_TONIGHT.clear();
 		wasDread = dread;
+
+		// 8.3k: Continuously keep bm.dnd0 = -999 for anyone who died tonight so dawn's p181/reward
+		// (`unless score @s bm.deaths = @s bm.dnd0`) ALWAYS blocks Dread Essence even after bm:buffs/on_death resets bm.deaths to 0!
+		if (dread && !DIED_TONIGHT.isEmpty()) {
+			for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+				if (DIED_TONIGHT.contains(p.getUUID())) markDeadScore(s, p);
+			}
+		}
 
 		// Tick lingering claw marks / cold trails even briefly past dawn until they fade
 		if (!TRAILS.isEmpty() && Life.now % 6 == 0) {

@@ -71,6 +71,7 @@ public final class Store {
 	}
 
 	private static synchronized List<String> lines(int i) {
+		if (names[i].startsWith("p221/roll/")) return List.of(); // 8.3k: Old 1-in-100 on-summon shiny roll retired — replaced by Shiny Charm!
 		byte[] b = OPEN.computeIfAbsent(where[i], k -> { byte[] o = new byte[sizes[k]]; inflate(blocks[k], o); return o; });
 		return new String(b, from[i], len[i], StandardCharsets.UTF_8).lines().toList();
 	}

@@ -832,7 +832,8 @@ def gen_feasts():
     od = [f'execute if score @s bm.b_{b} matches 1.. run tag @s add bm.hadbuff' for b in BUFFS]
     od.append(tellraw('@s[tag=bm.hadbuff]', PREFIX + [T('Your feast blessings fade with your last breath...', 'gray', italic=True)]))
     od += [f'scoreboard players set @s bm.b_{b} 0' for b in BUFFS]
-    od += ['tag @s remove bm.hadbuff', 'scoreboard players set @s bm.deaths 0']
+    od += ['execute if score #dnight bm.bm matches 1 run scoreboard players set @s bm.dnd0 -999',
+           'tag @s remove bm.hadbuff', 'scoreboard players set @s bm.deaths 0']
     fn('buffs/on_death', od)
 
 

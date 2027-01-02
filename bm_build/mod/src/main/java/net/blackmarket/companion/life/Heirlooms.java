@@ -308,6 +308,209 @@ public final class Heirlooms {
 			case "bender" -> { p.openMenu(new SimpleMenuProvider((id, inv, q) -> ChestMenu.threeRows(id, inv, stash(p)), Component.literal("Bender's Stash"))); sound(p, "block.barrel.open", 0.6, 1.2); }
 			case "bones" -> hound(p, lv);
 			case "kettle" -> { if (hit == null) { tell(p, "Use it on the ground."); return; } if (hit.getDirection() != Direction.UP || !place(p, lv, InteractionHand.MAIN_HAND, hit, Blocks.CAMPFIRE, Items.CAMPFIRE, 6000)) { tell(p, "It wants a flat bit of ground."); return; } if (!today(p, k)) { spend(p, k); for (ServerPlayer q : lv.players()) if (q.distanceTo(p) < 8) { q.heal(8); q.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0, true, false, true)); Life.particles(q, "minecraft:heart", 6); } tell(p, "It smells like supper. Everybody by the fire feels better."); } rest(p, k, 100); }
+			// 8.3k: Bond 100 Heirlooms for all 10 new Legendary & Mythical followers
+			case "worldsend" -> {
+				Vec3 c = p.position();
+				p.heal(8.0f);
+				p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 120, 0, true, false, true));
+				int slowed = 0;
+				for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(10), q -> q instanceof Enemy && q.isAlive() && !boss(q))) {
+					e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 120, 5, false, true, true));
+					e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0, false, false, false));
+					e.setDeltaMovement(Vec3.ZERO);
+					e.syncVelocity = true;
+					slowed++;
+				}
+				for (int i = 0; i < 24; i++) {
+					double a = i * Math.PI / 12.0;
+					lv.sendParticles(ParticleTypes.END_ROD, c.x + Math.cos(a) * 5.0, c.y + 0.6, c.z + Math.sin(a) * 5.0, 1, 0, 0.1, 0, 0.02);
+				}
+				sound(p, "block.bell.resonate", 0.9, 1.35);
+				tell(p, slowed > 0 ? "The Eleventh Hour strikes — " + slowed + " foes frozen in time." : "The Eleventh Hour chimes warmly.");
+				rest(p, k, 600);
+			}
+			case "maw" -> {
+				HitResult h = aim(p, 24);
+				Vec3 at = h.getLocation();
+				p.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 300, 0, true, false, true));
+				p.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 300, 0, true, false, true));
+				for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(6), q -> q instanceof Enemy && q.isAlive())) {
+					Vec3 pull = at.subtract(e.position()).multiply(1, 0, 1);
+					if (pull.lengthSqr() > 0.05 && !boss(e)) { pull = pull.normalize().scale(0.85); e.setDeltaMovement(pull.x, 0.35, pull.z); e.syncVelocity = true; }
+					e.hurtServer(lv, lv.damageSources().indirectMagic(p, p), boss(e) ? 6.0f : 11.0f);
+				}
+				lv.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.5, at.z, 36, 2.2, 0.6, 2.2, 0.15);
+				lv.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y + 0.8, at.z, 20, 2.0, 0.8, 2.0, 0.04);
+				sound(p, "block.anvil.land", 0.7, 0.65);
+				sound(p, "entity.dolphin.splash", 0.9, 0.85);
+				rest(p, k, 240);
+			}
+			case "starmage" -> {
+				p.heal(6.0f);
+				p.removeEffect(MobEffects.DARKNESS);
+				p.removeEffect(MobEffects.BLINDNESS);
+				p.removeEffect(MobEffects.WITHER);
+				p.removeEffect(MobEffects.POISON);
+				p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0, true, false, true));
+				for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(9), q -> q instanceof Enemy && q.isAlive())) {
+					e.hurtServer(lv, lv.damageSources().indirectMagic(p, p), boss(e) ? 5.0f : 9.0f);
+					lv.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + 0.9, e.getZ(), 10, 0.3, 0.4, 0.3, 0.06);
+				}
+				lv.sendParticles(ParticleTypes.FIREWORK, p.getX(), p.getY() + 1.2, p.getZ(), 24, 2.2, 0.8, 2.2, 0.05);
+				sound(p, "block.amethyst_block.chime", 1.0, 1.45);
+				tell(p, "Starlight clears the dark.");
+				rest(p, k, 300);
+			}
+			case "pipshark" -> {
+				Vec3 dir = p.getLookAngle().multiply(1, 0, 1);
+				if (dir.lengthSqr() < 0.01) dir = new Vec3(0, 0, 1); else dir = dir.normalize();
+				Vec3 start = p.position().add(0, 0.8, 0);
+				p.addEffect(new MobEffectInstance(MobEffects.SPEED, 140, 1, true, false, true));
+				p.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 140, 0, true, false, true));
+				for (int step = 1; step <= 14; step++) {
+					Vec3 pt = start.add(dir.scale(step * 1.1));
+					lv.sendParticles(ParticleTypes.BUBBLE_POP, pt.x, pt.y, pt.z, 5, 0.6, 0.3, 0.6, 0.05);
+					lv.sendParticles(ParticleTypes.SPLASH, pt.x, pt.y, pt.z, 6, 0.7, 0.3, 0.7, 0.08);
+					for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, new AABB(pt, pt).inflate(1.8), q -> q instanceof Enemy && q.isAlive())) {
+						e.hurtServer(lv, lv.damageSources().indirectMagic(p, p), boss(e) ? 4.0f : 8.5f);
+					}
+				}
+				sound(p, "entity.dolphin.swim", 1.0, 1.3);
+				sound(p, "entity.evoker_fangs.attack", 0.7, 1.4);
+				rest(p, k, 200);
+			}
+			case "chubby" -> {
+				for (ServerPlayer q : lv.players()) if (q.distanceTo(p) < 10) { q.heal(4.0f); q.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0, true, false, true)); }
+				for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(9), q -> q instanceof Enemy && q.isAlive())) {
+					e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 140, 2, false, true, true));
+					e.setTicksFrozen(Math.min(e.getTicksRequiredToFreeze() + 140, e.getTicksFrozen() + 160));
+					e.hurtServer(lv, lv.damageSources().freeze(), boss(e) ? 4.0f : 7.0f);
+				}
+				lv.sendParticles(ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + 1.2, p.getZ(), 48, 3.2, 1.4, 3.2, 0.04);
+				sound(p, "block.note_block.chime", 1.0, 1.4);
+				tell(p, "Winter cheer! Foes chilled and friends warmed.");
+				rest(p, k, 300);
+			}
+			case "creeper" -> {
+				HitResult h = aim(p, 24);
+				Vec3 at = h.getLocation();
+				for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(4.5), q -> q instanceof Enemy && q.isAlive())) {
+					e.hurtServer(lv, lv.damageSources().explosion(p, p), boss(e) ? 6.0f : 13.0f);
+					if (!boss(e)) {
+						Vec3 push = e.position().subtract(at).multiply(1, 0, 1);
+						if (push.lengthSqr() > 0.01) push = push.normalize().scale(1.1);
+						e.setDeltaMovement(push.x, 0.55, push.z);
+						e.syncVelocity = true;
+					}
+				}
+				lv.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y + 0.6, at.z, 1, 0, 0, 0, 0);
+				lv.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.x, at.y + 0.8, at.z, 18, 1.8, 0.8, 1.8, 0.04);
+				sound(p, "entity.generic.explode", 0.75, 1.25);
+				tell(p, "A most civilized detonation.");
+				rest(p, k, 200);
+			}
+			case "weevil" -> {
+				int grown = 0;
+				BlockPos c = p.blockPosition();
+				for (BlockPos bp : BlockPos.betweenClosed(c.offset(-8, -2, -8), c.offset(8, 3, 8))) {
+					BlockState bs = lv.getBlockState(bp);
+					if (bs.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock && BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), lv, bp.immutable())) {
+						lv.sendParticles(ParticleTypes.HAPPY_VILLAGER, bp.getX() + 0.5, bp.getY() + 0.6, bp.getZ() + 0.5, 2, 0.2, 0.2, 0.2, 0.02);
+						grown++;
+					}
+				}
+				for (TamableAnimal t : lv.getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(12), q -> q.isTame() && q.isAlive())) {
+					t.heal(6.0f);
+					lv.sendParticles(ParticleTypes.HEART, t.getX(), t.getY() + 0.8, t.getZ(), 3, 0.2, 0.2, 0.2, 0.02);
+				}
+				sound(p, "block.note_block.flute", 1.0, 1.25);
+				tell(p, grown > 0 ? "The orchard sings! Ripened " + grown + " plants." : "A sweet orchard melody!");
+				rest(p, k, 240);
+			}
+			case "bloop" -> {
+				for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(18), q -> q != p && q.isAlive())) {
+					e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0, false, false, false));
+					if (e instanceof Enemy && e.distanceTo(p) <= 10.0) {
+						e.hurtServer(lv, lv.damageSources().sonicBoom(p), boss(e) ? 5.0f : 9.0f);
+						if (!boss(e)) {
+							Vec3 push = e.position().subtract(p.position()).multiply(1, 0, 1);
+							if (push.lengthSqr() > 0.01) push = push.normalize().scale(1.1);
+							e.setDeltaMovement(push.x, 0.4, push.z);
+							e.syncVelocity = true;
+						}
+					}
+				}
+				lv.sendParticles(ParticleTypes.SONIC_BOOM, p.getX(), p.getY() + 1.1, p.getZ(), 1, 0, 0, 0, 0);
+				lv.sendParticles(ParticleTypes.GLOW, p.getX(), p.getY() + 1.0, p.getZ(), 32, 3.5, 1.2, 3.5, 0.05);
+				sound(p, "entity.warden.sonic_boom", 0.55, 0.55);
+				tell(p, "BWOOOOMP! Sonar echoes through the deep.");
+				rest(p, k, 300);
+			}
+			case "kitsy" -> {
+				String sid = p.getUUID() + "|kitsy_season";
+				String cur = data.mode.getOrDefault(sid, "spring");
+				if (sneak) {
+					String next = switch (cur) { case "spring" -> "summer"; case "summer" -> "autumn"; case "autumn" -> "winter"; default -> "spring"; };
+					data.mode.put(sid, next); dirty = true;
+					sound(p, "block.amethyst_block.chime", 0.8, 1.3);
+					tell(p, "Seasonal Earth Prism: " + Character.toUpperCase(next.charAt(0)) + next.substring(1) + ".");
+					return;
+				}
+				switch (cur) {
+					case "spring" -> {
+						p.heal(6.0f); p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1, true, false, true));
+						lv.sendParticles(ParticleTypes.CHERRY_LEAVES, p.getX(), p.getY() + 1.4, p.getZ(), 34, 2.4, 0.9, 2.4, 0.04);
+						sound(p, "block.amethyst_block.chime", 0.9, 1.5);
+						tell(p, "Spring Bloom: petals restore your vigor.");
+					}
+					case "summer" -> {
+						p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0, true, false, true));
+						for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8), q -> q instanceof Enemy && q.isAlive())) {
+							e.igniteForSeconds(5);
+							e.hurtServer(lv, lv.damageSources().onFire(), boss(e) ? 4.0f : 8.5f);
+						}
+						lv.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + 0.9, p.getZ(), 36, 2.8, 0.5, 2.8, 0.06);
+						sound(p, "item.firecharge.use", 0.85, 1.1);
+						tell(p, "Summer Sun: solar fire sweeps around you.");
+					}
+					case "autumn" -> {
+						p.addEffect(new MobEffectInstance(MobEffects.SPEED, 200, 1, true, false, true));
+						for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8), q -> q instanceof Enemy && q.isAlive())) {
+							if (!boss(e)) { Vec3 push = e.position().subtract(p.position()).multiply(1, 0, 1); if (push.lengthSqr() > 0.01) push = push.normalize().scale(1.15); e.setDeltaMovement(push.x, 0.45, push.z); e.syncVelocity = true; }
+							e.hurtServer(lv, lv.damageSources().indirectMagic(p, p), boss(e) ? 4.0f : 7.5f);
+						}
+						lv.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1.0, p.getZ(), 28, 2.6, 0.8, 2.6, 0.05);
+						sound(p, "entity.breeze.wind_burst", 0.8, 0.95);
+						tell(p, "Autumn Gale: ghostly winds scatter your foes.");
+					}
+					default -> {
+						for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8), q -> q instanceof Enemy && q.isAlive())) {
+							e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 140, 3, false, true, true));
+							e.setTicksFrozen(Math.min(e.getTicksRequiredToFreeze() + 140, e.getTicksFrozen() + 160));
+							e.hurtServer(lv, lv.damageSources().freeze(), boss(e) ? 4.0f : 8.0f);
+						}
+						lv.sendParticles(ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + 1.2, p.getZ(), 42, 2.8, 1.0, 2.8, 0.04);
+						sound(p, "block.glass.break", 0.7, 1.5);
+						tell(p, "Winter Moon: frost locks your enemies down.");
+					}
+				}
+				rest(p, k, 200);
+			}
+			case "brasswork" -> {
+				p.addEffect(new MobEffectInstance(MobEffects.HASTE, 400, 1, true, false, true));
+				p.addEffect(new MobEffectInstance(MobEffects.SPEED, 400, 1, true, false, true));
+				p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 400, 0, true, false, true));
+				for (TamableAnimal f : net.blackmarket.companion.body.Crew.mine(p, 20)) {
+					f.addEffect(new MobEffectInstance(MobEffects.SPEED, 400, 1, true, false, false));
+					f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 400, 0, true, false, false));
+					lv.sendParticles(ParticleTypes.CLOUD, f.getX(), f.getY() + 0.8, f.getZ(), 6, 0.3, 0.3, 0.3, 0.04);
+				}
+				lv.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 1.0, p.getZ(), 22, 0.8, 0.6, 0.8, 0.06);
+				sound(p, "block.piston.extend", 0.9, 1.3);
+				sound(p, "block.bell.use", 0.6, 1.6);
+				tell(p, "OVERCLOCK ENGAGED! All hands boosted for 20 seconds.");
+				rest(p, k, 600);
+			}
 			default -> {}
 		}
 	}

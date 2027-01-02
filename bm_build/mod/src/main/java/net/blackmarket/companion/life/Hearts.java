@@ -82,7 +82,7 @@ public final class Hearts {
 
 	static void load() {
 		if (!ALL.isEmpty()) return;
-		for (int f = 1; f <= 3; f++) {
+		for (int f = 1; f <= 4; f++) {
 			H h = null;
 			for (String l : read("/data/bmcompanion/hearts_" + f + ".txt")) {
 				if (l.isBlank() || l.startsWith("#")) continue;
@@ -572,6 +572,81 @@ public final class Hearts {
 			// Level 100: an heirloom (Heirlooms)
 			if (lv >= 100 && !me.bond100 && !fight && st.f.distanceTo(p) < 10 && st.lying == 0 && Heirlooms.give(p, st.f, st.r.key, st.r.name, 0xFFE066, me)) return;
 		}
+		// 8.3k: Full Claude-parity bond milestone rewards (Bond 6/12/18/24/30/100) for all Java-native followers (World's End, Cerulean Maw, Lyra, Pipshark, Chubby, Sir Sizzle, Senor Weevil, The Bloop, Kitsie, Aurelius-IX, etc.)
+		giftsExtra(level, p, fight, today);
+	}
+
+	private static void giftsExtra(ServerLevel level, ServerPlayer p, boolean fight, long today) {
+		for (TamableAnimal f : net.blackmarket.companion.body.Crew.mine(p, 32)) {
+			if (Roster.of(f) != null || !f.isAlive()) continue;
+			var info = net.blackmarket.companion.body.Crew.info(f);
+			if (info == null) continue;
+			String key = info.key();
+			String name = info.name();
+			int col = info.color();
+			// 8.3k: Ensure recruit story advancement (and shiny advancement if already unlocked) are awarded cleanly
+			var recAdv = level.getServer().getAdvancements().get(Identifier.fromNamespaceAndPath("bm", "story/" + key + "_friend"));
+			if (recAdv != null && !p.getAdvancements().getOrStartProgress(recAdv).isDone()) {
+				for (String c : p.getAdvancements().getOrStartProgress(recAdv).getRemainingCriteria()) p.getAdvancements().award(recAdv, c);
+			}
+			if (net.blackmarket.companion.ui.Dex.hasShiny(level.getServer(), p, key)) {
+				var shAdv = level.getServer().getAdvancements().get(Identifier.fromNamespaceAndPath("bm", "story/shiny_" + key));
+				if (shAdv != null && !p.getAdvancements().getOrStartProgress(shAdv).isDone()) {
+					for (String c : p.getAdvancements().getOrStartProgress(shAdv).getRemainingCriteria()) p.getAdvancements().award(shAdv, c);
+				}
+			}
+			H h = ALL.get(key);
+			Bonds.Memo me = Bonds.of(p.getUUID(), key);
+			int lv = Roster.bondLevel(me.pts);
+			// Level 6 (Kindred): Personal Keepsake + passive effect + letter
+			if (h != null && h.gift != null && lv >= 6) {
+				if (!me.kindred && !fight && f.distanceTo(p) < 8 && Chatter.quiet(p)) {
+					me.kindred = true; Bonds.touch();
+					Speech.say(f, key, name, col, you(p, h.gift.say), p, Chatter.Kind.ANSWER);
+					Life.give(p, keepsake(key, name, col, h.gift, p));
+					Life.particles(f, "minecraft:heart", 14); Life.particles(f, "minecraft:end_rod", 20);
+					Life.at(p, "playsound minecraft:ui.toast.challenge_complete player @a[distance=..16] ~ ~ ~ 0.7 1.2");
+					Speech.note(p, f, Component.literal("Kindred (Bond 6). " + h.gift.name + " is yours").withColor(0xFFE066));
+					award(p, "kindred");
+					return;
+				}
+				if (me.kindred && f.distanceTo(p) < 32 && (when(level, p, h.gift.when) || spirits(me))) effect(p, h.gift.effect, spirits(me));
+				if (me.kindred && spirits(me) && !fight && Life.now % 200 < 20) Life.at(f, "particle minecraft:wax_on ~ ~0.9 ~ 0.3 0.4 0.3 0 2");
+			}
+			// Level 12 (Devoted): Combat Synergy Boost (+attack / -20% damage taken near owner)
+			if (lv >= 12 && f.distanceTo(p) < 24 && Life.now % 40 == 0) {
+				f.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 120, 0, true, false, false));
+				f.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 120, 0, true, false, false));
+			}
+			// Level 18 (Soulbound): Framed Self-Portrait (vanilla-safe Painting with custom ITEM_MODEL)
+			if (lv >= 18 && !me.portrait && !fight && f.distanceTo(p) < 8 && Chatter.quiet(p)) {
+				me.portrait = true; Bonds.touch();
+				Life.give(p, portrait(key, name, col, h != null ? h.gift : null, p));
+				Life.particles(f, "minecraft:heart", 10);
+				Life.at(p, "playsound minecraft:ui.toast.challenge_complete player @a[distance=..16] ~ ~ ~ 0.7 1.35");
+				Speech.note(p, f, Component.literal("Soulbound (Bond 18). " + name + " gave you their Framed Portrait!").withColor(0xFFE066));
+				return;
+			}
+			// Level 24 (Legendary): Second Wind
+			if (lv >= 24 && me.secondWindDay != today && p.isAlive() && p.getHealth() <= 6.0f && f.distanceTo(p) < 24) {
+				me.secondWindDay = today; Bonds.touch();
+				p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 240, 1, true, false, true));
+				p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1, true, false, true));
+				Life.particles(f, "minecraft:end_rod", 16);
+				Life.at(p, "playsound minecraft:entity.player.levelup player @a[distance=..16] ~ ~ ~ 0.8 1.25");
+				Speech.note(p, f, Component.literal("Second Wind! " + name + " steadies you.").withColor(0xFFE066));
+			}
+			// Level 30 (Eternal): Matching Follower Cosmetic unlocked in Rat Pack
+			if (lv >= 30 && !me.cosmetic && !fight && f.distanceTo(p) < 10) {
+				me.cosmetic = true; Bonds.touch();
+				Life.particles(f, "minecraft:heart", 16); Life.particles(f, "minecraft:end_rod", 24);
+				Life.at(p, "playsound minecraft:ui.toast.challenge_complete player @a[distance=..16] ~ ~ ~ 0.8 1.15");
+				Speech.note(p, f, Component.literal("Eternal Bond (Bond 30)! " + name + "'s Matching Cosmetic unlocked in your Rat Pack.").withColor(0xFFE066));
+				return;
+			}
+			// Level 100: Bond 100 Heirloom
+			if (lv >= 100 && !me.bond100 && !fight && f.distanceTo(p) < 10 && Heirlooms.give(p, f, key, name, col, me)) return;
+		}
 	}
 
 	private static boolean when(ServerLevel level, ServerPlayer p, String w) {
@@ -614,22 +689,26 @@ public final class Hearts {
 
 	/** paper, wearing the thing's look: it can't be placed, eaten or used up by mistake */
 	private static ItemStack keepsake(Roster.F r, Gift g, ServerPlayer p) {
+		return keepsake(r.key, r.name, r.col, g, p);
+	}
+
+	private static ItemStack keepsake(String key, String name, int col, Gift g, ServerPlayer p) {
 		ItemStack it = new ItemStack(Items.PAPER);
 		it.set(DataComponents.ITEM_MODEL, Identifier.withDefaultNamespace(g.item));
-		it.set(DataComponents.CUSTOM_NAME, Component.literal(g.name).withStyle(s -> s.withColor(r.col).withBold(true).withItalic(false)));
+		it.set(DataComponents.CUSTOM_NAME, Component.literal(g.name).withStyle(s -> s.withColor(col).withBold(true).withItalic(false)));
 		it.set(DataComponents.MAX_STACK_SIZE, 1);
 		it.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 		List<Component> lore = new ArrayList<>();
 		for (String l : wrap(you(p, g.letter), 40)) lore.add(Component.literal(l).withStyle(s -> s.withColor(0xE8DCC8).withItalic(true)));
 		lore.add(Component.empty());
-		lore.add(Component.literal("Kindred: ").withStyle(s -> s.withColor(0xFFE066).withItalic(false)).append(Component.literal("with " + r.name + " near you, " + perk(g)).withStyle(s -> s.withColor(0xAAAAAA).withItalic(false))));
+		lore.add(Component.literal("Kindred: ").withStyle(s -> s.withColor(0xFFE066).withItalic(false)).append(Component.literal("with " + name + " near you, " + perk(g)).withStyle(s -> s.withColor(0xAAAAAA).withItalic(false))));
 		it.set(DataComponents.LORE, new ItemLore(lore));
-		CompoundTag t = new CompoundTag(); t.putString("bm_keepsake", r.key);
+		CompoundTag t = new CompoundTag(); t.putString("bm_keepsake", key);
 		it.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(t));
 		return it;
 	}
 
-	/** 8.3e: Admin command `/bmcompanion keepsake <follower>` to recover a lost Kindred bond keepsake (e.g. `emma`). */
+	/** 8.3e: Admin command `/bmcompanion keepsake <follower>` to recover a lost Kindred bond keepsake (e.g. `emma`, `kitsy`). */
 	public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> keepsakeCommand() {
 		return net.minecraft.commands.Commands.literal("keepsake")
 			.requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
@@ -639,12 +718,15 @@ public final class Hearts {
 				load();
 				H h = ALL.get(key);
 				Roster.F r = Roster.get(key);
-				if (h == null || h.gift == null || r == null) {
+				var ci = r == null ? net.blackmarket.companion.body.Crew.named(key) : null;
+				if (h == null || h.gift == null || (r == null && ci == null)) {
 					ctx.getSource().sendFailure(Component.literal("Unknown follower keepsake '" + key + "'. Example: /bmcompanion keepsake emma"));
 					return 0;
 				}
-				Life.give(p, keepsake(r, h.gift, p));
-				ctx.getSource().sendSuccess(() -> Component.literal("Gave " + r.name + "'s Kindred keepsake: " + h.gift.name).withColor(r.col), false);
+				String name = r != null ? r.name : ci.name();
+				int col = r != null ? r.col : ci.color();
+				Life.give(p, keepsake(key, name, col, h.gift, p));
+				ctx.getSource().sendSuccess(() -> Component.literal("Gave " + name + "'s Kindred keepsake: " + h.gift.name).withColor(col), false);
 				return 1;
 			}));
 	}
@@ -708,10 +790,14 @@ public final class Hearts {
 
 	/** 4.1d: Animal Crossing-style Framed Self-Portrait (vanilla Painting with custom ITEM_MODEL; harmlessly reverts to a vanilla Painting if mod/RP removed) */
 	private static ItemStack portrait(Roster.F r, Gift g, ServerPlayer p) {
+		return portrait(r.key, r.name, r.col, g, p);
+	}
+
+	private static ItemStack portrait(String key, String name, int col, Gift g, ServerPlayer p) {
 		ItemStack it = new ItemStack(Items.PAINTING);
-		it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "portrait_" + r.key));
-		String poss = r.name.endsWith("s") ? r.name + "'" : r.name + "'s";
-		it.set(DataComponents.CUSTOM_NAME, Component.literal(poss + " Framed Portrait").withStyle(s -> s.withColor(r.col).withBold(true).withItalic(false)));
+		it.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("bm", "portrait_" + key));
+		String poss = name.endsWith("s") ? name + "'" : name + "'s";
+		it.set(DataComponents.CUSTOM_NAME, Component.literal(poss + " Framed Portrait").withStyle(s -> s.withColor(col).withBold(true).withItalic(false)));
 		it.set(DataComponents.MAX_STACK_SIZE, 1);
 		List<Component> lore = new ArrayList<>();
 		String quote = g != null && g.letter != null && !g.letter.isEmpty() ? you(p, g.letter) : "\"Always by your side.\"";
@@ -721,7 +807,7 @@ public final class Hearts {
 		lore.add(Component.empty());
 		lore.add(Component.literal("Soulbound (Bond 18): ").withStyle(s -> s.withColor(0xFFE066).withItalic(false)).append(Component.literal("Place in an Item Frame to display.").withStyle(s -> s.withColor(0xAAAAAA).withItalic(false))));
 		it.set(DataComponents.LORE, new ItemLore(lore));
-		CompoundTag t = new CompoundTag(); t.putString("bm_portrait", r.key);
+		CompoundTag t = new CompoundTag(); t.putString("bm_portrait", key);
 		it.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(t));
 		return it;
 	}
@@ -751,6 +837,7 @@ public final class Hearts {
 
 	/** a press of one of these (Ui, and a typed /trigger): true if it was */
 	public static boolean action(ServerPlayer p, int c) {
+		if (RexVariants.action(p, c)) return true;
 		if (c < CODE || c > LET_GO) return false;
 		Mine m = mine(p);
 		if (c < CODE + ALL.size()) { page(p, keys().get(c - CODE)); return true; }
@@ -845,6 +932,7 @@ public final class Hearts {
 		if (Life.crew(p).stream().noneMatch(s -> s.r.key.equals(w))) return d;
 		List<ActionButton> l = new ArrayList<>(m.actions());
 		l.add(btn(t("What's on your mind?", 0xFFB0D8), "How " + Roster.get(w).name + " is - and if there's anything they'd like.", code(w), 150));
+		if ("rex".equals(w)) l.add(RexVariants.menuButton(p));
 		return Holder.direct(new MultiActionDialog(m.common(), l, m.exitAction(), m.columns()));
 	}
 

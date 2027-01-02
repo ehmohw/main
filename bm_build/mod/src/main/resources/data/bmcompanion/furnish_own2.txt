@@ -170,3 +170,40 @@ keep feather: A Very Long Feather ~ It sleeps on the soft end.
 wear leather_chestplate+emerald/wild: Parade Armor ~ For the parade. When they all come back, there'll be a parade.
 show spyglass: Star-Finder ~ It's always pointed at the same one.
 keep glowstone_dust: From a Long Way Off ~ It's the last bit of the ship's running lights.
+@worldsend
+wear golden_chestplate+diamond/silence: Mantle of the Twelfth Hour ~ Forged of gilded leather and borrowed dusk.
+show clock: The Stopped Pendulum ~ It only ticks when you walk in.
+keep diamond: A Grain of Forever ~ He keeps it beside the lantern.
+@maw
+wear diamond_chestplate+quartz/tide: Admiral's Frost Coat ~ Smells faintly of northern sea spray.
+show heart_of_the_sea: Compass of the Deep ~ Always points back to Tullius and you.
+keep prismarine_crystals: Barnacle Treasure ~ Salvaged from seven different oceans.
+@starmage
+wear leather_chestplate#9a78e8: Starlight Cape ~ Covered in tiny sparkly stitches!
+show amethyst_shard: Singing Star ~ It chimes whenever she giggles.
+keep glow_berries: Midnight Snack ~ Hidden behind her spellbook!
+@pipshark
+show prismarine_shard: Best Chomp Trophy ~ Has three proud little tooth marks.
+keep cod: Emergency Fish ~ Saved for a rainy day!
+@chubby
+wear leather_chestplate#e0f4ff: Dancing Waistcoat ~ Three buttons, zero melts!
+show snowball: Champion Snowball ~ Never melts. Don't ask how!
+keep sweet_berries: Spare Mistletoe ~ Strictly for hat emergencies.
+@creeper
+wear leather_chestplate#2d7a36: Smoking Jacket ~ Impeccably tailored, completely flame-retardant.
+show spyglass: Spare Monocle ~ One must always keep a backup.
+keep cookie: Tea Biscuits ~ Served promptly at four o'clock.
+@weevil
+show apple: The Golden Orchard Prize ~ Polished every single morning!
+keep sweet_berries: Secret Fruit Stash ~ Enough for the whole forest!
+@bloop
+show heart_of_the_sea: Echo Pearl ~ Hums a cozy deep-sea note when you walk past.
+keep glow_ink_sac: Bioluminescent Paint ~ For midnight room decorating!
+@kitsy
+wear leather_chestplate#f0a870: Four-Season Shawl ~ Smells like cherry blossoms and autumn woodsmoke.
+show emerald: Echo of the Earth Gem ~ Warm to the touch in every season.
+keep honey_bottle: Bottled July ~ Saved from the sunniest afternoon.
+@brasswork
+wear golden_chestplate+copper/bolt: Ceremonial Chassis Plating ~ Polish rating: one hundred percent.
+show clock: Master Regulator ~ Synchronized to the exact millisecond.
+keep gold_ingot: Miss Vault's Bonus ~ Kept strictly for sentimental value.

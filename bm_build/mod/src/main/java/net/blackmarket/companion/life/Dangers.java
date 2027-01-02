@@ -148,6 +148,11 @@ final class Dangers {
 			if (i == null || st == null || i.value() != mine.value()) continue;
 			int now = st.value();
 			if (now == a.stage) return;
+			if (now == 4 || now == 5) {
+				var gvt = sb.getObjective("bm.gvth");
+				var tv = gvt != null ? sb.getPlayerScoreInfo(p, gvt) : null;
+				ShinyCharm.onHeistResult(p, now == 4, tv != null ? tv.value() : 1);
+			}
 			String k = now == 2 ? "h.in" : now == 3 ? "h.vault" : now == 4 ? "h.win" : now == 5 ? "h.fail" : "";
 			if (k.isEmpty() || begin(a, crew, k, Chatter.Kind.REACT)) a.stage = now;
 			return;

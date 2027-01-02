@@ -192,7 +192,20 @@ Every new Companion-native follower (following the `CeruleanMaw.java` / `WorldEn
    - **Partner Wheel / Rat Pack / Send All Home:** `Tethers.java`, `ChaosGem.appendPartnerRow`, `Crew.java` (`home_all`), `CallFunctionMixin.java` (`p179/w/sendall`).
    - **Interactions:** Right-click = Sit/Follow (MUST call `Duel.blockSit(w)`!), Shift+Right-click = Pet, Middle-click = `Front.java` Menu, Feed = themed treats; bypass `Touch.java` if handled natively.
    - **Persistence & World Integration:** `Bonds.noteMet` + `minutesTogether++` (for accurate "Together" days), `Dex.java` (`owns`, `isOut`, `hasShiny`), `dex.json` entry with computed 3D `"fit": [cx, lift, cz, tall]`, `Rooms.java` (named + `spawnRoomHost` + `discardRoomHost`), `Essences.java` (revive + display name), and `Duel.java` (`with`, `honors`, `hit`).
-5. **Verification:**
+5. **Mandatory Claude Parity (Bond Rewards, Advancements, Duos/Trios, Room Life & Shiny Charm):**
+   - **Advancements:** Add `data/bm/advancement/story/<key>_friend.json`, `data/bm/advancement/story/shiny_<key>.json`, and duo/trio `pair_lg_*` / `trio_lg_*` advancements.
+   - **Duo & Trio Bonds (`Ensemble.java` + `legend_bonds.txt`):** Register at least one Canon-accurate duo (and trio where fitting) with buffs, combo attacks, meet banter, and idle chatter.
+   - **Full Bond Milestone Ladder (`Hearts.java` + `hearts_4.txt` + `Match.java` + `Bond100.java` + `Heirlooms.java`):**
+     - **Bond 6 (Kindred):** Keepsake item + passive effect + heartfelt letter (`hearts_4.txt` `k:` line, automatically Rat Pack Passives-compatible & recoverable via `/bmcompanion keepsake <key>`).
+     - **Bond 12 (Devoted):** Combat Synergy aura (`Hearts.giftsExtra`).
+     - **Bond 18 (Soulbound Framed Portrait):** `bm:portrait_<key>` 3D wood+gold framed Painting item (`Place in an Item Frame to display.`).
+     - **Bond 24 (Second Wind):** Once-per-day emergency heal + absorption.
+     - **Bond 30 (Eternal Matching Cosmetic):** `bm:match_<key>` 3D wearable player cosmetic registered in `match.json` & `MatchLayer.java`.
+     - **Bond 100 (Heirloom):** `bm:hl_<key>` indestructible usable heirloom registered in `Bond100.java` + `Heirlooms.java`.
+   - **Room Life & Item Frame Wall:** Add entries to `hobbies.txt`, `furnish.txt`, `furnish_own2.txt`, `treats.txt`, plus Chibi & Golden Dolls sold by Cecil in `Offerings.java`.
+   - **Shiny Costume Unlock (`ShinyCharm.java`):** **NEVER** add random on-summon shiny rolls or shop/gem buy buttons for shinies. All shinies unlock exclusively via right-clicking the follower with a **Shiny Charm** (`bm:shiny_charm`, dropped by 1-in-500 Shiny Overworld Mobs, rare Heist completions, and Dread Shadow / Elite Vorn / Apex Shadow victories). Implement `unlockShiny(ServerPlayer p)`, add `sp` shiny preview parts to `dex.json`, and add Canon shiny chatter lines to `ShinyCharm.java`.
+6. **Verification:**
    - Compile BOTH `compileJava` AND `compileClientJava`.
+   - Run static model/texture/advancement audit (`0` errors).
    - Boot-test the packaged JAR on the headless Fabric 26.4 server (`exit_code=0, errors=0`).
    - Commit & push ALL code, `*_art.py` generators, portraits, and doc updates to GitHub.

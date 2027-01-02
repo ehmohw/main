@@ -363,6 +363,13 @@ public final class Chubby {
 	}
 
 	public static boolean hasShiny(ServerPlayer p) { return p != null && of(p).shinyOwned; }
+	public static boolean unlockShiny(ServerPlayer p) {
+		if (p == null) return false;
+		Profile pr = of(p);
+		if (pr.shinyOwned) return false;
+		pr.shinyOwned = true; pr.shinyOn = true; touch();
+		return true;
+	}
 	public static boolean isOut(ServerPlayer p) { return findActivePet(p) != null; }
 
 	public static Wolf findActivePet(ServerPlayer p) {
@@ -894,22 +901,8 @@ public final class Chubby {
 				p.removeTag("bm.cb_call");
 				summonPet(p);
 			}
-			// Natural wild encounter when carrying Frostbitten Token in cold/snowy biomes or snow/night
-			if (globalTick % 200 == 83 && !owns(p) && !WILD.containsKey(p.getUUID())
-				&& p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD
-				&& hasFrostbittenToken(p)) {
-				long now = p.level().getGameTime();
-				if (now - LAST_WILD_ATTEMPT.getOrDefault(p.getUUID(), -9999L) > 2400L) {
-					LAST_WILD_ATTEMPT.put(p.getUUID(), now);
-					String bio = p.level().getBiome(p.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
-					long tod = p.level().getDefaultClockTime() % 24000L;
-					boolean snowy = bio.contains("snow") || bio.contains("ice") || bio.contains("frozen") || bio.contains("peaks");
-					boolean blizzardOrNight = p.level().isRaining() || tod >= 13000L;
-					if (snowy && blizzardOrNight && ThreadLocalRandom.current().nextInt(100) < 12) {
-						startWildEncounter(p, false);
-					}
-				}
-			}
+			// 8.3k: Old passive snowy-biome wait-timer retired — Chubby now spawns via LegendQuests
+			// (Frostbitten Token -> build a real Snow Golem in snow -> Jukebox Music Disc + 5x crouch-dance)!
 		}
 
 		// Tick wild encounters (joyful spinning jig!)
@@ -1388,7 +1381,7 @@ public final class Chubby {
 		if (pr.shinyOwned) {
 			acts.add(btn(txt("Shiny: " + (pr.shinyOn ? "ON" : "OFF"), pr.shinyOn ? 0x8CF8E8 : 0xB0B0B0, pr.shinyOn), "Toggle Aurora Borealis Shiny", CODE_SHINY_TOG, 148));
 		} else {
-			acts.add(btn(txt("Unlock Shiny (" + SHINY_COST + " Gems)", 0x8CF8E8, true), "Unlock Aurora Borealis Shiny", CODE_SHINY_BUY, 148));
+			acts.add(btn(txt("Shiny (Locked)", 0x707080, false), "Use a Shiny Charm on Chubby to unlock.", CODE_WARDROBE, 148));
 		}
 		for (int i = 0; i < COSM_NAMES.length; i++) {
 			boolean owned = i == 0 || ((pr.ownedCosmetics & (1 << i)) != 0);

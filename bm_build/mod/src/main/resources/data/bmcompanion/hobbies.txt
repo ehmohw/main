@@ -392,3 +392,93 @@ gm.win: VICTORY! Raise the flag! | I have conquered the table!
 so.over: I have packed for a sleepover! I brought a ration, a flare and a pillow! | Do we take shifts on watch? No? NOBODY keeps watch?
 wl.hang: {what}. I have hung it at eye level. MY eye level. | {what} belongs in the record!
 wl.look: {what}. A good mission. | I look at {what} when I forget how far I have come.
+@worldsend
+hb: tuning a pocket pendulum | gold_nugget=A Balanced Weight | clock=An Unhurried Gear | nether_star=The Twelfth Chime
+hb.do: (adjusting a hairspring thinner than dusk) | One tick slow. Better.
+hb.done: {piece}. It keeps honest time. | Behold, {piece}. Even stillness has a rhythm.
+gm.play: You hesitated before drawing. I already saw the card. | Play what you hold, mortal.
+gm.win: Inevitable. Deal again. | Time favors patience—and three aces.
+so.over: I do not sleep, yet I will keep watch over this house till dawn. | The quiet hours suit me well.
+wl.hang: I placed {what} upon the wall so time cannot erode it. | {what}. Preserved against the dark.
+wl.look: {what}. A worthy hour. | I still hear the chime of {what}.
+@maw
+hb: tying phantom knots | string=A Sailor's Hitch | lead=A Proper Bowline | heart_of_the_sea=The Captain's Knot
+hb.do: Left over right, haul taut—aye, that'll hold a kraken! | Need more phantom rope...
+hb.done: Look at that beauty—{piece}! Never slips in a gale! | {piece}! Tullius himself'd tip his hat to that!
+gm.play: Ha! Ye've got a poker face like a leaky dinghy! | Raise ye two barnacles and a compass!
+gm.win: HAHA! Sweep the deck, lads! | Fair winds and full pockets!
+so.over: Dropping anchor right by the fireplace! Mind the ice! | Sleepover on dry land? Count this old hull in!
+wl.hang: Nailed {what} right to the bulkhead! Looks proper shipshape! | Hung up {what} so the whole crew remembers!
+wl.look: {what}! Best voyage we ever sailed! | Ah, {what}... still smells like salt spray.
+@starmage
+hb: pressing star-charts | paper=A Little Sketch of Orion | glowstone_dust=Sparkle Ink | amethyst_shard=My Constellation Atlas
+hb.do: Heehee, if I connect these three dots it looks like a bunny! | Oops, spilled stardust on my sleeve again!
+hb.done: Ta-da!! {piece}! Look how it twinkles in the dark! | I finished {piece}! Can I put a sticker on it?!
+gm.play: Heehee, I'm NOT peeking! ...Okay maybe just a sparkle-peek! | Ooh, pretty card! Is it good?!
+gm.win: YAY!! Starlight luck wins again! Teehee! | I won! Let's play another round!
+so.over: Yay, sleepover!! I brought glow-in-the-dark pillows! | Promise we'll tell cozy stories till midnight!
+wl.hang: I put {what} up with a tiny sparkle-pin! | Look, look! {what} is right above my bed!
+wl.look: Heehee, remember {what}? That was SO fun! | {what} always makes me smile!
+@pipshark
+hb: collecting shiny teeth | flint=A Smooth Pebble | prismarine_shard=A Gleaming Scale | diamond=The Shiniest Trophy
+hb.do: (polishing a shiny rock with a happy little fin!) | (CHOMP-polishing! Very focused!)
+hb.done: (PROUD CHOMP! {piece} gleams in the light!) | (spins three times showing off {piece}!)
+gm.play: (accidentally bit the corner off the seven of clubs) | (holding cards between two tiny fins!)
+gm.win: (VICTORY FLIP!! CHOMP-CHOMP!!) | (the whole school cheers in tiny bubbles!)
+so.over: (curls up in a damp cozy blanket right by the door!) | (happy sleepy bubbles!)
+wl.hang: (nudges {what} up onto the wall with its nose!) | (proud little clicks pointing at {what}!)
+wl.look: (wags tail fin happily at {what}!) | (fond little chomp at {what}!)
+@chubby
+hb: carving ice trophies | snowball=A Roundish Lump | packed_ice=A Frosty Bust | blue_ice=Champion Snowman Sculpture
+hb.do: Chip here, polish there—watch the top hat! | Care to see my snow-muscles sculpt?!
+hb.done: Ho-ho! Behold {piece}! Not a Snowbeast in sight could top it! | {piece}! Give it a round of applause!
+gm.play: Got any jacks? ...Ho-ho, your poker face is melting! | Steady hands, frosty nerve!
+gm.win: HO-HO!! Victory jig time!! Watch the floorboards! | Winner, winner, snowball dinner!
+so.over: Sleepover!! Just crack a window so I stay crisp! | Brought my dancing shoes and extra mistletoe!
+wl.hang: Hung {what} right beside my spare top hat! | Look at {what}! Makes the whole room sparkle!
+wl.look: Ho-ho, {what}! What a grand time we had! | Still warms my frosty heart seeing {what}!
+@creeper
+hb: pressing botanical teas | fern=A Proper Steep | dandelion=Golden Blend | honey_bottle=Sir Sizzle's Reserve
+hb.do: Precision is paramount—not a single grain of sulphur in the kettle! | One lump or two?
+hb.done: Splendid! {piece}, steeped to absolute perfection! | Do admire {piece}. Impeccably civilized.
+gm.play: One never bluffs—one merely maintains refined ambiguity. | I see your raise, good fellow.
+gm.win: Capital! A most invigorating match! | Victory, achieved without a single singed curtain!
+so.over: I shall gladly stay the evening—strictly on the fireproof rug, of course. | A gentleman always brings his own nightcap.
+wl.hang: I have mounted {what} at a most dignified angle. | {what} lends genuine character to the parlor.
+wl.look: Ah, {what}. A truly memorable engagement. | {what}. One feels quite proud looking back.
+@weevil
+hb: drying orchard fruit | apple=A Sweet Slice | sweet_berries=Berry Jam | golden_apple=Prize Orchard Preserve
+hb.do: Sniff-sniff—almost ripe enough! Patience, amigo! | Polishing my little jar with a leaf!
+hb.done: ¡Mira! {piece}! Smells like a whole sunny orchard! | {piece} is ready! Try a nibble, amigo!
+gm.play: Haha! These cards are almost bigger than me! | Play carefully, amigo—my snoot smells a bluff!
+gm.win: ¡SÍ!! ¡VAMOS!! Little boots dance on the table! | Victory for the smallest player at the table!
+so.over: Sleepover! I brought dried berries for everyone! | Save me a cozy corner on the pillow, amigo!
+wl.hang: Hung {what} up high! Well—as high as I can jump! | {what} makes this room feel like home!
+wl.look: ¡Ay, {what}! What a grand adventure, amigo! | I smile every morning when I see {what}!
+@bloop
+hb: tuning sea-glass chimes | prismarine_crystals=A Soft Ping | sea_lantern=A Deep Hum | heart_of_the_sea=The Abyssal Chime
+hb.do: (taps sea glass gently—ping, ping, BWOOOMP!) | (glowing cyan stripes pulsing in 3/4 time!)
+hb.done: (BLOOOOP!! {piece} rings with perfect deep-sea resonance!) | (proudly waves four tentacles toward {piece}!)
+gm.play: (holding eight different cards in eight different tentacles!) | (blushes neon magenta when bluffing!)
+gm.win: (TRIUMPHANT SONAR FANFARE!! BWOOOOMP!!) | (victory tentacle wave!)
+so.over: (curls up in a softly glowing puddle of blue light!) | (gentle rhythmic sonar lullaby!)
+wl.hang: (sticks {what} neatly to the wall with glowing sea-resin!) | (proud little chime pointing at {what}!)
+wl.look: (glows warm turquoise gazing at {what}!) | (happy nostalgic bloop!)
+@kitsy
+hb: pressing four-season wreaths | cherry_sapling=Spring Ring | sunflower=Summer Garland | pumpkin_seeds=Wreath of the Year
+hb.do: One cherry blossom, one autumn leaf, one frost crystal... | Pearlman would love how these colors sit together.
+hb.done: Look, {you}—{piece}! All four seasons woven in one circle~ | {piece} is finished! Smells like the whole year!
+gm.play: Hehe, my four tails aren't hiding extra cards, I swear~ | Your turn! Choose wisely~
+gm.win: Four tails, four aces! Hehe, good game! | Spring luck never lets me down!
+so.over: Sleepover! I'll keep the room cozy—not too hot, not too snowy! | Let's stay up watching the moon rise!
+wl.hang: I framed {what} with cherry petals around the edges~ | {what} belongs right where the morning sun hits!
+wl.look: {what}... I'm glad we walked that road together. | Looking at {what} makes the Earth Gem hum warmly.
+@brasswork
+hb: calibrating miniature chronometers | copper_ingot=A Brass Escapement | clock=Synchronized Dial | gold_ingot=Aurelius Masterpiece Clock
+hb.do: ADJUSTING TORQUE BY ZERO-POINT-TWO DEGREES... PERFECT. | MISS VAULT WOULD SELL THIS FOR FORTY GOLD. I SHALL KEEP IT.
+hb.done: ASSEMBLY COMPLETE: {piece}. ACCURACY: NINETY-NINE-POINT-NINE PERCENT. | {piece} ACHIEVED. ADMIRABLE CRAFTSMANSHIP.
+gm.play: CALCULATING PROBABILITY OF YOUR BLUFF... EIGHTY-TWO PERCENT. | DEPLOYING ACE OF SPADES.
+gm.win: OPTIMAL OUTCOME ACHIEVED. GOOD MATCH, COLLEAGUES. | VICTORY LOGGED IN BRASS LEDGER.
+so.over: ENTERING LOW-POWER STANDBY MODE BESIDE THE HEARTH. | WILL MAINTAIN PERIMETER SECURITY DURING SLEEPOVER.
+wl.hang: MOUNTED {what} AT PRECISELY LEVEL HORIZONTAL AXIS. | ARCHIVED {what} FOR LONG-TERM MORALE RETENTION.
+wl.look: REVIEWING MEMORY FILE: {what}. SENTIMENT RATING: VERY HIGH. | {what}. WORTH EVERY OUNCE OF STEAM.

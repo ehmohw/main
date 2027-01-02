@@ -396,6 +396,13 @@ public final class CeruleanMaw {
 
 	public static boolean isOut(ServerPlayer p) { return findActivePet(p) != null; }
 	public static boolean hasShiny(ServerPlayer p) { return p != null && of(p).shinyOwned; }
+	public static boolean unlockShiny(ServerPlayer p) {
+		if (p == null) return false;
+		Profile pr = of(p);
+		if (pr.shinyOwned) return false;
+		pr.shinyOwned = true; pr.shinyOn = true; touch();
+		return true;
+	}
 	public static boolean packed(ServerPlayer p) { return p != null && of(p).packed; }
 	public static void setPacked(ServerPlayer p, boolean on) {
 		Profile pr = of(p); pr.packed = on; if (on) pr.owned = true; touch();
@@ -1043,21 +1050,8 @@ public final class CeruleanMaw {
 	}
 
 	private static void tickWild(MinecraftServer s) {
-		// Natural rare spawn check every 5s for players on cold/frozen seas WITH Tullius out!
-		if (globalTick % 100 == 43) {
-			for (ServerPlayer p : s.getPlayerList().getPlayers()) {
-				if (p.isSpectator() || !p.isAlive() || owns(p) || WILD.containsKey(p.getUUID())) continue;
-				if (!(p.level() instanceof ServerLevel sl)) continue;
-				long now = sl.getGameTime();
-				if (now < WILD_COOLDOWN.getOrDefault(p.getUUID(), 0L)) continue;
-				if (!hasTulliusOut(p, 32)) continue;
-				if (!isColdOrOpenSea(sl, p.blockPosition())) continue;
-				// ~12% roll every 5s on cold/frozen ocean with Tullius -> reliably findable within ~40s of sailing with Tullius!
-				if (ThreadLocalRandom.current().nextInt(8) == 0) {
-					startWildEncounter(p, false);
-				}
-			}
-		}
+		// 8.3k: Old passive ocean wait-timer retired — Cerulean Maw now spawns deterministically via LegendQuests
+		// (100-block night boat sail with Tullius -> Ring Bell on Blue Ice 3x over Ocean at night)!
 		// Tick active wild encounters
 		for (var it = WILD.entrySet().iterator(); it.hasNext(); ) {
 			var e = it.next();
@@ -1610,7 +1604,7 @@ public final class CeruleanMaw {
 		if (pr.shinyOwned) {
 			acts.add(btn(txt("Shiny (Abyssal Gold): " + (pr.shinyOn ? "ON" : "OFF"), pr.shinyOn ? 0xFFE066 : 0xB8B8C8, true), "Toggle Shiny Abyssal Midnight Gold hull", CODE_SHINY_TOG, 220));
 		} else {
-			acts.add(btn(txt("Unlock Shiny Hull (" + SHINY_COST + " Gutter Coins)", 0xFFE066, true), "Abyssal Midnight Gold hull & violet ghost fire", CODE_SHINY_BUY, 220));
+			acts.add(btn(txt("Shiny Hull (Locked)", 0x707080, false), "Use a Shiny Charm on The Cerulean Maw to unlock.", CODE_WARDROBE, 220));
 		}
 		for (int i = 0; i < COSM_NAMES.length; i++) {
 			boolean unlocked = (i == 0) || ((pr.ownedCosmetics & (1 << i)) != 0);

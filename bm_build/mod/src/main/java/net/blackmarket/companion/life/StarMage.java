@@ -411,6 +411,13 @@ public final class StarMage {
 	}
 
 	public static boolean hasShiny(ServerPlayer p) { return p != null && of(p).shinyOwned; }
+	public static boolean unlockShiny(ServerPlayer p) {
+		if (p == null) return false;
+		Profile pr = of(p);
+		if (pr.shinyOwned) return false;
+		pr.shinyOwned = true; pr.shinyOn = true; touch(); save();
+		return true;
+	}
 	public static boolean isOut(ServerPlayer p) { return findActivePet(p) != null; }
 
 	public static Wolf findActivePet(ServerPlayer p) {
@@ -540,13 +547,7 @@ public final class StarMage {
 		}
 		if (!hasSlot(p)) return false;
 
-		// 1-in-25 Celestial Dawn Shiny unlock on summon!
-		if (!pr.shinyOwned && ThreadLocalRandom.current().nextInt(25) == 0) {
-			pr.shinyOwned = true; pr.shinyOn = true; touch(); save();
-			p.sendSystemMessage(Component.literal("\u2726 Lyra arrives shimmering in Celestial Dawn starlight! ").withColor(0xFFD8F0)
-				.append(Component.literal("Shiny form unlocked in her Wardrobe!").withColor(0xFFE680)));
-			sl.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.9f, 1.3f);
-		}
+		// 8.3k: Old 1-in-25 on-summon shiny roll retired — unlocked via Shiny Charm!
 
 		Vec3 spot = spawnSpot(p);
 		Wolf w = EntityTypes.WOLF.create(sl, EntitySpawnReason.EVENT);
@@ -983,24 +984,8 @@ public final class StarMage {
 	}
 
 	private static void tickWild(MinecraftServer s) {
-		if (globalTick % 120 == 71) {
-			for (ServerPlayer p : s.getPlayerList().getPlayers()) {
-				if (p.isSpectator() || !p.isAlive() || owns(p) || WILD.containsKey(p.getUUID())) continue;
-				if (!(p.level() instanceof ServerLevel sl)) continue;
-				if (!sl.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) continue;
-				long now = sl.getGameTime();
-				if (now < WILD_COOLDOWN.getOrDefault(p.getUUID(), 0L)) continue;
-				// Deep midnight skies + carrying Hexbound Token + holding Amethyst Shard / Spyglass / Lantern / Book!
-				long tod = sl.getDefaultClockTime() % 24000L;
-				if (tod < 14000L || tod > 22000L) continue;
-				if (!Tethers.hasToken(p, Tethers.TOK_HEX)) continue;
-				ItemStack mh = p.getMainHandItem();
-				boolean starFocus = mh.is(Items.AMETHYST_SHARD) || mh.is(Items.SPYGLASS) || mh.is(Items.LANTERN) || mh.is(Items.SEA_LANTERN) || mh.is(Items.ENCHANTED_BOOK);
-				if (starFocus && ThreadLocalRandom.current().nextInt(10) == 0) {
-					startWildEncounter(p, false);
-				}
-			}
-		}
+		// 8.3k: Old passive midnight wait-timer retired — Lyra now spawns via LegendQuests
+		// (Hexbound Token in Amethyst Geode mining 3 Clusters -> Y>=140 clear-night Stargaze)!
 		for (var it = WILD.entrySet().iterator(); it.hasNext(); ) {
 			var e = it.next();
 			WildEncounter we = e.getValue();
@@ -1493,7 +1478,7 @@ public final class StarMage {
 		if (pr.shinyOwned) {
 			acts.add(btn(txt((pr.shinyOn ? "\u2714 " : "") + "Shiny: Celestial Dawn", 0xFFB8EC, true), "Toggle Celestial Dawn Shiny form", CODE_SHINY_TOG, 148));
 		} else {
-			acts.add(btn(txt("Unlock Shiny (" + SHINY_COST + " Gems)", 0xFFD88A, false), "Or 1-in-25 chance when summoned!", CODE_SHINY_BUY, 148));
+			acts.add(btn(txt("Shiny (Locked)", 0x707080, false), "Use a Shiny Charm on Lyra to unlock.", CODE_WARDROBE, 148));
 		}
 		for (int i = 0; i < COSM_NAMES.length; i++) {
 			boolean owned = i == 0 || (pr.ownedCosmetics & (1 << i)) != 0;

@@ -174,5 +174,45 @@
 "keeper": [
 "The Keeper's Little Wings",
 "back"
+],
+"worldsend": [
+"Halo of Twelve Hours",
+"head"
+],
+"maw": [
+"Captain's Frost Tricorne",
+"head"
+],
+"starmage": [
+"Starlight Hood Charm",
+"head"
+],
+"pipshark": [
+"Schooling Fin Band",
+"head"
+],
+"chubby": [
+"Mistletoe Tophat",
+"head"
+],
+"creeper": [
+"Gentleman's Monocle",
+"head"
+],
+"weevil": [
+"Tiny Acorn Sombrero",
+"head"
+],
+"bloop": [
+"Abyssal Ink Mantle",
+"back"
+],
+"kitsy": [
+"Four-Season Fox Tail",
+"back"
+],
+"brasswork": [
+"Clockwork Pauldrons",
+"back"
 ]
 }

@@ -350,10 +350,8 @@ public final class OwnShadow {
 		if (!(HOMES.get(w) instanceof Puppet u) || !(w.level() instanceof ServerLevel lv)) return; ServerPlayer p = null; if (OWNER.get(w) instanceof UUID id) p = lv.getServer().getPlayerList().getPlayer(id); if (p == null) return;
 		String k = key == null ? of(p).now : key; if (key == null && !could(p).contains(k) || shape(p, k) == null) k = "emma"; if (k.equals(u.key) && u.pure == of(p).bright) return; Puppet n = new Puppet(lv, p, k, w.position(), of(p).bright); n.down = false; u.gone(); HOMES.put(w, n);
 	}
-	/** 7.5, the owner: "The shadow's shiny is its purified version, which followers actually recognize and prefer". One call in a hundred, as anybody's shiny is (shiny.SHINY_ODDS), and it's yours from then on: a button on its page */
-	private static void shiny(ServerPlayer p) {
-		Known k = of(p); if (k.pure || Rooms.rnd(100) != 0) return; purify(p);
-	}
+	/** 8.3k: Old 1-in-100 on-summon shiny roll retired — unlocked via Shiny Charm (purify(p)). */
+	private static void shiny(ServerPlayer p) { }
 	static void purify(ServerPlayer p) {
 		Known k = of(p); boolean first = !k.pure; k.pure = true; bright(p, true); if (!first) return;
 		p.sendSystemMessage(Component.literal("The Shadow comes up pale and warm, and full of small lights. It's purified! ").withColor(0xFFE9AE).append(Component.literal("You can switch between its two forms on its Shapes page.").withColor(0xAAAAAA))); Life.at(p, "playsound minecraft:block.amethyst_block.resonate player @s ~ ~ ~ 1 1.3");

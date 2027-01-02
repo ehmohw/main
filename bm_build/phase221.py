@@ -94,11 +94,11 @@ def generate(G):
         cap = nm[0].upper() + nm[1:]
         lname = shiny.LOOKS[w][0] if w in shiny.LOOKS else {'kw': shiny.KW, 'emma': shiny.EMMA, 'celi': shiny.CELI, 'zib': shiny.ZIB}[w][0]
         G.FUNCS[summon[w]].append(f'function bm:p221/roll/{w}')
+        # 8.3k: Old 1-in-100 on-summon shiny roll retired — replaced by Shiny Charm!
+        # Only honor explicit admin bm.shnext triggers if ever invoked.
         fn(f'p221/roll/{w}', [f'execute unless score @s {un} matches 0.. run scoreboard players set @s {un} 0'] + owns(w) +
            ['execute if score #q bm.rng matches 1 run return 0',
-            f'execute if score @s bm.shnext matches 1.. run return run function bm:p221/hit/{w}',
-            f'execute store result score #sh bm.rng run random value 1..{shiny.SHINY_ODDS}',
-            f'execute if score #sh bm.rng matches 1 run function bm:p221/hit/{w}'])
+            f'execute if score @s bm.shnext matches 1.. run return run function bm:p221/hit/{w}'])
         fn(f'p221/hit/{w}', ['scoreboard players reset @s bm.shnext',
                              f'function bm:p99/unlock/{g}{k}', f'scoreboard players set @s {cur} {k}', f'function bm:{apply}',
                              'particle minecraft:end_rod ~ ~1.2 ~ 0.7 0.9 0.7 0.06 50', 'particle minecraft:firework ~ ~1.2 ~ 0.5 0.8 0.5 0.12 40',

@@ -407,6 +407,15 @@ public final class ChaosGem {
 		return s != null && (score(s, p, "bm.cx_own") >= 1 || onWheel(p) || hasItem(p, "chaos_prism"));
 	}
 
+	/** 8.3k: Unlock & equip Shiny Paradox via Shiny Charm. */
+	public static void unlockShiny(MinecraftServer s, ServerPlayer p) {
+		if (s == null || p == null) return;
+		setScore(s, p, "bm.cx_shiny_own", 1);
+		setScore(s, p, "bm.cx_shiny", 1);
+		p.sendSystemMessage(Component.literal("The Gem of Chaos: ").withStyle(st -> st.withColor(0x50F0FF).withBold(true))
+			.append(Component.literal("(its dark spire turns pristine pearl-alabaster and ice-cyan — Shiny Paradox unlocked!)").withStyle(st -> st.withColor(0xE8FFFF).withItalic(true))));
+	}
+
 	public static boolean isOut(ServerPlayer p) { return findOwnPet(p) != null; }
 
 	public static boolean ownsLook(MinecraftServer s, ServerPlayer p, int idx) {
@@ -694,13 +703,7 @@ public final class ChaosGem {
 		setScore(s, p, "bm.cx_own", 1);
 
 		boolean shinyNow = score(s, p, "bm.cx_shiny") >= 1;
-		if (score(s, p, "bm.cx_shiny_own") < 1 && ThreadLocalRandom.current().nextInt(25) == 0) {
-			setScore(s, p, "bm.cx_shiny_own", 1);
-			setScore(s, p, "bm.cx_shiny", 1);
-			shinyNow = true;
-			p.sendSystemMessage(Component.literal("The Gem of Chaos: ").withStyle(st -> st.withColor(0x50F0FF).withBold(true))
-				.append(Component.literal("(its dark spire turns pristine pearl-alabaster and ice-cyan — Shiny Paradox unlocked!)").withStyle(st -> st.withColor(0xE8FFFF).withItalic(true))));
-		}
+		// 8.3k: Old 1-in-25 on-summon shiny roll retired — unlocked via Shiny Charm!
 
 		int look = Math.max(0, Math.min(LOOK_SUFS.length - 1, score(s, p, "bm.cx_look")));
 		boolean over = isDreadNight(s) || score(s, p, "bm.cx_over_force") >= 1;
@@ -1866,7 +1869,7 @@ public final class ChaosGem {
 
 		boolean auraOwn = score(s, p, "bm.cx_aura_own") >= 1, shinyOwn = score(s, p, "bm.cx_shiny_own") >= 1;
 		btns.add(makeBtn(words("Singularity  ", auraOwn ? 0xFFD060 : 0x555555, auraOwn).append(onOff(auraOwn, score(s, p, "bm.cx_aura") >= 1)), auraOwn ? "Its aura." : "Its aura. The Tailor has it, in the Heist Den: 1280 Gutter Coins.", CODE_AURA, 190));
-		btns.add(makeBtn(words("Shiny Paradox  ", shinyOwn ? 0x60F0FF : 0x555555, shinyOwn).append(onOff(shinyOwn, score(s, p, "bm.cx_shiny") >= 1)), shinyOwn ? "" : "Never sold. Once in a while it comes out like this.", CODE_SHINY, 190));
+		btns.add(makeBtn(words("Shiny Paradox  ", shinyOwn ? 0x60F0FF : 0x555555, shinyOwn).append(onOff(shinyOwn, score(s, p, "bm.cx_shiny") >= 1)), shinyOwn ? "" : "Use a Shiny Charm on the Gem of Chaos to unlock.", CODE_SHINY, 190));
 		btns.add(makeBtn(words("« Back", 0xAAAAAA, false), "", CODE_MENU, 190));
 		page(p, words("The Gem of Chaos", COLOR, true).append(words("  ·  wardrobe", 0xAAAAAA, false)), List.of(words("Its looks, once bought, are yours for good.", 0xAAAAAA, false)), btns, 2, 330);
 	}

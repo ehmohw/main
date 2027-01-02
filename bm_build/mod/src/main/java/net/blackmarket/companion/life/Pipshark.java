@@ -353,6 +353,13 @@ public final class Pipshark {
 	}
 
 	public static boolean hasShiny(ServerPlayer p) { return p != null && of(p).shinyOwned; }
+	public static boolean unlockShiny(ServerPlayer p) {
+		if (p == null) return false;
+		Profile pr = of(p);
+		if (pr.shinyOwned) return false;
+		pr.shinyOwned = true; pr.shinyOn = true; touch();
+		return true;
+	}
 	public static boolean isOut(ServerPlayer p) { return findActivePet(p) != null; }
 
 	public static Wolf findActivePet(ServerPlayer p) {
@@ -895,22 +902,8 @@ public final class Pipshark {
 				p.removeTag("bm.ps_call");
 				summonPet(p);
 			}
-			// Natural wild encounter when carrying Sawtooth Token near water/ocean/rain
-			if (globalTick % 200 == 47 && !owns(p) && !WILD.containsKey(p.getUUID())
-				&& p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD
-				&& hasSawtoothToken(p)) {
-				long now = p.level().getGameTime();
-				if (now - LAST_WILD_ATTEMPT.getOrDefault(p.getUUID(), -9999L) > 2400L) {
-					LAST_WILD_ATTEMPT.put(p.getUUID(), now);
-					String bio = p.level().getBiome(p.blockPosition()).unwrapKey().map(k -> k.identifier().getPath()).orElse("");
-					long tod = p.level().getDefaultClockTime() % 24000L;
-					boolean deepOcean = bio.contains("deep") && bio.contains("ocean");
-					boolean nightOrStorm = p.level().isRaining() || tod >= 13000L;
-					if (deepOcean && nightOrStorm && ThreadLocalRandom.current().nextInt(100) < 12) {
-						startWildEncounter(p, false);
-					}
-				}
-			}
+			// 8.3k: Old passive deep-ocean wait-timer retired — Pipshark now spawns via LegendQuests
+			// (Sawtooth Token -> 3 real Ocean fishing catches -> 4 underwater Guardian/Drowned kills)!
 		}
 
 		// Tick wild encounters
@@ -1344,7 +1337,7 @@ public final class Pipshark {
 		if (pr.shinyOwned) {
 			acts.add(btn(txt("Shiny: " + (pr.shinyOn ? "ON" : "OFF"), pr.shinyOn ? 0xFF9ED2 : 0xB0B0B0, pr.shinyOn), "Toggle Abyssal Opal Shiny palette", CODE_SHINY_TOG, 148));
 		} else {
-			acts.add(btn(txt("Unlock Shiny (" + SHINY_COST + " Gems)", 0xFF9ED2, true), "Unlock Abyssal Opal Shiny palette", CODE_SHINY_BUY, 148));
+			acts.add(btn(txt("Shiny (Locked)", 0x707080, false), "Use a Shiny Charm on Pipshark to unlock.", CODE_WARDROBE, 148));
 		}
 		for (int i = 0; i < COSM_NAMES.length; i++) {
 			boolean owned = i == 0 || ((pr.ownedCosmetics & (1 << i)) != 0);

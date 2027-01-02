@@ -36,7 +36,7 @@ public final class Duel {
 		return false;
 	}
 	static void init() {
-		Present.watch("bm.salboss"); net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> { if (e instanceof ServerPlayer p) { snap(p, "You died: the winning streak's over."); markDied(p); DIED_AT.put(p.getUUID(), Life.now); if (Shadows.on(p)) clearOnLoss(p, "duel"); if (Elites.on(p)) clearOnLoss(p, "vorn"); } });
+		Present.watch("bm.salboss"); net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((e, src) -> { if (e instanceof ServerPlayer p) { snap(p, "You died: the winning streak's over."); markDied(p); DIED_AT.put(p.getUUID(), Life.now); DreadAtmosphere.onPlayerDeath(p); if (Shadows.on(p)) clearOnLoss(p, "duel"); if (Elites.on(p)) clearOnLoss(p, "vorn"); } });
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, n) -> { if (!e.entityTags().contains(IDLE)) return true; if (src.getEntity() instanceof ServerPlayer) { Shadows.poke(e); Elites.poke(e); } return src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL); });
 		// (the owner: "Life-leeching weapons and passives won't work on Elite Vorn or Dread Shadows": whatever a blow at one of them gives you back, you haven't got it. However it's given: an enchantment, the pack's own, a set)
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((e, src, base, took, blocked) -> { if ((e.entityTags().contains(Shadows.HOST) || e.entityTags().contains(Elites.HOST)) && src.getEntity() instanceof ServerPlayer p && DRY != null) DRY.computeIfAbsent(p.getUUID(), k -> new float[] { 0, p.getHealth(), p.getAbsorptionAmount() })[0] = Life.now + 3; if (src.getEntity() instanceof ServerPlayer p) Snare.felt(e, p); });
@@ -332,7 +332,7 @@ public final class Duel {
 	/** 8.2s: battle host UUIDs a player died in (immediately lifts sit lock even if they respawn nearby before boss despawns) */
 	private static final Map<UUID, java.util.Set<UUID>> DIED_IN = new HashMap<>();
 	private static final Map<UUID, Integer> SIT_WARN = new HashMap<>();
-	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); DIED_IN.clear(); SIT_WARN.clear(); BURST.clear(); }
+	static void stopping() { DRY.clear(); COWED.clear(); ARM.clear(); NUL.clear(); DIED_IN.clear(); SIT_WARN.clear(); BURST.clear(); DreadAtmosphere.stopping(); }
 
 	static void markDied(ServerPlayer p) {
 		java.util.Set<UUID> active = new java.util.HashSet<>();

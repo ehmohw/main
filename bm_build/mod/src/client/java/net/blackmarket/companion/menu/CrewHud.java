@@ -29,7 +29,7 @@ public final class CrewHud {
 	private CrewHud() {}
 
 	record F(String key, String name, int col, float hp, float max, int st, int mode, int sp, boolean sg, int ch, boolean ord, BmMenus.Who face, int id,
-		int blv, int bmax, float bpr, int bpts, int bnxt, int hon) {}
+		int blv, int bmax, float bpr, int bpts, int bnxt, int hon, boolean sh) {}
 
 	static List<F> crew = List.of();
 	static int focus = -1, rally = -1;
@@ -44,7 +44,7 @@ public final class CrewHud {
 			out.add(new F(key, c.getStringOr("name", "?"), col, c.getFloatOr("hp", 0), Math.max(1, c.getFloatOr("max", 1)),
 				c.getIntOr("st", 0), c.getIntOr("mode", 0), c.contains("sp") ? c.getIntOr("sp", 0) : -1, c.getBooleanOr("sg", false),
 				c.contains("ch") ? c.getIntOr("ch", 0) : -1, c.getBooleanOr("ord", false), new BmMenus.Who(key, col), c.getIntOr("id", -1),
-				c.contains("blv") ? c.getIntOr("blv", 0) : -1, c.getIntOr("bmax", 6), c.getFloatOr("bpr", 0f), c.getIntOr("bpts", 0), c.getIntOr("bnxt", 30), c.getIntOr("hon", 0)));
+				c.contains("blv") ? c.getIntOr("blv", 0) : -1, c.getIntOr("bmax", 6), c.getFloatOr("bpr", 0f), c.getIntOr("bpts", 0), c.getIntOr("bnxt", 30), c.getIntOr("hon", 0), c.getBooleanOr("sh", false)));
 		}
 		crew = out;
 		focus = t.contains("foc") ? t.getIntOr("foc", 0) : -1;
@@ -182,6 +182,10 @@ public final class CrewHud {
 			var pose = g.pose(); pose.pushMatrix(); pose.translate(x + 3, ry + 4); pose.scale(20 / 32f, 20 / 32f);
 			g.blit(GuiPipeline.TEXTURED, c.face.head(), 0, 0, 0, 0, 32, 32, 32, 32);
 			pose.popMatrix();
+			// (8.3k: Sparkly animated diamond-star shimmer frame when Shiny costume is unlocked!)
+			if (c.sh) {
+				drawShinyFrame(g, x + 2, ry + 3, x + 24, ry + 25, nowMs, i * 0.37f);
+			}
 			// (name, state, mode, special)
 			int tx = x + 27;
 			int nameW = w - 29 - 30;
@@ -275,5 +279,33 @@ public final class CrewHud {
 		Pixel.rect(g, x1 - 2, y0, x1, y0 + 2, pip);
 		Pixel.rect(g, x0, y1 - 2, x0 + 2, y1, pip);
 		Pixel.rect(g, x1 - 2, y1 - 2, x1, y1, pip);
+	}
+
+	/** 8.3k: Sparkly shimmering white/gold diamond border + dancing glints on a Shiny follower's HUD portrait frame. */
+	private static void drawShinyFrame(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, long now, float phase) {
+		double t = now * 0.004 + phase * 6.28;
+		int pulse = 0xFF000000 | (235 + (int) (20 * Math.sin(t))) << 16 | (220 + (int) (35 * Math.sin(t + 0.8))) << 8 | (150 + (int) (105 * Math.sin(t + 1.6)));
+		// Subtle shimmering outer sparkle rim
+		Pixel.rect(g, x0, y0, x1, y0 + 1, pulse);
+		Pixel.rect(g, x0, y1 - 1, x1, y1, pulse);
+		Pixel.rect(g, x0, y0, x0 + 1, y1, pulse);
+		Pixel.rect(g, x1 - 1, y0, x1, y1, pulse);
+		// Orbiting bright white sparkle dots around the frame perimeter
+		int perim = 2 * ((x1 - x0 - 2) + (y1 - y0 - 2));
+		for (int s = 0; s < 3; s++) {
+			int pos = (int) ((now / 70L + s * (perim / 3) + (int) (phase * 20)) % perim);
+			int w = x1 - x0 - 2, h = y1 - y0 - 2;
+			int sx, sy;
+			if (pos < w) { sx = x0 + 1 + pos; sy = y0; }
+			else if (pos < w + h) { sx = x1 - 1; sy = y0 + 1 + (pos - w); }
+			else if (pos < 2 * w + h) { sx = x1 - 2 - (pos - w - h); sy = y1 - 1; }
+			else { sx = x0; sy = y1 - 2 - (pos - 2 * w - h); }
+			Pixel.rect(g, sx, sy, sx + 2, sy + 2, 0xFFFFFFFF);
+		}
+		// Corner star glints
+		if (((now / 280L) + (int) (phase * 10)) % 2 == 0) {
+			Pixel.rect(g, x1 - 3, y0 + 1, x1 - 1, y0 + 2, 0xFFFFFFFF);
+			Pixel.rect(g, x1 - 2, y0, x1 - 1, y0 + 3, 0xFFFFF4B8);
+		}
 	}
 }

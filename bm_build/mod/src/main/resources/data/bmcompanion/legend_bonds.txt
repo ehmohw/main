@@ -1,0 +1,162 @@
+# 8.3k: Duo & Trio bonds for all 10 new Legendary & Mythical followers (loaded by life/Ensemble; advancements bm:story/pair_lg_<id> and bm:story/trio_lg_<id>).
+@maw_tul
+who: maw tul
+name: Captain and Hull
+desc: The Cerulean Maw and Tullius - reunited on the open sea at last
+fx: speed resist
+look: #4ad4f0 #8ac8e8 wave 14 block.bubble_column.whirlpool_inside
+meet: tul: ...Is that me old flagship?! Frozen planks and all?! | maw: AHOY, CAPTAIN!! Took ye long enough to climb back aboard! | tul: Steady as she goes, old girl. Never thought I'd see ye sail again.
+talk: tul: Port tack, mind the shoals! / maw: Aye, Captain—though we fly over shoals now! | maw: Remember that storm off the North Shelf? / tul: Still got salt in me bones from it. Best night of me life.
+
+@weevil_dryad
+who: weevil dryad
+name: Roots and Snoots
+desc: Senor Weevil and The Pale Dryad - guardian of the grove and its tiniest devotee
+fx: regen luck
+look: #e8a84a #d8d4c8 whirl 12 block.azalea_leaves.break
+meet: weevil: ¡Señora Dryad! My antennae sang the moment we entered the trees! | dryad: (a pale bough dips gently, offering a tiny pale blossom to the little beetle) | weevil: ¡Qué honor! I shall guard every acorn in this forest!
+talk: weevil: Tell me if any bark-biter bothers your roots, Señora! / dryad: (soft rustling leaves—she looks deeply fond) | weevil: I brought you a ripe berry! Well—half a berry. I got hungry. / dryad: (pale petals drift down like quiet laughter)
+
+@brass_vivi
+who: brasswork vivi
+name: Patent Pending
+desc: Aurelius-IX and Vivienne Vault - inventor and golden masterpiece
+fx: haste luck
+look: #e8c05a #ffc84a quake 14 block.vault.open_shutter
+meet: vivi: Aurelius! Look at your finish—have you been polishing yourself in the field? | brasswork: AFFIRMATIVE, MISS VAULT. SHINE RETENTION AT NINETY-EIGHT PERCENT. | vivi: Worth every last bar of gold. Try not to dent anything cheap!
+talk: vivi: Reminder: your warranty does not cover lava! / brasswork: LOGGED. WILL AVOID LAVA UNLESS OPERATOR REQUIRES RESCUE. | brasswork: MISS VAULT, SHALL I COLLECT INTEREST ON THAT GOBLIN? / vivi: Now THAT'S my favorite boy!
+
+@kitsy_axel
+who: kitsy axel
+name: Harvest and Blossom
+desc: Kitsie and King Axel - the Autumn King meets the keeper of all four seasons
+fx: regen speed
+look: #ffb07a #f0902a whirl 14 block.azalea_leaves.break
+meet: axel: Wait a second—one of your tails smells just like October! | kitsy: Hehe! That's my autumn tail! Pearlman's Gem keeps a piece of every season alive~ | axel: Stick around! We've got pumpkins to carve!
+talk: axel: Autumn's obviously the best season, right? / kitsy: Don't let my winter tail hear you say that—she bites! | kitsy: Your cape matches my falling leaves, Your Majesty~ / axel: Hah! Finally, someone with taste!
+
+@kitsy_pearl
+who: kitsy pearl
+name: Heir to the Earth Gem
+desc: Kitsie and Pearlman - the Seasonal Earth Gem hums in recognition
+fx: strength regen
+look: #ffb07a #ffa8b8 burst 15 block.amethyst_block.resonate
+meet: kitsy: ...The Gem's humming so loud. I didn't think I'd ever get to show you I kept it safe. | pearl: Well look at that... four tails and the whole year spinning right behind 'em. You done good, kid. | kitsy: I won't let a single season fade. Promise.
+talk: pearl: Still got that cherry blossom trick? / kitsy: Watch! Four seasons in one breath! | kitsy: Was it always this heavy to carry? / pearl: Lighter when ya got good company, ain't it?
+
+@lyra_cecil
+who: starmage cecil
+name: Two Hoods, One Spell
+desc: Lyra and Cecil - shadowed hoods, bright eyes, boundless chaotic magic
+fx: luck speed
+look: #c8a8ff #8a5af0 burst 14 entity.illusioner.cast_spell
+meet: cecil: WHOA! Another hood! Wait—do YOUR eyes glow in the dark too?! | starmage: Teehee! Only when I'm excited! Watch—sparkle spark! | cecil: OH YEAH! We are gonna light up EVERYTHING!
+talk: cecil: Wanna combine our blasts?! / starmage: Heehee, yes!! Just don't singe my ponytail! | starmage: How do you keep your hat from slipping over your eyes? / cecil: Pure magic! ...And a very tight hairpin!
+
+@lyra_emma
+who: starmage emma
+name: Starlight and Sparkles
+desc: Lyra and Emma - brightest duo in any room
+fx: regen speed
+look: #c8a8ff #ffa0d8 whirl 13 block.amethyst_block.chime
+meet: emma: OOH! Look at your sparkly eyes under that hood! You're SO cute! | starmage: Heehee! Thank you! Your bow is super pretty too! | emma: Okay, best friends IMMEDIATELY!
+talk: emma: Can you make little pink stars float around my axe?! / starmage: Teehee, easy! Ta-da!! | starmage: You're really brave, Emma! / emma: And YOU shoot actual comets! We're unstoppable!
+
+@chubby_celi
+who: chubby celi
+name: Subzero Swagger
+desc: Chubby and Celi - one brings the stoic frost, the other brings the dance moves
+fx: strength resist
+look: #c8f0ff #6aa0ff cross 14 entity.player.attack.sweep
+meet: celi: ...A snowman in a top hat. Seriously? | chubby: Ho-ho! Watch the biceps, pal—when Snowbeasts show up, I don't mess around! | celi: ...Huh. You actually pack a punch. Fine. Stick with me.
+talk: chubby: Come on, Celi, just ONE little snow jig! / celi: If you value that top hat, keep dancing ten feet to the left. | celi: Snowbeast at twelve o'clock. / chubby: OOH!! MY FAVORITE!! ROLLING UP THE SLEEVES!
+
+@end_shadow
+who: worldsend shadow
+name: The Last Hour
+desc: World's End and The Shadow - time's final bell and the dark that walks behind you
+fx: strength resist
+look: #e8d48c #e04060 cross 16 entity.warden.sonic_charge
+meet: worldsend: You outran the clock, small shadow. Curious. | shadow: (...it tilts its head at the hourglass, unafraid) | worldsend: Very well. Walk beside the final chime, then.
+talk: worldsend: Do you fear the midnight hour? / shadow: ...midnight is when we stretch. | shadow: (...it borrows the shadow of the golden scythe) / worldsend: Return it before dawn, little shade.
+
+@end_fract
+who: worldsend fract
+name: Dawn and Dusk
+desc: World's End and Fractured Light - platinum judgment tempered by gentle radiance
+fx: regen2 resist
+look: #e8d48c #a8c8ff burst 15 block.beacon.power_select
+meet: worldsend: Even splintered light remembers how to mend the dark. | fract: (warm prismatic rays fan out to gild the edges of the clockwork halo) | worldsend: ...Yes. That is much gentler.
+talk: worldsend: You never tire of shining? / fract: (a quiet, steady shimmer—never) | worldsend: Together, neither shadow nor sorrow lingers long.
+
+@pip_bloop
+who: pipshark bloop
+name: Deep Sea Chorus
+desc: Chomping Pipshark and The Bloop - frantic snapping fins and booming abyssal sonar
+fx: speed2 strength
+look: #4ab8e8 #3ad8e8 wave 14 entity.dolphin.splash
+meet: bloop: (BWOOOOMP! Curious glowing tentacles wave at the tiny shark!) | pipshark: (CHOMP-CHOMP! Zips three ecstatic circles around The Bloop!) | bloop: (happy neon cyan rings—new swimming buddy acquired!)
+talk: bloop: (sends out a rhythmic sonar beat—bloop, bloop, BLOOP!) / pipshark: (snaps jaws right on the downbeat! CHOMP!)
+
+@sizzle_aristo
+who: creeper aristo
+name: Polite Society
+desc: Sir Sizzle and Aristocratus - monocles, cravats, and devastating refinement
+fx: luck strength
+look: #5ce86a #b03a5a burst 14 entity.generic.explode
+meet: aristo: A creeper in a proper silk bowtie and monocle? My word, civilization marches on! | creeper: Charmed, Lord Aristocratus. I assure you, I only detonate upon the uncouth. | aristo: Splendid! Do show me your technique!
+talk: creeper: Care for a spot of Earl Grey after this skirmish? / aristo: Only if you promise not to steep the teapot with gunpowder again. | aristo: Mind the ruffians, Sir Sizzle! / creeper: Quite so—allow me to clear the parlor!
+
+@sizzle_axiom
+who: creeper axiom
+name: Controlled Demolition
+desc: Sir Sizzle and Axiom - precision blasts backed by immovable iron
+fx: resist strength
+look: #5ce86a #4a92e0 quake 15 item.mace.smash_ground
+meet: creeper: Magnificent chassis, my good giant! Blast-proof plating, I presume? | axiom: (stamps one heavy iron foot approvingly, sparks flickering) | creeper: Capital! You hold the line; I shall provide the fireworks!
+talk: creeper: Do brace yourself, old chap—short fuse incoming! / axiom: (shields upright—doesn't even budge an inch!)
+
+@brass_axiom
+who: brasswork axiom
+name: Heavy Industry
+desc: Aurelius-IX and Axiom - golden steampunk precision meets ancient iron might
+fx: haste2 resist
+look: #e8c05a #4a92e0 quake 15 block.anvil.use
+meet: brasswork: SCANNING UNIT AXIOM... IMPRESSIVE TORQUE. ZERO BRASS POLISH, HOWEVER. | axiom: (tilts head, clanking his iron X proudly) | brasswork: ACCEPTABLE. COMBINED OUTPUT: OVERWHELMING.
+talk: brasswork: YOUR HYDRAULICS ARE VINTAGE. I RESPECT THAT. / axiom: (gives a crisp heavy salute)
+
+@trio_abyss
+who: maw pipshark bloop
+name: Lords of the Abyss
+desc: The Cerulean Maw, Chomping Pipshark, and The Bloop - terror and wonder of the deep ocean
+fx: speed2 strength resist
+look: #4ad4f0 #3ad8e8 wave 20 block.bubble_column.whirlpool_inside
+meet: maw: ALL HANDS! We've got a schooling shark off the bow and the Abyssal Bloop under the keel! | bloop: (BWOOOOOOMP! Tidal light erupts around the ghost ship!) | pipshark: (CHOMP!! Spinning in formation along the frozen rail!)
+talk: maw: Full ahead, lads! Nothing in the seven seas stands a chance! / bloop: (resonant battle ping!) / pipshark: (triumphant chomp chorus!)
+
+@trio_cosmos
+who: worldsend shadow fract
+name: Light, Dark and Time
+desc: World's End, The Shadow, and Fractured Light - three primordial forces standing as one
+fx: regen2 strength resist
+look: #e8d48c #a8c8ff burst 22 block.beacon.activate
+meet: worldsend: Radiance, shadow, and the final hour—seldom do all three answer one mortal call. | fract: (shines steadily between them, turning sharp edges soft) | shadow: (...it nods once, standing tall beside them both)
+talk: worldsend: The balance holds. / fract: (soft golden chime) / shadow: ...always.
+
+@trio_industry
+who: brasswork vivi axiom
+name: Hostile Engineering
+desc: Aurelius-IX, Vivienne Vault, and Axiom - gold, steam, and unstoppable iron
+fx: haste2 strength luck
+look: #e8c05a #ffc84a quake 21 block.vault.activate
+meet: vivi: Aurelius, Axiom—front and center! Let's show them what peak capitalization looks like! | brasswork: STEAM AT MAXIMUM. DEPLOYING JOINT ASSET PROTECTION! | axiom: (slams both iron fists together with a booming metallic clang!)
+talk: vivi: Nobody touches our operator without paying triple! / brasswork: INVOICE DELIVERED AT HIGH VELOCITY.
+
+@trio_arcane
+who: starmage cecil emma
+name: Arcane Trio
+desc: Lyra, Cecil, and Emma - sparkles, spells, and boundless energy
+fx: speed regen luck
+look: #c8a8ff #ffa0d8 whirl 19 entity.illusioner.cast_spell
+meet: emma: Two mystery hoods AND my axe?! Best squad EVER! | cecil: Prepare for MAXIMUM magical chaos! | starmage: Teehee! Three—two—one—STARLIGHT!!
+talk: starmage: Ready for a combo sparkle blast?! / cecil: ALWAYS! / emma: Coming through—WATCH OUT!!

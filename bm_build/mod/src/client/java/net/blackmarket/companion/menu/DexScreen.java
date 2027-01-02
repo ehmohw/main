@@ -198,6 +198,10 @@ public class DexScreen extends Screen {
 			if (rar == net.blackmarket.companion.Rarity.MYTHICAL) g.text(f, Component.literal("\u2726"), cx + 1, cy + 1, net.blackmarket.companion.Rarity.iridescent(nowMs, i * 0.13f), true);
 			else if (rar == net.blackmarket.companion.Rarity.LEGENDARY) g.text(f, Component.literal("\u2605"), cx + 1, cy + 1, net.blackmarket.companion.Rarity.legendaryAmber(nowMs, i * 0.13f), true);
 			if (m && mine.get(a.key).getBooleanOr("out", false)) Pixel.rect(g, cx + 17, cy + 2, cx + 20, cy + 5, 0xFF7AFF7A);
+			if (m && mine.get(a.key).getBooleanOr("sh", false)) {
+				int shCol = ((nowMs / 350L + i) % 2 == 0) ? 0xFFFFFFFF : 0xFFFFF090;
+				g.text(f, Component.literal("\u2726"), cx + 14, cy + 12, shCol, true);
+			}
 			if (m && mine.get(a.key).getBooleanOr("kin", false)) g.text(f, Component.literal("♥"), cx + 1, cy + 12, 0xFFFF7AB8, true);
 			if (hov) {
 				String rTag = rar == net.blackmarket.companion.Rarity.MYTHICAL ? " \u2726 Mythical" : rar == net.blackmarket.companion.Rarity.LEGENDARY ? " \u2605 Legendary" : "";

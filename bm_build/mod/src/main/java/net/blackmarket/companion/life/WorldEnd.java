@@ -357,6 +357,13 @@ public final class WorldEnd {
 	public static boolean hasShiny(ServerPlayer p) {
 		return p != null && of(p).shinyOwned;
 	}
+	public static boolean unlockShiny(ServerPlayer p) {
+		if (p == null) return false;
+		Profile pr = of(p);
+		if (pr.shinyOwned) return false;
+		pr.shinyOwned = true; pr.shinyOn = true; pr.cosmetic = 0; touch(); save();
+		return true;
+	}
 
 	public static void pack(ServerPlayer p, boolean on) {
 		if (p == null) return;
@@ -601,16 +608,7 @@ public final class WorldEnd {
 		if (!hasSlot(p)) return;
 
 		Profile pr = of(p);
-		// 1-in-25 rare Astral Celestial Shiny unlock on summon!
-		if (!pr.shinyOwned && ThreadLocalRandom.current().nextInt(25) == 0) {
-			pr.shinyOwned = true;
-			pr.shinyOn = true;
-			touch(); save();
-			p.sendSystemMessage(Component.literal("\u2726 World's End arrives wrapped in Astral Celestial starlight! ")
-				.withColor(0xD8E8FF)
-				.append(Component.literal("Shiny form unlocked in its Wardrobe!").withColor(0xFFE08A)));
-			sl.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.9f, 1.2f);
-		}
+		// 8.3k: Old 1-in-25 on-summon shiny roll retired — unlocked via Shiny Charm!
 
 		Vec3 spot = spawnSpot(p);
 		Wolf w = EntityTypes.WOLF.create(sl, EntitySpawnReason.EVENT);

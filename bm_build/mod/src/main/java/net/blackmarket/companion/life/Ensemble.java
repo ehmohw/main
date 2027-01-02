@@ -64,21 +64,30 @@ final class Ensemble {
 		a("aristo demo cecil", "The Old Days", "strength luck", 0xB03A5A, 0x9A6AE0, 18, "cross", "entity.illusioner.prepare_blindness");
 		a("steve allie patch", "The Fix-It Crew", "haste2 regen", 0x3AC0C0, 0xFF8AD8, 16, "quake", "block.anvil.use");
 	}
-	/** 7.4c: your shadow's (shadow_bonds.txt). The pack does everybody else's gifts, words and honors (bonds6.py); it isn't the pack's, so all of its are done here */
-	private static void shadows() {
-		for (var e : new java.util.TreeMap<>(Words.read("shadow_bonds.txt")).entrySet()) { var m = e.getValue(); String[] l = m.get("look").get(0).split(" "); List<Fx> f = new ArrayList<>(); for (String x : m.get("fx").get(0).split(" ")) f.add(fx(x));
-			ALL.add(new Act(List.of(m.get("who").get(0).split(" ")), m.get("name").get(0), f, Integer.parseInt(l[0].substring(1), 16), Integer.parseInt(l[1].substring(1), 16), Float.parseFloat(l[3]), l[2], l[4], e.getKey(), m.get("meet"), m.get("talk"))); }
+	/** 7.4c: your shadow's (shadow_bonds.txt) & 8.3k: Legendary/Mythical bonds (legend_bonds.txt). */
+	private static void loadBondFile(String file, String prefix) {
+		for (var e : new java.util.TreeMap<>(Words.read(file)).entrySet()) { var m = e.getValue(); String[] l = m.get("look").get(0).split(" "); List<Fx> f = new ArrayList<>(); for (String x : m.get("fx").get(0).split(" ")) f.add(fx(x));
+			ALL.add(new Act(List.of(m.get("who").get(0).split(" ")), m.get("name").get(0), f, Integer.parseInt(l[0].substring(1), 16), Integer.parseInt(l[1].substring(1), 16), Float.parseFloat(l[3]), l[2], l[4], prefix + e.getKey(), m.get("meet"), m.get("talk"))); }
 	}
-	static { shadows(); }
+	static { loadBondFile("shadow_bonds.txt", "sh_"); loadBondFile("legend_bonds.txt", "lg_"); }
 	private static final Map<String, Integer> TALK = new HashMap<>();
 	private static void lines(ServerPlayer p, Map<String, net.minecraft.world.entity.TamableAnimal> by, List<String> l, Chatter.Kind k) {
-		int at = 1; for (String x : l) { int c = x.indexOf(": "); String who = x.substring(0, c).trim(), w = x.substring(c + 2).trim(); Duo.later(at, () -> { var f = by.get(who); if (f != null && f.isAlive() && f.distanceTo(p) < 24) Words.say(p, f, w, k, "", ""); }); at += 50 + w.length(); }
+		int at = 1; for (String x : l) { int c = x.indexOf(": "); String who = x.substring(0, c).trim(), w = x.substring(c + 2).trim(); Duo.later(at, () -> {
+			var f = by.get(who);
+			if (f != null && f.isAlive() && f.distanceTo(p) < 24) {
+				if (Roster.of(f) != null) Words.say(p, f, w, k, "", "");
+				else {
+					var ci = net.blackmarket.companion.body.Crew.info(f);
+					if (ci != null) Speech.say(f, ci.key(), ci.name(), ci.color(), w.replace("{you}", p.getName().getString()), p, k);
+				}
+			}
+		}); at += 50 + w.length(); }
 	}
 	private static void together(ServerPlayer p, ServerLevel lv, Act x, List<LivingEntity> us, Map<String, net.minecraft.world.entity.TamableAnimal> by) {
 		for (LivingEntity u : us) for (Fx f : x.fx) { var had = u.getEffect(f.e); if (had == null || had.getAmplifier() <= f.lv && had.getDuration() < 25) u.addEffect(new MobEffectInstance(f.e, 110, f.lv, true, false, true)); }
 		String who = p.getStringUUID(), id = who + "|" + x.id;
-		if (seen.computeIfAbsent(who, k -> new HashSet<>()).add("shadow:" + x.id)) {
-			save(); var a = lv.getServer().getAdvancements().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "story/" + (x.who.size() > 2 ? "trio" : "pair") + "_sh_" + x.id)); if (a != null) for (String c : p.getAdvancements().getOrStartProgress(a).getRemainingCriteria()) p.getAdvancements().award(a, c);
+		if (seen.computeIfAbsent(who, k -> new HashSet<>()).add("bond:" + x.id)) {
+			save(); var a = lv.getServer().getAdvancements().get(net.minecraft.resources.Identifier.fromNamespaceAndPath("bm", "story/" + (x.who.size() > 2 ? "trio_" : "pair_") + x.id)); if (a != null) for (String c : p.getAdvancements().getOrStartProgress(a).getRemainingCriteria()) p.getAdvancements().award(a, c);
 			StringBuilder b = new StringBuilder(); for (Fx f : x.fx) b.append(b.isEmpty() ? "" : ", ").append(f.name).append(f.lv > 0 ? " II" : ""); p.sendSystemMessage(Component.literal((x.who.size() > 2 ? "New trio: " : "New duo: ") + x.name + ". ").withColor(x.b).append(Component.literal("Together they give you " + b + ".").withColor(0xAAAAAA))); lines(p, by, x.meet, Chatter.Kind.SCENE); TALK.put(id, Life.now + 5000); return;
 		}
 		if (Life.now >= TALK.computeIfAbsent(id, k -> Life.now + 2400 + Rooms.rnd(3000)) && !Chatter.hushed(p) && Chatter.quiet(p)) { TALK.put(id, Life.now + 9000 + Rooms.rnd(7000)); lines(p, by, List.of(Heard.pick("shb|" + who + "|" + x.id, x.talk).split(" / ")), Chatter.Kind.IDLE); if (!x.who.contains("shadow")) { for (int i = 0; i < x.who.size(); i++) for (int j = i + 1; j < x.who.size(); j++) { Bonds.of(p.getUUID(), Hearts.pair(x.who.get(i), x.who.get(j))).pts += 2; Bonds.touch(); } } else for (String k : x.who) if (!k.equals("shadow")) Shade.closer(p, p.getUUID(), k, 2); }
@@ -92,11 +101,24 @@ final class Ensemble {
 
 	/** (Hearts.page) who it's good with, of these */
 	static String line(String key) { StringBuilder b = new StringBuilder(); for (Act x : ALL) if (x.who.contains(key)) { if (!b.isEmpty()) b.append(", "); boolean f = true; for (String w : x.who) if (!w.equals(key)) { b.append(f ? "" : " and ").append(name(w)); f = false; } } return b.toString(); }
-	private static String name(String k) { return k.equals("chaos") ? "The Gem of Chaos" : k.equals("shadow") ? "The Shadow" : Roster.get(k) == null ? k : Roster.get(k).name; }
+	private static String name(String k) {
+		if (k.equals("chaos")) return "The Gem of Chaos";
+		if (k.equals("shadow")) return "The Shadow";
+		if (Roster.get(k) != null) return Roster.get(k).name;
+		var ci = net.blackmarket.companion.body.Crew.named(k);
+		return ci != null ? ci.name() : k;
+	}
 
 	/** (Life, once a second, for each of you) */
 	static void tick(ServerPlayer p, List<Life.S> crew) {
-		load(); if (p.isSpectator() || !(p.level() instanceof ServerLevel lv)) return; Map<String, net.minecraft.world.entity.TamableAnimal> by = new HashMap<>(); for (Life.S s : crew) if (s.f.isAlive() && s.f.distanceTo(p) < 24) by.put(s.r.key, s.f); if (OwnShadow.body(p) instanceof net.minecraft.world.entity.TamableAnimal sh && sh.level() == lv && sh.distanceTo(p) < 24) by.put("shadow", sh);
+		load(); if (p.isSpectator() || !(p.level() instanceof ServerLevel lv)) return; Map<String, net.minecraft.world.entity.TamableAnimal> by = new HashMap<>();
+		for (Life.S s : crew) if (s.f.isAlive() && s.f.distanceTo(p) < 24) by.put(s.r.key, s.f);
+		for (var f : net.blackmarket.companion.body.Crew.mine(p, 24)) {
+			if (!f.isAlive()) continue;
+			var ci = net.blackmarket.companion.body.Crew.info(f);
+			if (ci != null) by.putIfAbsent(ci.key(), f);
+		}
+		if (OwnShadow.body(p) instanceof net.minecraft.world.entity.TamableAnimal sh && sh.level() == lv && sh.distanceTo(p) < 24) by.put("shadow", sh);
 		boolean chaos = false; for (var w : lv.getEntitiesOfClass(net.minecraft.world.entity.TamableAnimal.class, p.getBoundingBox().inflate(20), e -> e.entityTags().contains("bm.cxpet") && e.getOwner() == p && !e.entityTags().contains("bm.ffpet"))) { chaos = true; by.put("chaos", w); }
 		for (Act x : ALL) {
 			boolean all = true; for (String k : x.who) if (!by.containsKey(k) && !(k.equals("chaos") && chaos)) { all = false; break; } if (!all) continue; List<LivingEntity> us = new ArrayList<>(List.of(p)); for (String k : x.who) if (by.get(k) != null) us.add(by.get(k)); if (x.id != null) together(p, lv, x, us, by);

@@ -27,6 +27,51 @@ public final class Tethers {
 	public static final String USUMMONS  = "usummons";
 	public static final java.util.List<String> UNDERCROWN_TOKENS = java.util.List.of(TOK_FROST, TOK_HEX, TOK_SAW);
 
+	/** 8.3k: Complete set of ALL follower summon item IDs (all pack followers from follow.json + all Java-native followers). */
+	private static java.util.Set<String> ALL_FOLLOWER_ITEMS;
+
+	private static java.util.Set<String> allFollowerItems() {
+		if (ALL_FOLLOWER_ITEMS != null) return ALL_FOLLOWER_ITEMS;
+		java.util.Set<String> s = new java.util.HashSet<>(IDS);
+		s.add("chaos_prism");
+		s.add("pwheel");
+		s.add("rat_pack");
+		s.add("atomic_whistle");
+		s.add("mecha_remote");
+		s.add("mossback_drum");
+		s.add("triune_horn");
+		s.add("guardian_key");
+		try (var in = Tethers.class.getResourceAsStream("/data/bm/mod/follow.json")) {
+			if (in != null) {
+				var root = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+				if (root.has("rules")) {
+					for (var el : root.getAsJsonArray("rules")) {
+						var o = el.getAsJsonObject();
+						if (o.has("item")) s.add(o.get("item").getAsString());
+					}
+				}
+			}
+		} catch (Exception ignored) {}
+		ALL_FOLLOWER_ITEMS = s;
+		return s;
+	}
+
+	/** 8.3k: True for EVERY follower summon item (original + new), Bond 100 heirloom, Kindred keepsake, Framed Portrait, Shiny Charm, or Doll — immune to fire, lava, explosions, and cactus! */
+	public static boolean isProtectedFollowerItem(ItemStack st) {
+		if (st == null || st.isEmpty()) return false;
+		if (Bond100.is(st) || Hearts.isKeepsake(st) || ShinyCharm.is(st)) return true;
+		var cd = st.get(DataComponents.CUSTOM_DATA);
+		if (cd != null) {
+			var tag = cd.copyTag();
+			if (tag.contains("bm_portrait") || tag.contains("bm_quest")) return true;
+			String id = tag.getStringOr("bm", "");
+			if (!id.isEmpty()) {
+				if (allFollowerItems().contains(id) || id.startsWith("doll_") || id.startsWith("gold_doll_") || id.startsWith("portrait_") || id.endsWith("_doll")) return true;
+			}
+		}
+		return false;
+	}
+
 	/** Whether this bm item ID is handled by Tethers on the Rat Pack. */
 	public static boolean handles(String id) {
 		return id != null && (IDS.contains(id) || CROSS.equals(id) || JAMMER.equals(id)
