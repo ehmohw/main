@@ -115,8 +115,16 @@ public final class Honours {
 			Set<Entity> hosts = Present.entities(f.tag);
 			Objective obj = sb.getObjective(f.obj);
 			if (hosts == null || hosts.isEmpty()) continue;
+			String fkey = f.obj.startsWith("bm.hn_") ? f.obj.substring(6) : f.obj;
+			boolean elevated = net.blackmarket.companion.Rarity.isElevated(fkey);
+			Objective kua = elevated ? sb.getObjective("bm.kua") : null;
 			for (Entity e : hosts.toArray(Entity[]::new)) {
 				if (e.isRemoved() || !e.isAlive() || e.getType() != f.type || !(e.level() instanceof ServerLevel lvl)) continue;
+				if (elevated && e instanceof net.minecraft.world.entity.LivingEntity le) {
+					// 8.3a: Legendary & Mythical followers automatically receive full Tier III (Champion) stats without Ava's Honours
+					applyJavaHonour(le, hnap, kua, 1555);
+					continue;
+				}
 				Integer p = get(e, pid);
 				if (p == null || p < 1) continue;
 				int hv = 0;
@@ -182,24 +190,17 @@ public final class Honours {
 	}
 
 	static void keepShadowAndElite(MinecraftServer s, Objective hnap) {
-		Objective hnShadow = sb.getObjective("bm.hn_shadow");
-		Objective hnVorn = sb.getObjective("bm.hn_vornsuit");
 		Objective kua = sb.getObjective("bm.kua");
-		if (hnShadow == null && hnVorn == null) return;
 		for (ServerPlayer pl : s.getPlayerList().getPlayers()) {
-			if (hnShadow != null) {
-				var sw = net.blackmarket.companion.life.OwnShadow.body(pl);
-				if (sw != null && sw.isAlive()) {
-					Integer v = get(pl, hnShadow);
-					applyJavaHonour(sw, hnap, kua, v == null ? 0 : v);
-				}
+			var sw = net.blackmarket.companion.life.OwnShadow.body(pl);
+			if (sw != null && sw.isAlive()) {
+				// 8.3a: The Shadow is Mythical — innate Tier III stats!
+				applyJavaHonour(sw, hnap, kua, 1555);
 			}
-			if (hnVorn != null) {
-				var vw = net.blackmarket.companion.life.OwnElite.body(pl);
-				if (vw != null && vw.isAlive()) {
-					Integer v = get(pl, hnVorn);
-					applyJavaHonour(vw, hnap, kua, v == null ? 0 : v);
-				}
+			var vw = net.blackmarket.companion.life.OwnElite.body(pl);
+			if (vw != null && vw.isAlive()) {
+				// 8.3a: Elite Vorn (The Vorn Suit) is Mythical — innate Tier III stats!
+				applyJavaHonour(vw, hnap, kua, 1555);
 			}
 		}
 	}
@@ -207,26 +208,12 @@ public final class Honours {
 	static void keepChaos(MinecraftServer s, Objective pid, Objective hnap) {
 		Set<Entity> hosts = Present.entities("bm.cxpet");
 		if (hosts == null || hosts.isEmpty()) return;
-		Objective hnChaos = sb.getObjective("bm.hn_chaos");
-		if (hnChaos == null) return;
 		Objective kua = sb.getObjective("bm.kua");
 		if (kua == null) kua = sb.addObjective("bm.kua", net.minecraft.world.scores.criteria.ObjectiveCriteria.DUMMY, net.minecraft.network.chat.Component.literal("bm.kua"), net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType.INTEGER, false, null);
 		for (Entity e : hosts.toArray(Entity[]::new)) {
 			if (e.isRemoved() || !e.isAlive() || !(e instanceof net.minecraft.world.entity.LivingEntity le)) continue;
-			int hv = 0;
-			if (e.entityTags().contains("bm.rmpet")) {
-				ScoreHolder whose = net.blackmarket.companion.life.Rooms.lord(e);
-				if (whose == null) whose = net.blackmarket.companion.life.Rooms.stand(e);
-				if (whose == null) continue;
-				Integer v = get(whose, hnChaos);
-				hv = v == null ? 0 : v;
-			} else {
-				Integer p = get(e, pid);
-				if (p == null || p < 1) continue;
-				for (ServerPlayer pl : s.getPlayerList().getPlayers())
-					if (p.equals(get(pl, pid))) { Integer v = get(pl, hnChaos); hv = v == null ? 0 : v; break; }
-			}
-			applyJavaHonour(le, hnap, kua, hv);
+			// 8.3a: The Gem of Chaos is Mythical — innate Tier III stats!
+			applyJavaHonour(le, hnap, kua, 1555);
 		}
 	}
 

@@ -105,7 +105,7 @@ public final class Shadows {
 	/** how far Ava's honored this one: 0 to 3 */
 	public static int honors(ServerPlayer p, String key) { return tier(p, key); }
 	static int tier(ServerPlayer p, String key) {
-		if (WorldEnd.KEY.equals(key)) return 3; // 8.1a: World's End is innate Tier III (no Ava's Honours required)
+		if (net.blackmarket.companion.Rarity.isElevated(key)) return 3; // 8.3a: All Legendary & Mythical followers are innate Tier III!
 		var sb = p.level().getServer().getScoreboard(); var o = sb.getObjective("bm.hn_" + key); var i = o == null ? null : sb.getPlayerScoreInfo(p, o); if (i == null) return 0; int d = Math.floorMod(i.value(), 1000), lo = Math.min(d / 100, Math.min(d / 10 % 10, d % 10)); return lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0;
 	}
 	/** the strongest you've got out with you */

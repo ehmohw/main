@@ -45,12 +45,19 @@ public final class FollowerPreview {
 		java.util.LinkedHashSet<Entity> all = new java.util.LinkedHashSet<>();
 		host.getIndirectPassengers().forEach(all::add);
 		all.addAll(net.blackmarket.companion.body.ClientBodies.partsOf(mc.level, host));
-		// 8.1j: World's End's 7 articulated parts track the wolf host by tag bm.weo_<id>
+		// 8.1j / 8.3a: World's End & Cerulean Maw articulated parts track their wolf host by tag
 		if (host.entityTags().contains("bm.wepet")) {
 			String ownerTag = "bm.weo_" + host.getId();
 			for (Display.ItemDisplay wp : mc.level.getEntitiesOfClass(Display.ItemDisplay.class, host.getBoundingBox().inflate(6),
 				x -> x.entityTags().contains("bm.wep_part") && x.entityTags().contains(ownerTag))) {
 				all.add(wp);
+			}
+		}
+		if (host.entityTags().contains("bm.mawpet")) {
+			String ownerTag = "bm.mawo_" + host.getId();
+			for (Display.ItemDisplay mp : mc.level.getEntitiesOfClass(Display.ItemDisplay.class, host.getBoundingBox().inflate(6),
+				x -> x.entityTags().contains("bm.maw_part") && x.entityTags().contains(ownerTag))) {
+				all.add(mp);
 			}
 		}
 		for (Entity e : all) {

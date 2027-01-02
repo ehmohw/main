@@ -44,7 +44,7 @@ public class DexScreen extends Screen {
 	private static List<One> all;
 	private final Map<String, CompoundTag> mine = new HashMap<>();
 	private final Map<String, List<Entity>> models = new HashMap<>();
-	private static int at, ids = -7_000_000; private static boolean metOnly;
+	private static int at, ids = -7_000_000; private static int filterMode; // 0=Everyone, 1=Met only, 2=Legendary, 3=Mythical
 	private final Screen prev;
 	private int x0, y0, x1, y1, gx1, scroll; private float turn = 20, zoom = 1; private long last; private boolean dragging, shinyView;
 	private int shBtnX, shBtnY, shBtnW, shBtnH; private boolean shBtnShown;
@@ -88,7 +88,14 @@ public class DexScreen extends Screen {
 	}
 
 	private boolean met(One o) { CompoundTag c = mine.get(o.key); return c != null && c.getBooleanOr("met", false); }
-	private List<One> shown() { return metOnly ? all().stream().filter(this::met).toList() : all(); }
+	private List<One> shown() {
+		return switch (filterMode) {
+			case 1 -> all().stream().filter(this::met).toList();
+			case 2 -> all().stream().filter(o -> net.blackmarket.companion.Rarity.isLegendary(o.key)).toList();
+			case 3 -> all().stream().filter(o -> net.blackmarket.companion.Rarity.isMythical(o.key)).toList();
+			default -> all();
+		};
+	}
 	private One now() { List<One> l = shown(); return l.isEmpty() ? null : l.get(Math.clamp(at, 0, l.size() - 1)); }
 
 	@Override public boolean isPauseScreen() { return false; }
@@ -165,25 +172,37 @@ public class DexScreen extends Screen {
 		long n = all().stream().filter(this::met).count();
 		g.text(f, Component.literal("FOLLOWER DEX").withStyle(s -> s.withBold(true)), x0 + 10, y0 + 8, 0xFFFFE08A, true);
 		g.text(f, Component.literal(n + " of " + all().size() + " met"), x0 + 10, y0 + 20, 0xFFB8AECB, false);
-		int bx = gx1 - 58;
-		boolean hb = mx >= bx && mx < bx + 50 && my >= y0 + 17 && my < y0 + 30;
-		Pixel.button(g, bx, y0 + 17, 50, 13, metOnly ? 0x7A5AC0 : 0x4A4060, hb, false);
-		String lb = metOnly ? "Met only" : "Everyone";
-		g.text(f, Component.literal(lb), bx + (50 - f.width(lb)) / 2, y0 + 20, 0xFFFFFFFF, false);
+		int bx = gx1 - 62;
+		boolean hb = mx >= bx && mx < bx + 54 && my >= y0 + 17 && my < y0 + 30;
+		int btnBg = switch (filterMode) { case 1 -> 0x7A5AC0; case 2 -> 0xB87818; case 3 -> 0x6E4AA8; default -> 0x4A4060; };
+		Pixel.button(g, bx, y0 + 17, 54, 13, btnBg, hb, false);
+		String lb = switch (filterMode) { case 1 -> "Met only"; case 2 -> "\u2605 Legend"; case 3 -> "\u2726 Mythic"; default -> "Everyone"; };
+		g.text(f, Component.literal(lb), bx + (54 - f.width(lb)) / 2, y0 + 20, 0xFFFFFFFF, false);
 		Pixel.well(g, x0 + 6, gridY() - 2, gx1, gridY() + rows() * CELL + 2, 0x15121B);
 		List<One> l = shown();
+		long nowMs = System.currentTimeMillis();
 		for (int r = 0; r < rows(); r++) for (int c = 0; c < COLS; c++) {
 			int i = (r + scroll) * COLS + c;
 			if (i >= l.size()) break;
 			One a = l.get(i); int cx = x0 + 9 + c * CELL, cy = gridY() + r * CELL; boolean sel = a == o, hov = mx >= cx && mx < cx + CELL - 2 && my >= cy && my < cy + CELL - 2, m = met(a);
 			boolean kin = m && mine.get(a.key).getBooleanOr("kin", false);                                  // (3.7o: Kindred: in a gold frame)
-			Pixel.rect(g, cx, cy, cx + CELL - 2, cy + CELL - 2, sel ? 0xFFFFFFFF : hov ? 0xFFB8AECB : kin ? 0xFFFFCA38 : 0xFF000000);
+			int rar = net.blackmarket.companion.Rarity.of(a.key);
+			int border = sel ? 0xFFFFFFFF
+				: rar == net.blackmarket.companion.Rarity.MYTHICAL ? net.blackmarket.companion.Rarity.iridescent(nowMs, i * 0.09f)
+				: rar == net.blackmarket.companion.Rarity.LEGENDARY ? net.blackmarket.companion.Rarity.legendaryAmber(nowMs, i * 0.09f)
+				: hov ? 0xFFB8AECB : kin ? 0xFFFFCA38 : 0xFF000000;
+			Pixel.rect(g, cx, cy, cx + CELL - 2, cy + CELL - 2, border);
 			Pixel.rect(g, cx + 1, cy + 1, cx + CELL - 3, cy + CELL - 3, m ? Pixel.opaque(Pixel.mul(a.col, 0.45)) : 0xFF25222C);
 			if (m) g.blit(GuiPipeline.TEXTURED, new BmMenus.Who(a.key, a.col).head(), cx + 1, cy + 1, 0, 0, 20, 20, 32, 32, 32, 32);
 			else g.text(f, Component.literal("?"), cx + 8, cy + 7, 0xFF6A6478, false);
+			if (rar == net.blackmarket.companion.Rarity.MYTHICAL) g.text(f, Component.literal("\u2726"), cx + 1, cy + 1, net.blackmarket.companion.Rarity.iridescent(nowMs, i * 0.13f), true);
+			else if (rar == net.blackmarket.companion.Rarity.LEGENDARY) g.text(f, Component.literal("\u2605"), cx + 1, cy + 1, net.blackmarket.companion.Rarity.legendaryAmber(nowMs, i * 0.13f), true);
 			if (m && mine.get(a.key).getBooleanOr("out", false)) Pixel.rect(g, cx + 17, cy + 2, cx + 20, cy + 5, 0xFF7AFF7A);
 			if (m && mine.get(a.key).getBooleanOr("kin", false)) g.text(f, Component.literal("♥"), cx + 1, cy + 12, 0xFFFF7AB8, true);
-			if (hov) g.setTooltipForNextFrame(f, Component.literal(String.format("#%02d ", a.no) + (m ? cap(a.name) : "???")), mx, my);
+			if (hov) {
+				String rTag = rar == net.blackmarket.companion.Rarity.MYTHICAL ? " \u2726 Mythical" : rar == net.blackmarket.companion.Rarity.LEGENDARY ? " \u2605 Legendary" : "";
+				g.setTooltipForNextFrame(f, Component.literal(String.format("#%02d ", a.no) + (m ? cap(a.name) : "???") + rTag), mx, my);
+			}
 		}
 		int pages = (l.size() + COLS - 1) / COLS;
 		if (pages > rows()) { int th = rows() * CELL, k = Math.max(12, th * rows() / pages), ky = gridY() + (th - k) * scroll / Math.max(1, pages - rows()); Pixel.rect(g, gx1 - 5, ky, gx1 - 2, ky + k, 0xFF7A6A98); }
@@ -199,8 +218,11 @@ public class DexScreen extends Screen {
 		g.text(f, Component.literal(no), rx + 5, y0 + 13, 0xFFFFFFFF, true);
 		g.text(f, Component.literal(m ? cap(o.name) : "???").withStyle(s -> s.withBold(true)), rx + 9 + f.width(no), y0 + 13, 0xFFFFFFFF, true);
 		if (m) { String k = o.kind; int kx = x1 - 12 - f.width(k); if (kx > rx + 22 + f.width(no) + f.width(Component.literal(cap(o.name)).withStyle(s -> s.withBold(true)))) g.text(f, Component.literal(k), kx, y0 + 13, 0xFFE8E0F4, false); }
+		int selRar = net.blackmarket.companion.Rarity.of(o.key);
 		Pixel.well(g, rx, top, mid, mb, m ? Pixel.mul(col, 0.22) : 0x15121B);
-		if (m && c.getBooleanOr("kin", false)) {
+		if (selRar != net.blackmarket.companion.Rarity.NORMAL) {
+			drawRarityWell(g, rx, top, mid, mb, selRar, nowMs);
+		} else if (m && c.getBooleanOr("kin", false)) {
 			int a0 = 0xFFFFCA38, a1 = 0xFF9A6A18, a2 = 0xFFFFF0B0;
 			for (int i = 0; i < 2; i++) { int q = i == 0 ? a0 : a1; Pixel.rect(g, rx + i, top + i, mid - i, top + i + 1, q); Pixel.rect(g, rx + i, mb - i - 1, mid - i, mb - i, q); Pixel.rect(g, rx + i, top + i, rx + i + 1, mb - i, q); Pixel.rect(g, mid - i - 1, top + i, mid - i, mb - i, q); }
 			for (int[] q : new int[][] { { rx, top }, { mid - 5, top }, { rx, mb - 5 }, { mid - 5, mb - 5 } }) { Pixel.rect(g, q[0], q[1], q[0] + 5, q[1] + 5, a1); Pixel.rect(g, q[0] + 1, q[1] + 1, q[0] + 4, q[1] + 4, a0); Pixel.rect(g, q[0] + 2, q[1] + 2, q[0] + 3, q[1] + 3, a2); }
@@ -233,7 +255,13 @@ public class DexScreen extends Screen {
 			sy += 11;
 			Pixel.rect(g, sx, sy, sx + sw, sy + 4, 0xFF000000); Pixel.rect(g, sx + 1, sy + 1, sx + 1 + Math.round((sw - 2) * c.getFloatOr("pr", 0)), sy + 3, lv >= mxl ? 0xFFFFCA38 : 0xFFFF6FA8); sy += 9;
 			int hon = c.getIntOr("hon", 0);
-			sy = stat(g, sx, sy, sw, "Honour", hon == 0 ? "-" : hon >= 3 ? "Champion" : "Rank " + "I".repeat(hon), 0xFFFFD040);
+			if (selRar == net.blackmarket.companion.Rarity.MYTHICAL) {
+				sy = stat(g, sx, sy, sw, "Tier", "\u2726 Mythical", net.blackmarket.companion.Rarity.iridescent(nowMs, 0.15f));
+			} else if (selRar == net.blackmarket.companion.Rarity.LEGENDARY) {
+				sy = stat(g, sx, sy, sw, "Tier", "\u2605 Legendary", net.blackmarket.companion.Rarity.legendaryAmber(nowMs, 0.15f));
+			} else {
+				sy = stat(g, sx, sy, sw, "Honour", hon == 0 ? "-" : hon >= 3 ? "Champion" : "Rank " + "I".repeat(hon), 0xFFFFD040);
+			}
 			if (c.contains("days")) sy = stat(g, sx, sy, sw, "Together", c.getIntOr("days", 1) + (c.getIntOr("days", 1) == 1 ? " day" : " days"), 0xFFFFFFFF);
 			if (c.getIntOr("places", 0) > 0) sy = stat(g, sx, sy, sw, "Places seen", "" + c.getIntOr("places", 0), 0xFFFFFFFF);
 			if (c.getIntOr("wishes", 0) > 0) sy = stat(g, sx, sy, sw, "Wishes", "" + c.getIntOr("wishes", 0), 0xFFFFFFFF);
@@ -242,6 +270,11 @@ public class DexScreen extends Screen {
 			if (c.getBooleanOr("out", false) && sy < mb - 10) g.text(f, Component.literal("● With you now"), sx, mb - 9, 0xFF7AFF7A, false);
 		} else {
 			g.text(f, Component.literal("Not met yet"), sx, sy, 0xFFB8AECB, false);
+			if (selRar == net.blackmarket.companion.Rarity.MYTHICAL) {
+				g.text(f, Component.literal("\u2726 Mythical").withStyle(s -> s.withBold(true)), sx, sy + 13, net.blackmarket.companion.Rarity.iridescent(nowMs, 0.15f), true);
+			} else if (selRar == net.blackmarket.companion.Rarity.LEGENDARY) {
+				g.text(f, Component.literal("\u2605 Legendary").withStyle(s -> s.withBold(true)), sx, sy + 13, net.blackmarket.companion.Rarity.legendaryAmber(nowMs, 0.15f), true);
+			}
 		}
 		// ---- what's written
 		Pixel.well(g, rx, mb + 4, x1 - 8, y1 - 8, 0x15121B);
@@ -262,7 +295,7 @@ public class DexScreen extends Screen {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent e, boolean dbl) {
 		double mx = e.x(), my = e.y();
-		if (mx >= gx1 - 58 && mx < gx1 - 8 && my >= y0 + 17 && my < y0 + 30) { One o = now(); metOnly = !metOnly; pick(Math.max(0, shown().indexOf(o))); return true; }
+		if (mx >= gx1 - 62 && mx < gx1 - 8 && my >= y0 + 17 && my < y0 + 30) { One o = now(); filterMode = (filterMode + 1) % 4; pick(Math.max(0, shown().indexOf(o))); return true; }
 		int c = (int) ((mx - x0 - 9) / CELL), r = (int) ((my - gridY()) / CELL), i = (r + scroll) * COLS + c;
 		if (mx >= x0 + 9 && c < COLS && my >= gridY() && r < rows() && i < shown().size()) { pick(i); return true; }
 		if (shBtnShown && mx >= shBtnX && mx < shBtnX + shBtnW && my >= shBtnY && my < shBtnY + shBtnH) {
@@ -298,4 +331,29 @@ public class DexScreen extends Screen {
 	}
 
 	@Override public void onClose() { minecraft.gui.setScreen(prev); }
+
+	/** 8.3a: Distinct animated Iridescent (Mythical) & Celestial Solar-Amber (Legendary) frames around the Dex preview box. */
+	private static void drawRarityWell(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int rar, long now) {
+		boolean myth = rar == net.blackmarket.companion.Rarity.MYTHICAL;
+		int segs = 12, w = x1 - x0, h = y1 - y0;
+		for (int s = 0; s < segs; s++) {
+			int hx0 = x0 + (w * s) / segs, hx1 = x0 + (w * (s + 1)) / segs;
+			int vy0 = y0 + (h * s) / segs, vy1 = y0 + (h * (s + 1)) / segs;
+			int ct = myth ? net.blackmarket.companion.Rarity.iridescent(now, s * 0.08f) : net.blackmarket.companion.Rarity.legendaryAmber(now, s * 0.08f);
+			int cb = myth ? net.blackmarket.companion.Rarity.iridescent(now, 0.50f + (segs - 1 - s) * 0.08f) : net.blackmarket.companion.Rarity.legendaryAmber(now, 0.50f + (segs - 1 - s) * 0.08f);
+			int cl = myth ? net.blackmarket.companion.Rarity.iridescent(now, 0.75f + (segs - 1 - s) * 0.06f) : net.blackmarket.companion.Rarity.legendaryAmber(now, 0.75f + (segs - 1 - s) * 0.06f);
+			int cr = myth ? net.blackmarket.companion.Rarity.iridescent(now, 0.25f + s * 0.06f) : net.blackmarket.companion.Rarity.legendaryAmber(now, 0.25f + s * 0.06f);
+			Pixel.rect(g, hx0, y0, hx1, y0 + 2, ct);
+			Pixel.rect(g, hx0, y1 - 2, hx1, y1, cb);
+			Pixel.rect(g, x0, vy0, x0 + 2, vy1, cl);
+			Pixel.rect(g, x1 - 2, vy0, x1, vy1, cr);
+		}
+		int corner = myth ? 0xFFF8F0FF : 0xFFFFF4B0;
+		int rim = myth ? 0xFF644898 : 0xFF8A4E0C;
+		for (int[] q : new int[][] { { x0, y0 }, { x1 - 5, y0 }, { x0, y1 - 5 }, { x1 - 5, y1 - 5 } }) {
+			Pixel.rect(g, q[0], q[1], q[0] + 5, q[1] + 5, rim);
+			Pixel.rect(g, q[0] + 1, q[1] + 1, q[0] + 4, q[1] + 4, myth ? net.blackmarket.companion.Rarity.iridescent(now, 0.4f) : net.blackmarket.companion.Rarity.legendaryAmber(now, 0.4f));
+			Pixel.rect(g, q[0] + 2, q[1] + 2, q[0] + 3, q[1] + 3, corner);
+		}
+	}
 }

@@ -68,6 +68,7 @@ public final class Front {
 	static void page(ServerPlayer p, Crew.Info i) {
 		if (i.key().equals("chaos")) { ChaosGem.openMenu(p); return; }
 		if (i.key().equals("worldsend")) { WorldEnd.openMenu(p); return; }
+		if (i.key().equals(CeruleanMaw.KEY)) { CeruleanMaw.openMenu(p); return; }
 		if (i.key().equals("vornsuit")) {
 			WHO.put(p.getUUID(), i.key()); var g = new net.blackmarket.companion.ui.Page("The Vorn Suit", i.color()).text(OwnElite.bond(p)); boolean out = OwnElite.out(p);
 			g.button(out ? "Send home" : "Call", out ? 0xD0A8A8 : 0x8AE08A, out ? "Lets the Vorn Suit go home." : "Drops the Vorn Suit in beside you.", q -> { OwnElite.action(q, OwnElite.TOGGLE); Duo.later(3, () -> { if (OwnElite.out(q)) vornsuit(q); }); });

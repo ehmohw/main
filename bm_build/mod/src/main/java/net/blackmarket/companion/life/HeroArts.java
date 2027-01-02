@@ -188,7 +188,7 @@ public final class HeroArts {
 	private static final Map<UUID, FrozenMob> FROZEN = new HashMap<>();
 
 	static boolean isBusy(UUID id) {
-		return ACTIVE.containsKey(id) || HeroArtsRoster.isBusy(id) || HeroArtsRoster2.isBusy(id);
+		return ACTIVE.containsKey(id) || HeroArtsRoster.isBusy(id) || HeroArtsRoster2.isBusy(id) || SupportArts.isBusy(id);
 	}
 
 	public static void stopping() {
@@ -206,6 +206,7 @@ public final class HeroArts {
 		CD_MG.clear(); CD_BLAST.clear(); CD_CYCLONE.clear(); CD_SLAM.clear(); LAST_QUIP.clear();
 		HeroArtsRoster.stopping();
 		HeroArtsRoster2.stopping();
+		SupportArts.stopping();
 	}
 
 	// ================================================================ SHARED SAFETY & MODE HELPERS
@@ -383,6 +384,7 @@ public final class HeroArts {
 		tickSpikes();
 		HeroArtsRoster.tickAll();
 		HeroArtsRoster2.tickAll();
+		SupportArts.tickAll();
 
 		// Tick active Cecil & Emma moves
 		for (UUID id : List.copyOf(ACTIVE.keySet())) {
@@ -414,12 +416,15 @@ public final class HeroArts {
 			if (!f.isAlive() || f.isRemoved() || f.isOrderedToSit() || f.isPassenger()) continue;
 			if (f.entityTags().contains(Rooms.PET) || f.entityTags().contains("bm.emcar")) continue;
 			if (st.lying != 0 || st.scene != null || Trance.active(f)) continue;
-			if (ACTIVE.containsKey(f.getUUID()) || HeroArtsRoster.isBusy(f.getUUID()) || HeroArtsRoster2.isBusy(f.getUUID())) continue;
+			if (ACTIVE.containsKey(f.getUUID()) || HeroArtsRoster.isBusy(f.getUUID()) || HeroArtsRoster2.isBusy(f.getUUID()) || SupportArts.isBusy(f.getUUID())) continue;
 			if (!(f.level() instanceof ServerLevel lv) || !(f.getOwner() instanceof ServerPlayer p)) continue;
 			if (p.isRemoved() || p.level() != lv) continue;
 			if (battleMode(lv.getServer(), p, f) == 2) continue;
 
 			String key = st.r.key;
+			if (SupportArts.tryStart(p, st, lv)) {
+				continue;
+			}
 			if (key.equals("cecil")) {
 				tryStartCecil(p, st, lv);
 			} else if (key.equals("emma")) {

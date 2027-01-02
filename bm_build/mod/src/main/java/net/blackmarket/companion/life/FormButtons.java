@@ -55,9 +55,17 @@ public final class FormButtons {
 		} else if (title.equals("Emma  \u00b7  settings") && score(p, "bm.emwf") == 1) {
 			buildBtn = BuildMode.emmaButton(p);
 		}
+		boolean honoursDlg = title.startsWith("QUEEN AVA'S HONOURS");
 		boolean insertedBuild = false;
 		for (ActionButton b : m.actions()) {
 			String lbl = b.button().label().getString();
+			if (honoursDlg) {
+				// 8.3a: Strip all Legendary & Mythical followers from Ava's Honours (Tide Conch & Tide Font)
+				String norm = lbl.strip().toLowerCase(java.util.Locale.ROOT);
+				if (net.blackmarket.companion.Rarity.HONOUR_SKIP_NAMES.contains(norm)) { any = true; continue; }
+				int actCode = actCodeOf(b);
+				if (net.blackmarket.companion.Rarity.HONOUR_SKIP_CODES.contains(actCode)) { any = true; continue; }
+			}
 			if (buildBtn != null && !insertedBuild && (lbl.startsWith("Wardrobe") || lbl.contains("Back"))) {
 				out.add(buildBtn);
 				insertedBuild = true;
@@ -84,5 +92,17 @@ public final class FormButtons {
 			any = true;
 		}
 		return any && !out.isEmpty() ? Holder.direct(new MultiActionDialog(m.common(), out, m.exitAction(), m.columns())) : d;
+	}
+
+	private static int actCodeOf(ActionButton b) {
+		if (b.action().orElse(null) instanceof net.minecraft.server.dialog.action.StaticAction sa
+			&& sa.value() instanceof net.minecraft.network.chat.ClickEvent.RunCommand rc) {
+			String cmd = rc.command();
+			int i = cmd.indexOf("bm.act set ");
+			if (i >= 0) {
+				try { return Integer.parseInt(cmd.substring(i + 11).trim().split("\\s+")[0]); } catch (NumberFormatException ignored) {}
+			}
+		}
+		return -1;
 	}
 }

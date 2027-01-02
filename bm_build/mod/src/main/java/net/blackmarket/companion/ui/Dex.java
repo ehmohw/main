@@ -76,6 +76,7 @@ public final class Dex {
 		if ("chaos".equals(k)) return Pack.score(s, p, "bm.cx_shiny_own") >= 1 || Pack.score(s, p, "bm.cx_shiny") >= 1;
 		if ("shadow".equals(k)) return OwnShadow.hasShiny(p);
 		if ("worldsend".equals(k)) return WorldEnd.hasShiny(p);
+		if (net.blackmarket.companion.life.CeruleanMaw.KEY.equals(k)) return net.blackmarket.companion.life.CeruleanMaw.hasShiny(p);
 		ShinyRule rule = shinyRules().get(k);
 		if (rule == null) return false;
 		int bits = Pack.score(s, p, rule.unlockObj);
@@ -88,6 +89,7 @@ public final class Dex {
 		for (var f : Crew.mine(p, 64)) out.add(Crew.info(f).key());
 		if (OwnElite.out(p)) out.add(OwnElite.KEY);
 		if (WorldEnd.isOut(p)) out.add(WorldEnd.KEY);
+		if (net.blackmarket.companion.life.CeruleanMaw.isOut(p)) out.add(net.blackmarket.companion.life.CeruleanMaw.KEY);
 		long day = s.overworld().getDefaultClockTime() / 24000L;
 		ListTag l = new ListTag();
 		for (Crew.Info i : Crew.everyone()) {
@@ -99,6 +101,7 @@ public final class Dex {
 			boolean met = out.contains(k) || (k.equals("chaos") ? ChaosGem.owns(p)
 				: k.equals("shadow") ? OwnShadow.owns(p)
 				: k.equals("worldsend") ? WorldEnd.owns(p)
+				: k.equals(net.blackmarket.companion.life.CeruleanMaw.KEY) ? net.blackmarket.companion.life.CeruleanMaw.owns(p)
 				: k.equals("vornsuit") ? OwnElite.owns(p)
 				: a != null && p.getAdvancements().getOrStartProgress(a).isDone());
 			c.putBoolean("met", met);
@@ -107,7 +110,7 @@ public final class Dex {
 				c.putBoolean("out", out.contains(k));
 				c.putBoolean("sh", hasShiny(s, p, k));
 				c.putInt("lv", Roster.bondLevel(pts)); c.putInt("max", Roster.bondMaxLevel()); c.putFloat("pr", Roster.bondProgress(pts)); c.putString("bn", Roster.bondName(pts));
-				c.putInt("hon", "worldsend".equals(k) ? 3 : (lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0));
+				c.putInt("hon", net.blackmarket.companion.Rarity.isElevated(k) ? 3 : (lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0));
 				if (m != null) {
 					if (m.met >= 0 || m.metGameDay >= 0 || m.minutesTogether > 0 || m.pts > 0) c.putInt("days", Bonds.daysTogether(s, m));
 					c.putInt("pets", m.pets); c.putInt("places", m.places.size()); c.putInt("wishes", m.wishes); c.putBoolean("kin", m.kindred);
@@ -133,6 +136,7 @@ public final class Dex {
 		boolean mine = k.equals("chaos") ? ChaosGem.owns(p)
 			: k.equals("shadow") ? OwnShadow.owns(p)
 			: k.equals("worldsend") ? WorldEnd.owns(p)
+			: k.equals(net.blackmarket.companion.life.CeruleanMaw.KEY) ? net.blackmarket.companion.life.CeruleanMaw.owns(p)
 			: k.equals("vornsuit") ? OwnElite.owns(p)
 			: Crew.everyone().stream().anyMatch(i -> i.key().equals(k) && net.blackmarket.companion.body.Keep.on(p, i.tag()));
 		if (mine && a != null) for (String c : p.getAdvancements().getOrStartProgress(a).getRemainingCriteria()) p.getAdvancements().award(a, c);

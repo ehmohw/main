@@ -212,6 +212,7 @@ public final class OwnElite {
 			javaCount++;
 		}
 		if (WorldEnd.isOut(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(WorldEnd.HOST_TAG))) javaCount++;
+		if (CeruleanMaw.isOut(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(CeruleanMaw.HOST_TAG))) javaCount++;
 		if (OwnShadow.out(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(OwnShadow.PET))) javaCount++;
 		if (ChaosGem.isOut(p) && net.blackmarket.companion.body.Crew.mine(p, 128).stream().noneMatch(f -> f.entityTags().contains(ChaosGem.HOST_TAG))) javaCount++;
 		int active = Math.max(n, javaCount);

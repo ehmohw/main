@@ -23,6 +23,8 @@ public class DisplayLifeMixin {
 		if (cw != rs) { cir.setReturnValue(cw); return; }
 		Display.RenderState ww = WorldEndAnim.wrap(self, rs);
 		if (ww != rs) { cir.setReturnValue(ww); return; }
+		Display.RenderState mw = net.blackmarket.companion.life.CeruleanMawAnim.wrap(self, rs);
+		if (mw != rs) { cir.setReturnValue(mw); return; }
 		Display.RenderState w = Anim.wrap(self, rs);
 		Integer host = net.blackmarket.companion.life.Stomp.riding(self); if (host != null) w = net.blackmarket.companion.life.Stomp.over(self, host, w);       // (6.3: whoever's on Axiom goes over with him)
 		if (w != rs) cir.setReturnValue(w);

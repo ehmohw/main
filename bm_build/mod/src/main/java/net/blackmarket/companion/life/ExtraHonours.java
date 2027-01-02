@@ -100,29 +100,8 @@ public final class ExtraHonours {
 		return false;
 	}
 
-	/** Called by FormButtons.tidy to append Java-native followers to Queen Ava's Tide Conch (and Tide Font) menu. */
+	/** 8.3a: The Shadow, Elite Vorn, and The Gem of Chaos are now Mythical (innate Tier III) and removed from Queen Ava's Honours. */
 	static List<ActionButton> buttons(ServerPlayer p, String title) {
-		if (title.equals("QUEEN AVA'S HONOURS  \u00b7  the Tide Conch")) {
-			List<ActionButton> out = new ArrayList<>(ALL.length);
-			for (Entry e : ALL) {
-				boolean met = owns(p, e);
-				Component lbl = met
-					? Component.literal(e.name).withStyle(st -> st.withBold(true)).withColor(e.color)
-					: Component.literal("???").withColor(0x555555);
-				out.add(Hearts.btn(lbl, "", e.openCode, 150));
-			}
-			return out;
-		}
-		if (title.equals("QUEEN AVA'S HONOURS")) {
-			List<ActionButton> out = new ArrayList<>();
-			for (Entry e : ALL) {
-				if (owns(p, e) && presentNear(p, e)) {
-					Component lbl = Component.literal(e.name).withStyle(st -> st.withBold(true)).withColor(e.color);
-					out.add(Hearts.btn(lbl, "Honour " + e.name + " at the Tide Font.", e.openCode, 180));
-				}
-			}
-			return out;
-		}
 		return List.of();
 	}
 

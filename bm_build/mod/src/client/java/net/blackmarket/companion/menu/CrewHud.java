@@ -161,13 +161,22 @@ public final class CrewHud {
 			y += 13;
 		}
 		Pixel.rect(g, x, y, x + w, y + rows * rowH + 2, 0x78000000);
+		long nowMs = System.currentTimeMillis();
 		for (int i = 0; i < rows; i++) {
 			F c = list.get(i);
 			int ry = y + 1 + i * rowH;
+			int rar = net.blackmarket.companion.Rarity.of(c.key);
 			// (subtle row separator)
-			if (i > 0) Pixel.rect(g, x + 2, ry - 1, x + w - 2, ry, 0x26FFFFFF);
+			if (i > 0 && rar == net.blackmarket.companion.Rarity.NORMAL) Pixel.rect(g, x + 2, ry - 1, x + w - 2, ry, 0x26FFFFFF);
+			// (8.3a: distinct Legendary Solar-Amber & Mythical Animated Iridescent row borders — separate from Kindred bond gold!)
+			if (rar != net.blackmarket.companion.Rarity.NORMAL) {
+				drawRarityRow(g, x, ry, x + w, ry + rowH - 1, rar, nowMs, i * 0.27f);
+			}
 			// (head — 22x22 framed portrait centered vertically in the 29px row)
-			int hb = c.ord ? 0xFFFF5A3A : c.st == 3 ? 0xFFB0503A : 0xFF000000;
+			int hb = c.ord ? 0xFFFF5A3A : c.st == 3 ? 0xFFB0503A
+				: rar == net.blackmarket.companion.Rarity.MYTHICAL ? net.blackmarket.companion.Rarity.iridescent(nowMs, 0.35f + i * 0.19f)
+				: rar == net.blackmarket.companion.Rarity.LEGENDARY ? net.blackmarket.companion.Rarity.legendaryAmber(nowMs, 0.35f + i * 0.19f)
+				: 0xFF000000;
 			Pixel.rect(g, x + 2, ry + 3, x + 24, ry + 25, hb);
 			Pixel.rect(g, x + 3, ry + 4, x + 23, ry + 24, 0xFF3A2A1E);
 			var pose = g.pose(); pose.pushMatrix(); pose.translate(x + 3, ry + 4); pose.scale(20 / 32f, 20 / 32f);
@@ -202,8 +211,10 @@ public final class CrewHud {
 				int ey = (c.ch >= 0) ? (ry + 21) : (ry + 19);
 				boolean maxed = c.blv >= c.bmax;
 				// (3.5v, the owner: "ensure player's know the level bar ... is for bond levels, since they may get confused and think it
-				//  references attack strength": it says Bond, in a heart's pink; Queen Ava's honours, which ARE strength, a gold star)
-				String hon = c.hon > 0 ? "✦" + "I".repeat(Math.min(3, c.hon)) + " " : "", lvTxt = hon + "Bond " + c.blv;
+				//  references attack strength": it says Bond, in a heart's pink; Queen Ava's honours, which ARE strength, a gold star;
+				//  8.3a: Legendary gets solar ★III, Mythical gets animated iridescent ✦III)
+				String hGlyph = rar == net.blackmarket.companion.Rarity.LEGENDARY ? "\u2605" : "\u2726";
+				String hon = c.hon > 0 ? hGlyph + "I".repeat(Math.min(3, c.hon)) + " " : "", lvTxt = hon + "Bond " + c.blv;
 				int lvW = Math.round(f.width(lvTxt) * 0.75f);
 				int expW = Math.max(24, bw - lvW - 4);
 				// Minecraft-style segmented EXP bar
@@ -224,14 +235,44 @@ public final class CrewHud {
 				}
 				// Crisp numerical Bond Level readout beside the bar
 				int lvCol = maxed ? 0xFFFFE066 : 0xFFFF9CC8;
+				int honCol = rar == net.blackmarket.companion.Rarity.MYTHICAL ? net.blackmarket.companion.Rarity.iridescent(nowMs, 0.1f + i * 0.2f)
+					: rar == net.blackmarket.companion.Rarity.LEGENDARY ? net.blackmarket.companion.Rarity.legendaryAmber(nowMs, 0.1f + i * 0.2f)
+					: 0xFFFFD040;
 				pose.pushMatrix();
 				pose.translate(bx + bw - lvW, ey);
 				pose.scale(0.75f, 0.75f);
-				if (!hon.isEmpty()) g.text(f, Component.literal(hon), 0, 0, 0xFFFFD040, true);
+				if (!hon.isEmpty()) g.text(f, Component.literal(hon), 0, 0, honCol, true);
 				g.text(f, Component.literal(lvTxt.substring(hon.length())), f.width(hon), 0, lvCol, true);
 				pose.popMatrix();
 			}
 		}
 		if (list.size() > rows) g.text(f, Component.literal("+" + (list.size() - rows) + " more"), x + 4, y + rows * rowH + 4, 0xFFB0B0B0, true);
+	}
+
+	/** 8.3a: Distinct animated Legendary (Celestial Solar-Amber) & Mythical (Iridescent Rainbow-Opal) HUD row frames. */
+	private static void drawRarityRow(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int rar, long now, float phase) {
+		boolean myth = rar == net.blackmarket.companion.Rarity.MYTHICAL;
+		Pixel.rect(g, x0 + 1, y0 + 1, x1 - 1, y1 - 1, myth ? 0x26201238 : 0x24301D05);
+		int segs = 10;
+		int w = x1 - x0;
+		for (int s = 0; s < segs; s++) {
+			int sx0 = x0 + (w * s) / segs;
+			int sx1 = x0 + (w * (s + 1)) / segs;
+			float pTop = phase + s * 0.085f;
+			float pBot = phase + 0.50f + (segs - 1 - s) * 0.085f;
+			int cTop = myth ? net.blackmarket.companion.Rarity.iridescent(now, pTop) : net.blackmarket.companion.Rarity.legendaryAmber(now, pTop);
+			int cBot = myth ? net.blackmarket.companion.Rarity.iridescent(now, pBot) : net.blackmarket.companion.Rarity.legendaryAmber(now, pBot);
+			Pixel.rect(g, sx0, y0, sx1, y0 + 1, cTop);
+			Pixel.rect(g, sx0, y1 - 1, sx1, y1, cBot);
+		}
+		int cLeft  = myth ? net.blackmarket.companion.Rarity.iridescent(now, phase + 0.78f) : net.blackmarket.companion.Rarity.legendaryAmber(now, phase + 0.78f);
+		int cRight = myth ? net.blackmarket.companion.Rarity.iridescent(now, phase + 0.28f) : net.blackmarket.companion.Rarity.legendaryAmber(now, phase + 0.28f);
+		Pixel.rect(g, x0, y0, x0 + 1, y1, cLeft);
+		Pixel.rect(g, x1 - 1, y0, x1, y1, cRight);
+		int pip = myth ? 0xFFF4ECFF : 0xFFFFF4B8;
+		Pixel.rect(g, x0, y0, x0 + 2, y0 + 2, pip);
+		Pixel.rect(g, x1 - 2, y0, x1, y0 + 2, pip);
+		Pixel.rect(g, x0, y1 - 2, x0 + 2, y1, pip);
+		Pixel.rect(g, x1 - 2, y1 - 2, x1, y1, pip);
 	}
 }

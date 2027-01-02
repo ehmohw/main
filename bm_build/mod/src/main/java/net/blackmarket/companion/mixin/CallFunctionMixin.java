@@ -78,6 +78,7 @@ public abstract class CallFunctionMixin<T extends ExecutionCommandSource<T>> {
 		}
 		if (fn.equals("p179/w/sendall") && c.getEntity() instanceof net.minecraft.server.level.ServerPlayer q) {
 			net.blackmarket.companion.life.WorldEnd.dismissAllFor(q);
+			net.blackmarket.companion.life.CeruleanMaw.dismissAllFor(q);
 			net.blackmarket.companion.life.OwnElite.dismiss(q);
 			net.blackmarket.companion.life.OwnShadow.dismiss(q);
 		}

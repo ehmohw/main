@@ -386,6 +386,7 @@ public final class Rooms {
 		t = t.replaceAll("^(the|mr\\.?|your|my) ", "");
 		if (t.isEmpty()) return null;
 		if (t.equals("end") || t.equals("world's end") || t.equals("worlds end") || t.equals("worldsend")) return WorldEnd.KEY;
+		if (t.equals("maw") || t.equals("cerulean maw") || t.equals("ghost ship") || t.equals("ship")) return CeruleanMaw.KEY;
 		for (Crew.Info i : Crew.everyone()) if (i.key().equals(t) || i.name().toLowerCase(Locale.ROOT).replaceAll("^(the|mr\\.?) ", "").equals(t)) return i.key();
 		for (Crew.Info i : Crew.everyone()) for (String w : i.name().toLowerCase(Locale.ROOT).split("[ ,.]+")) if (w.length() > 2 && w.equals(t) && !Set.of("the", "king", "queen", "dread").contains(w)) return i.key();
 		return null;
@@ -596,6 +597,11 @@ public final class Rooms {
 				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
 				l.host = WorldEnd.spawnRoomHost(lv, l.r.owner, v, fyaw);
 			} finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
+		} else if (l.r.key.equals(CeruleanMaw.KEY)) {
+			try {
+				float fyaw = f.getDirection().getAxis().isHorizontal() ? f.getDirection().toYRot() : 0f;
+				l.host = CeruleanMaw.spawnRoomHost(lv, l.r.owner, v, fyaw);
+			} finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
 		} else {
 			try { Life.at(a, "execute at @s run function bm:p68/spawn_" + body(l.r.key)); }
 			finally { a.removeTag("bm.ffa"); if (dread) Life.at(a, "scoreboard players set #dnight bm.bm 1"); }
@@ -674,6 +680,7 @@ public final class Rooms {
 		}
 		if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.entityTags().contains(ChaosGem.HOST_TAG)) ChaosGem.discardRoomHost(cw);
 		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf ww && ww.entityTags().contains(WorldEnd.HOST_TAG)) WorldEnd.discardRoomHost(ww);
+		else if (host instanceof net.minecraft.world.entity.animal.wolf.Wolf mw && mw.entityTags().contains(CeruleanMaw.HOST_TAG) && mw.level() instanceof ServerLevel mlv) CeruleanMaw.discardRoomHost(mlv, mw);
 		else if (!host.isRemoved() && host.level() instanceof ServerLevel lv) net.blackmarket.companion.body.OneOfEach.remove(lv, host);
 	}
 
@@ -693,6 +700,7 @@ public final class Rooms {
 		if (l.host != null && l.host.isAlive()) {
 			if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.entityTags().contains(ChaosGem.HOST_TAG)) ChaosGem.discardRoomHost(cw);
 			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf ww && ww.entityTags().contains(WorldEnd.HOST_TAG)) WorldEnd.discardRoomHost(ww);
+			else if (l.host instanceof net.minecraft.world.entity.animal.wolf.Wolf mw && mw.entityTags().contains(CeruleanMaw.HOST_TAG) && mw.level() instanceof ServerLevel mlv) CeruleanMaw.discardRoomHost(mlv, mw);
 			else { hushUntil = Life.now + 5; Life.at(l.host, "execute at @s run function bm:p68/drop"); }
 		}
 		if (l.anchor != null) { if (l.anchor.level().getServer() != null) l.anchor.level().getServer().getScoreboard().resetAllPlayerScores(l.anchor); l.anchor.discard(); }
@@ -710,6 +718,7 @@ public final class Rooms {
 			if (n == 3 || n == 8) {
 				if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf cw && cw.entityTags().contains(ChaosGem.HOST_TAG)) ChaosGem.discardRoomHost(cw);
 				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf ww && ww.entityTags().contains(WorldEnd.HOST_TAG)) WorldEnd.discardRoomHost(ww);
+				else if (e instanceof net.minecraft.world.entity.animal.wolf.Wolf mw && mw.entityTags().contains(CeruleanMaw.HOST_TAG) && mw.level() instanceof ServerLevel mlv) CeruleanMaw.discardRoomHost(mlv, mw);
 				else { hushUntil = Life.now + 5; Life.at(e, "execute at @s run function bm:p68/drop"); }
 			}
 			if (n > 14) { e.discard(); STRAY.remove(e.getUUID()); }

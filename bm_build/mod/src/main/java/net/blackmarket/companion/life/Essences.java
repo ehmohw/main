@@ -303,6 +303,7 @@ public final class Essences {
 		if (OwnShadow.clearFaintCooldown(p)) revived++;
 		if (OwnElite.clearFaintCooldown(p)) revived++;
 		if (WorldEnd.clearFaintCooldown(p)) revived++;
+		if (CeruleanMaw.clearFaintCooldown(p)) revived++;
 
 		// 2. Clear Nullified (bm.nul) on player
 		Objective nulObj = sb.getObjective("bm.nul");
@@ -404,6 +405,7 @@ public final class Essences {
 		if (OwnShadow.KEY.equals(key)) return "The Shadow";
 		if (OwnElite.KEY.equals(key)) return "The Vorn Suit";
 		if (WorldEnd.KEY.equals(key)) return "World's End";
+		if (CeruleanMaw.KEY.equals(key)) return "The Cerulean Maw";
 		Roster.F rf = Roster.get(key);
 		if (rf != null && rf.name != null && !rf.name.isEmpty()) return rf.name;
 		Crew.Info info = Crew.named(key);

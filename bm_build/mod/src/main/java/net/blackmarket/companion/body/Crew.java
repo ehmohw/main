@@ -164,7 +164,7 @@ public final class Crew {
 				{                                                          // (3.5v: every follower has a bond)
 					int pts = memo == null ? 0 : memo.pts;
 					int hn = score(s, p, "bm.hn_" + i.key());                 // (Queen Ava's honour, ranks I-III: underneath, three digits of 0-5 it lifts together, to 2, 4 and 5 - phase201)
-					if ("worldsend".equals(i.key())) t.putInt("hon", 3);      // (8.1o: World's End is pre-unlocked Tier III by default, no honours required)
+					if (net.blackmarket.companion.Rarity.isElevated(i.key())) t.putInt("hon", 3); // (8.3a: All Legendary & Mythical followers are innate Tier III!)
 					else if (hn != Integer.MIN_VALUE) { int d = Math.floorMod(hn, 1000); int lo = Math.min(d / 100, Math.min(d / 10 % 10, d % 10)); t.putInt("hon", lo >= 5 ? 3 : lo >= 4 ? 2 : lo >= 2 ? 1 : 0); }
 					t.putInt("blv", net.blackmarket.companion.life.Roster.bondLevel(pts));
 					t.putInt("bmax", net.blackmarket.companion.life.Roster.bondMaxLevel());
@@ -266,6 +266,7 @@ public final class Crew {
 				for (TamableAnimal f : fs) release(f);
 				net.blackmarket.companion.life.ChaosGem.dismissAllFor(p);
 				net.blackmarket.companion.life.WorldEnd.dismissAllFor(p);
+				net.blackmarket.companion.life.CeruleanMaw.dismissAllFor(p);
 				run(s, p, "function bm:p179/w/sendall", "tag @s remove bm.pwreo");
 				hud(s);
 			}
